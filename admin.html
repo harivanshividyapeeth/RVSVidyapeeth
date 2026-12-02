@@ -1,939 +1,197 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101b32">
-<meta name="robots" content="noindex,nofollow">
-<title>RVS VIDYAPEETH | Admin Panel</title>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RVS CMS | Admin</title><meta name="robots" content="noindex,nofollow">
 <style>
-:root{--navy:#101b32;--blue:#244b87;--gold:#d5a642;--bg:#f3f5f9;--card:#fff;--ink:#172033;--muted:#667085;--line:#e0e5ed;--ok:#16834a;--bad:#c0392b;--soft:#f7f9fc}
-body.dark{--bg:#0b1220;--card:#151f32;--ink:#edf2fa;--muted:#b4bfd0;--line:#2b3a53;--soft:#1a2539;--ok:#4ade80;--bad:#ff8a7a}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.45}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-button:disabled{opacity:.55;cursor:not-allowed}
+:root{--navy:#101b32;--blue:#244b87;--gold:#d5a642;--bg:#f3f5f9;--card:#fff;--ink:#172033;--muted:#667085;--line:#e0e5ed;--ok:#16834a;--bad:#c83c3c}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{background:linear-gradient(135deg,#101b32,#244b87);color:#fff;padding:12px 4%;border-bottom:4px solid var(--gold);display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:18px;color:#f5d27a;letter-spacing:1px}header small{color:#cbd5e6;display:block;font-size:11px;margin-top:2px}
+.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700;background:var(--blue);color:#fff}.btn.gold{background:var(--gold);color:#14213d}.btn.ghost{background:#e9edf4;color:var(--navy)}.btn.red{background:#fdecec;color:var(--bad)}.btn.sm{padding:7px 10px;font-size:13px}
+header .btn{background:#ffffff1a;border:1px solid var(--gold)}
+nav{display:flex;gap:6px;max-width:900px;margin:18px auto 0;padding:0 14px;overflow-x:auto}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;border-radius:999px;font-weight:700;white-space:nowrap}
+nav button.on{background:var(--navy);color:#f5d27a;border-color:var(--gold)}
+main{max-width:900px;margin:16px auto 60px;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:12px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.crumb{font-size:14px;color:var(--muted)}.crumb button{border:0;background:none;color:var(--blue);font-weight:700;padding:0}
+.row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--card);margin-bottom:9px}
+.row .ico{width:44px;height:44px;border-radius:12px;background:#fff4d9;display:grid;place-items:center;font-size:22px;flex:none}
+.row .t{flex:1;min-width:0;cursor:pointer}.row .t strong{display:block;color:var(--navy);overflow:hidden;text-overflow:ellipsis}.row .t small{color:var(--muted);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row.off{opacity:.55}.acts{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.empty{text-align:center;color:var(--muted);padding:34px 10px}
+.badge{font-size:11px;padding:2px 8px;border-radius:99px;background:#e8f6ee;color:var(--ok);font-weight:700}.badge.d{background:#eef0f4;color:var(--muted)}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 5px}
+input[type=text],input[type=url],input[type=email],input[type=password],select,textarea{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}.chk{display:flex;gap:8px;align-items:center;font-weight:700;margin-top:14px}.chk input{width:18px;height:18px}
+#login{max-width:380px;margin:9vh auto;padding:0 14px}
+.modal{position:fixed;inset:0;background:#0a1224aa;display:grid;place-items:center;padding:14px;z-index:30}
+.modal>form{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:480px;max-height:92vh;overflow:auto}.modal h3{margin:0;color:var(--navy)}
+.mb{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:10px;z-index:40;font-size:14px;display:none;max-width:92vw}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px}.sc{overflow-x:auto}
 [hidden]{display:none!important}
-h1,h2,h3{margin:0}
+</style></head><body>
 
-/* ---------- generic ---------- */
-.btn{border:0;border-radius:11px;padding:10px 16px;font-weight:700;font-size:14px;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;transition:filter .15s}
-.btn:hover:not(:disabled){filter:brightness(1.1)}
-.btn.gold{background:var(--gold);color:#15233d}
-.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--line)}
-body.dark .btn.ghost{color:#f5d27a}
-.btn.danger{background:var(--bad);color:#fff}
-body.dark .btn.danger{color:#1a0b08}
-.btn.sm{min-height:34px;padding:6px 11px;font-size:13px;border-radius:9px}
-.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
-.field label{font-size:12.5px;font-weight:700;color:var(--muted)}
-.inp{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);min-height:42px}
-.inp:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
-textarea.inp{min-height:70px;resize:vertical}
-.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 2px 10px #101b3210}
-.muted{color:var(--muted)}
-.err{color:var(--bad);font-size:13.5px;min-height:18px;margin:6px 0 0;word-break:break-word}
-.badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:800;background:#fff4d9;color:#7a5a0a;border:1px solid #f0dca4}
-body.dark .badge{background:#3a301d;color:#f5d27a;border-color:#5b4a22}
-.badge.blue{background:#e6eefc;color:var(--blue);border-color:#c9d8f3}
-body.dark .badge.blue{background:#1d2c49;color:#9fc0f5;border-color:#2f4673}
-.badge.off{background:#eceff4;color:#667085;border-color:var(--line)}
-body.dark .badge.off{background:#222d41;color:#b4bfd0}
-.spin{width:34px;height:34px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--gold);animation:sp .8s linear infinite;margin:0 auto}
-@keyframes sp{to{transform:rotate(360deg)}}
-.state{text-align:center;padding:36px 16px;color:var(--muted)}
-.state .big{font-size:38px;margin-bottom:8px}
-.state strong{display:block;color:var(--ink);margin-bottom:4px}
-.banner{border-radius:12px;padding:11px 14px;font-size:13.5px;margin-bottom:14px;border:1px solid #f0dca4;background:#fff7e0;color:#6b4e08}
-body.dark .banner{background:#2d2616;border-color:#5b4a22;color:#f5d27a}
-.banner.bad{background:#fdecea;border-color:#f3b8b1;color:#8c2217}
-body.dark .banner.bad{background:#35191a;border-color:#6b2f2c;color:#ffb4a8}
+<div id="login" hidden><div class="card" style="padding:24px">
+ <h2 style="margin:0;color:var(--navy)">RVS CMS</h2><p class="hint" style="margin:4px 0 6px">Admin login — sirf authorised email.</p>
+ <label>Email</label><input type="email" id="em" autocomplete="username">
+ <label>Password</label><input type="password" id="pw" autocomplete="current-password">
+ <p id="lerr" class="hint" style="color:var(--bad)"></p>
+ <button class="btn" id="lbtn" style="width:100%;margin-top:8px">Login</button>
+</div></div>
 
-/* ---------- full screens (boot / login / denied) ---------- */
-.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 0,#244b87 0,#101b32 62%)}
-.screen .box{width:100%;max-width:420px;background:var(--card);border-radius:22px;padding:26px 22px;box-shadow:0 20px 50px #0007;text-align:center}
-.logo{width:62px;height:62px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:900;font-size:22px;display:grid;place-items:center;margin:0 auto 12px;box-shadow:0 0 0 5px #d5a64233}
-.screen h1{font-size:21px;color:var(--navy)}
-body.dark .screen h1{color:#f5d27a}
-.screen p{margin:6px 0 16px;color:var(--muted);font-size:14px}
-.screen .field{text-align:left}
-.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:14px 0}
-.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
-.denied-ico{font-size:46px}
-.mail{font-weight:800;word-break:break-all;color:var(--ink)}
-
-/* ---------- app shell ---------- */
-header.top{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top,0px));position:sticky;top:0;z-index:20;box-shadow:0 3px 14px #0004}
-.top .row{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:10px}
-.top .logo{width:38px;height:38px;font-size:14px;margin:0;box-shadow:none;flex:0 0 38px}
-.top .ttl{flex:1;min-width:0}
-.top .ttl b{display:block;font-size:15.5px;letter-spacing:.3px;color:#f5d27a}
-.top .ttl small{display:block;color:#cbd5e8;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.icon-btn{border:1px solid #ffffff33;background:#ffffff14;color:#fff;border-radius:10px;min-height:38px;min-width:38px;padding:0 11px;font-weight:700;font-size:13px}
-.icon-btn:hover{background:#ffffff26}
-main{max-width:1180px;margin:0 auto;padding:14px 12px 60px}
-.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:14px}
-.tabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:10px 8px;font-weight:800;font-size:14px;color:var(--muted)}
-.tabs button.on{background:var(--navy);color:#f5d27a}
-body.dark .tabs button.on{background:var(--blue);color:#fff}
-
-/* ---------- stats ---------- */
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px 14px;border-left:4px solid var(--gold)}
-.stat small{display:block;color:var(--muted);font-weight:700;font-size:12px}
-.stat b{display:block;font-size:25px;color:var(--blue);margin-top:2px}
-body.dark .stat b{color:#f5d27a}
-.stat span{font-size:11.5px;color:var(--muted)}
-
-/* ---------- toolbar ---------- */
-.toolbar{display:grid;grid-template-columns:1fr;gap:9px;margin-bottom:12px}
-.toolbar .actions{display:flex;flex-wrap:wrap;gap:8px}
-.toolbar .actions .btn{flex:1 1 auto}
-
-/* ---------- results table ---------- */
-.tw{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{background:var(--navy);color:#f5d27a;text-align:left;padding:11px 10px;font-size:12px;letter-spacing:.3px;white-space:nowrap}
-td{padding:10px;border-top:1px solid var(--line);vertical-align:middle}
-tbody tr:hover{background:var(--soft)}
-td .sub{display:block;color:var(--muted);font-size:12px;word-break:break-all}
-.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.pill{display:inline-block;min-width:46px;text-align:center;padding:3px 9px;border-radius:99px;font-weight:800;font-size:12px}
-.pill.hi{background:#e5f6ec;color:#146c3d}.pill.mid{background:#fff4d9;color:#7a5a0a}.pill.lo{background:#fdecea;color:#a1291b}
-body.dark .pill.hi{background:#12301f;color:#7ee2a2}body.dark .pill.mid{background:#3a301d;color:#f5d27a}body.dark .pill.lo{background:#3a1b1b;color:#ffab9e}
-.more{padding:12px;text-align:center;border-top:1px solid var(--line)}
-.hint{font-size:12px;color:var(--muted);margin:10px 2px 0}
-
-@media (max-width:720px){
-  table,thead,tbody,tr,td{display:block;width:100%}
-  thead{display:none}
-  tbody tr{padding:11px 12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
-  td{border:0;padding:0;display:flex;flex-direction:column;gap:1px}
-  td:before{content:attr(data-l);font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
-  td.full{grid-column:1/-1}
-  td.act{grid-column:1/-1;flex-direction:row;justify-content:flex-end}
-  td.act:before{display:none}
-}
-@media (min-width:721px){
-  .stats{grid-template-columns:repeat(4,1fr)}
-  .toolbar{grid-template-columns:1.5fr 1fr auto;align-items:center}
-  .toolbar .actions .btn{flex:0 0 auto}
-  main{padding:20px 18px 60px}
-}
-
-/* ---------- content manager ---------- */
-.sets{display:grid;grid-template-columns:1fr;gap:12px}
-@media (min-width:760px){.sets{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:1050px){.sets{grid-template-columns:repeat(3,1fr)}}
-.set h3{font-size:16px;color:var(--navy);margin:8px 0 4px;word-break:break-word}
-body.dark .set h3{color:#f5d27a}
-.set p{margin:0 0 8px;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
-.set .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--muted);margin-bottom:12px}
-.set .meta span{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:2px 8px}
-.set .btns{display:flex;gap:8px;flex-wrap:wrap}
-
-.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:11px;margin-bottom:8px;background:var(--soft);display:block}
-.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px}
-.chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:7px 13px;font-weight:700;font-size:13px;color:var(--muted)}
-.chip.on{background:var(--navy);color:#f5d27a;border-color:var(--navy)}body.dark .chip.on{background:var(--blue);color:#fff}
-details.bulk{border:1.5px dashed var(--gold);border-radius:12px;padding:10px 12px;margin-bottom:12px;background:var(--soft)}
-details.bulk summary{font-weight:800;cursor:pointer}details.bulk textarea{margin:10px 0;min-height:150px}
-/* ---------- modals ---------- */
-.ov{position:fixed;inset:0;z-index:100;background:#101b32cc;display:flex;align-items:flex-end;justify-content:center;padding:0}
-@media (min-width:640px){.ov{align-items:center;padding:20px}}
-.modal{background:var(--card);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 20px 60px #0009;animation:up .18s ease-out}
-@media (min-width:640px){.modal{border-radius:20px}}
-.modal.wide{max-width:780px}
-@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
-.modal h2{font-size:18px;color:var(--navy);margin-bottom:6px}
-body.dark .modal h2{color:#f5d27a}
-.modal .foot{display:flex;gap:9px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
-.modal .foot .btn{flex:1 1 120px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
-.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 10px}
-.chk{display:flex;gap:9px;align-items:center;font-weight:700;font-size:14px;margin:4px 0 12px}
-.chk input{width:20px;height:20px;accent-color:var(--blue)}
-.qb{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:11px;background:var(--soft)}
-.qb .qh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.qb .qh b{color:var(--blue)}
-body.dark .qb .qh b{color:#f5d27a}
-.opt{display:flex;align-items:center;gap:8px;margin-bottom:7px}
-.opt input[type=radio]{width:20px;height:20px;flex:0 0 20px;accent-color:var(--ok)}
-.opt .inp{min-height:38px;padding:7px 10px}
-.qcap{font-size:12px;color:var(--muted);margin:-2px 0 8px}
-pre.code{background:#0b1220;color:#d6e2f5;border-radius:12px;padding:12px;font-size:12px;overflow:auto;max-height:300px;white-space:pre;margin:10px 0}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:92vw;text-align:center;box-shadow:0 8px 24px #0006;border:1px solid #d5a64255}
-#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-#toast.bad{background:#8c2217}
-</style>
-</head>
-<body>
-
-<!-- ============ BOOT ============ -->
-<div class="screen" id="boot"><div class="box"><div class="logo">RVS</div><div class="spin"></div><p style="margin-top:14px">Loading admin panel…</p></div></div>
-
-<!-- ============ LOGIN ============ -->
-<div class="screen" id="login" hidden>
-  <div class="box">
-    <div class="logo">RVS</div>
-    <h1>RVS VIDYAPEETH</h1>
-    <p>Admin Panel &middot; authorised sign-in only</p>
-    <div class="banner" id="cfgWarn" hidden>Set your email in the <b>ADMIN_EMAILS</b> constant at the top of this file's script, otherwise nobody can enter.</div>
-    <button class="btn gold" id="btnGoogle" style="width:100%">Sign in with Google</button>
-    <div class="or">or use email</div>
-    <div class="field"><label for="lgEmail">Email</label><input class="inp" id="lgEmail" type="email" autocomplete="username" placeholder="admin@example.com"></div>
-    <div class="field"><label for="lgPw">Password</label><input class="inp" id="lgPw" type="password" autocomplete="current-password" placeholder="Password"></div>
-    <button class="btn" id="btnEmail" style="width:100%">Sign in</button>
-    <p class="err" id="lgErr" role="alert"></p>
-  </div>
-</div>
-
-<!-- ============ ACCESS DENIED ============ -->
-<div class="screen" id="denied" hidden>
-  <div class="box">
-    <div class="denied-ico">⛔</div>
-    <h1>Access Denied</h1>
-    <p>Signed in as <span class="mail" id="dnMail"></span><br>This account is not authorised to use the admin panel.</p>
-    <button class="btn danger" id="btnDeniedOut" style="width:100%">Sign Out</button>
-  </div>
-</div>
-
-<!-- ============ APP ============ -->
 <div id="app" hidden>
-  <header class="top">
-    <div class="row">
-      <div class="logo">RVS</div>
-      <div class="ttl"><b>RVS VIDYAPEETH &middot; Admin</b><small id="whoAmI"></small></div>
-      <button class="icon-btn" id="btnTheme" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
-      <button class="icon-btn" id="btnRules" title="Firestore rules help" aria-label="Firestore rules help">Rules</button>
-      <button class="icon-btn" id="btnOut">Sign out</button>
-    </div>
-  </header>
-
-  <main>
-    <div class="tabs" role="tablist">
-      <button class="on" id="tabBtnR" role="tab" data-tab="R">📊 Results</button>
-      <button id="tabBtnC" role="tab" data-tab="C">📝 Content Manager</button>
-    </div>
-
-    <!-- RESULTS -->
-    <section id="tabR">
-      <div class="stats">
-        <div class="stat"><small>Total Attempts</small><b id="stTotal">0</b><span id="stTotalSub">loaded</span></div>
-        <div class="stat"><small>Average Score</small><b id="stAvg">0</b><span id="stAvgSub">all loaded</span></div>
-        <div class="stat"><small>Highest Score</small><b id="stHigh">0</b><span id="stHighSub">&nbsp;</span></div>
-        <div class="stat"><small>Filtered Count</small><b id="stFilt">0</b><span>matching filters</span></div>
-      </div>
-
-      <div class="toolbar">
-        <input class="inp" id="qSearch" type="search" placeholder="Search name, phone, email, UID or test title…" autocomplete="off">
-        <select class="inp" id="qTitle" aria-label="Filter by test title"><option value="">All tests</option></select>
-        <div class="actions">
-          <button class="btn ghost" id="btnRefresh">⟳ Refresh</button>
-          <button class="btn gold" id="btnCsv">⬇ Export CSV</button>
-        </div>
-      </div>
-
-      <div id="resState"></div>
-      <div class="tw" id="resWrap" hidden>
-        <table>
-          <thead><tr><th>Date</th><th>Student</th><th>Test</th><th>Score</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Accuracy</th><th></th></tr></thead>
-          <tbody id="resBody"></tbody>
-        </table>
-        <div class="more" id="resMore" hidden><button class="btn ghost sm" id="btnShowMore">Show more rows</button></div>
-      </div>
-      <div class="more" id="resLoadMore" hidden><button class="btn ghost sm" id="btnLoadMore">Load older records from server</button></div>
-      <p class="hint" id="resHint"></p>
-    </section>
-
-    <!-- CONTENT -->
-    <section id="tabC" hidden>
-      <div id="cBanner"></div>
-      <div class="toolbar" style="grid-template-columns:1fr">
-        <input class="inp" id="cSearch" type="search" placeholder="Search tests / vocabulary sets…" autocomplete="off">
-        <div class="actions">
-          <button class="btn" data-new="test">＋ Test</button><button class="btn" data-new="vocabulary">＋ Vocab</button><button class="btn" data-new="pdf">＋ PDF</button><button class="btn" data-new="video">＋ Video</button><button class="btn danger" data-new="live">🔴 Live</button>
-          <button class="btn ghost" id="btnImport">⬆ Import JSON</button>
-          <button class="btn gold" id="btnExport">⬇ Export JSON</button>
-          <button class="btn ghost" id="btnCRefresh">⟳ Refresh</button>
-        </div>
-        <input type="file" id="fileImport" accept=".json,application/json" hidden>
-      </div>
-      <div class="chips" id="cChips"></div>
-      <div id="cState"></div>
-      <div class="sets" id="cList"></div>
-    </section>
-  </main>
+ <header><div><h1>RVS CMS</h1><small id="who"></small></div><div style="display:flex;gap:8px"><a class="btn sm" href="index.html" target="_blank" style="text-decoration:none;color:#fff">Website ↗</a><button class="btn sm" id="out">Logout</button></div></header>
+ <nav id="tabs"></nav><main id="view"></main>
 </div>
-
-<!-- ============ MODALS ============ -->
-<div class="ov" id="mConfirm" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfTitle">
-    <h2 id="cfTitle">Confirm</h2>
-    <p id="cfText" class="muted" style="margin:6px 0 0;white-space:pre-line;word-break:break-word"></p>
-    <div class="foot"><button class="btn ghost" id="cfNo">Cancel</button><button class="btn danger" id="cfYes">Confirm</button></div>
-  </div>
-</div>
-
-<div class="ov" id="mEditor" hidden>
-  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="edTitle">
-    <h2 id="edTitle">New Set</h2>
-    <p class="muted" style="margin:0 0 12px;font-size:13px">Create a mock test or vocabulary set. Questions are optional — you can save metadata only.</p>
-    <div class="field"><label for="edName">Title *</label><input class="inp" id="edName" maxlength="120" placeholder="e.g. SSC CGL Mock Test 01"></div>
-    <div class="g2">
-      <div class="field"><label for="edType">Type</label><select class="inp" id="edType"><option value="test">Mock Test</option><option value="vocabulary">Vocabulary Set</option><option value="pdf">PDF / Notes</option><option value="video">Video Class</option><option value="live">Live Class (YouTube)</option></select></div>
-      <div class="field"><label for="edCat">Category / Exam</label><input class="inp" id="edCat" maxlength="60" placeholder="e.g. SSC, Banking, OWS"></div>
-    </div>
-    <div class="field"><label for="edDesc">Description</label><textarea class="inp" id="edDesc" maxlength="500" placeholder="Short description"></textarea></div>
-    <div id="edLink" hidden>
-      <div class="field"><label for="edUrl" id="edUrlL">Link *</label><input class="inp" id="edUrl" type="url" inputmode="url" maxlength="500" placeholder="https://..."><small class="muted" id="edUrlH"></small></div>
-      <div class="g2" id="edLiveRow" hidden>
-        <div class="field"><label for="edWhen">Date &amp; time</label><input class="inp" id="edWhen" type="datetime-local"></div>
-        <div class="field"><label for="edLs">Status</label><select class="inp" id="edLs"><option value="soon">Upcoming</option><option value="live">Live now</option><option value="ended">Ended</option></select></div>
-      </div>
-    </div>
-    <div class="g3" id="edTestOnly">
-      <div class="field"><label for="edDur">Duration (min)</label><input class="inp" id="edDur" type="number" min="0" step="1" value="0"></div>
-      <div class="field"><label for="edMarks">Marks / correct</label><input class="inp" id="edMarks" type="number" min="0" step="0.25" value="1"></div>
-      <div class="field"><label for="edNeg">Negative / wrong</label><input class="inp" id="edNeg" type="number" min="0" step="0.25" value="0"></div>
-    </div>
-    <label class="chk"><input type="checkbox" id="edPub" checked> Published (visible to students)</label>
-    <div id="edQWrap">
-      <details class="bulk"><summary>⚡ Paste many questions at once</summary>
-        <textarea class="inp" id="edBulk" placeholder="1. Capital of India?&#10;A) Mumbai&#10;B) Delhi&#10;C) Kolkata&#10;D) Chennai&#10;Ans: B&#10;Exp: optional explanation&#10;&#10;2. Next question..."></textarea>
-        <button class="btn gold sm" type="button" id="btnBulk">Add these questions</button>
-      </details>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0 8px">
-        <b>Questions <span class="muted" id="edQCount">(0)</span></b>
-        <button class="btn sm" id="btnAddQ" type="button">＋ Add one</button>
-      </div>
-      <p class="qcap">Select the radio button next to the correct option.</p>
-      <div id="edQs"></div>
-    </div>
-    <p class="err" id="edErr" role="alert"></p>
-    <div class="foot"><button class="btn ghost" id="edCancel">Cancel</button><button class="btn" id="edSave">Save Set</button></div>
-  </div>
-</div>
-
-<div class="ov" id="mRules" hidden>
-  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="rlTitle">
-    <h2 id="rlTitle">Firestore rules for the admin panel</h2>
-    <p class="muted" style="font-size:13px;margin:6px 0">This page only hides the UI from non-admins. Real protection comes from Firestore rules. Keep your existing student <code>create</code> rule for <code>results</code> and add the admin parts below (Firebase Console → Firestore → Rules).</p>
-    <pre class="code" id="rlCode"></pre>
-    <div class="foot"><button class="btn ghost" id="rlCopy">Copy rules</button><button class="btn" id="rlClose">Close</button></div>
-  </div>
-</div>
-
-<div id="toast" role="status" aria-live="polite"></div>
+<div id="toast"></div>
 
 <script type="module">
-import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import { getFirestore, collection, getDocs, doc, setDoc, deleteDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {getFirestore,collection,getDocs,addDoc,setDoc,deleteDoc,doc,getDoc,writeBatch,query,orderBy,limit,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-/* =====================================================================
-   >>>  EDIT HERE: only these emails can open the admin panel  <<<
-   ===================================================================== */
-const ADMIN_EMAILS = ["sagarbose99@gmail.com"];
+const app=initializeApp({apiKey:"AIzaSyBHLhAhSG3anWGDSwuO9HneZNbCvvP3ddg",authDomain:"rvsvidyapeeth.firebaseapp.com",projectId:"rvsvidyapeeth",storageBucket:"rvsvidyapeeth.firebasestorage.app",messagingSenderId:"1047753716503",appId:"1:1047753716503:web:db57298127b64d1ba8fd52"},"cms");
+const auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2800)};
+const okUrl=u=>/^https?:\/\//i.test(u)||/^[\w\-./]+\.(html|pdf)$/i.test(u);
+const KIND={video:['🎬','YouTube Video'],test:['📝','Mock Test (page URL)'],pdf:['📎','PDF / Notes'],link:['🔗','Other Link']};
+const TABS={free:'🎓 Free Classes',mock:'📝 Mock Tests',notice:'📢 Notice',results:'🏆 Results'};
+const QUICK={free:[['Maths','free-maths'],['Short Trick','free-short'],['Calculation','free-calc'],['Vocabulary','free-vocab']],mock:[['Maths','maths'],['Chhattisgarh Tribes','mock-cg-tribes']]};
+let S={tab:'free',cur:'',F:[],I:[]};
 
-/* Same Firebase project as index.html */
-const firebaseConfig = {
-  apiKey: "AIzaSyBHLhAhSG3anWGDSwuO9HneZNbCvvP3ddg",
-  authDomain: "rvsvidyapeeth.firebaseapp.com",
-  projectId: "rvsvidyapeeth",
-  storageBucket: "rvsvidyapeeth.firebasestorage.app",
-  messagingSenderId: "1047753716503",
-  appId: "1:1047753716503:web:db57298127b64d1ba8fd52"
-};
-const RESULTS_COL = "results";          // written by the student app
-const CONTENT_COL = "contentSets";      // written by this admin panel
-const PAGE = 500;                       // records fetched per server request
-const ROWS = 100;                       // rows drawn per "show more"
-const CACHE_KEY = "rvs_admin_sets_cache";
-const THEME_KEY = "rvs_admin_dark";
-
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const provider = new GoogleAuthProvider();
-provider.setCustomParameters({ prompt: "select_account" });
-try { setPersistence(auth, browserLocalPersistence).catch(() => {}); } catch (e) {}
-
-const $ = (id) => document.getElementById(id);
-const ADMINS = ADMIN_EMAILS.map((e) => String(e).trim().toLowerCase()).filter(Boolean);
-const isAdmin = (u) => !!(u && u.email && ADMINS.indexOf(u.email.toLowerCase()) > -1);
-const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const num = (v) => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
-const r2 = (n) => Math.round(n * 100) / 100;
-
-const S = {
-  user: null, loadedFor: null,
-  results: [], filtered: [], limit: PAGE, hasMore: false, shown: ROWS, resLoading: false, resError: "",
-  sets: [], cMode: "cloud", cError: "", cLoading: false,
-  editId: null, editIsNew: true, pendingDelete: null, cType: ""
-};
-
-/* ---------------- theme ---------------- */
-function applyTheme(dark) {
-  document.body.classList.toggle("dark", dark);
-  $("btnTheme").textContent = dark ? "☀️" : "🌙";
-  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = dark ? "#0b1220" : "#101b32";
-}
-let savedDark = null;
-try { savedDark = localStorage.getItem(THEME_KEY); } catch (e) {}
-applyTheme(savedDark === null ? (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) : savedDark === "1");
-$("btnTheme").addEventListener("click", () => {
-  const d = !document.body.classList.contains("dark");
-  applyTheme(d); try { localStorage.setItem(THEME_KEY, d ? "1" : "0"); } catch (e) {}
+/* ---------- auth ---------- */
+onAuthStateChanged(auth,async u=>{
+  if(!u){$('app').hidden=true;$('login').hidden=false;return}
+  try{await getDocs(query(collection(db,'results'),limit(1)))}   // read allowed only for admin emails (see firestore.rules)
+  catch(e){await signOut(auth);$('lerr').textContent='Yeh account admin nahi hai.';return}
+  $('who').textContent=u.email;$('login').hidden=true;$('app').hidden=false;
+  $('tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-t="${k}">${v}</button>`).join('');
+  $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.t;S.cur='';go()}};
+  await load();go();
 });
+$('lbtn').onclick=async()=>{$('lerr').textContent='';try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){$('lerr').textContent='Email ya password galat hai.'}};
+$('pw').onkeydown=e=>{if(e.key==='Enter')$('lbtn').click()};
+$('out').onclick=()=>signOut(auth);
 
-/* ---------------- toast ---------------- */
-let toastT;
-function toast(msg, bad) {
-  const t = $("toast"); t.textContent = msg; t.className = "on" + (bad ? " bad" : "");
-  clearTimeout(toastT); toastT = setTimeout(() => { t.className = ""; }, bad ? 5200 : 2600);
+/* ---------- data ---------- */
+const byOrder=(a,b)=>(a.order??0)-(b.order??0)||String(a.title).localeCompare(b.title);
+async function load(){
+  const [f,i]=await Promise.all([getDocs(collection(db,'cms_folders')),getDocs(collection(db,'cms_items'))]);
+  S.F=f.docs.map(d=>({id:d.id,...d.data()}));S.I=i.docs.map(d=>({id:d.id,...d.data()}));
 }
-
-/* ---------------- modal helpers ---------------- */
-function openM(id) { $(id).hidden = false; document.body.style.overflow = "hidden"; }
-function closeM(id) { $(id).hidden = true; if (!document.querySelector(".ov:not([hidden])")) document.body.style.overflow = ""; }
-document.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape") return;
-  if (!$("mConfirm").hidden) { $("cfNo").click(); return; }
-  if (!$("mRules").hidden) closeM("mRules");
-  else if (!$("mEditor").hidden) closeM("mEditor");
-});
-["mRules", "mEditor"].forEach((id) => $(id).addEventListener("mousedown", (e) => { if (e.target === $(id) && id === "mRules") closeM(id); }));
-
-function askConfirm(title, text, okLabel, danger) {
-  return new Promise((resolve) => {
-    $("cfTitle").textContent = title; $("cfText").textContent = text;
-    const y = $("cfYes"), n = $("cfNo");
-    y.textContent = okLabel || "Confirm"; y.className = "btn " + (danger === false ? "" : "danger");
-    const done = (v) => { y.onclick = n.onclick = null; closeM("mConfirm"); resolve(v); };
-    y.onclick = () => done(true); n.onclick = () => done(false);
-    openM("mConfirm"); n.focus();
-  });
+async function save(col,id,data){
+  try{if(id)await setDoc(doc(db,col,id),data,{merge:true});else await addDoc(collection(db,col),data);await load();toast('Saved ✔');go()}
+  catch(e){toast('Save fail: '+(e.code||e.message))}
+}
+async function del(col,id){try{await deleteDoc(doc(db,col,id));await load();toast('Deleted');go()}catch(e){toast('Delete fail: '+(e.code||e.message))}}
+async function move(list,col,x,dir){
+  const a=[...list].sort(byOrder),i=a.findIndex(y=>y.id===x.id),j=i+dir;if(j<0||j>=a.length)return;
+  [a[i],a[j]]=[a[j],a[i]];const b=writeBatch(db);a.forEach((y,n)=>b.set(doc(db,col,y.id),{order:n},{merge:true}));
+  try{await b.commit();await load();go()}catch(e){toast('Order fail')}
 }
 
-/* ---------------- screens ---------------- */
-function showScreen(name) {
-  ["boot", "login", "denied", "app"].forEach((id) => { $(id).hidden = id !== name; });
+/* ---------- form modal ---------- */
+function form(title,fields,v,onSave){
+  const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<form><h3>${esc(title)}</h3>${fields.map(f=>{
+    const val=v[f.k]??f.d??'';
+    if(f.t==='chk')return `<label class="chk"><input type="checkbox" name="${f.k}" ${val?'checked':''}> ${esc(f.l)}</label>`;
+    let inp=f.t==='sel'?`<select name="${f.k}">${f.o.map(([a,b])=>`<option value="${a}" ${a===val?'selected':''}>${esc(b)}</option>`).join('')}</select>`
+      :f.t==='ta'?`<textarea name="${f.k}" rows="3">${esc(val)}</textarea>`
+      :`<input type="${f.t||'text'}" name="${f.k}" value="${esc(val)}" ${f.r?'required':''}>`;
+    return `<label>${esc(f.l)}${f.r?' *':''}</label>${inp}${f.h?`<div class="hint">${esc(f.h)}</div>`:''}`}).join('')}
+    <div class="mb"><button type="button" class="btn ghost" id="x">Cancel</button><button class="btn gold">Save</button></div></form>`;
+  document.body.appendChild(m);
+  m.querySelector('#x').onclick=()=>m.remove();
+  m.querySelector('form').onsubmit=e=>{e.preventDefault();const o={};
+    fields.forEach(f=>{const el=e.target.elements[f.k];o[f.k]=f.t==='chk'?el.checked:el.value.trim()});
+    const err=onSave(o);if(err){toast(err);return}m.remove()};
 }
-function fbErr(e) {
-  const c = String((e && e.code) || "").replace("auth/", "").replace("firestore/", "");
-  const M = {
-    "invalid-credential": "Incorrect email or password.", "wrong-password": "Incorrect email or password.",
-    "user-not-found": "Incorrect email or password.", "invalid-email": "Please enter a valid email address.",
-    "user-disabled": "This account has been disabled.", "too-many-requests": "Too many attempts. Please wait a few minutes.",
-    "network-request-failed": "No internet connection.", "popup-blocked": "Popup blocked. Allow popups for this site and retry.",
-    "unauthorized-domain": "This domain is not authorised in Firebase Auth settings.",
-    "operation-not-allowed": "This sign-in method is not enabled in Firebase.",
-    "permission-denied": "Permission denied by Firestore rules (see the Rules button).",
-    "unavailable": "Firestore is unreachable. Check your connection.",
-    "failed-precondition": "Firestore needs an index or setup for this query.",
-    "popup-closed-by-user": "", "cancelled-popup-request": ""
-  };
-  return c in M ? M[c] : ((e && e.message) || "Something went wrong.");
-}
-async function doSignIn(fn) {
-  $("lgErr").textContent = ""; $("btnGoogle").disabled = $("btnEmail").disabled = true;
-  try { await fn(); } catch (e) { $("lgErr").textContent = fbErr(e); console.warn("[admin] sign-in:", e && e.code); }
-  finally { $("btnGoogle").disabled = $("btnEmail").disabled = false; }
-}
-$("btnGoogle").addEventListener("click", () => doSignIn(() => signInWithPopup(auth, provider)));
-function emailLogin() {
-  const em = $("lgEmail").value.trim(), pw = $("lgPw").value;
-  if (!em || !pw) { $("lgErr").textContent = "Enter email and password."; return; }
-  doSignIn(async () => { await signInWithEmailAndPassword(auth, em, pw); $("lgPw").value = ""; });
-}
-$("btnEmail").addEventListener("click", emailLogin);
-["lgEmail", "lgPw"].forEach((id) => $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") emailLogin(); }));
-const out = () => signOut(auth).catch(() => {});
-$("btnOut").addEventListener("click", out);
-$("btnDeniedOut").addEventListener("click", out);
-$("cfgWarn").hidden = !ADMINS.some((e) => e === "your-email@example.com") && ADMINS.length > 0;
 
-onAuthStateChanged(auth, (user) => {
-  S.user = user;
-  if (!user) { S.loadedFor = null; S.results = []; S.sets = []; showScreen("login"); return; }
-  if (!isAdmin(user)) { $("dnMail").textContent = user.email || user.uid; showScreen("denied"); return; }
-  $("whoAmI").textContent = user.email;
-  showScreen("app");
-  if (S.loadedFor !== user.uid) { S.loadedFor = user.uid; loadResults(true); loadContent(); }
-});
+/* ---------- views ---------- */
+function go(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
+  ({free:content,mock:content,notice:notice,results:results})[S.tab]();
+}
+function pathOf(id){const p=[];while(id){const f=S.F.find(x=>x.id===id);if(!f)break;p.unshift(f);id=f.parentId}return p}
 
-/* ---------------- tabs ---------------- */
-function setTab(t) {
-  $("tabR").hidden = t !== "R"; $("tabC").hidden = t !== "C";
-  $("tabBtnR").classList.toggle("on", t === "R"); $("tabBtnC").classList.toggle("on", t === "C");
-}
-document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
-
-/* =====================================================================
-   RESULTS
-   ===================================================================== */
-function tsMs(v) {
-  if (!v) return 0;
-  if (typeof v.toMillis === "function") return v.toMillis();
-  if (typeof v.seconds === "number") return v.seconds * 1000;
-  const d = new Date(v).getTime(); return isFinite(d) ? d : 0;
-}
-function normResult(d) {
-  const x = d.data();
-  const r = {
-    id: d.id, name: String(x.name || x.studentName || ""), phone: String(x.phone || ""),
-    email: String(x.email || ""), uid: String(x.uid || x.userId || ""),
-    testTitle: String(x.testTitle || x.title || "Untitled test"),
-    score: num(x.score), total: num(x.total), correct: num(x.correct), wrong: num(x.wrong),
-    unattempted: num(x.unattempted), accuracy: num(x.accuracy), ts: tsMs(x.createdAt)
-  };
-  r.blob = [r.name, r.phone, r.email, r.uid, r.testTitle].join(" ").toLowerCase();
-  return r;
-}
-function fmtDate(ms) {
-  if (!ms) return "—";
-  try { return new Date(ms).toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }); }
-  catch (e) { return new Date(ms).toISOString(); }
-}
-async function loadResults(reset) {
-  if (S.resLoading) return;
-  S.resLoading = true; S.resError = "";
-  if (reset) { S.limit = PAGE; S.shown = ROWS; }
-  renderResults();
-  try {
-    const snap = await getDocs(query(collection(db, RESULTS_COL), orderBy("createdAt", "desc"), limit(S.limit)));
-    S.results = snap.docs.map(normResult);
-    S.hasMore = snap.size >= S.limit;
-  } catch (e) {
-    console.error("[admin] load results:", e);
-    S.resError = fbErr(e); if (reset) S.results = [];
-  }
-  S.resLoading = false;
-  fillTitles(); applyFilters();
-}
-function fillTitles() {
-  const sel = $("qTitle"), cur = sel.value;
-  const titles = Array.from(new Set(S.results.map((r) => r.testTitle))).sort((a, b) => a.localeCompare(b));
-  sel.innerHTML = '<option value="">All tests</option>' + titles.map((t) => '<option value="' + esc(t) + '">' + esc(t) + "</option>").join("");
-  sel.value = titles.indexOf(cur) > -1 ? cur : "";
-}
-function applyFilters() {
-  const q = $("qSearch").value.trim().toLowerCase(), t = $("qTitle").value;
-  S.filtered = S.results.filter((r) => (!t || r.testTitle === t) && (!q || r.blob.indexOf(q) > -1));
-  S.shown = ROWS; renderResults();
-}
-function scoreClass(r) {
-  const pct = r.accuracy > 0 ? r.accuracy : (r.total ? (r.score / r.total) * 100 : 0);
-  return pct >= 70 ? "hi" : pct >= 40 ? "mid" : "lo";
-}
-function renderStats() {
-  const a = S.results, n = a.length;
-  const sum = a.reduce((s, r) => s + r.score, 0);
-  let hi = null; a.forEach((r) => { if (!hi || r.score > hi.score) hi = r; });
-  $("stTotal").textContent = n; $("stTotalSub").textContent = S.hasMore ? "loaded (more on server)" : "all records";
-  $("stAvg").textContent = n ? r2(sum / n) : 0;
-  const avgAcc = n ? r2(a.reduce((s, r) => s + r.accuracy, 0) / n) : 0;
-  $("stAvgSub").textContent = n ? "avg accuracy " + avgAcc + "%" : "no data";
-  $("stHigh").textContent = hi ? hi.score : 0;
-  $("stHighSub").textContent = hi ? (hi.name || "Student") : "—";
-  $("stFilt").textContent = S.filtered.length;
-}
-function renderResults() {
-  renderStats();
-  const st = $("resState"), wrap = $("resWrap");
-  $("btnRefresh").disabled = S.resLoading; $("btnCsv").disabled = !S.filtered.length;
-  $("resLoadMore").hidden = true; $("resMore").hidden = true;
-  if (S.resLoading && !S.results.length) {
-    wrap.hidden = true; st.innerHTML = '<div class="state"><div class="spin"></div><p>Loading results…</p></div>'; $("resHint").textContent = ""; return;
-  }
-  if (S.resError) {
-    wrap.hidden = true;
-    st.innerHTML = '<div class="banner bad"><b>Could not load results.</b><br>' + esc(S.resError) + '<br><button class="btn sm" id="btnRetry" style="margin-top:8px">Try again</button></div>';
-    $("btnRetry").onclick = () => loadResults(true); $("resHint").textContent = ""; return;
-  }
-  if (!S.results.length) {
-    wrap.hidden = true; st.innerHTML = '<div class="state"><div class="big">📭</div><strong>No results yet</strong>Student attempts will appear here once they submit a test.</div>'; $("resHint").textContent = ""; return;
-  }
-  if (!S.filtered.length) {
-    wrap.hidden = true; st.innerHTML = '<div class="state"><div class="big">🔍</div><strong>No matching records</strong>Try a different search or test filter.</div>';
-  } else { st.innerHTML = ""; wrap.hidden = false; }
-  const rows = S.filtered.slice(0, S.shown);
-  $("resBody").innerHTML = rows.map((r) => {
-    const sub = [r.phone, r.email].filter(Boolean).map(esc).join(" · ");
-    return '<tr>' +
-      '<td data-l="Date" class="num">' + esc(fmtDate(r.ts)) + '</td>' +
-      '<td data-l="Student" class="full"><b>' + esc(r.name || "Student") + '</b>' + (sub ? '<span class="sub">' + sub + '</span>' : "") + '</td>' +
-      '<td data-l="Test" class="full">' + esc(r.testTitle) + '</td>' +
-      '<td data-l="Score" class="num"><b>' + r.score + '</b> / ' + r.total + '</td>' +
-      '<td data-l="Correct" class="num">' + r.correct + '</td>' +
-      '<td data-l="Wrong" class="num">' + r.wrong + '</td>' +
-      '<td data-l="Skipped" class="num">' + r.unattempted + '</td>' +
-      '<td data-l="Accuracy"><span class="pill ' + scoreClass(r) + '">' + r.accuracy + '%</span></td>' +
-      '<td class="act"><button class="btn danger sm" data-del="' + esc(r.id) + '">🗑 Delete</button></td></tr>';
-  }).join("");
-  $("resMore").hidden = S.filtered.length <= S.shown;
-  $("resLoadMore").hidden = !S.hasMore || S.resLoading;
-  $("resHint").textContent = "Showing " + Math.min(S.shown, S.filtered.length) + " of " + S.filtered.length + " matching · " + S.results.length + " loaded (newest first).";
-}
-$("qSearch").addEventListener("input", (() => { let t; return () => { clearTimeout(t); t = setTimeout(applyFilters, 160); }; })());
-$("qTitle").addEventListener("change", applyFilters);
-$("btnRefresh").addEventListener("click", () => loadResults(true));
-$("btnShowMore").addEventListener("click", () => { S.shown += ROWS; renderResults(); });
-$("btnLoadMore").addEventListener("click", () => { S.limit += PAGE; S.shown = Math.max(S.shown, ROWS); loadResults(false); });
-
-$("resBody").addEventListener("click", async (e) => {
-  const b = e.target.closest("[data-del]"); if (!b) return;
-  const r = S.results.find((x) => x.id === b.dataset.del); if (!r) return;
-  const ok = await askConfirm("Delete this record?",
-    (r.name || "Student") + " — " + r.testTitle + "\nScore " + r.score + "/" + r.total + " · " + fmtDate(r.ts) + "\n\nThis cannot be undone.", "Delete", true);
-  if (!ok) return;
-  b.disabled = true;
-  try {
-    await deleteDoc(doc(db, RESULTS_COL, r.id));
-    S.results = S.results.filter((x) => x.id !== r.id);
-    fillTitles(); applyFilters(); toast("Record deleted");
-  } catch (err) { console.error(err); b.disabled = false; toast("Delete failed: " + fbErr(err), true); }
-});
-
-/* CSV export */
-function csvCell(v) {
-  if (typeof v === "number") return String(v);
-  let s = v == null ? "" : String(v);
-  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;           // block spreadsheet formula injection
-  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-}
-function download(text, name, mime) {
-  const blob = new Blob([text], { type: mime });
-  const url = URL.createObjectURL(blob), a = document.createElement("a");
-  a.href = url; a.download = name; document.body.appendChild(a); a.click();
-  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 400);
-}
-const stamp = () => new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
-$("btnCsv").addEventListener("click", () => {
-  if (!S.filtered.length) { toast("Nothing to export", true); return; }
-  const head = ["Date", "Name", "Phone", "Email", "UID", "Test Title", "Score", "Total", "Correct", "Wrong", "Unattempted", "Accuracy %", "Doc ID"];
-  const lines = [head.join(",")].concat(S.filtered.map((r) => [
-    r.ts ? new Date(r.ts).toISOString() : "", r.name, r.phone, r.email, r.uid, r.testTitle,
-    r.score, r.total, r.correct, r.wrong, r.unattempted, r.accuracy, r.id].map(csvCell).join(",")));
-  download("\ufeff" + lines.join("\r\n"), "rvs-results-" + stamp() + ".csv", "text/csv;charset=utf-8");
-  toast("CSV exported (" + S.filtered.length + " rows)");
-});
-
-/* =====================================================================
-   CONTENT MANAGER  (Firestore collection "contentSets", local fallback)
-   ===================================================================== */
-function readCache() { try { const a = JSON.parse(localStorage.getItem(CACHE_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-function writeCache() { try { localStorage.setItem(CACHE_KEY, JSON.stringify(S.sets)); } catch (e) {} }
-function slug(t) { return String(t || "set").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "set"; }
-function newId(title) { return slug(title) + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
-function cleanId(v) { const s = String(v || "").trim().replace(/[\/\\\s"'#?%]/g, "-").slice(0, 120); return s && s !== "." && s !== ".." && !/^__.*__$/.test(s) ? s : ""; }
-
-function normQ(q) {
-  if (!q || typeof q !== "object") return null;
-  const text = String(q.q != null ? q.q : (q.question != null ? q.question : "")).trim().slice(0, 1000);
-  const opts = (Array.isArray(q.options) ? q.options : []).map((o) => String(o == null ? "" : o).trim().slice(0, 300)).slice(0, 6);
-  while (opts.length && !opts[opts.length - 1]) opts.pop();
-  if (!text || opts.filter(Boolean).length < 2) return null;
-  let ans = parseInt(q.answer != null ? q.answer : q.correct, 10);
-  if (!(ans >= 0 && ans < opts.length) || !opts[ans]) ans = opts.findIndex(Boolean);
-  return { q: text, options: opts, answer: ans, explanation: String(q.explanation || "").trim().slice(0, 1000) };
-}
-function normSet(raw) {
-  if (!raw || typeof raw !== "object") return null;
-  const title = String(raw.title || raw.name || "").trim().slice(0, 120);
-  if (!title) return null;
-  const qs = (Array.isArray(raw.questions) ? raw.questions : []).map(normQ).filter(Boolean).slice(0, 500);
-  return {
-    id: cleanId(raw.id), title,
-    type: ["vocabulary", "pdf", "video", "live"].indexOf(raw.type) > -1 ? raw.type : "test",
-    url: /^https?:\/\//i.test(String(raw.url || "").trim()) ? String(raw.url).trim().slice(0, 500) : "",
-    when: Math.max(0, num(raw.when)), liveState: ["live", "ended"].indexOf(raw.liveState) > -1 ? raw.liveState : "soon",
-    category: String(raw.category || "").trim().slice(0, 60),
-    description: String(raw.description || "").trim().slice(0, 500),
-    duration: Math.max(0, Math.round(num(raw.duration))),
-    marks: Math.max(0, r2(raw.marks === undefined || raw.marks === "" ? 1 : num(raw.marks))),
-    negative: Math.max(0, r2(num(raw.negative))),
-    published: raw.published !== false,
-    questions: qs,
-    createdMs: tsMs(raw.createdAt || raw.createdMs), updatedMs: tsMs(raw.updatedAt || raw.updatedMs)
+function content(){
+  const sec=S.tab,cur=S.cur,v=$('view'),path=pathOf(cur);
+  const folders=S.F.filter(f=>f.section===sec&&(f.parentId||'')===cur).sort(byOrder);
+  const items=cur?S.I.filter(i=>i.folderId===cur).sort(byOrder):[];
+  let h=`<div class="bar"><div class="crumb"><button data-c="">${TABS[sec]}</button>${path.map(p=>` › <button data-c="${p.id}">${esc(p.title)}</button>`).join('')}</div>
+   <div class="acts"><button class="btn sm ghost" id="addF">+ Folder</button>${cur?'<button class="btn sm gold" id="addI">+ Content</button>':''}</div></div>`;
+  const row=(kind,x,list,col,sub)=>`<div class="row ${x.published===false?'off':''}"><div class="ico">${kind}</div>
+    <div class="t" data-open="${kind==='📁'||x.icon?x.id:''}"><strong>${esc(x.title)}</strong><small>${esc(sub)}</small></div>
+    <div class="acts"><span class="badge ${x.published===false?'d':''}">${x.published===false?'Hidden':'Live'}</span>
+    <button class="btn sm ghost" data-m="${col}|${x.id}|-1">▲</button><button class="btn sm ghost" data-m="${col}|${x.id}|1">▼</button>
+    <button class="btn sm ghost" data-e="${col}|${x.id}">Edit</button><button class="btn sm red" data-d="${col}|${x.id}">Delete</button></div></div>`;
+  h+=folders.map(f=>row(f.icon||'📁',f,folders,'cms_folders',`${S.F.filter(z=>z.parentId===f.id).length} folders • ${S.I.filter(z=>z.folderId===f.id).length} items${f.slug?' • site: '+f.slug:''}`)).join('');
+  h+=items.map(i=>`<div class="row ${i.published===false?'off':''}"><div class="ico">${KIND[i.kind||'link'][0]}</div>
+    <div class="t"><strong>${esc(i.title)}</strong><small>${esc(i.url)}</small></div>
+    <div class="acts"><span class="badge ${i.published===false?'d':''}">${i.published===false?'Hidden':'Live'}</span>
+    <button class="btn sm ghost" data-m="cms_items|${i.id}|-1">▲</button><button class="btn sm ghost" data-m="cms_items|${i.id}|1">▼</button>
+    <button class="btn sm ghost" data-e="cms_items|${i.id}">Edit</button><button class="btn sm red" data-d="cms_items|${i.id}">Delete</button></div></div>`).join('');
+  if(!folders.length&&!items.length)h+=`<div class="card empty">Yahan abhi kuch nahi hai.<br>${!cur&&QUICK[sec]?`<button class="btn gold" id="qs" style="margin-top:12px">Website ke existing folders connect karein</button>`:'Upar se folder ya content add karein.'}</div>`;
+  v.innerHTML=h;
+  v.onclick=async e=>{const t=e.target.closest('button,[data-open]');if(!t)return;
+    if(t.dataset.c!==undefined&&t.tagName==='BUTTON'&&t.closest('.crumb')){S.cur=t.dataset.c;return content()}
+    if(t.dataset.open){S.cur=t.dataset.open;return content()}
+    if(t.id==='addF')return folderForm(sec,cur);
+    if(t.id==='addI')return itemForm(cur);
+    if(t.id==='qs'){const b=writeBatch(db);QUICK[sec].forEach(([title,slug],n)=>b.set(doc(collection(db,'cms_folders')),{section:sec,parentId:'',title,desc:'',icon:'📁',slug,order:n,published:true}));await b.commit();await load();return go()}
+    if(t.dataset.m){const[c,i,d]=t.dataset.m.split('|');const L=c==='cms_items'?items:folders;return move(L,c,L.find(x=>x.id===i),+d)}
+    if(t.dataset.e){const[c,i]=t.dataset.e.split('|');return c==='cms_items'?itemForm(cur,S.I.find(x=>x.id===i)):folderForm(sec,cur,S.F.find(x=>x.id===i))}
+    if(t.dataset.d){const[c,i]=t.dataset.d.split('|');
+      if(c==='cms_folders'&&(S.F.some(z=>z.parentId===i)||S.I.some(z=>z.folderId===i)))return toast('Pehle folder ke andar ka content hatayein.');
+      if(confirm('Pakka delete karein?'))del(c,i)}
   };
 }
-function payloadOf(s) {
-  return { title: s.title, type: s.type, category: s.category, description: s.description, duration: s.duration,
-    marks: s.marks, negative: s.negative, published: s.published, questions: s.questions,
-    url: s.url, when: s.when, liveState: s.liveState };
+function folderForm(section,parentId,x){
+  const f=[{k:'title',l:'Folder name',r:1},{k:'desc',l:'Short description'},{k:'icon',l:'Icon (emoji)',d:'📁'}];
+  if(!parentId)f.push({k:'slug',l:'Existing site section ID (optional)',h:'Sirf tab bharein jab website ke kisi purane folder (jaise free-maths) mein content dikhana ho.'});
+  f.push({k:'published',l:'Website par dikhayein',t:'chk',d:true});
+  form(x?'Edit folder':'New folder',f,x||{published:true},o=>{if(!o.title)return'Name zaroori hai';
+    save('cms_folders',x?.id,{...o,section,parentId:parentId||'',order:x?.order??S.F.length})});
 }
-function sortSets() { S.sets.sort((a, b) => (b.updatedMs - a.updatedMs) || a.title.localeCompare(b.title)); }
-
-async function loadContent() {
-  if (S.cLoading) return;
-  S.cLoading = true; S.cError = ""; renderContent();
-  try {
-    const snap = await getDocs(collection(db, CONTENT_COL));
-    S.sets = snap.docs.map((d) => { const s = normSet(Object.assign({}, d.data(), { id: d.id })); if (s) s.id = d.id; return s; }).filter(Boolean);
-    S.cMode = "cloud"; writeCache();
-  } catch (e) {
-    console.warn("[admin] content cloud load failed, using local copy:", e);
-    S.cMode = "local"; S.cError = fbErr(e);
-    S.sets = readCache().map((x) => { const s = normSet(x); if (s) s.id = cleanId(x.id) || newId(s.title); return s; }).filter(Boolean);
-  }
-  sortSets(); S.cLoading = false; renderContent();
-}
-async function persistSet(s, isNew) {
-  const now = Date.now();
-  s.updatedMs = now; if (isNew || !s.createdMs) s.createdMs = now;
-  if (S.cMode === "cloud") {
-    const data = payloadOf(s); data.updatedAt = serverTimestamp(); if (isNew) data.createdAt = serverTimestamp();
-    await setDoc(doc(db, CONTENT_COL, s.id), data, { merge: true });
-  }
-  const i = S.sets.findIndex((x) => x.id === s.id);
-  if (i > -1) S.sets[i] = s; else S.sets.push(s);
-  sortSets(); writeCache();
-}
-async function removeSet(id) {
-  if (S.cMode === "cloud") await deleteDoc(doc(db, CONTENT_COL, id));
-  S.sets = S.sets.filter((x) => x.id !== id); writeCache();
+function itemForm(folderId,x){
+  form(x?'Edit content':'New content',[
+    {k:'kind',l:'Type',t:'sel',o:Object.entries(KIND).map(([a,b])=>[a,b[1]]),d:'video'},
+    {k:'title',l:'Title',r:1},{k:'desc',l:'Description'},
+    {k:'url',l:'URL',r:1,h:'YouTube/PDF link, ya apni site par test page (jaise tests/maths1.html).'},
+    {k:'published',l:'Website par dikhayein',t:'chk',d:true}],x||{published:true},o=>{
+    if(!o.title||!o.url)return'Title aur URL zaroori hain';if(!okUrl(o.url))return'URL https:// se shuru hona chahiye';
+    save('cms_items',x?.id,{...o,folderId,order:x?.order??S.I.length})});
 }
 
-function renderContent() {
-  const b = $("cBanner"), st = $("cState"), list = $("cList");
-  if (S.cMode === "local") {
-    b.innerHTML = '<div class="banner bad"><b>Local mode.</b> Cloud storage is unavailable' + (S.cError ? " (" + esc(S.cError) + ")" : "") +
-      ". Sets are saved only in this browser. Add the rules from the <b>Rules</b> button, then press Refresh. Use Export JSON to keep backups.</div>";
-  } else { b.innerHTML = ""; }
-  $("btnCRefresh").disabled = S.cLoading;
-  const cnt = {}; S.sets.forEach((x) => { cnt[x.type] = (cnt[x.type] || 0) + 1; });
-  $("cChips").innerHTML = [["", "All", S.sets.length]].concat(Object.keys(TYPES).map((k) => [k, TYPES[k][1] + " " + TYPES[k][2], cnt[k] || 0]))
-    .map((c) => '<button class="chip' + (S.cType === c[0] ? " on" : "") + '" data-t="' + c[0] + '">' + c[1] + " (" + c[2] + ")</button>").join("");
-  $("btnExport").disabled = !S.sets.length;
-  if (S.cLoading) { list.innerHTML = ""; st.innerHTML = '<div class="state"><div class="spin"></div><p>Loading content…</p></div>'; return; }
-  const q = $("cSearch").value.trim().toLowerCase();
-  const arr = S.sets.filter((s) => (!S.cType || s.type === S.cType) && (!q || (s.title + " " + s.category + " " + s.description + " " + s.type).toLowerCase().indexOf(q) > -1));
-  if (!S.sets.length) { list.innerHTML = ""; st.innerHTML = '<div class="state"><div class="big">🗂️</div><strong>No tests or vocabulary sets yet</strong>Tap “New Set” or import a JSON file.</div>'; return; }
-  if (!arr.length) { list.innerHTML = ""; st.innerHTML = '<div class="state"><div class="big">🔍</div><strong>No matching sets</strong></div>'; return; }
-  st.innerHTML = "";
-  list.innerHTML = arr.map((s) => {
-    const T = TYPES[s.type], yt = ytId(s.url);
-    return '<div class="card set">' + (yt ? '<img class="thumb" loading="lazy" alt="" src="https://i.ytimg.com/vi/' + yt + '/mqdefault.jpg">' : "") +
-      '<span class="badge ' + (s.type === "test" ? "" : "blue") + '">' + T[1] + " " + T[0] + '</span> ' +
-      '<span class="badge ' + (s.published ? "" : "off") + '">' + (s.published ? "PUBLISHED" : "DRAFT") + '</span> ' + liveBadge(s) +
-      '<h3>' + esc(s.title) + '</h3><p>' + (esc(s.description) || "No description") + '</p><div class="meta">' + metaOf(s) + '</div>' +
-      '<div class="btns"><button class="btn sm" data-edit="' + esc(s.id) + '">✏️ Edit</button>' +
-      (s.url ? '<a class="btn ghost sm" href="' + esc(s.url) + '" target="_blank" rel="noopener">▶ Open</a><button class="btn gold sm" data-sh="' + esc(s.id) + '">📤 Share</button>' : "") +
-      '<button class="btn ghost sm" data-dup="' + esc(s.id) + '">⧉ Copy</button>' +
-      '<button class="btn danger sm" data-rm="' + esc(s.id) + '">🗑</button></div></div>';
-  }).join("");
+async function notice(){
+  const s=(await getDoc(doc(db,'cms_settings','site'))).data()||{};
+  $('view').innerHTML=`<div class="card"><h3 style="margin:0 0 4px;color:var(--navy)">Home page notice</h3><p class="hint">Home ke upar ek announcement bar dikhegi (new test, result, offer…).</p>
+   <label>Message</label><textarea id="nt" rows="3">${esc(s.notice||'')}</textarea>
+   <label>Link (optional)</label><input type="url" id="nl" value="${esc(s.link||'')}" placeholder="https://">
+   <label class="chk"><input type="checkbox" id="no" ${s.noticeOn?'checked':''}> Notice ON</label>
+   <div class="mb"><button class="btn gold" id="ns">Save</button></div></div>`;
+  $('ns').onclick=async()=>{const l=$('nl').value.trim();if(l&&!okUrl(l))return toast('Link https:// se shuru karein');
+    try{await setDoc(doc(db,'cms_settings','site'),{notice:$('nt').value.trim(),link:l,noticeOn:$('no').checked});toast('Saved ✔')}catch(e){toast('Save fail')}};
 }
-$("cSearch").addEventListener("input", renderContent);
-$("btnCRefresh").addEventListener("click", loadContent);
-$("cList").addEventListener("click", async (e) => {
-  const sh = e.target.closest("[data-sh]"); if (sh) { shareSet(sh.dataset.sh); return; }
-  const ed = e.target.closest("[data-edit]"), dp = e.target.closest("[data-dup]"), rm = e.target.closest("[data-rm]");
-  if (ed) { const s = S.sets.find((x) => x.id === ed.dataset.edit); if (s) openEditor(s); }
-  else if (dp) {
-    const s = S.sets.find((x) => x.id === dp.dataset.dup); if (!s) return;
-    const c = JSON.parse(JSON.stringify(s)); c.id = newId(s.title); c.title = (s.title + " (copy)").slice(0, 120); c.published = false;
-    dp.disabled = true;
-    try { await persistSet(c, true); renderContent(); toast("Duplicated as draft"); }
-    catch (err) { dp.disabled = false; toast("Duplicate failed: " + fbErr(err), true); }
-  } else if (rm) {
-    const s = S.sets.find((x) => x.id === rm.dataset.rm); if (!s) return;
-    const ok = await askConfirm("Delete this set?", "“" + s.title + "” and its " + s.questions.length + " question(s) will be removed.\nTip: use Export JSON first if you want a backup.", "Delete", true);
-    if (!ok) return;
-    try { await removeSet(s.id); renderContent(); toast("Set deleted"); }
-    catch (err) { toast("Delete failed: " + fbErr(err), true); }
-  }
-});
 
-/* ---------- editor ---------- */
-let qUid = 0;
-function qBlock(q, idx) {
-  const u = ++qUid, n = Math.max(4, (q && q.options ? q.options.length : 0));
-  let opts = "";
-  for (let i = 0; i < n; i++) {
-    opts += '<div class="opt"><input type="radio" name="ans' + u + '" value="' + i + '" aria-label="Correct option ' + (i + 1) + '"' + (q && q.answer === i ? " checked" : (!q && i === 0 ? " checked" : "")) + '>' +
-      '<input class="inp q-opt" maxlength="300" placeholder="Option ' + String.fromCharCode(65 + i) + '" value="' + esc(q && q.options[i] || "") + '"></div>';
-  }
-  return '<div class="qb"><div class="qh"><b class="qn">Q' + (idx + 1) + '</b><button type="button" class="btn danger sm" data-rmq>Remove</button></div>' +
-    '<textarea class="inp q-text" rows="2" maxlength="1000" placeholder="Question text">' + esc(q ? q.q : "") + '</textarea>' + opts +
-    '<input class="inp q-exp" maxlength="1000" placeholder="Explanation (optional)" value="' + esc(q ? q.explanation : "") + '"></div>';
+async function results(){
+  $('view').innerHTML='<div class="card empty">Loading…</div>';
+  try{
+    const r=(await getDocs(query(collection(db,'results'),orderBy('createdAt','desc'),limit(200)))).docs.map(d=>d.data());
+    const dt=x=>x.createdAt?.toDate?x.createdAt.toDate().toLocaleString('en-IN'):'';
+    $('view').innerHTML=`<div class="bar"><b>${r.length} latest results</b><button class="btn sm gold" id="csv">Download CSV</button></div>
+    <div class="card sc"><table><tr><th>Date</th><th>Student</th><th>Phone</th><th>Test</th><th>Score</th><th>Acc.</th></tr>
+    ${r.map(x=>`<tr><td>${esc(dt(x))}</td><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.testTitle)}</td><td>${esc(x.score)}/${esc(x.total)}</td><td>${esc(x.accuracy)}%</td></tr>`).join('')||'<tr><td colspan=6 class="empty">No results yet</td></tr>'}</table></div>`;
+    $('csv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+      const c=['Date,Name,Phone,Test,Score,Total,Correct,Wrong,Unattempted,Accuracy',...r.map(x=>[dt(x),x.name,x.phone,x.testTitle,x.score,x.total,x.correct,x.wrong,x.unattempted,x.accuracy].map(q).join(','))].join('\n');
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+c],{type:'text/csv'}));a.download='rvs-results.csv';a.click()};
+  }catch(e){$('view').innerHTML='<div class="card empty">Results load nahi hue: '+esc(e.code||e.message)+'</div>'}
 }
-function renumber() {
-  const bs = $("edQs").querySelectorAll(".qb");
-  bs.forEach((b, i) => { b.querySelector(".qn").textContent = "Q" + (i + 1); });
-  $("edQCount").textContent = "(" + bs.length + ")";
-}
-function addQ(q) {
-  const cnt = $("edQs").children.length;
-  $("edQs").insertAdjacentHTML("beforeend", qBlock(q, cnt)); renumber();
-}
-function openEditor(s, presetType) {
-  S.editIsNew = !s; S.editId = s ? s.id : null;
-  $("edTitle").textContent = s ? "Edit Set" : "New Set";
-  $("edName").value = s ? s.title : ""; $("edType").value = s ? s.type : (presetType || "test");
-  $("edCat").value = s ? s.category : ""; $("edDesc").value = s ? s.description : "";
-  $("edDur").value = s ? s.duration : 0; $("edMarks").value = s ? s.marks : 1; $("edNeg").value = s ? s.negative : 0;
-  $("edPub").checked = s ? s.published : true;
-  $("edUrl").value = s ? s.url : ""; $("edWhen").value = s ? toLocal(s.when) : ""; $("edLs").value = s ? s.liveState : "soon"; syncType();
-  $("edQs").innerHTML = ""; (s ? s.questions : []).forEach((q) => addQ(q)); renumber();
-  $("edErr").textContent = ""; $("edSave").disabled = false; openM("mEditor"); $("edName").focus();
-}
-document.querySelectorAll("[data-new]").forEach((b) => b.addEventListener("click", () => openEditor(null, b.dataset.new)));
-$("btnAddQ").addEventListener("click", () => { addQ(null); const l = $("edQs").lastElementChild; if (l) { l.scrollIntoView({ block: "center", behavior: "smooth" }); l.querySelector(".q-text").focus(); } });
-$("edQs").addEventListener("click", (e) => { const b = e.target.closest("[data-rmq]"); if (b) { b.closest(".qb").remove(); renumber(); } });
-$("edCancel").addEventListener("click", () => closeM("mEditor"));
-
-function collectEditor() {
-  const title = $("edName").value.trim();
-  if (!title) return { err: "Title is required." };
-  const T = $("edType").value, isQ = T === "test" || T === "vocabulary", url = fixUrl($("edUrl").value);
-  if (!isQ) {
-    if (!/^https?:\/\//i.test(url)) return { err: "Enter a valid link starting with https://" };
-    if (T === "live" && !ytId(url)) return { err: "Paste a valid YouTube link for the live class." };
-  }
-  const questions = [];
-  const blocks = isQ ? $("edQs").querySelectorAll(".qb") : [];
-  for (let i = 0; i < blocks.length; i++) {
-    const b = blocks[i], text = b.querySelector(".q-text").value.trim();
-    const opts = Array.from(b.querySelectorAll(".q-opt")).map((x) => x.value.trim());
-    const sel = b.querySelector('input[type=radio]:checked'), ans = sel ? parseInt(sel.value, 10) : -1;
-    if (!text) return { err: "Question " + (i + 1) + ": question text is empty." };
-    if (opts.filter(Boolean).length < 2) return { err: "Question " + (i + 1) + ": add at least two options." };
-    if (ans < 0 || !opts[ans]) return { err: "Question " + (i + 1) + ": select a correct option that is not empty." };
-    let last = opts.length; while (last > 0 && !opts[last - 1]) last--;
-    questions.push({ q: text, options: opts.slice(0, last), answer: ans, explanation: b.querySelector(".q-exp").value.trim() });
-  }
-  return { set: normSet({
-    id: S.editId || newId(title), title, type: $("edType").value, category: $("edCat").value, description: $("edDesc").value,
-    duration: $("edDur").value, marks: $("edMarks").value, negative: $("edNeg").value, published: $("edPub").checked, questions,
-    url: isQ ? "" : url, when: T === "live" && $("edWhen").value ? new Date($("edWhen").value).getTime() : 0, liveState: $("edLs").value
-  }) };
-}
-$("edSave").addEventListener("click", async () => {
-  const r = collectEditor();
-  if (r.err) { $("edErr").textContent = r.err; return; }
-  const s = r.set; s.id = S.editId || s.id || newId(s.title);
-  const old = S.sets.find((x) => x.id === s.id); if (old) s.createdMs = old.createdMs;
-  $("edErr").textContent = ""; $("edSave").disabled = true;
-  try { await persistSet(s, S.editIsNew); closeM("mEditor"); renderContent(); toast(S.editIsNew ? "Set created" : "Set updated"); }
-  catch (e) { console.error(e); $("edErr").textContent = "Save failed: " + fbErr(e); $("edSave").disabled = false; }
-});
-
-/* ---------- content types, links, sharing, bulk paste ---------- */
-const TYPES = { test: ["MOCK TEST", "📝", "Tests"], vocabulary: ["VOCABULARY", "🔤", "Vocab"], pdf: ["PDF / NOTES", "📄", "PDFs"], video: ["VIDEO CLASS", "🎬", "Videos"], live: ["LIVE CLASS", "🔴", "Live"] };
-function ytId(u) { const m = String(u || "").match(/(?:youtu\.be\/|[?&]v=|\/live\/|\/embed\/|\/shorts\/)([\w-]{11})/); return m ? m[1] : ""; }
-function fixUrl(u) {
-  u = String(u || "").trim();
-  const m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || u.match(/drive\.google\.com\/open\?id=([\w-]+)/);
-  return m ? "https://drive.google.com/file/d/" + m[1] + "/view" : u;
-}
-const toLocal = (ms) => { if (!ms) return ""; return new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 16); };
-function liveBadge(s) {
-  if (s.type !== "live") return "";
-  if (s.liveState === "live") return '<span class="badge" style="background:#fdecea;color:#a1291b;border-color:#f3b8b1">● LIVE NOW</span>';
-  return s.liveState === "ended" ? '<span class="badge off">ENDED</span>' : '<span class="badge blue">UPCOMING</span>';
-}
-function metaOf(s) {
-  const a = [], q = s.type === "test" || s.type === "vocabulary";
-  if (q) a.push(s.questions.length + " Qs");
-  if (s.category) a.push(esc(s.category));
-  if (s.type === "live" && s.when) a.push("🕒 " + esc(fmtDate(s.when)));
-  if (s.url) { try { a.push(esc(new URL(s.url).hostname.replace("www.", ""))); } catch (e) {} }
-  if (q) { if (s.duration) a.push(s.duration + " min"); a.push("+" + s.marks + " / −" + s.negative); }
-  return a.map((x) => "<span>" + x + "</span>").join("");
-}
-function shareSet(id) {
-  const s = S.sets.find((x) => x.id === id); if (!s || !s.url) { toast("Add a link first", true); return; }
-  const text = (s.type === "live" ? "🔴 LIVE CLASS: " : s.type === "video" ? "🎬 " : "📄 ") + s.title +
-    (s.type === "live" && s.when ? "\n🕒 " + fmtDate(s.when) : "") + "\n" + s.url + "\n— RVS VIDYAPEETH";
-  if (navigator.share) navigator.share({ text }).catch(() => {});
-  else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
-}
-function syncType() {
-  const t = $("edType").value, isQ = t === "test" || t === "vocabulary";
-  $("edQWrap").hidden = !isQ; $("edTestOnly").hidden = !isQ; $("edLink").hidden = isQ; $("edLiveRow").hidden = t !== "live";
-  $("edUrlL").textContent = t === "pdf" ? "PDF link (Google Drive / any URL) *" : t === "video" ? "Video link (YouTube etc.) *" : "YouTube live link *";
-  $("edUrlH").textContent = t === "pdf" ? "Drive: Share → “Anyone with the link” → Copy link, then paste here." : "Paste the YouTube watch / live / youtu.be link.";
-}
-$("edType").addEventListener("change", syncType);
-$("cChips").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) { S.cType = b.dataset.t; renderContent(); } });
-function parseQs(text) {
-  const out = []; let cur = null;
-  const push = () => { if (cur) { const n = normQ(cur); if (n) out.push(n); } cur = null; };
-  String(text).replace(/\r/g, "").split("\n").forEach((l) => {
-    l = l.trim(); if (!l) return;
-    let m = cur && l.match(/^(?:ans(?:wer)?|उत्तर)\s*[:\-.)]?\s*\(?([a-fA-F1-6])\)?\s*$/i);
-    if (m) { const c = m[1]; cur.answer = /\d/.test(c) ? +c - 1 : c.toLowerCase().charCodeAt(0) - 97; return; }
-    m = cur && l.match(/^(?:exp(?:lanation)?|व्याख्या)\s*[:\-]\s*(.*)/i);
-    if (m) { cur.explanation = m[1]; return; }
-    m = cur && l.match(/^\(?([a-fA-F])[\).:]\s*(.+)/);
-    if (m) { cur.options.push(m[2]); return; }
-    m = l.match(/^(?:Q\.?\s*)?\d+\s*[\).:\-]\s*(.+)/i) || l.match(/^Q\s*[:.]\s*(.+)/i);
-    if (m) { push(); cur = { q: m[1], options: [], answer: 0, explanation: "" }; return; }
-    if (cur) { if (cur.options.length) cur.options[cur.options.length - 1] += " " + l; else cur.q += " " + l; }
-  });
-  push(); return out;
-}
-$("btnBulk").addEventListener("click", () => {
-  const qs = parseQs($("edBulk").value);
-  if (!qs.length) { toast("No questions found. Use: 1. question, A) B) C) D) options, Ans: B", true); return; }
-  qs.forEach((q) => addQ(q)); $("edBulk").value = ""; toast(qs.length + " question(s) added — check answers, then Save");
-});
-
-/* ---------- export / import JSON ---------- */
-$("btnExport").addEventListener("click", () => {
-  if (!S.sets.length) { toast("Nothing to export", true); return; }
-  const payload = { app: "RVS VIDYAPEETH", version: 1, exportedAt: new Date().toISOString(),
-    sets: S.sets.map((s) => Object.assign({ id: s.id }, payloadOf(s), { createdMs: s.createdMs, updatedMs: s.updatedMs })) };
-  download(JSON.stringify(payload, null, 2), "rvs-content-" + stamp() + ".json", "application/json");
-  toast("Exported " + S.sets.length + " set(s)");
-});
-$("btnImport").addEventListener("click", () => { $("fileImport").value = ""; $("fileImport").click(); });
-$("fileImport").addEventListener("change", async () => {
-  const f = $("fileImport").files[0]; if (!f) return;
-  if (f.size > 8 * 1024 * 1024) { toast("File too large (max 8 MB)", true); return; }
-  let data;
-  try { data = JSON.parse((await f.text()).replace(/^\ufeff/, "")); } catch (e) { toast("Invalid JSON file: " + e.message, true); return; }
-  const arr = Array.isArray(data) ? data : (data && Array.isArray(data.sets) ? data.sets : (data && data.title ? [data] : null));
-  if (!arr) { toast("JSON must be a list of sets or { \"sets\": [...] }", true); return; }
-  const sets = [], skipped = [];
-  arr.forEach((raw, i) => { const s = normSet(raw); if (s) sets.push(s); else skipped.push(i + 1); });
-  if (!sets.length) { toast("No valid sets found (each needs a title).", true); return; }
-  const used = new Set(), existing = new Set(S.sets.map((x) => x.id));
-  let overwrite = 0;
-  sets.forEach((s) => { if (!s.id || used.has(s.id)) s.id = newId(s.title); used.add(s.id); if (existing.has(s.id)) overwrite++; });
-  const qTotal = sets.reduce((n, s) => n + s.questions.length, 0);
-  const ok = await askConfirm("Import " + sets.length + " set(s)?",
-    qTotal + " question(s) in total." + (overwrite ? "\n" + overwrite + " existing set(s) with the same ID will be overwritten." : "") +
-    (skipped.length ? "\n" + skipped.length + " item(s) skipped (no title)." : ""), "Import", false);
-  if (!ok) return;
-  let done = 0, failed = 0, lastErr = "";
-  $("btnImport").disabled = true;
-  for (const s of sets) {
-    const old = S.sets.find((x) => x.id === s.id);
-    try { await persistSet(s, !old); done++; } catch (e) { failed++; lastErr = fbErr(e); }
-  }
-  $("btnImport").disabled = false; renderContent();
-  toast(failed ? "Imported " + done + ", failed " + failed + ": " + lastErr : "Imported " + done + " set(s)", !!failed);
-});
-
-/* ---------- rules helper ---------- */
-function rulesText() {
-  const list = ADMINS.map((e) => "'" + e + "'").join(", ") || "'your-email@example.com'";
-  return "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n\n" +
-    "    function isAdmin() {\n      return request.auth != null\n        && request.auth.token.email_verified == true\n        && request.auth.token.email in [" + list + "];\n    }\n\n" +
-    "    match /results/{id} {\n      // keep your existing student rule for create, e.g.:\n      // allow create: if request.resource.data.keys().hasOnly([...]);\n      allow read, delete: if isAdmin();\n    }\n\n" +
-    "    match /contentSets/{id} {\n      allow read: if true;          // students can read published sets\n      allow write: if isAdmin();\n    }\n  }\n}";
-}
-$("btnRules").addEventListener("click", () => { $("rlCode").textContent = rulesText(); openM("mRules"); });
-$("rlClose").addEventListener("click", () => closeM("mRules"));
-$("rlCopy").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(rulesText()); toast("Rules copied"); }
-  catch (e) { const r = document.createRange(); r.selectNodeContents($("rlCode")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast("Select & copy manually", true); }
-});
-</script>
-</body>
-</html>
+</script></body></html>

@@ -1,0 +1,85 @@
+/* RVS CMS loader — index.html mein add karein:  <script type="module" src="cms-loader.js"></script>
+   Firestore se folders/items padhkar site ke existing design mein dikhata hai. Fail hone par site normal chalti rehti hai. */
+import {collection,getDocs,getDoc,doc} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const KEY='RVS_CMS_CACHE',$=id=>document.getElementById(id);
+const okUrl=u=>/^https?:\/\//i.test(u)||/^[\w\-./]+\.(html|pdf)$/i.test(u);
+const ord=(a,b)=>(a.order??0)-(b.order??0)||String(a.title).localeCompare(b.title);
+const ICON={video:'🎬',test:'📝',pdf:'📎',link:'🔗'};
+
+function render({F,I,S}){
+  document.querySelectorAll('[data-cms]').forEach(e=>e.remove());
+  const main=document.querySelector('main'),home=$('home');
+  if(!main)return;
+
+  if(S&&S.noticeOn&&S.notice&&home){
+    const n=document.createElement(S.link&&okUrl(S.link)?'a':'div');n.dataset.cms=1;n.textContent='📢 '+S.notice;
+    if(n.tagName==='A'){n.href=S.link;n.target='_blank';n.rel='noopener'}
+    n.style.cssText='display:block;margin:0 0 14px;padding:12px 15px;border-radius:12px;background:#fff4d9;border:1px solid #d5a642;color:#14213d;font-weight:700;font-size:14px;text-decoration:none';
+    home.insertBefore(n,home.firstChild);
+  }
+
+  F=F.filter(f=>f.published!==false);
+  const map=Object.fromEntries(F.map(f=>[f.id,f]));
+  const live=f=>!f.parentId||(map[f.parentId]&&live(map[f.parentId]));
+  F=F.filter(live);
+  const secId=f=>(f.slug&&$(f.slug)&&!$(f.slug).dataset.cms)?f.slug:'cms-'+f.id;
+  const root=f=>f.section==='free'?'freeclasses':'mock';
+  const parentSec=f=>f.parentId?secId(map[f.parentId]):root(f);
+  const parentTitle=f=>f.parentId?map[f.parentId].title:(f.section==='free'?'Free Classes':'Mock Test');
+
+  const panel=(ico,title,sub,fn)=>{
+    const d=document.createElement('div');d.className='panel';d.dataset.cms=1;
+    d.innerHTML='<span class="ico"></span><div><strong></strong><small></small></div><span class="arrow">›</span>';
+    d.children[0].textContent=ico;d.querySelector('strong').textContent=title;d.querySelector('small').textContent=sub||'';
+    d.onclick=fn;return d;
+  };
+
+  /* 1) har folder ka section (naya ya existing static) */
+  F.sort(ord).forEach(f=>{
+    const id=secId(f);let sec=$(id);
+    if(!sec){
+      sec=document.createElement('section');sec.id=id;sec.hidden=true;sec.dataset.cms=1;
+      sec.innerHTML='<button class="back"></button><div class="welcome"><h2></h2><p></p></div>';
+      sec.querySelector('.back').textContent='← '+parentTitle(f);
+      sec.querySelector('.back').onclick=()=>show(parentSec(f));
+      sec.querySelector('h2').textContent=f.title;sec.querySelector('p').textContent=f.desc||'';
+      main.appendChild(sec);
+    }
+    /* parent mein folder ka panel (existing static folder ka panel dobara nahi banta) */
+    if(id.startsWith('cms-')){
+      const host=$(parentSec(f));
+      if(host){const n=F.filter(x=>x.parentId===f.id).length+I.filter(x=>x.folderId===f.id&&x.published!==false).length;
+        host.appendChild(panel(f.icon||'📁',f.title,(f.desc||'')+(f.desc?' • ':'')+n+' items',()=>show(id)));}
+    }
+  });
+
+  /* 2) items */
+  const cleared=new Set();
+  I.filter(i=>i.published!==false&&map[i.folderId]&&okUrl(i.url||'')).sort(ord).forEach(i=>{
+    const f=map[i.folderId],id=secId(f),sec=$(id);if(!sec)return;
+    if(!cleared.has(id)){cleared.add(id);sec.querySelectorAll('.panel[style*="cursor:default"]').forEach(p=>p.remove())}   // "No classes added yet" hatao
+    sec.appendChild(panel(ICON[i.kind]||'🔗',i.title,i.desc||'',()=>{
+      if(i.kind==='test'){
+        const fr=$('testFrame'),b=$('testBack');if(!fr)return;
+        fr.removeAttribute('srcdoc');fr.src=i.url;window.__rvsMockActive=false;
+        if(b){b.textContent='← '+f.title;b.onclick=()=>{fr.src='about:blank';show(id)}}
+        show('test');
+      }else window.open(i.url,'_blank','noopener');
+    }));
+  });
+}
+
+async function boot(){
+  try{const c=JSON.parse(localStorage.getItem(KEY)||'null');if(c)render(c)}catch(e){}      // offline/fast: purana cache
+  let w=0;while(!window.rvsFirebase&&w++<100)await new Promise(r=>setTimeout(r,100));
+  if(!window.rvsFirebase)return;
+  try{
+    const db=window.rvsFirebase.db;
+    const [f,i,s]=await Promise.all([getDocs(collection(db,'cms_folders')),getDocs(collection(db,'cms_items')),getDoc(doc(db,'cms_settings','site'))]);
+    const data={F:f.docs.map(d=>({id:d.id,...d.data()})),I:i.docs.map(d=>({id:d.id,...d.data()})),S:s.exists()?s.data():null};
+    render(data);
+    try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+  }catch(e){console.warn('[RVS CMS] load failed:',e&&e.code||e)}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
