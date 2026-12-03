@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account / Login | RVS Vidyapeeth</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --navy: #0f294a;
+      --navy-dark: #091b33;
+      --border: #cbd5e1;
+      --input-bg: #eef3fa;
+      --err: #dc2626;
+      --ok: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #102a4c 0%, #244775 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      color: var(--text);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .brand-header h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--navy);
+    }
+
+    .brand-header p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 16px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .field-group {
+      margin-bottom: 13px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #1e293b;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    input:focus {
+      outline: 2px solid #2563eb;
+      background: #ffffff;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 11px;
+      padding: 12px 14px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .submit-btn:hover {
+      background: var(--navy-dark);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .msg-box {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      text-align: center;
+      min-height: 20px;
+    }
+
+    .msg-err {
+      color: var(--err);
+      font-weight: 600;
+    }
+
+    .msg-ok {
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    .footer-links {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+    }
+
+    .footer-links a {
+      color: var(--navy);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-card">
+    <div class="brand-header">
+      <h1>RVS VIDYAPEETH</h1>
+      <p id="subtitleText">Sign in to access your mock tests and classes</p>
+    </div>
+
+    <div class="mode-switch">
+      <button id="tabLogin" class="mode-btn active" type="button">Login</button>
+      <button id="tabSignup" class="mode-btn" type="button">Create Account</button>
+    </div>
+
+    <form id="authForm">
+      <div id="signupExtraFields" class="hidden">
+        <div class="field-group">
+          <label for="studentName">Student Name</label>
+          <input id="studentName" type="text" placeholder="Apna poora naam likhein" autocomplete="name" />
+        </div>
+        <div class="field-group">
+          <label for="studentPhone">Mobile Number</label>
+          <input id="studentPhone" type="tel" placeholder="10-digit mobile number" autocomplete="tel" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="emailInput">Email</label>
+        <input id="emailInput" type="email" placeholder="student@example.com" required autocomplete="email" />
+      </div>
+
+      <div class="field-group">
+        <label for="passwordInput">Password</label>
+        <input id="passwordInput" type="password" placeholder="Kam se kam 6 characters" required autocomplete="current-password" />
+      </div>
+
+      <button id="submitBtn" class="submit-btn" type="submit">Login</button>
+    </form>
+
+    <div id="msgBox" class="msg-box"></div>
+
+    <div class="footer-links">
+      <a href="./index.html">Home / Tests</a>
+      <a href="./history.html">My Test History</a>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBHLhAhSG3anWGDSwuO9HneZNbCvvP3ddg",
+      authDomain: "rvsvidyapeeth.firebaseapp.com",
+      projectId: "rvsvidyapeeth",
+      storageBucket: "rvsvidyapeeth.firebasestorage.app",
+      messagingSenderId: "1047753716503",
+      appId: "1:1047753716503:web:db57298127b64d1ba8fd52",
+      measurementId: "G-H3HK9RFFTL"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let mode = "login";
+
+    const tabLogin = document.getElementById("tabLogin");
+    const tabSignup = document.getElementById("tabSignup");
+    const signupExtraFields = document.getElementById("signupExtraFields");
+    const studentNameInput = document.getElementById("studentName");
+    const studentPhoneInput = document.getElementById("studentPhone");
+    const emailInput = document.getElementById("emailInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const subtitleText = document.getElementById("subtitleText");
+    const passwordLabel = document.querySelector('label[for="passwordInput"]');
+    const msgBox = document.getElementById("msgBox");
+    const authForm = document.getElementById("authForm");
+
+    function setMessage(text, type = "err") {
+      msgBox.className = `msg-box ${type === "ok" ? "msg-ok" : "msg-err"}`;
+      msgBox.textContent = text;
+    }
+
+    function switchMode(nextMode) {
+      mode = nextMode;
+      msgBox.textContent = "";
+
+      if (mode === "login") {
+        tabLogin.classList.add("active");
+        tabSignup.classList.remove("active");
+        signupExtraFields.classList.add("hidden");
+        submitBtn.textContent = "Login";
+        subtitleText.textContent = "Sign in to access your mock tests and classes";
+        passwordLabel.textContent = "Password";
+        passwordInput.setAttribute("autocomplete", "current-password");
+      } else {
+        tabSignup.classList.add("active");
+        tabLogin.classList.remove("active");
+        signupExtraFields.classList.remove("hidden");
+        submitBtn.textContent = "Create Account";
+        subtitleText.textContent = "Naya student account banayein";
+        passwordLabel.textContent = "Create Password (min 6 chars)";
+        passwordInput.setAttribute("autocomplete", "new-password");
+      }
+    }
+
+    tabLogin.addEventListener("click", () => switchMode("login"));
+    tabSignup.addEventListener("click", () => switchMode("signup"));
+
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msgBox.textContent = "";
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      const name = studentNameInput.value.trim();
+      const phone = studentPhoneInput.value.trim();
+
+      if (!email || !password) {
+        setMessage("Email aur password dono bharein.");
+        return;
+      }
+
+      if (mode === "signup" && !name) {
+        setMessage("Naya account banane ke liye student ka naam likhein.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = mode === "login" ? "Logging in..." : "Creating account...";
+
+      try {
+        if (mode === "login") {
+          await signInWithEmailAndPassword(auth, email, password);
+          setMessage("Login safal raha! Redirecting...", "ok");
+          setTimeout(() => {
+            window.location.href = "./index.html";
+          }, 700);
+        } else {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          await updateProfile(cred.user, { displayName: name });
+
+          await setDoc(doc(db, "students", cred.user.uid), {
+            uid: cred.user.uid,
+            name,
+            phone: phone || "",
+            email,
+            createdAt: serverTimestamp()
+          });
+
+          setMessage("Account ban gaya! Details save ho gayi hain.", "ok");
+          setTimeout(() => {
+            window.location.href = "./index.html";
+          }, 900);
+        }
+      } catch (err) {
+        const code = err?.code || "";
+        if (code.includes("invalid-credential") || code.includes("wrong-password") || code.includes("user-not-found")) {
+          setMessage("Incorrect email or password.");
+        } else if (code.includes("email-already-in-use")) {
+          setMessage("Yeh email pehle se registered hai. Login tab par jaakar login karein.");
+        } else if (code.includes("weak-password")) {
+          setMessage("Password kam se kam 6 characters ka hona chahiye.");
+        } else if (code.includes("invalid-email")) {
+          setMessage("Sahi email address likhein.");
+        } else {
+          setMessage(err?.message || "Kuch galat hua. Dobara koshish karein.");
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = mode === "login" ? "Login" : "Create Account";
+      }
+    });
+  </script>
+</body>
+</html>
