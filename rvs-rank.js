@@ -25,7 +25,7 @@ function overlay(html) {
   document.body.appendChild(o);
 }
 function offlineMsg() {
-  overlay('<div style="font-size:34px">📡</div><h3 style="margin:8px 0">Internet nahi hai</h3><div style="font-size:14px;color:#475467">Mock test dene ke liye internet chalu hona zaroori hai, taaki aapka result aur rank save ho sake. Internet on karke dobara try karein.</div>');
+  overlay('<div style="font-size:34px">📡</div><h3 style="margin:8px 0">No Internet Connection</h3><div style="font-size:14px;color:#475467">An internet connection is required to take a mock test, so that your result and rank can be saved. Please turn on your internet and try again.</div>');
 }
 window.rvsOnline = isOnline;
 ['openTest', 'openExtraTest'].forEach((n) => {

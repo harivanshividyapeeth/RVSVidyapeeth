@@ -192,26 +192,39 @@ async function results(){
     const um={};try{(await getDocs(collection(db,'users'))).forEach(d=>{um[d.id]=d.data()})}catch(e){}
     const snap=await getDocs(query(collection(db,'results'),orderBy('createdAt','desc'),limit(5000)));
     const dt=t=>t&&t.toDate?t.toDate().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'';
-    RES=snap.docs.map(d=>{const r=d.data(),u=um[r.uid]||{};return{'Date':dt(r.createdAt),'Name':r.name||u.name||'','Phone':r.phone||'','Email':r.email||u.email||'','Test':r.testTitle||'Unknown','Attempt No':r.attemptNo||'','Score':r.score,'Total':r.total,'Correct':r.correct,'Wrong':r.wrong,'Unattempted':r.unattempted,'Attempted':r.attempted==null?'':r.attempted,'Accuracy %':r.accuracy,'Percentage %':r.percentage==null?'':r.percentage,'Language':r.language||'','Auto Submitted':r.autoSubmitted?'Yes':'','Source':r.source||'','Login ID':r.loginId||''}});
+    RES=snap.docs.map(d=>{const r=d.data(),u=um[r.uid]||{};return{_ts:(r.createdAt&&r.createdAt.toMillis?r.createdAt.toMillis():(Date.parse(r.submittedAt)||0)),'Date':dt(r.createdAt),'Name':r.name||u.name||'','Phone':r.phone||'','Email':r.email||u.email||'','Test':r.testTitle||'Unknown','Attempt No':r.attemptNo||'','Score':r.score,'Total':r.total,'Correct':r.correct,'Wrong':r.wrong,'Unattempted':r.unattempted,'Attempted':r.attempted==null?'':r.attempted,'Accuracy %':r.accuracy,'Percentage %':r.percentage==null?'':r.percentage,'Language':r.language||'','Auto Submitted':r.autoSubmitted?'Yes':'','Source':r.source||'','Login ID':r.loginId||''}});
     RSEL='';
     $('view').innerHTML=`<div class="card"><input id="rq" placeholder="Search name / phone / email" style="width:100%;margin-bottom:10px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:10px">
+        <label style="flex:1 1 170px;font-size:12px;font-weight:700">From (date &amp; time)<input id="rfrom" type="datetime-local" style="width:100%;margin-top:4px"></label>
+        <label style="flex:1 1 170px;font-size:12px;font-weight:700">To (date &amp; time)<input id="rto" type="datetime-local" style="width:100%;margin-top:4px"></label>
+        <button class="btn sm ghost" id="rtoday">Today</button><button class="btn sm ghost" id="rclr">Clear</button></div>
       <div id="rchips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
       <div class="bar" style="margin-top:12px"><b id="rstat"></b><div class="acts"><button class="btn sm gold" id="rx">Download Excel</button><button class="btn sm ghost" id="rc">CSV</button></div></div></div>
       <div class="card sc"><table id="rt"></table></div>`;
-    $('rq').oninput=drawRes;$('rx').onclick=resXlsx;$('rc').onclick=resCsv;drawRes();
+    $('rq').oninput=drawRes;$('rfrom').onchange=drawRes;$('rto').onchange=drawRes;$('rx').onclick=resXlsx;$('rc').onclick=resCsv;
+    const lt=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+    $('rtoday').onclick=()=>{const a=new Date();a.setHours(0,0,0,0);const b=new Date();b.setHours(23,59,0,0);$('rfrom').value=lt(a);$('rto').value=lt(b);drawRes()};
+    $('rclr').onclick=()=>{$('rfrom').value='';$('rto').value='';$('rq').value='';drawRes()};
+    drawRes();
   }catch(e){$('view').innerHTML='<div class="card empty">Results load nahi hue: '+esc(e.code||e.message)+'</div>'}
 }
-function resFiltered(){
+function resBase(){   /* search + date/time range (test chip se pehle) */
   const q=($('rq')?.value||'').trim().toLowerCase();
-  return RES.map((r,i)=>[r,i]).filter(([r])=>(!RSEL||r.Test===RSEL)&&(!q||(r.Name+' '+r.Phone+' '+r.Email).toLowerCase().includes(q)))
+  const f=$('rfrom')&&$('rfrom').value?new Date($('rfrom').value).getTime():null;
+  const t=$('rto')&&$('rto').value?new Date($('rto').value).getTime()+59999:null;
+  return RES.filter(r=>(!q||(r.Name+' '+r.Phone+' '+r.Email).toLowerCase().includes(q))&&(f==null||r._ts>=f)&&(t==null||r._ts<=t));
+}
+function resFiltered(){
+  return resBase().map((r,i)=>[r,i]).filter(([r])=>!RSEL||r.Test===RSEL)
     .sort((a,b)=>a[0].Test.localeCompare(b[0].Test)||a[1]-b[1]).map(x=>x[0]);   /* test-wise grouped */
 }
 function drawRes(){
-  const cnt={};RES.forEach(r=>{cnt[r.Test]=(cnt[r.Test]||0)+1});
-  $('rchips').innerHTML=`<button class="btn sm ${RSEL?'ghost':''}" data-t="">All tests (${RES.length})</button>`+Object.keys(cnt).sort().map(t=>`<button class="btn sm ${RSEL===t?'':'ghost'}" data-t="${esc(t)}">${esc(t)} (${cnt[t]})</button>`).join('');
+  const base=resBase(),cnt={};base.forEach(r=>{cnt[r.Test]=(cnt[r.Test]||0)+1});if(RSEL&&!cnt[RSEL])cnt[RSEL]=0;
+  $('rchips').innerHTML=`<button class="btn sm ${RSEL?'ghost':''}" data-t="">All tests (${base.length})</button>`+Object.keys(cnt).sort().map(t=>`<button class="btn sm ${RSEL===t?'':'ghost'}" data-t="${esc(t)}">${esc(t)} (${cnt[t]})</button>`).join('');
   $('rchips').onclick=e=>{const b=e.target.closest('button');if(b){RSEL=b.dataset.t;drawRes()}};
   const rows=resFiltered();
-  $('rstat').textContent=rows.length+' attempts'+(RSEL?' • '+RSEL:'');
+  $('rstat').textContent=rows.length+' attempts'+(RSEL?' • '+RSEL:'')+(($('rfrom').value||$('rto').value)?' • '+($('rfrom').value||'start').replace('T',' ')+' → '+($('rto').value||'now').replace('T',' '):'');
   $('rt').innerHTML='<tr><th>#</th>'+RCOLS.map(c=>`<th>${c}</th>`).join('')+'</tr>'+(rows.map((r,i)=>`<tr><td>${i+1}</td>`+RCOLS.map(c=>`<td>${esc(r[c])}</td>`).join('')+'</tr>').join('')||'<tr><td colspan="19" class="empty">No results yet</td></tr>');
 }
 const stamp=()=>new Date().toISOString().slice(0,10);
@@ -221,7 +234,7 @@ function resXlsx(){
   if(!window.XLSX)return toast('Excel library load nahi hui - CSV use karein');
   const wb=XLSX.utils.book_new(),used=new Set(),g={};
   rows.forEach(r=>{(g[r.Test]=g[r.Test]||[]).push(r)});
-  Object.keys(g).sort().forEach(t=>{const ws=XLSX.utils.json_to_sheet(g[t],{header:RCOLS});ws['!cols']=RCOLS.map(c=>({wch:Math.max(c.length+2,c==='Email'||c==='Test'?30:14)}));XLSX.utils.book_append_sheet(wb,ws,sheetName(t,used))});   /* har test ki alag sheet */
+  Object.keys(g).sort().forEach(t=>{const ws=XLSX.utils.json_to_sheet(g[t].map(r=>{const o={};RCOLS.forEach(c=>o[c]=r[c]);return o}),{header:RCOLS});ws['!cols']=RCOLS.map(c=>({wch:Math.max(c.length+2,c==='Email'||c==='Test'?30:14)}));XLSX.utils.book_append_sheet(wb,ws,sheetName(t,used))});   /* har test ki alag sheet */
   const names=Object.keys(g);XLSX.writeFile(wb,'RVS_Results_'+(names.length===1?names[0].replace(/[^\w]+/g,'_').slice(0,30):'AllTests')+'_'+stamp()+'.xlsx');
 }
 function resCsv(){
