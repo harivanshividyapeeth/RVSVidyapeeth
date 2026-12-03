@@ -368,17 +368,17 @@
       where
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // Apne Firebase project (RVSVidyapeeth) ki config yahan daalein
-    const FIREBASE_CONFIG = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+    const firebaseConfig = {
+      apiKey: "AIzaSyBHLhAhSG3anWGDSwuO9HneZNbCvvP3ddg",
+      authDomain: "rvsvidyapeeth.firebaseapp.com",
+      projectId: "rvsvidyapeeth",
+      storageBucket: "rvsvidyapeeth.firebasestorage.app",
+      messagingSenderId: "1047753716503",
+      appId: "1:1047753716503:web:db57298127b64d1ba8fd52",
+      measurementId: "G-H3HK9RFFTL"
     };
 
-    const app = initializeApp(FIREBASE_CONFIG);
+    const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
