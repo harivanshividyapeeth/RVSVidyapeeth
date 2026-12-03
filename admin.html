@@ -41,6 +41,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
  <label>Password</label><input type="password" id="pw" autocomplete="current-password">
  <p id="lerr" class="hint" style="color:var(--bad)"></p>
  <button class="btn" id="lbtn" style="width:100%;margin-top:8px">Login</button>
+ <button class="btn ghost" id="gbtn" style="width:100%;margin-top:8px">Login with Google</button>
 </div></div>
 
 <div id="app" hidden>
@@ -52,7 +53,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {getAuth,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import {getFirestore,collection,getDocs,addDoc,setDoc,deleteDoc,doc,getDoc,writeBatch,query,orderBy,limit,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const app=initializeApp({apiKey:"AIzaSyBHLhAhSG3anWGDSwuO9HneZNbCvvP3ddg",authDomain:"rvsvidyapeeth.firebaseapp.com",projectId:"rvsvidyapeeth",storageBucket:"rvsvidyapeeth.firebasestorage.app",messagingSenderId:"1047753716503",appId:"1:1047753716503:web:db57298127b64d1ba8fd52"},"cms");
@@ -77,6 +78,7 @@ onAuthStateChanged(auth,async u=>{
   await load();go();
 });
 $('lbtn').onclick=async()=>{$('lerr').textContent='';try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){$('lerr').textContent='Email ya password galat hai.'}};
+$('gbtn').onclick=async()=>{$('lerr').textContent='';try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){const c=e&&e.code;$('lerr').textContent=(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')?'':c==='auth/unauthorized-domain'?'Is domain ko Firebase > Authentication > Settings > Authorized domains me add karein.':c==='auth/popup-blocked'?'Popup block hai - allow karke dobara try karein.':'Google login fail: '+(c||e.message)}};
 $('pw').onkeydown=e=>{if(e.key==='Enter')$('lbtn').click()};
 $('out').onclick=()=>signOut(auth);
 
