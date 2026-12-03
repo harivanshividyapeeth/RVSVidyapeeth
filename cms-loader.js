@@ -2,6 +2,9 @@
    Firestore se folders/items padhkar site ke existing design mein dikhata hai. Fail hone par site normal chalti rehti hai. */
 import {collection,getDocs,getDoc,doc} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
+/* Rank/Percentile + online-only tests (rvs-rank.js). File na mile to bhi site normal chalti hai. */
+import('./rvs-rank.js').catch(e=>console.warn('[RVS rank] load failed:',e&&e.message||e));
+
 const KEY='RVS_CMS_CACHE',$=id=>document.getElementById(id);
 const okUrl=u=>/^https?:\/\//i.test(u)||/^[\w\-./]+\.(html|pdf)$/i.test(u);
 const ord=(a,b)=>(a.order??0)-(b.order??0)||String(a.title).localeCompare(b.title);
