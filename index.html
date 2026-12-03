@@ -1363,7 +1363,7 @@ body.dark #rvsSheet .sh-h b{color:#f5d27a}
   var hist=(old.hist||[]).concat([{ts:rec.ts,score:rec.score,total:rec.total,acc:rec.accuracy}]).slice(-15);
   if(jset('RVS_ATT::'+key,{n:(old.n||0)+1,last:rec,hist:hist})){rvsToast('Attempt saved to your profile ✔')}
   if(!window.rvsSaveResult){if(window.rvsBanner)rvsBanner('Online save NOT ready: Firebase script did not load (check internet / ad-blocker). Result not sent.',false)}
-  if(window.rvsSaveResult){try{rvsSaveResult({testTitle:(TESTS[key]||{}).name||key,testKey:key,source:'mock',attemptNo:(old.n||0)+1,name:d.name,phone:d.phone,score:r.score,total:r.total,correct:r.right,wrong:r.wrong,unattempted:r.unattempted,attempted:r.attempted,accuracy:r.accuracy,percentage:(r.total?(r.right/r.total*100):0),auto:!!r.auto,english:!!d.english,answers:JSON.stringify(d.ans||[]),marked:JSON.stringify(d.rev||[])})}catch(x){console.error('[RVS] rvsSaveResult error',x)}}
+  if(window.rvsSaveResult){try{rvsSaveResult({testTitle:(TESTS[key]||{}).name||window.__rvsCurTitle||key,testKey:key,source:'mock',attemptNo:(old.n||0)+1,name:d.name,phone:d.phone,score:r.score,total:r.total,correct:r.right,wrong:r.wrong,unattempted:r.unattempted,attempted:r.attempted,accuracy:r.accuracy,percentage:(r.total?(r.right/r.total*100):0),auto:!!r.auto,english:!!d.english,answers:JSON.stringify(d.ans||[]),marked:JSON.stringify(d.rev||[])})}catch(x){console.error('[RVS] rvsSaveResult error',x)}}
   refreshAll();
  });
  var _rs=renderScreen;renderScreen=function(id){_rs(id);refreshBadges();if(id==='home'){refreshProgress();refreshProfileUI()}};

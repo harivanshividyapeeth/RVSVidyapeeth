@@ -62,8 +62,16 @@ function render({F,I,S}){
     sec.appendChild(panel(ICON[i.kind]||'🔗',i.title,i.desc||'',()=>{
       if(i.kind==='test'){
         const fr=$('testFrame'),b=$('testBack');if(!fr)return;
-        fr.removeAttribute('srcdoc');fr.src=i.url;window.__rvsMockActive=false;
-        if(b){b.textContent='← '+f.title;b.onclick=()=>{fr.src='about:blank';show(id)}}
+        window.__rvsMockActive=false;
+        if(b){b.textContent='← '+f.title;b.onclick=()=>{fr.removeAttribute('srcdoc');fr.src='about:blank';show(id)}}
+        /* test page ko fetch karke site ke normal test system (name/phone prefill + result save) se chalao */
+        const key='CMS_'+i.id;
+        window.__rvsCurKey=key;window.__rvsCurTitle=i.title;window.__rvsCfg={key:key,review:null};
+        fetch(i.url).then(r=>{if(!r.ok)throw 0;return r.text()}).then(h=>{
+          const base='<base href="'+new URL(i.url,location.href).href+'">';
+          h=h.indexOf('<head>')>-1?h.replace('<head>','<head>'+base):base+h;
+          fr.removeAttribute('src');fr.srcdoc=window.rvsFrameFx?window.rvsFrameFx(h):h;
+        }).catch(()=>{window.__rvsCfg=null;fr.removeAttribute('srcdoc');fr.src=i.url});   /* fetch fail: purana tareeka */
         show('test');
       }else window.open(i.url,'_blank','noopener');
     }));

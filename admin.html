@@ -49,6 +49,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 </div>
 <div id="toast"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
@@ -181,17 +182,50 @@ async function notice(){
     try{await setDoc(doc(db,'cms_settings','site'),{notice:$('nt').value.trim(),link:l,noticeOn:$('no').checked});toast('Saved ✔')}catch(e){toast('Save fail')}};
 }
 
+let RES=[],RSEL='';
+const RCOLS=['Date','Name','Phone','Email','Test','Attempt No','Score','Total','Correct','Wrong','Unattempted','Attempted','Accuracy %','Percentage %','Language','Auto Submitted','Source','Login ID'];
 async function results(){
   $('view').innerHTML='<div class="card empty">Loading…</div>';
   try{
-    const r=(await getDocs(query(collection(db,'results'),orderBy('createdAt','desc'),limit(200)))).docs.map(d=>d.data());
-    const dt=x=>x.createdAt?.toDate?x.createdAt.toDate().toLocaleString('en-IN'):'';
-    $('view').innerHTML=`<div class="bar"><b>${r.length} latest results</b><button class="btn sm gold" id="csv">Download CSV</button></div>
-    <div class="card sc"><table><tr><th>Date</th><th>Student</th><th>Phone</th><th>Test</th><th>Score</th><th>Acc.</th></tr>
-    ${r.map(x=>`<tr><td>${esc(dt(x))}</td><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.testTitle)}</td><td>${esc(x.score)}/${esc(x.total)}</td><td>${esc(x.accuracy)}%</td></tr>`).join('')||'<tr><td colspan=6 class="empty">No results yet</td></tr>'}</table></div>`;
-    $('csv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-      const c=['Date,Name,Phone,Test,Score,Total,Correct,Wrong,Unattempted,Accuracy',...r.map(x=>[dt(x),x.name,x.phone,x.testTitle,x.score,x.total,x.correct,x.wrong,x.unattempted,x.accuracy].map(q).join(','))].join('\n');
-      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+c],{type:'text/csv'}));a.download='rvs-results.csv';a.click()};
+    const um={};try{(await getDocs(collection(db,'users'))).forEach(d=>{um[d.id]=d.data()})}catch(e){}
+    const snap=await getDocs(query(collection(db,'results'),orderBy('createdAt','desc'),limit(5000)));
+    const dt=t=>t&&t.toDate?t.toDate().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'';
+    RES=snap.docs.map(d=>{const r=d.data(),u=um[r.uid]||{};return{'Date':dt(r.createdAt),'Name':r.name||u.name||'','Phone':r.phone||'','Email':r.email||u.email||'','Test':r.testTitle||'Unknown','Attempt No':r.attemptNo||'','Score':r.score,'Total':r.total,'Correct':r.correct,'Wrong':r.wrong,'Unattempted':r.unattempted,'Attempted':r.attempted==null?'':r.attempted,'Accuracy %':r.accuracy,'Percentage %':r.percentage==null?'':r.percentage,'Language':r.language||'','Auto Submitted':r.autoSubmitted?'Yes':'','Source':r.source||'','Login ID':r.loginId||''}});
+    RSEL='';
+    $('view').innerHTML=`<div class="card"><input id="rq" placeholder="Search name / phone / email" style="width:100%;margin-bottom:10px">
+      <div id="rchips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      <div class="bar" style="margin-top:12px"><b id="rstat"></b><div class="acts"><button class="btn sm gold" id="rx">Download Excel</button><button class="btn sm ghost" id="rc">CSV</button></div></div></div>
+      <div class="card sc"><table id="rt"></table></div>`;
+    $('rq').oninput=drawRes;$('rx').onclick=resXlsx;$('rc').onclick=resCsv;drawRes();
   }catch(e){$('view').innerHTML='<div class="card empty">Results load nahi hue: '+esc(e.code||e.message)+'</div>'}
+}
+function resFiltered(){
+  const q=($('rq')?.value||'').trim().toLowerCase();
+  return RES.map((r,i)=>[r,i]).filter(([r])=>(!RSEL||r.Test===RSEL)&&(!q||(r.Name+' '+r.Phone+' '+r.Email).toLowerCase().includes(q)))
+    .sort((a,b)=>a[0].Test.localeCompare(b[0].Test)||a[1]-b[1]).map(x=>x[0]);   /* test-wise grouped */
+}
+function drawRes(){
+  const cnt={};RES.forEach(r=>{cnt[r.Test]=(cnt[r.Test]||0)+1});
+  $('rchips').innerHTML=`<button class="btn sm ${RSEL?'ghost':''}" data-t="">All tests (${RES.length})</button>`+Object.keys(cnt).sort().map(t=>`<button class="btn sm ${RSEL===t?'':'ghost'}" data-t="${esc(t)}">${esc(t)} (${cnt[t]})</button>`).join('');
+  $('rchips').onclick=e=>{const b=e.target.closest('button');if(b){RSEL=b.dataset.t;drawRes()}};
+  const rows=resFiltered();
+  $('rstat').textContent=rows.length+' attempts'+(RSEL?' • '+RSEL:'');
+  $('rt').innerHTML='<tr><th>#</th>'+RCOLS.map(c=>`<th>${c}</th>`).join('')+'</tr>'+(rows.map((r,i)=>`<tr><td>${i+1}</td>`+RCOLS.map(c=>`<td>${esc(r[c])}</td>`).join('')+'</tr>').join('')||'<tr><td colspan="19" class="empty">No results yet</td></tr>');
+}
+const stamp=()=>new Date().toISOString().slice(0,10);
+function sheetName(t,used){let n=String(t||'Unknown').replace(/[\\\/\?\*\[\]:]/g,'-').trim().slice(0,28)||'Test',k=n,i=2;while(used.has(k.toLowerCase()))k=n.slice(0,26)+'_'+i++;used.add(k.toLowerCase());return k}
+function resXlsx(){
+  const rows=resFiltered();if(!rows.length)return toast('No data');
+  if(!window.XLSX)return toast('Excel library load nahi hui - CSV use karein');
+  const wb=XLSX.utils.book_new(),used=new Set(),g={};
+  rows.forEach(r=>{(g[r.Test]=g[r.Test]||[]).push(r)});
+  Object.keys(g).sort().forEach(t=>{const ws=XLSX.utils.json_to_sheet(g[t],{header:RCOLS});ws['!cols']=RCOLS.map(c=>({wch:Math.max(c.length+2,c==='Email'||c==='Test'?30:14)}));XLSX.utils.book_append_sheet(wb,ws,sheetName(t,used))});   /* har test ki alag sheet */
+  const names=Object.keys(g);XLSX.writeFile(wb,'RVS_Results_'+(names.length===1?names[0].replace(/[^\w]+/g,'_').slice(0,30):'AllTests')+'_'+stamp()+'.xlsx');
+}
+function resCsv(){
+  const rows=resFiltered();if(!rows.length)return toast('No data');
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const c=[RCOLS.join(','),...rows.map(r=>RCOLS.map(k=>q(r[k])).join(','))].join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+c],{type:'text/csv'}));a.download='RVS_Results_'+stamp()+'.csv';a.click();
 }
 </script></body></html>
