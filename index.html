@@ -1362,7 +1362,7 @@ body.dark #rvsSheet .sh-h b{color:#f5d27a}
   var rec={ts:Date.now(),score:r.score,total:r.total,right:r.right,wrong:r.wrong,unattempted:r.unattempted,accuracy:r.accuracy,attempted:r.attempted,review:r.review,auto:!!r.auto,ans:d.ans,rev:d.rev,name:d.name,phone:d.phone,english:!!d.english};
   var hist=(old.hist||[]).concat([{ts:rec.ts,score:rec.score,total:rec.total,acc:rec.accuracy}]).slice(-15);
   if(jset('RVS_ATT::'+key,{n:(old.n||0)+1,last:rec,hist:hist})){rvsToast('Attempt saved to your profile ✔')}
-  if(window.rvsSaveResult){try{rvsSaveResult({testTitle:(TESTS[key]||{}).name||key,name:d.name,phone:d.phone,score:r.score,total:r.total,correct:r.right,wrong:r.wrong,unattempted:r.unattempted,accuracy:r.accuracy})}catch(x){console.error('[RVS] rvsSaveResult error',x)}}
+  if(window.rvsSaveResult){try{rvsSaveResult({testTitle:(TESTS[key]||{}).name||key,testKey:key,source:'mock',attemptNo:(old.n||0)+1,name:d.name,phone:d.phone,score:r.score,total:r.total,correct:r.right,wrong:r.wrong,unattempted:r.unattempted,attempted:r.attempted,accuracy:r.accuracy,percentage:(r.total?(r.right/r.total*100):0),auto:!!r.auto,english:!!d.english,answers:JSON.stringify(d.ans||[]),marked:JSON.stringify(d.rev||[])})}catch(x){console.error('[RVS] rvsSaveResult error',x)}}
   refreshAll();
  });
  var _rs=renderScreen;renderScreen=function(id){_rs(id);refreshBadges();if(id==='home'){refreshProgress();refreshProfileUI()}};
@@ -1663,25 +1663,47 @@ if (!FB) {
     'auth/network-request-failed': 'No internet connection. Please check your network.',
     'auth/popup-blocked': 'Popup was blocked. Allow popups for this site and try again.',
     'auth/unauthorized-domain': 'This website domain is not authorised for Google login.',
-    'auth/operation-not-allowed': 'This login method is not enabled yet.',
+    'auth/operation-not-allowed': 'This login method is not enabled in Firebase Console (Authentication > Sign-in method).',
     'auth/email-already-in-use': 'This email already has an account. Please tap Login.',
-    'auth/weak-password': 'Password must be at least 6 characters.'
+    'auth/weak-password': 'Password must be at least 6 characters.',
+    'auth/operation-not-supported-in-this-environment': 'Open the website from its https:// link (or localhost), not as a saved file.',
+    'auth/configuration-not-found': 'Firebase Authentication is not set up for this project yet.',
+    'auth/api-key-not-valid.-please-pass-a-valid-api-key.': 'Firebase API key is invalid.'
   };
+  if (location.protocol === 'file:') console.warn('[RVS] Page is opened as file:// - Firebase login/signup/Firestore will NOT work reliably. Use https hosting or localhost.');
   function errText(e) {
     const c = e && e.code;
     if (c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request') return '';
-    return ERR[c] || 'Login failed. Please try again.';
+    if (c) console.error('[RVS] auth error code:', c);
+    return ERR[c] || ('Login failed' + (c ? ' (' + c + ')' : '') + '. Please try again.');
   }
   function setBusy(on) { ['lgBtn', 'lgGoogle', 'lgSwBtn'].forEach((i) => { const b = $(i); if (b) b.disabled = on; }); }
 
+  /* ---------- NEW: save account details to Firestore "users/{uid}" ---------- */
+  const FS_URL = 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+  async function saveProfile(user, isNew) {
+    try {
+      const fs = await import(FS_URL);
+      const prov = (user.providerData && user.providerData[0] && user.providerData[0].providerId) || 'password';
+      const d = { uid: user.uid, name: str(user.displayName || '', 80), email: str((user.email || '').toLowerCase(), 120),
+                  provider: prov, lastLoginAt: fs.serverTimestamp() };
+      if (isNew) d.createdAt = fs.serverTimestamp();
+      await fs.setDoc(fs.doc(db, 'users', user.uid), d, { merge: true });
+      console.info('[RVS] User saved to Firestore users/' + user.uid);
+    } catch (e) {
+      console.error('[RVS] users save FAILED:', e && e.code, e && e.message);
+      if (window.rvsToast) { try { window.rvsToast('⚠ Account details not saved online: ' + why(e)); } catch (x) {} }
+    }
+  }
   function ensureProfile(user) {            // pre-fill name/email once (stored per user by the app's storage shim)
     try {
       if (!localStorage.getItem('RVS_PROFILE'))
         localStorage.setItem('RVS_PROFILE', JSON.stringify({ name: user.displayName || '', phone: '', email: user.email || '', city: '', exam: '', ts: Date.now() }));
     } catch (e) {}
   }
-  function afterLogin(user, keep) {
-    const rec = writeSess(user, keep);      // session must exist BEFORE unlocking (app reads the user id from it)
+  function afterLogin(user, keep, isNew) {
+    const rec = writeSess(user, keep);
+    saveProfile(user, isNew);      // session must exist BEFORE unlocking (app reads the user id from it)
     ensureProfile(user);
     if (window.rvsUnlock) window.rvsUnlock(rec.id); else document.body.classList.remove('rvs-locked');
     if (window.hpRefreshResume) { try { window.hpRefreshResume(); } catch (e) {} }
@@ -1692,7 +1714,9 @@ if (!FB) {
     busy = true; setBusy(true);
     try {
       const cred = await signIn();          // signIn() runs synchronously inside the click, so the Google popup is not blocked
-      afterLogin(cred.user, !!($('lgKeep') && $('lgKeep').checked));
+      const mt = (cred.user && cred.user.metadata) || {};
+      const isNew = !!(signup || (mt.creationTime && mt.creationTime === mt.lastSignInTime));
+      afterLogin(cred.user, !!($('lgKeep') && $('lgKeep').checked), isNew);
       if ($('lgPw')) $('lgPw').value = '';
     } catch (e) {
       if (err) err.textContent = errText(e);
@@ -1768,7 +1792,19 @@ if (!FB) {
      unattempted, accuracy, createdAt.  name/phone/testTitle = string, score = number. Nothing else is sent. */
   const num = (v) => { const n = parseFloat(v); return isFinite(n) ? Math.round(n * 100) / 100 : 0; };
   const str = (v, max) => String(v == null ? '' : v).trim().slice(0, max);
-  const send = (d) => addDoc(collection(db, 'results'), Object.assign({}, d, { createdAt: serverTimestamp() }));
+  const LEGACY = ['name','phone','testTitle','score','total','correct','wrong','unattempted','accuracy'];
+  const send = async (d) => {
+    try { return await addDoc(collection(db, 'results'), Object.assign({}, d, { createdAt: serverTimestamp() })); }
+    catch (e) {
+      /* old Firestore rules only allow the legacy keys - retry with those so the result is never lost */
+      if (e && e.code === 'permission-denied' && Object.keys(d).some((k) => LEGACY.indexOf(k) < 0)) {
+        console.warn('[RVS] results rule rejected the full record - saving short format. Publish the new firestore.rules to store full details.');
+        const legacy = {}; LEGACY.forEach((k) => { if (k in d) legacy[k] = d[k]; });
+        return addDoc(collection(db, 'results'), Object.assign({}, legacy, { createdAt: serverTimestamp() }));
+      }
+      throw e;
+    }
+  };
   const pend = () => { try { return JSON.parse(localStorage.getItem(PEND) || '[]'); } catch (e) { return []; } };
   const setPend = (a) => { try { localStorage.setItem(PEND, JSON.stringify(a.slice(-50))); } catch (e) {} };
   const RETRY = ['unavailable', 'deadline-exceeded', 'aborted', 'internal', 'resource-exhausted', 'cancelled', 'network-request-failed'];
@@ -1807,14 +1843,25 @@ if (!FB) {
     let prof = {}; try { prof = JSON.parse(localStorage.getItem('RVS_PROFILE') || '{}'); } catch (e) {}
     const name = str(r.name || prof.name || (u && u.displayName) || (u && u.email ? u.email.split('@')[0] : '') || window.RVS_USER, 80) || 'Student';
     const phone = str(r.phone || prof.phone, 40).replace(/[^\d+]/g, '').slice(0, 15);
-    const data = {                                       // exactly the allowed keys (createdAt is added in send())
-      name: name,
-      phone: phone,
+    const email = str(r.email || prof.email || (u && u.email) || '', 120).toLowerCase();
+    const data = {
+      name: name, phone: phone, email: email,
+      uid: u ? u.uid : '',
+      loginId: str(window.RVS_USER || '', 80),
       testTitle: str(r.testTitle, 120) || 'Untitled test',
+      testKey: str(r.testKey, 60),
+      source: str(r.source || 'mock', 20),
+      attemptNo: num(r.attemptNo),
       score: num(r.score), total: num(r.total), correct: num(r.correct),
-      wrong: num(r.wrong), unattempted: num(r.unattempted), accuracy: num(r.accuracy)
+      wrong: num(r.wrong), unattempted: num(r.unattempted), attempted: num(r.attempted),
+      accuracy: num(r.accuracy), percentage: num(r.percentage),
+      language: r.english ? 'English' : 'Hindi',
+      autoSubmitted: !!r.auto,
+      answers: str(r.answers, 8000),
+      marked: str(r.marked, 4000),
+      submittedAt: new Date().toISOString()
     };
-    try { await send(data); console.info('[RVS] Result saved to Firestore:', data); return true; }
+    try { await send(data); console.info('[RVS] Result saved to Firestore:', data); if (window.rvsToast) { try { window.rvsToast('Result saved online ✔'); } catch (x) {} } return true; }
     catch (e) {
       reportError(e);
       if (retryable(e)) setPend(pend().concat([{ clientId: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), data: data }]));
@@ -1837,7 +1884,7 @@ if (!FB) {
         if (sig === _sig && now - _at < 5000) return;     // ignore accidental double submit
         _sig = sig; _at = now;
         saveResult({ testTitle: (v.topic || 'Vocabulary') + ' – ' + (v.label || 'Mock Test'),
-          score: v.correct, total: v.total, correct: v.correct, wrong: v.wrong, unattempted: v.unattempted, accuracy: v.accuracy });
+          source: 'vocab', testKey: String(v.topic || ''), score: v.correct, total: v.total, correct: v.correct, wrong: v.wrong, unattempted: v.unattempted, attempted: v.attempted, accuracy: v.accuracy, percentage: v.percentage, english: true });
       } catch (e) { console.warn('[RVS] vocab save hook:', e); }
     }
   });
