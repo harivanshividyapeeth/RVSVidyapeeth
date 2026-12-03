@@ -6,15 +6,17 @@
   <title>Mock Test History | RVS Vidyapeeth</title>
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #141824;
-      --muted: #5c6478;
-      --primary: #1d4ed8;
-      --primary-dark: #1e40af;
-      --border: #e2e8f0;
-      --success-bg: #dcfce7;
-      --success-text: #166534;
+      --text: #0f172a;
+      --muted: #64748b;
+      --navy: #0f294a;
+      --accent: #1d4ed8;
+      --border: #cbd5e1;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
     }
 
     * {
@@ -27,12 +29,12 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
       padding: 16px;
     }
 
     .container {
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
     }
 
@@ -43,15 +45,16 @@
       padding: 16px 18px;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .brand h1 {
-      font-size: 1.15rem;
-      font-weight: 700;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
     }
 
     .brand p {
@@ -61,16 +64,18 @@
 
     .actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .btn {
-      border: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
       border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      padding: 9px 13px;
+      font-size: 0.88rem;
+      font-weight: 700;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
@@ -79,26 +84,17 @@
     }
 
     .btn-primary {
-      background: var(--primary);
+      background: var(--navy);
       color: #fff;
+      border-color: var(--navy);
     }
 
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .user-banner {
+    .profile-bar {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px 18px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: none;
       justify-content: space-between;
       align-items: center;
@@ -106,34 +102,31 @@
       gap: 10px;
     }
 
-    .user-meta {
-      font-size: 0.9rem;
-    }
-
-    .user-meta strong {
+    .profile-info strong {
       display: block;
       font-size: 1rem;
+      color: var(--navy);
     }
 
-    .user-meta span {
-      color: var(--muted);
+    .profile-info span {
       font-size: 0.85rem;
+      color: var(--muted);
     }
 
-    .badge {
-      background: var(--success-bg);
-      color: var(--success-text);
-      padding: 4px 10px;
-      border-radius: 999px;
+    .pill-status {
+      background: #eff6ff;
+      color: var(--accent);
       font-size: 0.78rem;
       font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
     }
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .stat-card {
@@ -144,31 +137,34 @@
     }
 
     .stat-card .label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
+      font-weight: 600;
     }
 
-    .stat-card .value {
-      font-size: 1.35rem;
-      font-weight: 700;
+    .stat-card .val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--navy);
       margin-top: 4px;
     }
 
-    .toolbar {
-      display: flex;
+    .filter-row {
+      display: none;
       gap: 10px;
       margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
-    .search-input {
+    .input-box {
       flex: 1;
-      min-width: 210px;
-      padding: 10px 14px;
+      min-width: 190px;
+      padding: 10px 13px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #fff;
       font-size: 0.92rem;
+      color: var(--text);
     }
 
     .history-list {
@@ -184,43 +180,89 @@
       padding: 16px;
     }
 
-    .attempt-top {
+    .attempt-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 8px;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 10px;
     }
 
-    .attempt-title {
+    .test-title {
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 800;
+      color: var(--navy);
     }
 
-    .attempt-date {
-      font-size: 0.8rem;
+    .test-sub {
+      font-size: 0.82rem;
       color: var(--muted);
+      margin-top: 2px;
     }
 
-    .score-pill {
-      background: #eff6ff;
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.88rem;
-      padding: 5px 10px;
-      border-radius: 8px;
+    .score-box {
+      text-align: right;
       white-space: nowrap;
     }
 
-    .attempt-details {
-      font-size: 0.88rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+    .score-main {
+      background: #eff6ff;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      display: inline-block;
     }
 
-    .state-box {
+    .acc-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .metric-chip {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+    }
+
+    .metric-chip span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.74rem;
+    }
+
+    .metric-chip strong {
+      font-size: 0.95rem;
+    }
+
+    .chip-ok strong {
+      color: var(--ok-text);
+    }
+
+    .chip-err strong {
+      color: var(--err-text);
+    }
+
+    .state-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -229,18 +271,18 @@
       color: var(--muted);
     }
 
-    .state-box h2 {
-      color: var(--text);
+    .state-card h2 {
+      color: var(--navy);
       font-size: 1.05rem;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    .state-box .btn {
+    .state-card .btn {
       margin-top: 12px;
     }
 
-    .error-text {
-      color: #b91c1c;
+    .err-text {
+      color: var(--err-text);
     }
   </style>
 </head>
@@ -249,56 +291,66 @@
     <header class="topbar">
       <div class="brand">
         <h1>Mock Test History</h1>
-        <p>RVS Vidyapeeth — Previous Test Attempts &amp; Scores</p>
+        <p>RVS Vidyapeeth — Systematic Attempt &amp; Score Report</p>
       </div>
       <div class="actions">
-        <a class="btn btn-outline" href="./index.html">Home / Tests</a>
-        <button id="refreshBtn" class="btn btn-outline" type="button">Refresh</button>
-        <button id="logoutBtn" class="btn btn-outline" type="button" style="display:none;">Logout</button>
+        <a class="btn" href="./index.html">Home / Tests</a>
+        <a class="btn" href="./account.html">Account</a>
+        <button id="refreshBtn" class="btn" type="button">Refresh</button>
+        <button id="logoutBtn" class="btn" type="button" style="display:none;">Logout</button>
       </div>
     </header>
 
-    <section id="userBanner" class="user-banner">
-      <div class="user-meta">
-        <strong id="userName">Student</strong>
-        <span id="userSub"></span>
+    <section id="profileBar" class="profile-bar">
+      <div class="profile-info">
+        <strong id="studentNameDisplay">Student</strong>
+        <span id="studentMetaDisplay"></span>
       </div>
-      <span class="badge">Cloud Synced</span>
+      <span id="filterBadge" class="pill-status">Synced</span>
     </section>
 
-    <section id="statsSection" class="stats-grid" style="display:none;">
+    <section id="statsGrid" class="stats-grid" style="display:none;">
       <div class="stat-card">
-        <div class="label">Total Tests</div>
-        <div id="totalTests" class="value">0</div>
+        <div class="label">Total Attempts</div>
+        <div id="statTotal" class="val">0</div>
       </div>
       <div class="stat-card">
-        <div class="label">Best Score / Correct</div>
-        <div id="bestScore" class="value">0</div>
+        <div class="label">Best Score</div>
+        <div id="statBestScore" class="val">0</div>
       </div>
       <div class="stat-card">
-        <div class="label">Last Attempt</div>
-        <div id="lastAttempt" class="value">-</div>
+        <div class="label">Best Accuracy</div>
+        <div id="statBestAcc" class="val">0%</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Latest Test</div>
+        <div id="statLatest" class="val">-</div>
       </div>
     </section>
 
-    <div id="toolbar" class="toolbar" style="display:none;">
+    <div id="filterRow" class="filter-row">
       <input
-        id="searchInput"
-        class="search-input"
+        id="searchTitleInput"
+        class="input-box"
         type="search"
         placeholder="Test ke naam se search karein..."
+      />
+      <input
+        id="phoneFilterInput"
+        class="input-box"
+        type="tel"
+        placeholder="Mobile number se filter (optional)"
       />
     </div>
 
     <main id="contentArea">
-      <div class="state-box">
-        <h2>Loading session...</h2>
-        <p>Aapki login status aur test history check ki ja rahi hai.</p>
+      <div class="state-card">
+        <h2>Session check ho raha hai...</h2>
+        <p>Kripya thoda intezar karein.</p>
       </div>
     </main>
   </div>
 
-  <!-- Firebase v9+ Modular SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -309,12 +361,14 @@
     import {
       getFirestore,
       collection,
+      doc,
+      getDoc,
+      getDocs,
       query,
-      where,
-      getDocs
+      where
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // 1. Apne index.html wala Firebase config yahan daalein
+    // Apne Firebase project (RVSVidyapeeth) ki config yahan daalein
     const FIREBASE_CONFIG = {
       apiKey: "YOUR_API_KEY",
       authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
@@ -324,39 +378,33 @@
       appId: "YOUR_APP_ID"
     };
 
-    // 2. Firestore collection aur fields ko apne index.html ke saving code ke mutabik adjust karein
-    const COLLECTION_NAME = "results"; // jaise "results", "testResults", ya "attempts"
-    const FIELD_MAP = {
-      uid: "uid",               // agar Firestore doc me "userId" save hota hai toh "userId" karein
-      email: "email",           // fallback match ke liye
-      phone: "phone",           // fallback match ke liye
-      testTitle: "testTitle",   // test ka naam
-      score: "score",           // score / marks field (agar nahi hai toh correctCount use hoga)
-      correct: "correctCount",  // sahi questions ki sankhya
-      wrong: "wrongCount",      // galat questions ki sankhya
-      total: "totalQuestions",  // kul questions
-      createdAt: "createdAt"    // timestamp field
-    };
-
     const app = initializeApp(FIREBASE_CONFIG);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const userBanner = document.getElementById("userBanner");
-    const userNameEl = document.getElementById("userName");
-    const userSubEl = document.getElementById("userSub");
-    const statsSection = document.getElementById("statsSection");
-    const totalTestsEl = document.getElementById("totalTests");
-    const bestScoreEl = document.getElementById("bestScore");
-    const lastAttemptEl = document.getElementById("lastAttempt");
-    const toolbar = document.getElementById("toolbar");
-    const searchInput = document.getElementById("searchInput");
+    const profileBar = document.getElementById("profileBar");
+    const studentNameDisplay = document.getElementById("studentNameDisplay");
+    const studentMetaDisplay = document.getElementById("studentMetaDisplay");
+    const filterBadge = document.getElementById("filterBadge");
+    const statsGrid = document.getElementById("statsGrid");
+    const statTotal = document.getElementById("statTotal");
+    const statBestScore = document.getElementById("statBestScore");
+    const statBestAcc = document.getElementById("statBestAcc");
+    const statLatest = document.getElementById("statLatest");
+    const filterRow = document.getElementById("filterRow");
+    const searchTitleInput = document.getElementById("searchTitleInput");
+    const phoneFilterInput = document.getElementById("phoneFilterInput");
     const contentArea = document.getElementById("contentArea");
     const refreshBtn = document.getElementById("refreshBtn");
     const logoutBtn = document.getElementById("logoutBtn");
 
     let currentUser = null;
-    let allAttempts = [];
+    let studentProfile = null;
+    let allResults = [];
+
+    function cleanDigits(val) {
+      return String(val || "").replace(/\D/g, "").slice(-10);
+    }
 
     function parseDate(val) {
       if (!val) return null;
@@ -366,9 +414,9 @@
       return Number.isNaN(d.getTime()) ? null : d;
     }
 
-    function formatDate(dateObj) {
-      if (!dateObj) return "Date unavailable";
-      return dateObj.toLocaleString("en-IN", {
+    function formatDateTime(d) {
+      if (!d) return "Date unavailable";
+      return d.toLocaleString("en-IN", {
         day: "2-digit",
         month: "short",
         year: "numeric",
@@ -377,58 +425,108 @@
       });
     }
 
-    function normalizeRecord(docSnap) {
-      const data = docSnap.data() || {};
-      const dateObj = parseDate(data[FIELD_MAP.createdAt]);
-      const rawScore = data[FIELD_MAP.score];
-      const correct = data[FIELD_MAP.correct];
-      const wrong = data[FIELD_MAP.wrong];
-      const total = data[FIELD_MAP.total];
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-      const primaryMetric =
-        rawScore !== undefined && rawScore !== null
-          ? Number(rawScore)
-          : correct !== undefined && correct !== null
-          ? Number(correct)
-          : 0;
+    function mapResultDoc(docSnap) {
+      const d = docSnap.data() || {};
+      const dateObj = parseDate(d.createdAt);
+      const scoreNum = Number(d.score);
+      const accNum = Number(d.accuracy);
 
       return {
         id: docSnap.id,
-        testTitle: data[FIELD_MAP.testTitle] || data.title || data.examName || "Mock Test",
-        score: rawScore,
-        correct,
-        wrong,
-        total,
-        primaryMetric: Number.isNaN(primaryMetric) ? 0 : primaryMetric,
+        name: String(d.name || "").trim(),
+        phone: String(d.phone || "").trim(),
+        phoneDigits: cleanDigits(d.phone),
+        testTitle: String(d.testTitle || "Mock Test").trim(),
+        score: Number.isNaN(scoreNum) ? 0 : scoreNum,
+        correct: d.correct ?? "-",
+        wrong: d.wrong ?? "-",
+        unattempted: d.unattempted ?? "-",
+        total: d.total ?? "-",
+        accuracy: Number.isNaN(accNum) ? null : accNum,
         dateObj,
         sortTime: dateObj ? dateObj.getTime() : 0
       };
     }
 
-    function updateStats(items) {
-      totalTestsEl.textContent = String(items.length);
+    async function fetchStudentProfile(user) {
+      try {
+        const snap = await getDoc(doc(db, "students", user.uid));
+        if (snap.exists()) {
+          return snap.data();
+        }
+      } catch (e) {
+        console.warn("Student profile read info:", e.message);
+      }
+      return null;
+    }
+
+    function applyFilters() {
+      const titleQuery = searchTitleInput.value.trim().toLowerCase();
+      const manualPhoneDigits = cleanDigits(phoneFilterInput.value);
+
+      const profilePhoneDigits = cleanDigits(studentProfile?.phone || currentUser?.phoneNumber);
+      const profileNameLower = String(studentProfile?.name || currentUser?.displayName || "").trim().toLowerCase();
+
+      let filtered = [...allResults];
+
+      if (manualPhoneDigits) {
+        filtered = filtered.filter((item) => item.phoneDigits === manualPhoneDigits);
+        filterBadge.textContent = `Phone: ${manualPhoneDigits}`;
+      } else if (profilePhoneDigits) {
+        filtered = filtered.filter((item) => item.phoneDigits === profilePhoneDigits);
+        filterBadge.textContent = `Matched by Phone`;
+      } else if (profileNameLower) {
+        filtered = filtered.filter((item) => item.name.toLowerCase() === profileNameLower);
+        filterBadge.textContent = `Matched by Name`;
+      } else {
+        filterBadge.textContent = `All Visible`;
+      }
+
+      if (titleQuery) {
+        filtered = filtered.filter((item) => item.testTitle.toLowerCase().includes(titleQuery));
+      }
+
+      filtered.sort((a, b) => b.sortTime - a.sortTime);
+      updateSummaryCards(filtered);
+      renderResults(filtered);
+    }
+
+    function updateSummaryCards(items) {
+      statTotal.textContent = String(items.length);
+
       if (!items.length) {
-        bestScoreEl.textContent = "0";
-        lastAttemptEl.textContent = "-";
+        statBestScore.textContent = "0";
+        statBestAcc.textContent = "0%";
+        statLatest.textContent = "-";
         return;
       }
 
-      const maxVal = Math.max(...items.map((x) => x.primaryMetric));
-      bestScoreEl.textContent = String(maxVal);
+      const maxScore = Math.max(...items.map((x) => x.score));
+      const accValues = items.map((x) => x.accuracy).filter((v) => typeof v === "number");
+      const maxAcc = accValues.length ? Math.max(...accValues) : null;
 
-      const latest = items[0];
-      lastAttemptEl.textContent = latest.dateObj
-        ? latest.dateObj.toLocaleDateString("en-IN", { day: "2-digit", month: "short" })
+      statBestScore.textContent = String(maxScore);
+      statBestAcc.textContent = maxAcc !== null ? `${maxAcc}%` : "-";
+      statLatest.textContent = items[0].dateObj
+        ? items[0].dateObj.toLocaleDateString("en-IN", { day: "2-digit", month: "short" })
         : "Recent";
     }
 
-    function renderList(items) {
+    function renderResults(items) {
       if (!items.length) {
         contentArea.innerHTML = `
-          <div class="state-box">
+          <div class="state-card">
             <h2>Koi test history nahi mili</h2>
-            <p>Aapne abhi tak koi mock test submit nahi kiya hai ya search se match nahi hua.</p>
-            <a class="btn btn-primary" href="./index.html">Mock Test Shuru Karein</a>
+            <p>Is account/phone ke saath koi mock test result match nahi hua. Upar mobile number daal kar bhi check kar sakte hain.</p>
+            <a class="btn btn-primary" href="./index.html">Mock Test Dein</a>
           </div>
         `;
         return;
@@ -438,38 +536,41 @@
         <div class="history-list">
           ${items
             .map((item) => {
-              const scoreText =
-                item.score !== undefined && item.score !== null
-                  ? `Score: ${item.score}`
-                  : item.correct !== undefined && item.correct !== null
-                  ? `Correct: ${item.correct}${item.total ? ` / ${item.total}` : ""}`
-                  : "Completed";
-
-              const extras = [];
-              if (item.correct !== undefined && item.correct !== null) {
-                extras.push(`<span>Sahi: <strong>${item.correct}</strong></span>`);
-              }
-              if (item.wrong !== undefined && item.wrong !== null) {
-                extras.push(`<span>Galat: <strong>${item.wrong}</strong></span>`);
-              }
-              if (item.total !== undefined && item.total !== null) {
-                extras.push(`<span>Kul: <strong>${item.total}</strong></span>`);
-              }
-
+              const accText = item.accuracy !== null ? `Accuracy: ${item.accuracy}%` : "Accuracy: -";
               return `
                 <article class="attempt-card">
-                  <div class="attempt-top">
+                  <div class="attempt-head">
                     <div>
-                      <div class="attempt-title">${escapeHtml(item.testTitle)}</div>
-                      <div class="attempt-date">${escapeHtml(formatDate(item.dateObj))}</div>
+                      <div class="test-title">${escapeHtml(item.testTitle)}</div>
+                      <div class="test-sub">
+                        ${escapeHtml(formatDateTime(item.dateObj))}
+                        ${item.name ? ` • ${escapeHtml(item.name)}` : ""}
+                        ${item.phone ? ` • ${escapeHtml(item.phone)}` : ""}
+                      </div>
                     </div>
-                    <div class="score-pill">${escapeHtml(scoreText)}</div>
+                    <div class="score-box">
+                      <div class="score-main">Score: ${escapeHtml(item.score)}</div>
+                      <div class="acc-sub">${escapeHtml(accText)}</div>
+                    </div>
                   </div>
-                  ${
-                    extras.length
-                      ? `<div class="attempt-details">${extras.join("")}</div>`
-                      : ""
-                  }
+                  <div class="metrics-grid">
+                    <div class="metric-chip chip-ok">
+                      <span>Correct</span>
+                      <strong>${escapeHtml(item.correct)}</strong>
+                    </div>
+                    <div class="metric-chip chip-err">
+                      <span>Wrong</span>
+                      <strong>${escapeHtml(item.wrong)}</strong>
+                    </div>
+                    <div class="metric-chip">
+                      <span>Unattempted</span>
+                      <strong>${escapeHtml(item.unattempted)}</strong>
+                    </div>
+                    <div class="metric-chip">
+                      <span>Total Qs</span>
+                      <strong>${escapeHtml(item.total)}</strong>
+                    </div>
+                  </div>
                 </article>
               `;
             })
@@ -478,99 +579,85 @@
       `;
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    async function loadUserHistory(user) {
+    async function loadHistoryForUser(user) {
       contentArea.innerHTML = `
-        <div class="state-box">
+        <div class="state-card">
           <h2>History load ho rahi hai...</h2>
-          <p>Firestore se aapke purane mock test attempts laaye ja rahe hain.</p>
+          <p>Firestore se aapke test records arrange kiye ja rahe hain.</p>
         </div>
       `;
 
       try {
-        const colRef = collection(db, COLLECTION_NAME);
-        const queries = [query(colRef, where(FIELD_MAP.uid, "==", user.uid))];
+        studentProfile = await fetchStudentProfile(user);
 
-        if (user.email) {
-          queries.push(query(colRef, where(FIELD_MAP.email, "==", user.email)));
+        const displayName = studentProfile?.name || user.displayName || "Student Account";
+        const phoneText = studentProfile?.phone || user.phoneNumber || "";
+        studentNameDisplay.textContent = displayName;
+        studentMetaDisplay.textContent = [phoneText, user.email].filter(Boolean).join(" • ") || user.uid;
+
+        const colRef = collection(db, "results");
+        const phoneToQuery = cleanDigits(studentProfile?.phone || user.phoneNumber);
+
+        let snap;
+        if (phoneToQuery) {
+          snap = await getDocs(query(colRef, where("phone", "==", phoneToQuery)));
+          if (snap.empty) {
+            snap = await getDocs(colRef);
+          }
+        } else {
+          snap = await getDocs(colRef);
         }
 
-        const snapshots = await Promise.all(queries.map((q) => getDocs(q)));
-        const docMap = new Map();
-
-        snapshots.forEach((snap) => {
-          snap.forEach((d) => {
-            docMap.set(d.id, normalizeRecord(d));
-          });
+        allResults = [];
+        snap.forEach((docSnap) => {
+          allResults.push(mapResultDoc(docSnap));
         });
 
-        allAttempts = Array.from(docMap.values()).sort((a, b) => b.sortTime - a.sortTime);
-
-        statsSection.style.display = "grid";
-        toolbar.style.display = allAttempts.length ? "flex" : "none";
-        updateStats(allAttempts);
-        renderList(allAttempts);
+        statsGrid.style.display = "grid";
+        filterRow.style.display = "flex";
+        applyFilters();
       } catch (err) {
-        console.error("History load error:", err);
+        console.error("Error loading history:", err);
         contentArea.innerHTML = `
-          <div class="state-box">
-            <h2 class="error-text">History load karne me dikkat aayi</h2>
-            <p>${escapeHtml(err.message || "Firestore permission ya network check karein.")}</p>
-            <button id="retryBtn" class="btn btn-primary" type="button">Dobara Koshish Karein</button>
+          <div class="state-card">
+            <h2 class="err-text">History load karne me dikkat aayi</h2>
+            <p>${escapeHtml(err?.message || "Firestore rules ya network check karein.")}</p>
+            <button id="retryBtn" class="btn btn-primary" type="button">Dobara Try Karein</button>
           </div>
         `;
-        document.getElementById("retryBtn")?.addEventListener("click", () => loadUserHistory(user));
+        document.getElementById("retryBtn")?.addEventListener("click", () => loadHistoryForUser(user));
       }
     }
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
       if (!user) {
-        userBanner.style.display = "none";
-        statsSection.style.display = "none";
-        toolbar.style.display = "none";
+        profileBar.style.display = "none";
+        statsGrid.style.display = "none";
+        filterRow.style.display = "none";
         logoutBtn.style.display = "none";
 
         contentArea.innerHTML = `
-          <div class="state-box">
+          <div class="state-card">
             <h2>Aap abhi logged in nahi hain</h2>
-            <p>Apni mock test history dekhne ke liye pehle login karein.</p>
-            <a class="btn btn-primary" href="./index.html">Login / Home Page Par Jaayein</a>
+            <p>Apni mock test history dekhne ke liye login karein ya naya account banayein.</p>
+            <a class="btn btn-primary" href="./account.html">Login / Create Account</a>
           </div>
         `;
         return;
       }
 
       logoutBtn.style.display = "inline-flex";
-      userBanner.style.display = "flex";
-      userNameEl.textContent = user.displayName || "Student Account";
-      userSubEl.textContent = user.email || user.uid;
-
-      loadUserHistory(user);
+      profileBar.style.display = "flex";
+      loadHistoryForUser(user);
     });
 
-    searchInput.addEventListener("input", () => {
-      const q = searchInput.value.trim().toLowerCase();
-      if (!q) {
-        renderList(allAttempts);
-        return;
-      }
-      const filtered = allAttempts.filter((item) =>
-        item.testTitle.toLowerCase().includes(q)
-      );
-      renderList(filtered);
-    });
+    searchTitleInput.addEventListener("input", applyFilters);
+    phoneFilterInput.addEventListener("input", applyFilters);
 
     refreshBtn.addEventListener("click", () => {
       if (currentUser) {
-        loadUserHistory(currentUser);
+        loadHistoryForUser(currentUser);
       }
     });
 
