@@ -74,6 +74,14 @@ async function publish(key, uid, rec) {   // pehla attempt hi ranking me ginta h
   await F.setDoc(ref, data);
   return true;
 }
+async function recFromServer(key, uid) {      // student ka pehla attempt server (leaderboard) me pehle se save hai
+  const F = await import(FS);
+  const snap = await F.getDoc(F.doc(window.rvsFirebase.db, 'leaderboard', key, 'entries', uid));
+  if (!snap.exists()) return null;
+  const d = snap.data();
+  return { key: key, title: '', score: r2(d.score), total: r2(d.total), correct: d.correct || 0, wrong: d.wrong || 0,
+           subs: (d.sn || []).map((n, i) => ({ n: n, s: d['s' + i], c: 0 })), inPool: true, ts: Date.now(), fromServer: true };
+}
 async function ranks(rec) {
   const F = await import(FS), db = window.rvsFirebase.db;
   const coll = F.collection(db, 'leaderboard', rec.key, 'entries');
@@ -105,7 +113,7 @@ function body(rec, st) {
     h += '<div style="font-weight:700;margin:10px 0 6px">Subject / Topic wise</div><div style="overflow:auto"><table style="border-collapse:collapse;width:100%;font-size:13px"><tr style="background:' + T() + ';color:#fff"><th style="text-align:left;padding:7px">Subject</th><th style="padding:7px">Score</th><th style="padding:7px">Rank</th><th style="padding:7px">Percentile</th></tr>';
     rec.subs.forEach((s, i) => {
       const x = st.subs[i] || {};
-      h += '<tr style="border-bottom:1px solid #e0e5ed"><td style="padding:7px">' + esc(s.n) + '</td><td style="padding:7px;text-align:center">' + s.s + ' / ' + s.c + '</td><td style="padding:7px;text-align:center">' + (x.rank || '-') + ' / ' + (x.of || '-') + '</td><td style="padding:7px;text-align:center">' + (x.pct == null ? '-' : x.pct) + '</td></tr>';
+      h += '<tr style="border-bottom:1px solid #e0e5ed"><td style="padding:7px">' + esc(s.n) + '</td><td style="padding:7px;text-align:center">' + (s.c ? s.s + ' / ' + s.c : s.s) + '</td><td style="padding:7px;text-align:center">' + (x.rank || '-') + ' / ' + (x.of || '-') + '</td><td style="padding:7px;text-align:center">' + (x.pct == null ? '-' : x.pct) + '</td></tr>';
     });
     h += '</table></div>';
   }
@@ -113,15 +121,56 @@ function body(rec, st) {
 }
 function render(panel, rec, st) { panel.innerHTML = '<h3>🏆 Rank &amp; Percentile' + (rec && rec.title ? ' <span class="small" style="font-weight:400">— ' + esc(rec.title) + '</span>' : '') + '</h3>' + body(rec, st); }
 
+/* ---- Rank kab dikhana hai: admin (Rank Settings) se control; default = 500 asli students ke baad, apne aap ---- */
+async function rankCfg(key) {
+  try {
+    const F = await import(FS);
+    const snap = await F.getDoc(F.doc(window.rvsFirebase.db, 'cms_settings', 'rank'));
+    const c = snap.exists() ? snap.data() : {};
+    const def = c.defaultThreshold > 0 ? c.defaultThreshold : 500;
+    const t = (c.tests && c.tests[key]) || {};
+    return { mode: t.mode || 'auto', threshold: t.threshold > 0 ? t.threshold : def };
+  } catch (e) { return { mode: 'auto', threshold: 500 }; }          // setting na padh paye to chhupa kar rakho (safe)
+}
+async function poolCount(key) {
+  const F = await import(FS);
+  return (await F.getCountFromServer(F.collection(window.rvsFirebase.db, 'leaderboard', key, 'entries'))).data().count;
+}
+const canShow = (cfg, P) => cfg.mode === 'published' || (cfg.mode !== 'hold' && P >= cfg.threshold);
+function renderWaiting(panel, rec, cfg, P) {
+  let h = '<h3>🏆 Rank &amp; Percentile' + (rec.title ? ' <span class="small" style="font-weight:400">— ' + esc(rec.title) + '</span>' : '') + '</h3>';
+  if (cfg.mode === 'hold') h += '<div style="background:#fff4d9;border-radius:12px;padding:14px;margin:10px 0">Your rank for this test will be published soon. It will appear here automatically.</div>';
+  else {
+    const pct = Math.min(100, Math.round(P / cfg.threshold * 100));
+    h += '<div style="background:#fff4d9;border-radius:12px;padding:14px;margin:10px 0"><b>Rank will be shown after ' + cfg.threshold + ' students attempt this test.</b><br><span class="small">It will appear here automatically once enough students have attempted it.</span>' +
+         '<div style="height:10px;background:#f0e2b8;border-radius:99px;margin:12px 0 6px;overflow:hidden"><div style="height:100%;width:' + pct + '%;background:#d5a642"></div></div><span class="small">' + P + ' / ' + cfg.threshold + ' students attempted so far</span></div>';
+  }
+  h += '<div style="background:#eaf7ef;border-radius:12px;padding:12px;text-align:center;margin:10px 0"><div style="font-size:26px;font-weight:800;color:#0a7a3d">' + rec.score + '</div>Your score / ' + rec.total + '</div>';
+  if (rec.subs.length) {
+    h += '<div style="font-weight:700;margin:10px 0 6px">Subject / Topic wise score</div><div style="overflow:auto"><table style="border-collapse:collapse;width:100%;font-size:13px"><tr style="background:' + T() + ';color:#fff"><th style="text-align:left;padding:7px">Subject</th><th style="padding:7px">Score</th></tr>';
+    rec.subs.forEach((x) => { h += '<tr style="border-bottom:1px solid #e0e5ed"><td style="padding:7px">' + esc(x.n) + '</td><td style="padding:7px;text-align:center">' + (x.c ? x.s + ' / ' + x.c : x.s) + '</td></tr>'; });
+    h += '</table></div>';
+  }
+  panel.innerHTML = h;
+}
+
 let busy = Promise.resolve();    // result save/publish chal raha ho to Rank tab uska intezaar karta hai
 async function refresh(panel) {
   panel.innerHTML = '<h3>🏆 Rank &amp; Percentile</h3><p class="small">Loading your rank…</p>';
   try { await busy; } catch (e) {}
   const F0 = await fb(), u = F0 && F0.auth.currentUser, key = window.__rvsCurKey;
   if (!u) return render(panel, null, 'Please log in with email or Google to see your rank. (Rank is not available for old ID logins.)');
-  const rec = key && loadRec(u.uid, key);
-  if (!rec) return render(panel, null, 'Rank is not available for this test yet.');
-  try { render(panel, rec, await ranks(rec)); }
+  let rec = key && loadRec(u.uid, key);
+  if (!rec && key) {
+    try { rec = await recFromServer(key, u.uid); if (rec) saveRec(u.uid, rec); }
+    catch (e) { return render(panel, null, 'Rank could not be loaded. Please check your internet and try again.'); }
+  }
+  if (!rec) return render(panel, null, 'Your rank is not available for this test because it was attempted before ranking started. Attempt this test again to get a rank.');
+  try {
+    const cfg = await rankCfg(key), P = await poolCount(key);
+    if (!canShow(cfg, P)) return renderWaiting(panel, rec, cfg, P);
+    render(panel, rec, await ranks(rec));
+  }
   catch (e) {
     console.error('[RVS rank]', e && e.code, e && e.message);
     render(panel, rec, e && e.code === 'permission-denied' ? 'Rank is not available right now. Please contact the admin.' : 'Rank could not be loaded. Please check your internet and try again.');
