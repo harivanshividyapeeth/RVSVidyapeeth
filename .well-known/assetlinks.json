@@ -1,8 +1,0 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "in.rvsvidyapeeth.app",
-        "sha256_cert_fingerprints": ["45:65:38:50:66:B0:C2:56:AA:36:47:A2:50:0F:2F:AA:A6:B1:45:AE:BC:92:46:76:A9:48:26:AB:58:97:33:E2"]
-      }
-    }]
