@@ -1,12 +1,15 @@
-/* RVS: in-app "Back" button ab history me naya page nahi jodta - pichli screen par seedha wapas jata hai.
-   Isse phone ka back button result page par wapas nahi le jata. index.html me kuch badalna nahi padta. */
+/* RVS: in-app buttons (Back / Home / breadcrumb) ab history me naye page nahi jodte.
+   Kisi bhi pichli screen par jane par history utne kadam peeche chali jati hai, isliye phone ka back button
+   un folders me wapas nahi le jata jo pehle hi chhod diye. index.html me kuch badalna nahi padta. */
 (function () {
   if (typeof window.show !== 'function') return;
   const orig = window.show;
   const trail = [(history.state && history.state.rvsScreen) || 'home'];   // screens ka raasta; aakhri = abhi wali screen
   window.show = function (id) {
-    // agar id wahi screen hai jisse hum aaye the -> naya entry mat jodo, history me ek kadam peeche jao
-    if (trail.length >= 2 && trail[trail.length - 2] === id) { history.back(); return; }
+    if (!window.__rvsMockActive && !window.__rvsVocabActive) {
+      const i = trail.lastIndexOf(id);
+      if (i >= 0 && i < trail.length - 1) { history.go(-(trail.length - 1 - i)); return; }   // pichli screen: sab beech ki entries hata do
+    }
     trail.push(id);
     return orig.apply(this, arguments);
   };
