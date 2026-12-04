@@ -58,7 +58,7 @@ function topHtml(list) {
 function buildTop(list) {
   clearInterval(topTimer);
   let box = document.getElementById('rvsTop');
-  const anchor = document.querySelector('#home .hp-search');
+  const anchor = document.querySelector('#home .hp-search') || document.querySelector('#home .hp-top');
   if (!list.length || !anchor) { if (box) box.remove(); return; }       // review na ho to kuch nahi dikhta
   if (!box) { box = document.createElement('div'); box.id = 'rvsTop'; anchor.insertAdjacentElement('afterend', box); }
   box.innerHTML = topHtml(list);
@@ -109,6 +109,14 @@ async function openForm() {
   document.body.appendChild(ov);
 }
 
+const DEBUG = /[?&]rvsdebug=1/.test(location.search);
+function chip(msg, ok) {
+  if (!DEBUG) return;
+  let c = document.getElementById('rvsTestiDbg');
+  if (!c) { c = document.createElement('div'); c.id = 'rvsTestiDbg'; c.style.cssText = 'margin:8px 0;padding:8px 12px;border-radius:10px;font:700 12px Arial,sans-serif;color:#fff'; const a = document.querySelector('#home .hp-search') || document.querySelector('#home'); a.insertAdjacentElement(a.id === 'home' ? 'afterbegin' : 'afterend', c); }
+  c.style.background = ok ? '#0a7a3d' : '#b42318'; c.textContent = 'Reviews: ' + msg;
+}
+
 async function build(host) {
   css();
   let list = [];
@@ -117,7 +125,11 @@ async function build(host) {
     const sn = await F.getDocs(F.query(F.collection(F0.db, 'testimonials'), F.where('status', '==', 'approved'), F.limit(100)));
     sn.forEach((d) => list.push(d.data()));
     list.sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
-  } catch (e) { console.warn('[RVS reviews]', e && e.code); }
+    chip(list.length ? 'loaded ' + list.length + ' approved review(s) - banner should show' : 'connected OK but 0 approved reviews found. Approve a review in admin > Reviews.', !!list.length);
+  } catch (e) {
+    console.warn('[RVS reviews]', e && e.code, e && e.message);
+    chip('READ FAILED (' + (e && e.code || 'error') + ')' + (e && e.code === 'permission-denied' ? ' - publish firestore_final.rules in Firebase' : ''), false);
+  }
   buildTop(list);
   const sec = document.getElementById('rvsTesti') || document.createElement('section');
   sec.id = 'rvsTesti';
