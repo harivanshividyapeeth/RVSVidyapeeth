@@ -54,7 +54,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import {getFirestore,collection,getDocs,addDoc,setDoc,deleteDoc,doc,getDoc,writeBatch,query,orderBy,limit,serverTimestamp,getCountFromServer} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import {getFirestore,collection,getDocs,addDoc,setDoc,deleteDoc,doc,getDoc,writeBatch,query,orderBy,limit,serverTimestamp,getCountFromServer,where} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const app=initializeApp({apiKey:"AIzaSyBHLhAhSG3anWGDSwuO9HneZNbCvvP3ddg",authDomain:"rvsvidyapeeth.firebaseapp.com",projectId:"rvsvidyapeeth",storageBucket:"rvsvidyapeeth.firebasestorage.app",messagingSenderId:"1047753716503",appId:"1:1047753716503:web:db57298127b64d1ba8fd52"},"cms");
 const auth=getAuth(app),db=getFirestore(app);
@@ -63,7 +63,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2800)};
 const okUrl=u=>/^https?:\/\//i.test(u)||/^[\w\-./]+\.(html|pdf)$/i.test(u);
 const KIND={video:['🎬','YouTube Video'],test:['📝','Mock Test (page URL)'],pdf:['📎','PDF / Notes'],link:['🔗','Other Link']};
-const TABS={free:'🎓 Free Classes',mock:'📝 Mock Tests',notice:'📢 Notice',results:'🏆 Results',rank:'⚙️ Rank Settings'};
+const TABS={free:'🎓 Free Classes',mock:'📝 Mock Tests',notice:'📢 Notice',results:'🏆 Results',top:'🥇 Top 10',testi:'💬 Reviews',rank:'⚙️ Settings'};
 const QUICK={free:[['Maths','free-maths'],['Short Trick','free-short'],['Calculation','free-calc'],['Vocabulary','free-vocab']],mock:[['Maths','maths'],['Chhattisgarh Tribes','mock-cg-tribes']]};
 let S={tab:'free',cur:'',F:[],I:[]};
 
@@ -120,7 +120,7 @@ function form(title,fields,v,onSave){
 /* ---------- views ---------- */
 function go(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
-  ({free:content,mock:content,notice:notice,results:results,rank:rankSettings})[S.tab]();
+  ({free:content,mock:content,notice:notice,results:results,top:top10,testi:reviews,rank:rankSettings})[S.tab]();
 }
 function pathOf(id){const p=[];while(id){const f=S.F.find(x=>x.id===id);if(!f)break;p.unshift(f);id=f.parentId}return p}
 
@@ -188,6 +188,7 @@ async function rankSettings(){
   $('view').innerHTML='<div class="card empty">Loading…</div>';
   try{
     const cfg=(await getDoc(doc(db,'cms_settings','rank'))).data()||{};
+    const pr=(await getDoc(doc(db,'cms_settings','practice'))).data()||{};
     const def=cfg.defaultThreshold>0?cfg.defaultThreshold:500, per=cfg.tests||{};
     /* tests: jinke results aaye hain + jinki setting save hai + admin ne jo key jodi */
     const tests={};
@@ -206,7 +207,15 @@ async function rankSettings(){
       <label>Default threshold (sabhi tests ke liye)</label><input type="number" id="rdef" min="1" value="${def}" style="max-width:160px">
       <div class="card sc" style="margin-top:14px"><table><tr><th>Test</th><th>Real attempts</th><th>Threshold (khali = default)</th><th>Mode</th><th>Status</th></tr>${keys.map(row).join('')||'<tr><td colspan="5" class="empty">Abhi kisi test ka result nahi aaya</td></tr>'}</table></div>
       <label>Naye test ki key jodein (optional, result aane se pehle setting karni ho to)</label><div style="display:flex;gap:8px"><input id="rnew" placeholder="e.g. NEW1 ya CMS_xxxx" style="margin:0"><button class="btn sm ghost" id="radd">Add</button></div>
-      <div class="mb"><button class="btn gold" id="rsave">Save settings</button></div></div>`;
+      <div class="mb"><button class="btn gold" id="rsave">Save settings</button></div></div>
+      <div class="card"><h3 style="margin:0 0 4px;color:var(--navy)">Practice button (result ke Weak Area tab me)</h3>
+      <p class="hint">Students ko Weak Area tab me ek "Practice" button dikhega jo yahan daale gaye link par le jayega (jaise Free Classes ya vocab page).</p>
+      <label class="chk"><input type="checkbox" id="pon" ${pr.on?'checked':''}> Button ON</label>
+      <label>Button ka text</label><input id="plb" value="${esc(pr.label||'Practice More')}" maxlength="30">
+      <label>Link (https:// se shuru, ya apni site ka page jaise /index.html)</label><input id="pur" value="${esc(pr.url||'')}" placeholder="https://rvsvidyapeeth.in/">
+      <div class="mb"><button class="btn gold" id="psave">Save practice button</button></div></div>`;
+    $('psave').onclick=async()=>{const u=$('pur').value.trim();if($('pon').checked&&(!u||!(okUrl(u)||u.startsWith('/'))))return toast('Sahi link daalein');
+      try{await setDoc(doc(db,'cms_settings','practice'),{on:$('pon').checked,label:$('plb').value.trim()||'Practice More',url:u});toast('Saved ✔')}catch(e){toast('Save fail')}};
     $('radd').onclick=()=>{const k=$('rnew').value.trim().replace(/[^A-Za-z0-9_]/g,'');if(!k)return;
       if(document.querySelector('#view tr[data-k="'+k+'"]'))return toast('Ye key list me pehle se hai');
       tests[k]=k;pools[k]=0;const tb=document.querySelector('#view table'),em=tb.querySelector('td.empty');if(em)em.parentNode.remove();
@@ -218,6 +227,65 @@ async function rankSettings(){
       try{await setDoc(doc(db,'cms_settings','rank'),{defaultThreshold:d,tests:out,updatedAt:Date.now()});toast('Saved ✔');rankSettings()}catch(e){toast('Save fail: '+(e.code||''))}};
   }catch(e){$('view').innerHTML='<div class="card empty">Load nahi hua: '+esc(e.code||e.message)+'</div>'}
 }
+/* ---------- Top 10 (cheating karne wale ko hatane ka option) ---------- */
+let TSEL='',TN=10;
+async function top10(){
+  $('view').innerHTML='<div class="card empty">Loading…</div>';
+  try{
+    const tests={};
+    (await getDocs(query(collection(db,'results'),orderBy('createdAt','desc'),limit(5000)))).forEach(d=>{const r=d.data();if(r.testKey&&!tests[r.testKey])tests[r.testKey]=r.testTitle||r.testKey});
+    const keys=Object.keys(tests).sort();
+    if(!keys.length){$('view').innerHTML='<div class="card empty">Abhi kisi test ka result nahi aaya</div>';return}
+    if(!tests[TSEL])TSEL=keys[0];
+    $('view').innerHTML=`<div class="card"><div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
+      <select id="tsel" style="flex:2 1 220px">${keys.map(k=>`<option value="${esc(k)}" ${k===TSEL?'selected':''}>${esc(tests[k])}</option>`).join('')}</select>
+      <select id="tn" style="flex:1 1 100px">${[10,20,50].map(n=>`<option ${n===TN?'selected':''}>${n}</option>`).join('')}</select></div>
+      <p class="hint">Ye list ranking ke asli pool se bani hai (har student ka pehla attempt). <b>Remove</b> dabane par student is test ki ranking aur Top list se hat jata hai aur dobara test dene par bhi ranking me nahi judega. Uska result "Results" tab me bana rehta hai.</p></div>
+      <div class="card sc"><table id="tt"></table></div><div class="card"><b>Removed students</b><div class="sc" style="margin-top:8px"><table id="tb"></table></div></div>`;
+    $('tsel').onchange=()=>{TSEL=$('tsel').value;top10()};$('tn').onchange=()=>{TN=parseInt($('tn').value,10);top10()};
+    const who={};   // uid -> student details (results se)
+    (await getDocs(query(collection(db,'results'),where('testKey','==',TSEL),limit(3000)))).forEach(d=>{const r=d.data();if(r.uid&&(!who[r.uid]||(r.createdAt&&who[r.uid].c&&r.createdAt.toMillis()<who[r.uid].c)))who[r.uid]={n:r.name||'',p:r.phone||'',e:r.email||'',c:r.createdAt&&r.createdAt.toMillis?r.createdAt.toMillis():0}});
+    const snap=await getDocs(query(collection(db,'leaderboard',TSEL,'entries'),orderBy('score','desc'),limit(TN)));
+    const fm=t=>t&&t.toDate?t.toDate().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'';
+    let i=0;const rows=[];snap.forEach(d=>{const e=d.data(),w=who[d.id]||{};rows.push(`<tr><td>${++i}</td><td>${esc(w.n||'(unknown)')}</td><td>${esc(w.p)}</td><td>${esc(w.e)}</td><td><b>${esc(e.score)}</b> / ${esc(e.total)}</td><td>${esc(fm(e.createdAt))}</td><td><button class="btn sm ghost" data-rm="${esc(d.id)}" data-nm="${esc(w.n||'')}">Remove</button></td></tr>`)});
+    $('tt').innerHTML='<tr><th>#</th><th>Name</th><th>Phone</th><th>Email</th><th>Score</th><th>Date</th><th></th></tr>'+(rows.join('')||'<tr><td colspan="7" class="empty">Is test ki ranking me abhi koi nahi</td></tr>');
+    $('tt').onclick=async e=>{const b=e.target.closest('[data-rm]');if(!b)return;
+      if(!confirm('"'+(b.dataset.nm||b.dataset.rm)+'" ko is test ki ranking se hatana hai? Wo dobara ranking me nahi judega.'))return;
+      try{const wb=writeBatch(db);wb.delete(doc(db,'leaderboard',TSEL,'entries',b.dataset.rm));
+        wb.set(doc(db,'leaderboard_blocked',TSEL+'__'+b.dataset.rm),{uid:b.dataset.rm,key:TSEL,name:b.dataset.nm,at:Date.now()});await wb.commit();toast('Removed ✔');top10()}catch(er){toast('Fail: '+(er.code||''))}};
+    const bl=[];(await getDocs(query(collection(db,'leaderboard_blocked'),where('key','==',TSEL)))).forEach(d=>{const x=d.data();bl.push(`<tr><td>${esc(x.name||x.uid)}</td><td>${esc(new Date(x.at||0).toLocaleDateString('en-IN'))}</td><td><button class="btn sm ghost" data-rs="${esc(d.id)}">Restore</button></td></tr>`)});
+    $('tb').innerHTML=bl.length?'<tr><th>Student</th><th>Removed on</th><th></th></tr>'+bl.join(''):'<tr><td class="empty">Koi nahi</td></tr>';
+    $('tb').onclick=async e=>{const b=e.target.closest('[data-rs]');if(!b)return;try{await deleteDoc(doc(db,'leaderboard_blocked',b.dataset.rs));toast('Restored - student dobara test de kar ranking me aa sakta hai');top10()}catch(er){toast('Fail')}};
+  }catch(e){$('view').innerHTML='<div class="card empty">Load nahi hua: '+esc(e.code||e.message)+'</div>'}
+}
+
+/* ---------- Reviews / testimonials (approve karke home page par dikhao) ---------- */
+async function reviews(){
+  $('view').innerHTML='<div class="card empty">Loading…</div>';
+  try{
+    const L=[];(await getDocs(collection(db,'testimonials'))).forEach(d=>L.push({id:d.id,...d.data()}));
+    L.sort((a,b)=>((b.createdAt&&b.createdAt.toMillis?b.createdAt.toMillis():0)-(a.createdAt&&a.createdAt.toMillis?a.createdAt.toMillis():0)));
+    const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n),ap=L.filter(x=>x.status==='approved');
+    const avg=ap.length?(ap.reduce((a,x)=>a+x.rating,0)/ap.length).toFixed(1):'-';
+    const card=x=>`<div class="card" style="margin:8px 0"><b>${esc(x.name)}</b> <span style="color:#d5a642">${stars(x.rating|0)}</span> <span class="hint">• ${esc(x.status)}${x.addedByAdmin?' • added by admin':''}</span>
+      <p style="margin:6px 0">${esc(x.text)}</p><div style="display:flex;gap:8px;flex-wrap:wrap">
+      ${x.status!=='approved'?`<button class="btn sm gold" data-a="ap" data-id="${esc(x.id)}">Approve</button>`:`<button class="btn sm ghost" data-a="hide" data-id="${esc(x.id)}">Hide</button>`}
+      <button class="btn sm ghost" data-a="del" data-id="${esc(x.id)}">Delete</button></div></div>`;
+    const sec=(t,f)=>{const a=L.filter(f);return a.length?`<h3 style="margin:14px 0 4px;color:var(--navy)">${t} (${a.length})</h3>`+a.map(card).join(''):''};
+    $('view').innerHTML=`<div class="card"><b>Approved reviews:</b> ${ap.length} &nbsp; <b>Average rating:</b> ★ ${avg}
+      <p class="hint">Students home page se review likhte hain. Wo yahan "pending" me aate hain, aur sirf <b>Approve</b> karne ke baad home page par dikhte hain.</p></div>
+      ${sec('Pending',x=>x.status==='pending')}${sec('Approved',x=>x.status==='approved')}${sec('Hidden',x=>x.status!=='pending'&&x.status!=='approved')}
+      ${L.length?'':'<div class="card empty">Abhi koi review nahi aaya</div>'}
+      <div class="card"><b>Student ka asli feedback jodein</b><p class="hint">Sirf us student ka asli feedback daalein jisne aapko diya ho aur jisne dikhane ki ijazat di ho.</p>
+      <label>Student ka naam</label><input id="an" maxlength="60"><label>Rating (1-5)</label><input id="ar" type="number" min="1" max="5" value="5"><label>Feedback</label><textarea id="at" rows="3" maxlength="300"></textarea>
+      <div class="mb"><button class="btn gold" id="aadd">Add &amp; publish</button></div></div>`;
+    $('view').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.dataset.id,a=b.dataset.a;
+      try{if(a==='del'){if(!confirm('Delete karein?'))return;await deleteDoc(doc(db,'testimonials',id))}else await setDoc(doc(db,'testimonials',id),{status:a==='ap'?'approved':'hidden'},{merge:true});toast('Done ✔');reviews()}catch(er){toast('Fail: '+(er.code||''))}};
+    $('aadd').onclick=async()=>{const n=$('an').value.trim(),t=$('at').value.trim(),r=parseInt($('ar').value,10);if(!n||t.length<5||!(r>=1&&r<=5))return toast('Naam, rating (1-5) aur feedback daalein');
+      try{await addDoc(collection(db,'testimonials'),{name:n,rating:r,text:t,status:'approved',addedByAdmin:true,createdAt:serverTimestamp()});toast('Added ✔');reviews()}catch(er){toast('Fail: '+(er.code||''))}};
+  }catch(e){$('view').innerHTML='<div class="card empty">Load nahi hua: '+esc(e.code||e.message)+'</div>'}
+}
+
 let RES=[],RSEL='';
 const RCOLS=['Date','Name','Phone','Email','Test','Attempt No','Score','Total','Correct','Wrong','Unattempted','Attempted','Accuracy %','Percentage %','Language','Auto Submitted','Source','Login ID'];
 async function results(){

@@ -160,6 +160,11 @@ async function refresh(panel) {
   try { await busy; } catch (e) {}
   const F0 = await fb(), u = F0 && F0.auth.currentUser, key = window.__rvsCurKey;
   if (!u) return render(panel, null, 'Please log in with email or Google to see your rank. (Rank is not available for old ID logins.)');
+  try {   // admin ne is student ko is test ki ranking se hataya ho
+    const F = await import(FS);
+    const bl = await F.getDoc(F.doc(window.rvsFirebase.db, 'leaderboard_blocked', key + '__' + u.uid));
+    if (bl.exists()) return render(panel, null, 'Your attempt for this test is not eligible for ranking.');
+  } catch (e) {}
   let rec = key && loadRec(u.uid, key);
   if (!rec && key) {
     try { rec = await recFromServer(key, u.uid); if (rec) saveRec(u.uid, rec); }
@@ -194,7 +199,44 @@ function ensureTab(doc) {
     refresh(panel);
   });
 }
-setInterval(() => { try { const f = $('testFrame'); if (f && f.contentDocument) ensureTab(f.contentDocument); } catch (e) {} }, 1000);
+/* ---- Practice button (admin Settings se ON/OFF + link) ---- */
+let practice = null;
+(async () => {
+  try { const F0 = await fb(); const F = await import(FS); const sn = await F.getDoc(F.doc(F0.db, 'cms_settings', 'practice')); const c = sn.exists() ? sn.data() : null;
+    if (c && c.on && c.url) practice = { label: String(c.label || 'Practice More').slice(0, 30), url: String(c.url) }; } catch (e) {}
+})();
+
+/* ---- Share My Score (WhatsApp). Rank sirf tab jata hai jab publish ho chuka ho ---- */
+async function shareScore(doc) {
+  let text = '';
+  try {
+    const f = $('testFrame'), w = f.contentWindow;
+    const r = JSON.parse(w.eval('JSON.stringify({s:finalResult&&finalResult.score,t:finalResult&&finalResult.total})'));
+    const title = ((doc.title || '').trim() || 'a mock test').slice(0, 60);
+    text = '🏆 I scored ' + r2(r.s) + '/' + r2(r.t) + ' in ' + title + ' on RVS Vidyapeeth!';
+    try {
+      const F0 = await fb(), u = F0 && F0.auth.currentUser, key = window.__rvsCurKey, rec = u && key && loadRec(u.uid, key);
+      if (rec) { const cfg = await rankCfg(key), P = await poolCount(key);
+        if (canShow(cfg, P)) { const o = (await ranks(rec)).overall; text += ' Rank ' + o.rank + '/' + o.of + ' • Percentile ' + o.pct + '.'; } }
+    } catch (e) {}
+  } catch (e) { text = '🏆 I just took a mock test on RVS Vidyapeeth!'; }
+  text += ' Try it free: ' + location.origin;
+  try { if (navigator.share) { await navigator.share({ text: text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+}
+function ensureExtras(doc) {
+  const dl = doc.getElementById('downloadScoreBtn');
+  if (dl && !doc.getElementById('rvsShareBtn')) {
+    const b = doc.createElement('button'); b.type = 'button'; b.id = 'rvsShareBtn'; b.className = dl.className; b.textContent = '📤 Share My Score';
+    b.style.marginLeft = '8px'; b.addEventListener('click', () => shareScore(doc)); dl.insertAdjacentElement('afterend', b);
+  }
+  const wp = doc.getElementById('weakPanel');
+  if (wp && practice && !doc.getElementById('rvsPracticeBtn')) {
+    const b = doc.createElement('button'); b.type = 'button'; b.id = 'rvsPracticeBtn'; b.className = 'primary'; b.style.marginTop = '14px';
+    b.textContent = '📚 ' + practice.label; b.addEventListener('click', () => window.open(practice.url, '_blank')); wp.appendChild(b);
+  }
+}
+setInterval(() => { try { const f = $('testFrame'); if (f && f.contentDocument) { ensureTab(f.contentDocument); ensureExtras(f.contentDocument); } } catch (e) {} }, 1000);
 
 async function handleResult(key, d, w) {
   busy = (async () => {

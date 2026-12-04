@@ -1,0 +1,98 @@
+/* RVS: home page par students ke asli reviews (rating ke saath). Student review likhta hai -> admin panel se Approve -> home page par dikhta hai.
+   Ye file cms-loader.js se load hoti hai (index.html me kuch badalna nahi padta). Fail hone par site normal chalti hai. */
+const FS = 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
+const ms = (t) => (t && t.toMillis ? t.toMillis() : 0);
+
+async function fb() { let w = 0; while (!window.rvsFirebase && w++ < 100) await sleep(100); return window.rvsFirebase || null; }
+function say(m) { try { if (window.rvsToast) return window.rvsToast(m); } catch (e) {} alert(m); }
+
+function avgOf(list) { return list.length ? Math.round(list.reduce((a, x) => a + (x.rating | 0), 0) / list.length * 10) / 10 : 0; }
+function cardsHtml(list) {
+  return list.slice(0, 12).map((x) =>
+    '<div class="rvs-t-card"><div class="rvs-t-st">' + stars(Math.max(1, Math.min(5, x.rating | 0))) + '</div><p>' + esc(x.text) + '</p><b>— ' + esc(x.name) + '</b></div>').join('');
+}
+
+function css() {
+  if (document.getElementById('rvsTestiCss')) return;
+  const st = document.createElement('style'); st.id = 'rvsTestiCss';
+  st.textContent = '#rvsTesti{margin:22px 0}#rvsTesti h3{margin:0 0 4px}#rvsTesti .rvs-t-sub{font-size:13px;opacity:.75;margin-bottom:10px}' +
+    '.rvs-t-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}' +
+    '.rvs-t-card{flex:0 0 min(280px,80%);scroll-snap-align:start;background:var(--card,#fff);border:1px solid var(--line,#e0e5ed);border-radius:14px;padding:14px}' +
+    '.rvs-t-card p{margin:6px 0 10px;font-size:14px;line-height:1.45}.rvs-t-card b{font-size:13px}.rvs-t-st{color:#d5a642;letter-spacing:2px}' +
+    '#rvsTesti .rvs-t-btn{margin-top:8px;border:1px solid var(--line,#cfd6e4);background:var(--card,#fff);color:inherit;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}' +
+    '.rvs-t-ov{position:fixed;inset:0;z-index:2147483646;background:rgba(16,27,50,.55);display:flex;align-items:center;justify-content:center;padding:16px}' +
+    '.rvs-t-box{background:var(--card,#fff);color:inherit;border-radius:16px;padding:18px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.35)}' +
+    '.rvs-t-box input,.rvs-t-box textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line,#cfd6e4);background:transparent;color:inherit;font:inherit;margin:4px 0 10px}' +
+    '.rvs-t-pick{display:flex;gap:6px;margin:4px 0 10px}.rvs-t-pick button{font-size:26px;background:none;border:0;color:#c9ced8;cursor:pointer;padding:0}.rvs-t-pick button.on{color:#d5a642}' +
+    '.rvs-t-act{display:flex;gap:8px;justify-content:flex-end}.rvs-t-act button{border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer}';
+  document.head.appendChild(st);
+}
+
+async function openForm() {
+  const F0 = await fb(), u = F0 && F0.auth.currentUser;
+  if (!u) return say('Please log in with email or Google to write a review.');
+  const F = await import(FS), ref = F.doc(F0.db, 'testimonials', u.uid);
+  let old = null;
+  try { const sn = await F.getDoc(ref); old = sn.exists() ? sn.data() : null; } catch (e) {}
+  const ov = document.createElement('div'); ov.className = 'rvs-t-ov';
+  const close = () => ov.remove();
+  if (old && old.status === 'approved') {
+    ov.innerHTML = '<div class="rvs-t-box"><h3 style="margin:0 0 8px">Thank you! 🙏</h3><p>Your review is already published on the home page.</p><div class="rvs-t-act"><button style="background:#244b87;color:#fff">OK</button></div></div>';
+    ov.querySelector('button').onclick = close; document.body.appendChild(ov); return;
+  }
+  let rating = (old && old.rating) || 5;
+  const nm = (old && old.name) || u.displayName || (u.email || '').split('@')[0] || '';
+  ov.innerHTML = '<div class="rvs-t-box"><h3 style="margin:0 0 4px">Write a review</h3>' +
+    (old ? '<div style="font-size:12px;opacity:.75;margin-bottom:8px">Your earlier review is waiting for approval. You can edit it here.</div>' : '') +
+    '<label style="font-size:13px;font-weight:700">Your rating</label><div class="rvs-t-pick"></div>' +
+    '<label style="font-size:13px;font-weight:700">Name shown on the website</label><input id="rtN" maxlength="60">' +
+    '<label style="font-size:13px;font-weight:700">Your experience (max 300 characters)</label><textarea id="rtT" rows="4" maxlength="300"></textarea>' +
+    '<div class="rvs-t-act"><button id="rtC" style="background:#eef1f7;color:#14213d">Cancel</button><button id="rtS" style="background:#244b87;color:#fff">Submit</button></div></div>';
+  const pick = ov.querySelector('.rvs-t-pick');
+  const draw = () => { pick.innerHTML = [1, 2, 3, 4, 5].map((i) => '<button type="button" data-i="' + i + '" class="' + (i <= rating ? 'on' : '') + '">★</button>').join(''); };
+  draw(); pick.onclick = (e) => { const b = e.target.closest('button'); if (b) { rating = +b.dataset.i; draw(); } };
+  ov.querySelector('#rtN').value = nm; ov.querySelector('#rtT').value = (old && old.text) || '';
+  ov.querySelector('#rtC').onclick = close;
+  ov.querySelector('#rtS').onclick = async () => {
+    const name = ov.querySelector('#rtN').value.trim().slice(0, 60), text = ov.querySelector('#rtT').value.trim().slice(0, 300);
+    if (!name) return say('Please enter your name.');
+    if (text.length < 5) return say('Please write at least a few words about your experience.');
+    try {
+      await F.setDoc(ref, { uid: u.uid, name: name, rating: rating, text: text, status: 'pending', createdAt: F.serverTimestamp() });
+      close(); say('Thank you! Your review will appear on the home page after approval.');
+    } catch (e) { console.error('[RVS review]', e && e.code); say('Could not submit your review. Please try again.'); }
+  };
+  document.body.appendChild(ov);
+}
+
+async function build(host) {
+  css();
+  let list = [];
+  try {
+    const F0 = await fb(), F = await import(FS);
+    const sn = await F.getDocs(F.query(F.collection(F0.db, 'testimonials'), F.where('status', '==', 'approved'), F.limit(100)));
+    sn.forEach((d) => list.push(d.data()));
+    list.sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
+  } catch (e) { console.warn('[RVS reviews]', e && e.code); }
+  const sec = document.getElementById('rvsTesti') || document.createElement('section');
+  sec.id = 'rvsTesti';
+  const avg = avgOf(list);
+  sec.innerHTML = '<h3>What students say</h3>' +
+    (list.length ? '<div class="rvs-t-sub"><span style="color:#d5a642">★</span> <b>' + avg + '</b> average rating • ' + list.length + ' review' + (list.length > 1 ? 's' : '') + '</div><div class="rvs-t-row">' + cardsHtml(list) + '</div>'
+                 : '<div class="rvs-t-sub">Be the first to share your experience.</div>') +
+    '<button class="rvs-t-btn" type="button">✍ Write a review</button>';
+  sec.querySelector('.rvs-t-btn').onclick = openForm;
+  if (!sec.parentNode) host.parentNode.insertBefore(sec, host);
+}
+
+(async function boot() {
+  for (let i = 0; i < 60; i++) {
+    const host = document.querySelector('#home .hp-join');
+    if (host) { build(host); return; }
+    await sleep(500);
+  }
+})();
+window.rvsTestiRefresh = () => { const h = document.querySelector('#home .hp-join'); if (h) build(h); };
