@@ -4,6 +4,7 @@ import {collection,getDocs,getDoc,doc} from "https://www.gstatic.com/firebasejs/
 
 /* Rank/Percentile + online-only tests (rvs-rank.js). File na mile to bhi site normal chalti hai. */
 import('./rvs-nav.js').catch(e=>console.warn('[RVS nav] load failed:',e&&e.message||e));
+import('./rvs-sync.js').catch(e=>console.warn('[RVS sync] load failed:',e&&e.message||e));
 import('./rvs-rank.js').catch(e=>console.warn('[RVS rank] load failed:',e&&e.message||e));
 
 const KEY='RVS_CMS_CACHE',$=id=>document.getElementById(id);
