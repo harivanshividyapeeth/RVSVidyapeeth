@@ -225,7 +225,7 @@ async function rankSettings(){
       const out={};document.querySelectorAll('#view tr[data-k]').forEach(tr=>{const k=tr.dataset.k,t=parseInt(tr.querySelector('.rt').value,10),m=tr.querySelector('.rm').value;
         if((t>0)||m!=='auto')out[k]={mode:m,threshold:t>0?t:0}});
       try{await setDoc(doc(db,'cms_settings','rank'),{defaultThreshold:d,tests:out,updatedAt:Date.now()});toast('Saved ✔');rankSettings()}catch(e){toast('Save fail: '+(e.code||''))}};
-  }catch(e){$('view').innerHTML='<div class="card empty">Load nahi hua: '+esc(e.code||e.message)+'</div>'}
+  }catch(e){$('view').innerHTML='<div class="card empty">Load nahi hua: '+esc(e.code||e.message)+(e.code==='permission-denied'?'<br><br><b>Fix:</b> Firebase Console > Firestore Database > Rules me latest <b>firestore_final.rules</b> ka poora content paste karke <b>Publish</b> karein. Phir yahan Reload karein.':'')+'</div>'}
 }
 /* ---------- Top 10 (cheating karne wale ko hatane ka option) ---------- */
 let TSEL='',TN=10;
@@ -256,7 +256,7 @@ async function top10(){
     const bl=[];(await getDocs(query(collection(db,'leaderboard_blocked'),where('key','==',TSEL)))).forEach(d=>{const x=d.data();bl.push(`<tr><td>${esc(x.name||x.uid)}</td><td>${esc(new Date(x.at||0).toLocaleDateString('en-IN'))}</td><td><button class="btn sm ghost" data-rs="${esc(d.id)}">Restore</button></td></tr>`)});
     $('tb').innerHTML=bl.length?'<tr><th>Student</th><th>Removed on</th><th></th></tr>'+bl.join(''):'<tr><td class="empty">Koi nahi</td></tr>';
     $('tb').onclick=async e=>{const b=e.target.closest('[data-rs]');if(!b)return;try{await deleteDoc(doc(db,'leaderboard_blocked',b.dataset.rs));toast('Restored - student dobara test de kar ranking me aa sakta hai');top10()}catch(er){toast('Fail')}};
-  }catch(e){$('view').innerHTML='<div class="card empty">Load nahi hua: '+esc(e.code||e.message)+'</div>'}
+  }catch(e){$('view').innerHTML='<div class="card empty">Load nahi hua: '+esc(e.code||e.message)+(e.code==='permission-denied'?'<br><br><b>Fix:</b> Firebase Console > Firestore Database > Rules me latest <b>firestore_final.rules</b> ka poora content paste karke <b>Publish</b> karein. Phir yahan Reload karein.':'')+'</div>'}
 }
 
 /* ---------- Reviews / testimonials (approve karke home page par dikhao) ---------- */
@@ -283,7 +283,7 @@ async function reviews(){
       try{if(a==='del'){if(!confirm('Delete karein?'))return;await deleteDoc(doc(db,'testimonials',id))}else await setDoc(doc(db,'testimonials',id),{status:a==='ap'?'approved':'hidden'},{merge:true});toast('Done ✔');reviews()}catch(er){toast('Fail: '+(er.code||''))}};
     $('aadd').onclick=async()=>{const n=$('an').value.trim(),t=$('at').value.trim(),r=parseInt($('ar').value,10);if(!n||t.length<5||!(r>=1&&r<=5))return toast('Naam, rating (1-5) aur feedback daalein');
       try{await addDoc(collection(db,'testimonials'),{name:n,rating:r,text:t,status:'approved',addedByAdmin:true,createdAt:serverTimestamp()});toast('Added ✔');reviews()}catch(er){toast('Fail: '+(er.code||''))}};
-  }catch(e){$('view').innerHTML='<div class="card empty">Load nahi hua: '+esc(e.code||e.message)+'</div>'}
+  }catch(e){$('view').innerHTML='<div class="card empty">Load nahi hua: '+esc(e.code||e.message)+(e.code==='permission-denied'?'<br><br><b>Fix:</b> Firebase Console > Firestore Database > Rules me latest <b>firestore_final.rules</b> ka poora content paste karke <b>Publish</b> karein. Phir yahan Reload karein.':'')+'</div>'}
 }
 
 let RES=[],RSEL='';
@@ -309,7 +309,7 @@ async function results(){
     $('rtoday').onclick=()=>{const a=new Date();a.setHours(0,0,0,0);const b=new Date();b.setHours(23,59,0,0);$('rfrom').value=lt(a);$('rto').value=lt(b);drawRes()};
     $('rclr').onclick=()=>{$('rfrom').value='';$('rto').value='';$('rq').value='';drawRes()};
     drawRes();
-  }catch(e){$('view').innerHTML='<div class="card empty">Results load nahi hue: '+esc(e.code||e.message)+'</div>'}
+  }catch(e){$('view').innerHTML='<div class="card empty">Results load nahi hue: '+esc(e.code||e.message)+(e.code==='permission-denied'?'<br><br><b>Fix:</b> Firebase Console > Firestore Database > Rules me latest <b>firestore_final.rules</b> ka poora content paste karke <b>Publish</b> karein. Phir yahan Reload karein.':'')+'</div>'}
 }
 function resBase(){   /* search + date/time range (test chip se pehle) */
   const q=($('rq')?.value||'').trim().toLowerCase();
