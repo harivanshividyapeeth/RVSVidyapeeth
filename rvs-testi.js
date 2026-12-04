@@ -28,7 +28,48 @@ function css() {
     '.rvs-t-box input,.rvs-t-box textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line,#cfd6e4);background:transparent;color:inherit;font:inherit;margin:4px 0 10px}' +
     '.rvs-t-pick{display:flex;gap:6px;margin:4px 0 10px}.rvs-t-pick button{font-size:26px;background:none;border:0;color:#c9ced8;cursor:pointer;padding:0}.rvs-t-pick button.on{color:#d5a642}' +
     '.rvs-t-act{display:flex;gap:8px;justify-content:flex-end}.rvs-t-act button{border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer}';
+  st.textContent += '#rvsTop{position:relative;overflow:hidden;margin:14px 0;border-radius:18px;padding:14px 16px 12px;color:#fff;cursor:pointer;' +
+    'border:1.5px solid transparent;background:linear-gradient(135deg,#0d1b3a,#17305f) padding-box,linear-gradient(135deg,#f8e08e,#b98a1e 45%,#f8e08e) border-box;' +
+    'box-shadow:0 10px 28px rgba(13,27,58,.35),0 0 0 1px rgba(248,224,142,.12) inset}' +
+    '#rvsTop::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);animation:rvsShine 4.5s ease-in-out infinite;pointer-events:none}' +
+    '@keyframes rvsShine{0%,55%{left:-60%}100%{left:130%}}' +
+    '.rvs-top-head{display:flex;align-items:center;gap:12px}.rvs-top-score{display:flex;align-items:baseline;gap:8px}' +
+    '.rvs-top-score b{font-size:38px;line-height:1;font-weight:800;background:linear-gradient(180deg,#fff3c4,#e2b53c);-webkit-background-clip:text;background-clip:text;color:transparent}' +
+    '.rvs-stars{font-size:20px;letter-spacing:2px;background:linear-gradient(90deg,#f6cf5b var(--p,100%),#5b6b8c var(--p,100%));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 6px rgba(246,207,91,.55))}' +
+    '.rvs-top-meta{margin-left:auto;text-align:right;font-size:12px;line-height:1.35;opacity:.9}.rvs-top-meta b{display:block;font-size:13px;color:#f8e08e}' +
+    '.rvs-top-view{overflow:hidden;margin-top:10px}.rvs-top-track{display:flex;transition:transform .55s cubic-bezier(.22,.8,.3,1)}' +
+    '.rvs-top-slide{flex:0 0 100%;box-sizing:border-box;padding-right:2px}.rvs-top-slide p{margin:0 0 6px;font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}' +
+    '.rvs-top-slide small{opacity:.85;font-size:12px}.rvs-top-slide small i{font-style:normal;color:#f6cf5b;letter-spacing:1px;margin-left:6px}' +
+    '.rvs-top-dots{display:flex;justify-content:center;gap:6px;margin-top:8px}.rvs-top-dots span{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.35);transition:all .3s}.rvs-top-dots span.on{width:18px;background:#f6cf5b}' +
+    '@media (prefers-reduced-motion:reduce){#rvsTop::after{animation:none}.rvs-top-track{transition:none}}';
   document.head.appendChild(st);
+}
+
+/* ---- Home ke sabse upar premium rating banner (sirf asli, approved reviews se) ---- */
+let topTimer = null;
+function topHtml(list) {
+  const avg = avgOf(list), p = Math.max(0, Math.min(100, Math.round(avg / 5 * 100)));
+  const slides = list.slice(0, 10).map((x) => '<div class="rvs-top-slide"><p>“' + esc(x.text) + '”</p><small>— ' + esc(x.name) + '<i>' + stars(Math.max(1, Math.min(5, x.rating | 0))) + '</i></small></div>').join('');
+  const dots = list.length > 1 ? '<div class="rvs-top-dots">' + list.slice(0, 10).map((_, i) => '<span class="' + (i ? '' : 'on') + '"></span>').join('') + '</div>' : '';
+  return '<div class="rvs-top-head"><div class="rvs-top-score"><b>' + avg.toFixed(1) + '</b><span class="rvs-stars" style="--p:' + p + '%">★★★★★</span></div>' +
+    '<div class="rvs-top-meta"><b>Loved by students</b>' + list.length + ' review' + (list.length > 1 ? 's' : '') + '</div></div>' +
+    '<div class="rvs-top-view"><div class="rvs-top-track">' + slides + '</div></div>' + dots;
+}
+function buildTop(list) {
+  clearInterval(topTimer);
+  let box = document.getElementById('rvsTop');
+  const anchor = document.querySelector('#home .hp-search');
+  if (!list.length || !anchor) { if (box) box.remove(); return; }       // review na ho to kuch nahi dikhta
+  if (!box) { box = document.createElement('div'); box.id = 'rvsTop'; anchor.insertAdjacentElement('afterend', box); }
+  box.innerHTML = topHtml(list);
+  box.onclick = () => { const t = document.getElementById('rvsTesti'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  const track = box.querySelector('.rvs-top-track'), dots = box.querySelectorAll('.rvs-top-dots span'), n = Math.min(list.length, 10);
+  let i = 0, x0 = null;
+  const go = (k) => { i = (k + n) % n; track.style.transform = 'translateX(-' + (i * 100) + '%)'; dots.forEach((d, j) => d.classList.toggle('on', j === i)); };
+  const run = () => { clearInterval(topTimer); if (n > 1 && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) topTimer = setInterval(() => go(i + 1), 4500); };
+  box.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; clearInterval(topTimer); }, { passive: true });
+  box.addEventListener('touchend', (e) => { if (x0 != null) { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); } x0 = null; setTimeout(run, 6000); }, { passive: true });
+  run();
 }
 
 async function openForm() {
@@ -77,6 +118,7 @@ async function build(host) {
     sn.forEach((d) => list.push(d.data()));
     list.sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
   } catch (e) { console.warn('[RVS reviews]', e && e.code); }
+  buildTop(list);
   const sec = document.getElementById('rvsTesti') || document.createElement('section');
   sec.id = 'rvsTesti';
   const avg = avgOf(list);
