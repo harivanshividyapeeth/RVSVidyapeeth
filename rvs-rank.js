@@ -92,52 +92,72 @@ async function ranks(rec) {
   return { overall: out[0], subs: out.slice(1) };
 }
 
-let sheet = null;
-function closeSheet() { if (sheet) { sheet.remove(); sheet = null; } }
-function showSheet(rec, st) {
-  closeSheet();
-  const o = document.createElement('div'); sheet = o;
-  o.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483645;background:#fff;color:#14213d;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.35);max-height:82vh;overflow:auto;padding:16px 16px 22px;font-family:Arial,sans-serif';
-  let h = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:16px">🏆 Your Rank' + (rec && rec.title ? ' — ' + esc(rec.title) : '') + '</b><button id="rkx" style="border:0;background:#eef1f7;border-radius:8px;padding:6px 12px;font-weight:700">Close</button></div>';
-  if (typeof st === 'string' && st !== 'loading') h += '<p style="color:#475467;font-size:14px">' + esc(st) + '</p>';
-  else if (st === 'loading') h += '<p style="color:#475467">Rank nikal rahe hain…</p>';
-  else {
-    const o1 = st.overall;
-    h += '<div style="display:flex;gap:10px;margin:12px 0"><div style="flex:1;background:#eef3ff;border-radius:12px;padding:12px;text-align:center"><div style="font-size:28px;font-weight:800;color:#244b87">' + o1.rank + '<span style="font-size:14px;color:#667085"> / ' + o1.of + '</span></div>Rank</div>' +
-         '<div style="flex:1;background:#fff4d9;border-radius:12px;padding:12px;text-align:center"><div style="font-size:28px;font-weight:800;color:#8a5a00">' + o1.pct + '</div>Percentile</div>' +
-         '<div style="flex:1;background:#eaf7ef;border-radius:12px;padding:12px;text-align:center"><div style="font-size:28px;font-weight:800;color:#0a7a3d">' + rec.score + '</div>Score / ' + rec.total + '</div></div>';
-    if (rec.subs.length) {
-      h += '<div style="font-weight:700;margin:6px 0">Subject / Topic wise</div><div style="overflow:auto"><table style="border-collapse:collapse;width:100%;font-size:13px"><tr style="background:#14213d;color:#fff"><th style="text-align:left;padding:7px">Subject</th><th style="padding:7px">Score</th><th style="padding:7px">Rank</th><th style="padding:7px">Percentile</th></tr>';
-      rec.subs.forEach((s, i) => {
-        const x = st.subs[i] || {};
-        h += '<tr style="border-bottom:1px solid #eef1f7"><td style="padding:7px">' + esc(s.n) + '</td><td style="padding:7px;text-align:center">' + s.s + '/' + s.c + '</td><td style="padding:7px;text-align:center">' + (x.rank || '-') + ' / ' + (x.of || '-') + '</td><td style="padding:7px;text-align:center">' + (x.pct == null ? '-' : x.pct) + '</td></tr>';
-      });
-      h += '</table></div>';
-    }
-    h += '<p style="font-size:12px;color:#667085;margin:10px 0 0">Rank sirf un students ke pehle attempt se banta hai jinhone ye test diya hai. Percentile = kitne % students ne aapse kam ya barabar score kiya. Naye students aane par rank badal sakta hai.</p>';
+/* ---- Result page ke andar "🏆 Rank" tab (Score | Weak Area | 🏆 Rank | Mock Analysis) ---- */
+const T = (v) => 'var(--navy,#14213d)';
+function body(rec, st) {
+  if (typeof st === 'string') return '<p class="small">' + esc(st) + '</p>';
+  const o1 = st.overall;
+  let h = '<div style="display:flex;gap:10px;margin:12px 0;flex-wrap:wrap">' +
+    '<div style="flex:1 1 90px;background:#eef3ff;border-radius:12px;padding:12px;text-align:center"><div style="font-size:26px;font-weight:800;color:#244b87">' + o1.rank + '<span style="font-size:13px;color:#667085"> / ' + o1.of + '</span></div>Rank</div>' +
+    '<div style="flex:1 1 90px;background:#fff4d9;border-radius:12px;padding:12px;text-align:center"><div style="font-size:26px;font-weight:800;color:#8a5a00">' + o1.pct + '</div>Percentile</div>' +
+    '<div style="flex:1 1 90px;background:#eaf7ef;border-radius:12px;padding:12px;text-align:center"><div style="font-size:26px;font-weight:800;color:#0a7a3d">' + rec.score + '</div>Score / ' + rec.total + '</div></div>';
+  if (rec.subs.length) {
+    h += '<div style="font-weight:700;margin:10px 0 6px">Subject / Topic wise</div><div style="overflow:auto"><table style="border-collapse:collapse;width:100%;font-size:13px"><tr style="background:' + T() + ';color:#fff"><th style="text-align:left;padding:7px">Subject</th><th style="padding:7px">Score</th><th style="padding:7px">Rank</th><th style="padding:7px">Percentile</th></tr>';
+    rec.subs.forEach((s, i) => {
+      const x = st.subs[i] || {};
+      h += '<tr style="border-bottom:1px solid #e0e5ed"><td style="padding:7px">' + esc(s.n) + '</td><td style="padding:7px;text-align:center">' + s.s + ' / ' + s.c + '</td><td style="padding:7px;text-align:center">' + (x.rank || '-') + ' / ' + (x.of || '-') + '</td><td style="padding:7px;text-align:center">' + (x.pct == null ? '-' : x.pct) + '</td></tr>';
+    });
+    h += '</table></div>';
   }
-  o.innerHTML = h; document.body.appendChild(o);
-  o.querySelector('#rkx').onclick = closeSheet;
+  return h + '<p class="small" style="margin-top:10px">Rank is based on the first attempt of every student who has taken this test. Percentile = % of students who scored equal to or less than you. Your rank can change as more students take the test.</p>';
 }
+function render(panel, rec, st) { panel.innerHTML = '<h3>🏆 Rank &amp; Percentile' + (rec && rec.title ? ' <span class="small" style="font-weight:400">— ' + esc(rec.title) + '</span>' : '') + '</h3>' + body(rec, st); }
+
+let busy = Promise.resolve();    // result save/publish chal raha ho to Rank tab uska intezaar karta hai
+async function refresh(panel) {
+  panel.innerHTML = '<h3>🏆 Rank &amp; Percentile</h3><p class="small">Loading your rank…</p>';
+  try { await busy; } catch (e) {}
+  const F0 = await fb(), u = F0 && F0.auth.currentUser, key = window.__rvsCurKey;
+  if (!u) return render(panel, null, 'Please log in with email or Google to see your rank. (Rank is not available for old ID logins.)');
+  const rec = key && loadRec(u.uid, key);
+  if (!rec) return render(panel, null, 'Rank is not available for this test yet.');
+  try { render(panel, rec, await ranks(rec)); }
+  catch (e) {
+    console.error('[RVS rank]', e && e.code, e && e.message);
+    render(panel, rec, e && e.code === 'permission-denied' ? 'Rank is not available right now. Please contact the admin.' : 'Rank could not be loaded. Please check your internet and try again.');
+  }
+}
+function ensureTab(doc) {
+  const tabs = doc.querySelector('.result-tabs');
+  if (!tabs || doc.getElementById('rvsRankTab')) return;
+  const ana = tabs.querySelector('[data-tab="analysisPanel"]');
+  const btn = doc.createElement('button');
+  btn.type = 'button'; btn.className = 'tab-btn'; btn.id = 'rvsRankTab'; btn.dataset.tab = 'rankPanel'; btn.textContent = '🏆 Rank';
+  if (ana) tabs.insertBefore(btn, ana); else tabs.appendChild(btn);              // Weak Area aur Mock Analysis ke beech
+  const panel = doc.createElement('section');
+  panel.className = 'result-panel hidden'; panel.id = 'rankPanel';
+  const wp = doc.getElementById('weakPanel');
+  if (wp) wp.insertAdjacentElement('afterend', panel);
+  else { const ap = doc.getElementById('analysisPanel'); (ap ? ap.parentNode : tabs.parentNode).appendChild(panel); }
+  btn.addEventListener('click', () => {
+    doc.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+    doc.querySelectorAll('.result-panel').forEach((p) => p.classList.toggle('hidden', p.id !== 'rankPanel'));
+    refresh(panel);
+  });
+}
+setInterval(() => { try { const f = $('testFrame'); if (f && f.contentDocument) ensureTab(f.contentDocument); } catch (e) {} }, 1000);
 
 async function handleResult(key, d, w) {
-  const F0 = await fb(); if (!F0) return;
-  const u = F0.auth.currentUser;
-  if (!u) { showSheet(null, 'Rank dekhne ke liye email ya Google se login karna zaroori hai (purani ID se login par rank nahi banta).'); return; }
-  const r = d.res, info = readFrame(w);
-  let title = key; try { title = (w.document.title || key).trim().slice(0, 60); } catch (e) {}
-  const rec = { key: key, title: title, score: r2(r.score), total: r2(r.total), correct: r.right || 0, wrong: r.wrong || 0, subs: subjects(info), inPool: false, ts: Date.now() };
-  showSheet(rec, 'loading');
-  try {
-    rec.inPool = await publish(key, u.uid, rec);
+  busy = (async () => {
+    const F0 = await fb(); if (!F0) return;
+    const u = F0.auth.currentUser; if (!u) return;
+    const r = d.res, info = readFrame(w);
+    let title = key; try { title = (w.document.title || key).trim().slice(0, 60); } catch (e) {}
+    const rec = { key: key, title: title, score: r2(r.score), total: r2(r.total), correct: r.right || 0, wrong: r.wrong || 0, subs: subjects(info), inPool: false, ts: Date.now() };
+    try { rec.inPool = await publish(key, u.uid, rec); }
+    catch (e) { console.error('[RVS rank]', e && e.code, e && e.message); if (!e || e.code !== 'permission-denied') queue(key, u.uid, rec); }
     saveRec(u.uid, rec);
-    showSheet(rec, await ranks(rec));
-  } catch (e) {
-    console.error('[RVS rank]', e && e.code, e && e.message);
-    saveRec(u.uid, rec);
-    if (e && e.code !== 'permission-denied') { queue(key, u.uid, rec); showSheet(rec, 'Internet ya server ki dikkat ki wajah se rank abhi nahi bana. Internet aate hi apne aap save ho jayega; baad me "🏆 My Rank" dabakar dekhein.'); }
-    else showSheet(rec, 'Rank abhi available nahi hai (admin ko Firebase rules publish karne hain).');
-  }
+  })();
 }
 function queue(key, uid, rec) {
   try { const a = JSON.parse(localStorage.getItem(PEND) || '[]'); a.push({ key: key, uid: uid, rec: rec }); localStorage.setItem(PEND, JSON.stringify(a.slice(-30))); } catch (e) {}
@@ -164,23 +184,3 @@ window.addEventListener('message', (e) => {
   const key = window.__rvsCurKey; if (!key) return;
   handleResult(key, d, e.source);
 });
-
-/* "🏆 My Rank" button: sirf tab dikhta hai jab test ka result page khula ho (test chalte waqt nahi) */
-const pill = document.createElement('button');
-pill.textContent = '🏆 My Rank';
-pill.style.cssText = 'display:none;position:fixed;right:12px;bottom:84px;z-index:2147483644;border:0;border-radius:999px;padding:11px 16px;font:700 14px Arial,sans-serif;background:#d5a642;color:#14213d;box-shadow:0 6px 18px rgba(0,0,0,.3)';
-pill.onclick = async () => {
-  const F0 = await fb(); const u = F0 && F0.auth.currentUser, key = window.__rvsCurKey;
-  if (!u) return showSheet(null, 'Rank dekhne ke liye email ya Google se login karna zaroori hai.');
-  const rec = key && loadRec(u.uid, key);
-  if (!rec) return showSheet(null, 'Is test ka rank abhi available nahi hai.');
-  showSheet(rec, 'loading');
-  try { showSheet(rec, await ranks(rec)); } catch (e) { showSheet(rec, 'Rank abhi load nahi hua. Internet check karke dobara try karein.'); }
-};
-document.body.appendChild(pill);
-setInterval(() => {
-  let done = false;
-  try { const f = $('testFrame'), t = $('test'); done = !!(t && !t.hidden && f && f.contentDocument && f.contentDocument.body && f.contentDocument.body.classList.contains('rvs-done')); } catch (e) {}
-  const u = window.rvsFirebase && window.rvsFirebase.auth.currentUser, key = window.__rvsCurKey;
-  pill.style.display = (done && u && key && loadRec(u.uid, key) && !sheet) ? 'block' : 'none';
-}, 1000);
