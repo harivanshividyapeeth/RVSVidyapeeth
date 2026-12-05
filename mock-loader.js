@@ -67,6 +67,10 @@
     if (Array.isArray(list)) fo = list;
     else if (list && typeof list === 'object') fo = list.folders || list.folder || list.categories || list.sections || ((list.mocks || list.tests) ? [{ name: list.name || 'Mock Tests', mocks: list.mocks || list.tests }] : []);
     if (!Array.isArray(fo)) fo = [];
+    if (!fo.length && list && typeof list === 'object' && !Array.isArray(list)) {   // key ki spelling galat ho (jaise "foiders") to pehli list le lo
+      var ak = Object.keys(list).filter(function (x) { return Array.isArray(list[x]) && list[x].length; })[0];
+      if (ak) fo = list[ak];
+    }
     var f0 = fo[0];
     if (f0 && !f0.mocks && !f0.tests && !f0.items && !f0.files && (f0.name || f0.title) && (f0.file || f0.data || f0.json || f0.path)) fo = [{ name: 'Mock Tests', mocks: fo }];   // seedha mocks ki list
     return { folders: fo.map(function (f) {
