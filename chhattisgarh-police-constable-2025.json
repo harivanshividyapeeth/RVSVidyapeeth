@@ -1,0 +1,1207 @@
+{
+ "title": "Chhattisgarh Police Constable 2025 PYQ",
+ "exam": "CG Police Constable",
+ "minutes": 120,
+ "questions": [
+  {
+   "h": "इनमें से किन राज्यों में काली मृदा पाई जाती है?<br>(J) महाराष्ट्र (K) मध्य प्रदेश (L) छत्तीसगढ़ (M) झारखण्ड",
+   "o": [
+    "केवल J एवं K",
+    "केवल J एवं L",
+    "केवल J, K एवं L",
+    "केवल J, L एवं M"
+   ],
+   "a": 2,
+   "topic": "General Knowledge",
+   "sol": "काली मृदा (रेगुर) महाराष्ट्र, मध्य प्रदेश और छत्तीसगढ़ में मिलती है; झारखण्ड में लाल/लैटेराइट मृदा प्रमुख है।"
+  },
+  {
+   "h": "कंप्यूटर से संबंधित शब्दों को उनकी परिभाषाओं से मिलाइए।<br><b>कॉलम-I:</b> (a) CPU का वह भाग जो अंकगणितीय एवं तार्किक क्रियाएँ करता है (b) प्रोसेसिंग के लिए प्रयुक्त अस्थायी मेमोरी (c) वेब पेज ट्रांसफर का प्रोटोकॉल (d) डेटाबेस तालिका में अद्वितीय पहचानकर्ता<br><b>कॉलम-II:</b> (I) ALU (II) कैश मेमोरी (III) HTTP (IV) प्राइमरी की",
+   "o": [
+    "a-II, b-III, c-IV, d-I",
+    "a-III, b-IV, c-I, d-II",
+    "a-IV, b-I, c-II, d-III",
+    "a-I, b-II, c-III, d-IV"
+   ],
+   "a": 3,
+   "topic": "General Knowledge",
+   "sol": "ALU अंकगणितीय-तार्किक क्रियाएँ करता है, कैश अस्थायी तेज मेमोरी है, HTTP वेब पेज ट्रांसफर प्रोटोकॉल है, प्राइमरी की अद्वितीय पहचानकर्ता है।"
+  },
+  {
+   "h": "सुमेलित कीजिए–<br><b>कॉलम-I:</b> (a) कंप्यूटर पर चलने वाले प्रोग्राम और अनुप्रयोग (b) कंप्यूटर के लिए अनुसरण हेतु निर्देशों का सेट (c) केंद्रीय प्रक्रमण एकक (d) प्रोग्रामेबल रीड ओनली मेमोरी<br><b>कॉलम-II:</b> (I) प्रोग्राम (II) सीपीयू (III) पी रोम (IV) सॉफ्टवेयर",
+   "o": [
+    "a-IV, b-I, c-II, d-III",
+    "a-I, b-II, c-IV, d-III",
+    "a-I, b-IV, c-III, d-II",
+    "a-II, b-I, c-III, d-IV"
+   ],
+   "a": 0,
+   "topic": "General Knowledge",
+   "sol": "प्रोग्राम/अनुप्रयोग = सॉफ्टवेयर, निर्देशों का सेट = प्रोग्राम, केंद्रीय प्रक्रमण एकक = CPU, प्रोग्रामेबल ROM = PROM।"
+  },
+  {
+   "h": "निम्नलिखित में से किसमें खुला परिसंचरण तंत्र पाया जाता है?<br>(J) आर्थ्रोपोडा (K) मोलस्का (L) एनेलिडा (M) सीलेन्टरेटा",
+   "o": [
+    "केवल J और K",
+    "केवल J और L",
+    "केवल J, K और L",
+    "केवल J, K और M"
+   ],
+   "a": 0,
+   "topic": "General Knowledge",
+   "sol": "आर्थ्रोपोडा और अधिकांश मोलस्का में रक्त साइनस में बहता है (खुला तंत्र); एनेलिडा में बंद तंत्र होता है।"
+  },
+  {
+   "h": "कंप्यूटर में छवियों को सुरक्षित करने के लिए किस फाइल प्रारूप का उपयोग किया जाता है?<br>(J) .docx (K) .JPG (L) .JEG (M) .JPEG",
+   "o": [
+    "केवल J और K",
+    "केवल K और M",
+    "केवल J, K और L",
+    "केवल K, L और M"
+   ],
+   "a": 1,
+   "topic": "General Knowledge",
+   "sol": "छवियों के मान्य प्रारूप .JPG और .JPEG हैं। .docx दस्तावेज़ प्रारूप है और .JEG कोई प्रारूप नहीं है।"
+  },
+  {
+   "h": "घास के मैदान में खाद्य श्रृंखला के विभिन्न पोषण स्तरों पर भाग लेने वाले जीवों को सही क्रम में व्यवस्थित करें–<br>(J) मेंढक (K) बाज (L) टिड्डा (M) साँप (N) घास",
+   "o": [
+    "K → L → M → N → J",
+    "J → K → M → N → L",
+    "N → L → J → M → K",
+    "M → N → J → K → L"
+   ],
+   "a": 2,
+   "topic": "General Knowledge",
+   "sol": "घास (उत्पादक) → टिड्डा → मेंढक → साँप → बाज।"
+  },
+  {
+   "h": "सुमेलित कीजिए–<br><b>कॉलम-I:</b> (a) एमाइलेज (b) ट्रिप्सिन (c) पित्तरस (d) पेप्सिन<br><b>कॉलम-II:</b> (I) जठर ग्रंथि (II) लार ग्रंथि (III) अग्नाशय (IV) यकृत",
+   "o": [
+    "a-IV, b-III, c-II, d-I",
+    "a-II, b-III, c-IV, d-I",
+    "a-II, b-III, c-I, d-IV",
+    "a-I, b-III, c-II, d-IV"
+   ],
+   "a": 1,
+   "topic": "General Knowledge",
+   "sol": "एमाइलेज – लार ग्रंथि, ट्रिप्सिन – अग्नाशय, पित्तरस – यकृत, पेप्सिन – जठर ग्रंथि।"
+  },
+  {
+   "h": "प्रदूषकों का उनके मुख्य हानिकारक प्रभावों से मिलान कीजिए।<br><b>कॉलम-I:</b> (a) कार्बन मोनो ऑक्साइड (b) नाइट्रेट्स (c) सल्फर डाइऑक्साइड (d) फॉस्फेट्स<br><b>कॉलम-II:</b> (I) यूट्रोफिकेशन (II) अम्लीय वर्षा (III) ऑक्सीजन परिवहन में बाधा (IV) अत्यधिक शैवाल वृद्धि",
+   "o": [
+    "a-IV, b-III, c-II, d-I",
+    "a-II, b-IV, c-III, d-I",
+    "a-III, b-IV, c-II, d-I",
+    "a-I, b-III, c-II, d-IV"
+   ],
+   "a": 2,
+   "topic": "General Knowledge",
+   "sol": "CO रक्त में ऑक्सीजन परिवहन रोकती है, नाइट्रेट शैवाल वृद्धि बढ़ाते हैं, SO₂ अम्लीय वर्षा करती है, फॉस्फेट यूट्रोफिकेशन करते हैं।"
+  },
+  {
+   "h": "“सिस्टेमा नेचुरे” पुस्तक किसके द्वारा लिखी गई है?",
+   "o": [
+    "कैरोलस लीनियस",
+    "अर्नस्ट हेकेल",
+    "रॉबर्ट ब्राउन",
+    "रॉबर्ट व्हिटेकर"
+   ],
+   "a": 0,
+   "topic": "General Knowledge",
+   "sol": "कैरोलस लीनियस ने 1735 में ‘सिस्टेमा नेचुरे’ लिखी और द्विनाम पद्धति दी।"
+  },
+  {
+   "h": "भारतीय संविधान में वर्णित मौलिक अधिकारों के अनुच्छेदों को क्रम के आधार पर बढ़ते क्रम में व्यवस्थित कीजिए–<br>(K) शोषण के विरुद्ध अधिकार (L) स्वतंत्रता का अधिकार (M) समानता का अधिकार (N) धार्मिक स्वतंत्रता का अधिकार (O) संस्कृति और शिक्षा संबंधी अधिकार",
+   "o": [
+    "K → L → M → N → O",
+    "K → L → N → M → O",
+    "M → L → N → K → O",
+    "M → L → K → N → O"
+   ],
+   "a": 3,
+   "topic": "General Knowledge",
+   "sol": "समानता (14-18) → स्वतंत्रता (19-22) → शोषण के विरुद्ध (23-24) → धार्मिक स्वतंत्रता (25-28) → संस्कृति-शिक्षा (29-30)।"
+  },
+  {
+   "h": "अभिकथन [As] : साख (ऋण) उपयोगी होगा या नहीं, यह किसी स्थिति में शामिल जोखिम पर निर्भर करता है।<br>कारण [R] : साख (ऋण) से लाभ मिलने की संभावना कृषि क्षेत्र में सबसे अधिक है।",
+   "o": [
+    "[As] और [R] दोनों सत्य हैं, और [R], [As] की सही व्याख्या है।",
+    "[As] और [R] दोनों सत्य हैं, लेकिन [R], [As] की सही व्याख्या नहीं है।",
+    "[As] सत्य है, लेकिन [R] असत्य है।",
+    "[As] असत्य है, लेकिन [R] सत्य है।"
+   ],
+   "a": 2,
+   "topic": "General Knowledge",
+   "sol": "जोखिम के अनुसार ऋण की उपयोगिता तय होती है (As सत्य), पर कृषि में लाभ की संभावना सबसे अधिक नहीं, बल्कि जोखिम अधिक रहता है (R असत्य)।"
+  },
+  {
+   "h": "भारत में विकसित पहला सुपर कंप्यूटर कौन-सा था?",
+   "o": [
+    "क्रे-1",
+    "परम",
+    "परम-ईशान",
+    "ईपरम"
+   ],
+   "a": 1,
+   "topic": "General Knowledge",
+   "sol": "C-DAC ने 1991 में ‘परम 8000’ बनाया, यह भारत का पहला स्वदेशी सुपरकंप्यूटर है।"
+  },
+  {
+   "h": "भारत में सर्वाधिक रोजगारी है–",
+   "o": [
+    "कृषि क्षेत्र में",
+    "सेवा क्षेत्र में",
+    "उद्योग क्षेत्र में",
+    "आई टी क्षेत्र में"
+   ],
+   "a": 0,
+   "topic": "General Knowledge",
+   "sol": "भारत में सबसे अधिक लोग कृषि क्षेत्र में रोजगार पाते हैं।"
+  },
+  {
+   "h": "सुमेलित कीजिए–<br><b>कॉलम-I:</b> (a) रौलेट एक्ट (b) हिन्द स्वराज (c) नागपुर अधिवेशन (d) प्रथम सत्याग्रह आंदोलन<br><b>कॉलम-II:</b> (I) 1919 (II) 1909 (III) 1920 (IV) 1917",
+   "o": [
+    "a-I, b-III, c-IV, d-II",
+    "a-I, b-II, c-III, d-IV",
+    "a-I, b-II, c-IV, d-III",
+    "a-I, b-III, c-II, d-IV"
+   ],
+   "a": 1,
+   "topic": "General Knowledge",
+   "sol": "रौलेट एक्ट 1919, हिन्द स्वराज 1909, नागपुर अधिवेशन 1920, चंपारण सत्याग्रह 1917।"
+  },
+  {
+   "h": "स्टेटमेंट : पेट में अपचन के दौरान उत्पन्न अतिरिक्त एसिड के प्रभाव को कम करने के लिए एंटासिड का उपयोग किया जाता है। इसके लिए मिल्क ऑफ मैग्नीशिया का उपयोग किया जाता है। मिल्क ऑफ मैग्नीशिया का pH लगभग 10 होता है।<br>अभिकथन [As] : मिल्क ऑफ मैग्नीशिया का उपयोग एंटासिड के रूप में किया जाता है।<br>कारण [R] : मिल्क ऑफ मैग्नीशिया एक प्रबल क्षार है।",
+   "o": [
+    "[As] और [R] दोनों सत्य हैं, और [R], [As] की सही व्याख्या है।",
+    "[As] और [R] दोनों सत्य हैं, लेकिन [R], [As] की सही व्याख्या नहीं है।",
+    "[As] सत्य है, लेकिन [R] असत्य है।",
+    "[As] असत्य है, लेकिन [R] सत्य है।"
+   ],
+   "a": 2,
+   "topic": "General Knowledge",
+   "sol": "मिल्क ऑफ मैग्नीशिया Mg(OH)₂ है, यह दुर्बल (मृदु) क्षार है, प्रबल नहीं। इसलिए As सत्य, R असत्य।"
+  },
+  {
+   "h": "भारत में सर्वाधिक ताँबा उत्पादक जिला है–",
+   "o": [
+    "खेतड़ी (राजस्थान)",
+    "बालाघाट (मध्य प्रदेश)",
+    "सिंहभूम (झारखण्ड)",
+    "इनमें से कोई नहीं"
+   ],
+   "a": 1,
+   "topic": "General Knowledge",
+   "sol": "मलाजखण्ड (बालाघाट, म.प्र.) भारत की सबसे बड़ी तांबा खदान है।"
+  },
+  {
+   "h": "निम्नलिखित में से कौन-से कथन सत्य हैं?<br>(J) 18 वर्ष की उम्र में डी. गुकेश सबसे कम उम्र के शतरंज विश्व चैंपियन बन गए हैं।<br>(K) गुकेश ने मौजूदा खिताब विजेता चीन के डींग लीरेन को हराया है।<br>(L) गैरी कास्पोरोव ने 20 वर्ष की उम्र में विश्व शतरंज चैंपियन का खिताब जीता था।<br>(M) गुकेश ने विश्व शतरंज चैंपियनशिप स्वीडन में जीती।",
+   "o": [
+    "केवल J एवं K",
+    "केवल J, L एवं M",
+    "केवल K, L एवं M",
+    "सभी सही हैं"
+   ],
+   "a": 0,
+   "topic": "General Knowledge",
+   "sol": "गुकेश ने 18 वर्ष में डींग लीरेन को हराकर खिताब जीता (सिंगापुर में)। कास्पारोव 22 वर्ष में चैंपियन बने थे।"
+  },
+  {
+   "h": "सांस्कृतिक महत्व के निम्नलिखित केंद्रों को उनके गौरव के चरम पर कालानुक्रमिक क्रम में व्यवस्थित करें–<br>(K) नालंदा (L) तक्षशिला (M) भीमबेटका (N) खजुराहो (O) धोलावीरा",
+   "o": [
+    "K → L → M → N → O",
+    "M → L → O → K → N",
+    "M → O → L → K → N",
+    "O → M → L → K → N"
+   ],
+   "a": 2,
+   "topic": "General Knowledge",
+   "sol": "भीमबेटका (प्रागैतिहासिक) → धोलावीरा (हड़प्पा) → तक्षशिला → नालंदा → खजुराहो।"
+  },
+  {
+   "h": "अभिकथन [As] : एम एस वर्ड आपको किसी दस्तावेज में तालिका, चित्र और हायपरलिंक सम्मिलित करने की अनुमति देता है।<br>कारण [R] : एम एस वर्ड एक वर्ड प्रोसेसिंग एप्लीकेशन है जिसका उपयोग सिर्फ दस्तावेज में टाइपिंग करने हेतु किया जाता है।",
+   "o": [
+    "[As] और [R] दोनों सत्य हैं, और [R], [As] की सही व्याख्या है।",
+    "[As] और [R] दोनों सत्य हैं, लेकिन [R], [As] की सही व्याख्या नहीं है।",
+    "[As] सत्य है, लेकिन [R] असत्य है।",
+    "[As] असत्य है, लेकिन [R] सत्य है।"
+   ],
+   "a": 2,
+   "topic": "General Knowledge",
+   "sol": "MS Word में तालिका, चित्र, हाइपरलिंक जोड़े जा सकते हैं (As सत्य); इसका उपयोग सिर्फ टाइपिंग तक सीमित नहीं (R असत्य)।"
+  },
+  {
+   "h": "छत्तीसगढ़ के प्रख्यात हिंदी कवि एवं लेखक विनोद कुमार शुक्ल को प्रतिष्ठित 59वें ज्ञानपीठ पुरस्कार 2024 के लिए चुना गया है। इस पुरस्कार को प्राप्त करने वाले पहले हिंदी भाषा के लेखक कौन थे?",
+   "o": [
+    "जी. शंकर कुरुप",
+    "रामधारी सिंह ‘दिनकर’",
+    "आशापूर्णा देवी",
+    "सुमित्रानंदन पंत"
+   ],
+   "a": 3,
+   "topic": "General Knowledge",
+   "sol": "ज्ञानपीठ पाने वाले पहले हिंदी लेखक सुमित्रानंदन पंत (1968, ‘चिदंबरा’) थे। पहला ज्ञानपीठ (1965) जी. शंकर कुरुप को मिला था (मलयालम)।"
+  },
+  {
+   "h": "निम्नलिखित को सुमेलित कीजिए–<br><b>कॉलम-I:</b> (a) सिहावा नगरी जंगल सत्याग्रह (b) कंडेल नहर सत्याग्रह (c) छत्तीसगढ़ में भारत छोड़ो आंदोलन (d) छत्तीसगढ़ में अंग्रेजों का नियंत्रण<br><b>कॉलम-II:</b> (I) वर्ष 1920 (II) वर्ष 1922 (III) वर्ष 1942 (IV) वर्ष 1818",
+   "o": [
+    "a-II, b-I, c-III, d-IV",
+    "a-I, b-II, c-IV, d-III",
+    "a-I, b-II, c-III, d-IV",
+    "a-II, b-I, c-IV, d-III"
+   ],
+   "a": 0,
+   "topic": "Chhattisgarh GK",
+   "sol": "सिहावा-नगरी जंगल सत्याग्रह 1922, कंडेल नहर सत्याग्रह 1920, भारत छोड़ो 1942, अंग्रेजी नियंत्रण 1818 से।"
+  },
+  {
+   "h": "छत्तीसगढ़ में “नाचा के भीष्म पितामह” कहा जाता है–",
+   "o": [
+    "दाऊ महासिंह चंद्राकर",
+    "दाऊ दुलार सिंह मंदराजी",
+    "दाऊ रामचंद्र देशमुख",
+    "झाड़ूराम देवांगन"
+   ],
+   "a": 1,
+   "topic": "Chhattisgarh GK",
+   "sol": "दाऊ दुलार सिंह ‘मंदराजी’ को नाचा का भीष्म पितामह कहा जाता है।"
+  },
+  {
+   "h": "छत्तीसगढ़ में दीपावली पर्व को मनाने के क्रम को व्यवस्थित करें–<br>(K) नरक चतुर्दशी (L) धनतेरस (M) भाई दूज / मातर (N) लक्ष्मी पूजा (O) गोवर्धन पूजा",
+   "o": [
+    "L → K → N → O → M",
+    "L → N → K → O → M",
+    "L → O → N → K → M",
+    "L → K → O → N → M"
+   ],
+   "a": 0,
+   "topic": "Chhattisgarh GK",
+   "sol": "धनतेरस → नरक चतुर्दशी → लक्ष्मी पूजा → गोवर्धन पूजा → भाई दूज/मातर।"
+  },
+  {
+   "h": "शिवनाथ तथा वैनगंगा नदी के बीच जल विभाजक रेखा कौन बनाता है?",
+   "o": [
+    "मैकाल श्रेणी",
+    "अमरकंटक श्रेणी",
+    "दण्डकारण्य श्रेणी",
+    "छत्तीसगढ़ का मैदान"
+   ],
+   "a": 0,
+   "topic": "Chhattisgarh GK",
+   "sol": "मैकाल श्रेणी शिवनाथ (महानदी तंत्र) और वैनगंगा (गोदावरी तंत्र) के बीच जल विभाजक है।"
+  },
+  {
+   "h": "‘नानकुन मटुकदास, ओन्हा पहिरै सौ पचास’ जनउला का अर्थ है–",
+   "o": [
+    "केला",
+    "प्याज",
+    "पान",
+    "कपड़ा"
+   ],
+   "a": 1,
+   "topic": "Chhattisgarh GK",
+   "sol": "इस पहेली (जनउला) का उत्तर प्याज है, जिसकी कई परतें (सौ-पचास कपड़े) होती हैं।"
+  },
+  {
+   "h": "छत्तीसगढ़ में स्थापित निम्न सार्वजनिक क्षेत्र की औद्योगिक इकाइयों को उनके स्थापना वर्ष के अनुसार सही क्रम में लगाइए–<br>(K) एन एम डी सी, बैलाडीला (L) एन टी पी सी, सीपत (M) एस इ सी एल (N) बालको, कोरबा (O) भिलाई स्टील प्लांट",
+   "o": [
+    "L → K → M → N → O",
+    "O → N → K → M → L",
+    "O → N → M → K → L",
+    "M → N → O → L → K"
+   ],
+   "a": 1,
+   "topic": "Chhattisgarh GK",
+   "sol": "भिलाई स्टील प्लांट (1959) → बालको (1965) → NMDC बैलाडीला (1968) → SECL (1975) → NTPC सीपत (2007)।"
+  },
+  {
+   "h": "पंचायती राज क्रियाकलापों पर निम्नलिखित समितियों को आरोही कालानुक्रमिक क्रम में व्यवस्थित करें–<br>(J) बलवंत राय मेहता समिति (K) अशोक मेहता समिति (L) जी. वी. राव समिति (M) एल. एम. सिंघवी समिति",
+   "o": [
+    "J, K, M, L",
+    "K, L, M, J",
+    "J, K, L, M",
+    "L, J, K, M"
+   ],
+   "a": 2,
+   "topic": "Chhattisgarh GK",
+   "sol": "बलवंत राय मेहता (1957) → अशोक मेहता (1977) → जी.वी.के. राव (1985) → एल.एम. सिंघवी (1986)।"
+  },
+  {
+   "h": "कथन [As] : कोरबा जिला तांबे के उत्पादन के लिए प्रसिद्ध है।<br>कारण [R] : कोरबा में भारत एल्युमीनियम कंपनी बालको स्थित है।",
+   "o": [
+    "[As] और [R] दोनों सत्य हैं, और [R], [As] की सही व्याख्या है।",
+    "[As] और [R] दोनों सत्य हैं, लेकिन [R], [As] की सही व्याख्या नहीं है।",
+    "[As] सत्य है, लेकिन [R] असत्य है।",
+    "[As] असत्य है, लेकिन [R] सत्य है।"
+   ],
+   "a": 3,
+   "topic": "Chhattisgarh GK",
+   "sol": "कोरबा तांबे के लिए नहीं, कोयला और एल्युमीनियम के लिए प्रसिद्ध है (As असत्य); बालको वहाँ स्थित है (R सत्य)।"
+  },
+  {
+   "h": "छत्तीसगढ़ में पंचायती राज व्यवस्था की निम्नलिखित में से कौन सी बुनियादी इकाई है?",
+   "o": [
+    "जनपद पंचायत",
+    "ग्राम पंचायत",
+    "ग्राम सभा",
+    "जिला पंचायत"
+   ],
+   "a": 2,
+   "topic": "Chhattisgarh GK",
+   "sol": "ग्राम सभा (गाँव के सभी वयस्क मतदाता) पंचायती राज की बुनियादी इकाई है।"
+  },
+  {
+   "h": "छत्तीसगढ़ को हर्बल स्टेट घोषित किया गया–",
+   "o": [
+    "2002",
+    "2001",
+    "2006",
+    "2008"
+   ],
+   "a": 1,
+   "topic": "Chhattisgarh GK",
+   "sol": "छत्तीसगढ़ को वर्ष 2001 में हर्बल राज्य घोषित किया गया।"
+  },
+  {
+   "h": "छत्तीसगढ़ की मुख्य फसल नहीं है–",
+   "o": [
+    "धान",
+    "मक्का",
+    "बादाम",
+    "अलसी"
+   ],
+   "a": 2,
+   "topic": "Chhattisgarh GK",
+   "sol": "धान, मक्का और अलसी राज्य में उगाई जाती हैं; बादाम मुख्य फसल नहीं है।"
+  },
+  {
+   "h": "छत्तीसगढ़ की जनजातियों में निम्नलिखित में से कौन-कौन सी विवाह पद्धति पाई जाती है?<br>(J) विनिमय विवाह (K) हठ विवाह (L) अपहरण विवाह (M) क्रय विवाह",
+   "o": [
+    "केवल J, K और L",
+    "केवल K, L और M",
+    "केवल J, L और M",
+    "J, K, L और M"
+   ],
+   "a": 3,
+   "topic": "Chhattisgarh GK",
+   "sol": "जनजातियों में विनिमय, हठ, अपहरण और क्रय – चारों विवाह पद्धतियाँ प्रचलित हैं।"
+  },
+  {
+   "h": "सेमीकंडक्टर निर्माण प्लांट की आधारशिला हाल ही में कहाँ रखी गई?",
+   "o": [
+    "भिलाई",
+    "नवा रायपुर",
+    "राजनांदगांव",
+    "बिलासपुर"
+   ],
+   "a": 1,
+   "topic": "Chhattisgarh GK",
+   "sol": "सेमीकंडक्टर निर्माण प्लांट की आधारशिला नवा रायपुर (अटल नगर) में रखी गई। (2025 की परीक्षा के अनुसार)"
+  },
+  {
+   "h": "नीचे छत्तीसगढ़ में धान की खेती से जुड़े पाँच चरण दिए गए हैं, उन्हें सही क्रम में लगाइए–<br>(K) रोपाई (L) निंदाई (M) बुवाई (N) जुताई (O) कटाई",
+   "o": [
+    "K → L → M → N → O",
+    "M → N → K → L → O",
+    "N → M → K → L → O",
+    "O → N → M → L → K"
+   ],
+   "a": 2,
+   "topic": "Chhattisgarh GK",
+   "sol": "जुताई → बुवाई → रोपाई → निंदाई → कटाई।"
+  },
+  {
+   "h": "“एड़ी के धोवन होना” मुहावरे का अर्थ है–",
+   "o": [
+    "स्वच्छ होना",
+    "क्रोधित होना",
+    "लज्जित होना",
+    "एकदम तुच्छ होना"
+   ],
+   "a": 3,
+   "topic": "Chhattisgarh GK",
+   "sol": "‘एड़ी के धोवन’ यानी एकदम तुच्छ/निम्न होना।"
+  },
+  {
+   "h": "निर्देश : नीचे दिए गए कथन [As] और कारण [R] के लिए सही विकल्प चुनें–<br>कथन [As] : छत्तीसगढ़ में ग्रीष्मकाल का अधिकतम तापमान 42°C से अधिक रहता है।<br>कारण [R] : कर्क रेखा छत्तीसगढ़ से गुजरती है, जिस पर ग्रीष्मकाल में सूर्य का प्रकाश सीधा चमकता है।",
+   "o": [
+    "[As] और [R] दोनों सत्य हैं, और [R], [As] की सही व्याख्या है।",
+    "[As] और [R] दोनों सत्य हैं, लेकिन [R], [As] की सही व्याख्या नहीं है।",
+    "[As] सत्य है, लेकिन [R] असत्य है।",
+    "[As] असत्य है, लेकिन [R] सत्य है।"
+   ],
+   "a": 1,
+   "topic": "Chhattisgarh GK",
+   "sol": "दोनों सत्य हैं, पर तापमान के लिए अन्य कारक (भीतरी स्थिति, स्थलीय जलवायु) भी जिम्मेदार हैं, इसलिए R पूर्ण व्याख्या नहीं (उत्तरमाला के अनुसार)।"
+  },
+  {
+   "h": "100 से कम व्यक्ति प्रति वर्ग किलोमीटर जनसंख्या घनत्व (जनगणना-2011) वाले जिले कौन-कौन से हैं?<br>(J) नारायणपुर (K) दंतेवाड़ा (L) बस्तर (M) जशपुर",
+   "o": [
+    "केवल J तथा L",
+    "केवल K तथा L",
+    "केवल K तथा M",
+    "केवल J तथा K"
+   ],
+   "a": 3,
+   "topic": "Chhattisgarh GK",
+   "sol": "नारायणपुर और दंतेवाड़ा का घनत्व 100 से कम है (उत्तरमाला के अनुसार)।"
+  },
+  {
+   "h": "मराठा शासनकाल में सूबेदार का मुख्यालय छत्तीसगढ़ में कहाँ स्थित था?",
+   "o": [
+    "रायपुर",
+    "रतनपुर",
+    "राजनांदगाँव",
+    "बिलासपुर"
+   ],
+   "a": 1,
+   "topic": "Chhattisgarh GK",
+   "sol": "मराठा शासन में सूबेदार का मुख्यालय रतनपुर में था।"
+  },
+  {
+   "h": "निर्देश : निम्नलिखित घटनाओं को क्रमशः वर्ष के अनुसार व्यवस्थित कीजिए–<br>(K) कलचुरी शासन का अंत (L) छत्तीसगढ़ में मराठों का आक्रमण (M) छत्तीसगढ़ में सूबा शासन का अंत (N) बिम्बाजी भोंसले का शासन (O) छत्तीसगढ़ में ब्रिटिश नियंत्रण काल",
+   "o": [
+    "L → K → O → M → N",
+    "K → L → N → M → O",
+    "L → K → N → M → O",
+    "K → M → L → N → O"
+   ],
+   "a": 2,
+   "topic": "Chhattisgarh GK",
+   "sol": "मराठा आक्रमण (1741) → कलचुरी शासन का अंत → बिम्बाजी का शासन (1758) → सूबा शासन का अंत (1830) → ब्रिटिश नियंत्रण।"
+  },
+  {
+   "h": "वर्तमान में छत्तीसगढ़ के पुलिस महानिदेशक कौन हैं?",
+   "o": [
+    "श्री अरुण देव गौतम",
+    "डॉ. आनन्द छाबड़ा",
+    "श्री अशोक जुनेजा",
+    "श्री अजय कुमार यादव"
+   ],
+   "a": 0,
+   "topic": "Chhattisgarh GK",
+   "sol": "उत्तरमाला के अनुसार श्री अरुण देव गौतम छत्तीसगढ़ के पुलिस महानिदेशक हैं। (2025 की परीक्षा के अनुसार)"
+  },
+  {
+   "h": "भारत में बॉक्साइट उत्पादन में छत्तीसगढ़ का कौन सा स्थान है?",
+   "o": [
+    "पहला",
+    "दूसरा",
+    "तीसरा",
+    "चौथा"
+   ],
+   "a": 1,
+   "topic": "Chhattisgarh GK",
+   "sol": "बॉक्साइट उत्पादन में छत्तीसगढ़ का स्थान दूसरा है (उत्तरमाला के अनुसार)।"
+  },
+  {
+   "h": "छत्तीसगढ़ के कौन से जिले में टिन के भण्डार हैं?",
+   "o": [
+    "कोरिया",
+    "सुकमा",
+    "कोरबा",
+    "गरियाबंद"
+   ],
+   "a": 1,
+   "topic": "Chhattisgarh GK",
+   "sol": "टिन के भंडार बस्तर संभाग के दंतेवाड़ा-सुकमा क्षेत्र में हैं।"
+  },
+  {
+   "h": "छत्तीसगढ़ पुलिस विभाग द्वारा महिला सुरक्षा हेतु विकसित मोबाईल ऐप है–<br>(K) अभिव्यक्ति (L) अभि-निर्भया (M) अभि-मितान (N) अभिशक्ति",
+   "o": [
+    "केवल K",
+    "केवल L",
+    "केवल M",
+    "केवल N"
+   ],
+   "a": 0,
+   "topic": "Chhattisgarh GK",
+   "sol": "उत्तरमाला के अनुसार महिला सुरक्षा हेतु पुलिस का ऐप ‘अभिव्यक्ति’ है।"
+  },
+  {
+   "h": "राज्य की कार्यपालिका का संवैधानिक प्रधान कौन होता है?",
+   "o": [
+    "राज्यपाल",
+    "मुख्य सचिव",
+    "मुख्यमंत्री",
+    "विधान सभा का अध्यक्ष"
+   ],
+   "a": 0,
+   "topic": "Chhattisgarh GK",
+   "sol": "संविधान के अनुसार राज्य की कार्यपालिका का प्रधान राज्यपाल होता है।"
+  },
+  {
+   "h": "ग्राम सभा की बैठक कौन बुलाता है?<br>(K) जनपद पंचायत (L) जिला परिषद (M) कलेक्टर (N) ग्राम पंचायत",
+   "o": [
+    "केवल K",
+    "केवल L",
+    "केवल M",
+    "केवल N"
+   ],
+   "a": 3,
+   "topic": "Chhattisgarh GK",
+   "sol": "ग्राम सभा की बैठक ग्राम पंचायत (सरपंच/सचिव) बुलाती है।"
+  },
+  {
+   "h": "छत्तीसगढ़ के निम्नलिखित राज्यपालों को आरोही कालानुक्रमिक क्रम में व्यवस्थित करें–<br>(J) श्रीमती आनंदीबेन पटेल (K) श्री विश्वभूषण हरिचंदन (L) सुश्री अनुसुईया उइके (M) श्री रमेन डेका",
+   "o": [
+    "M, L, J, K",
+    "J, L, K, M",
+    "L, K, J, M",
+    "J, K, L, M"
+   ],
+   "a": 1,
+   "topic": "Chhattisgarh GK",
+   "sol": "आनंदीबेन पटेल → अनुसुईया उइके → विश्वभूषण हरिचंदन → रमेन डेका।"
+  },
+  {
+   "h": "छत्तीसगढ़ में कौन से अभयारण्य एक ही जिले में स्थित हैं?<br>(J) तमोर पिंगला (K) पामेड़ (L) सीतानदी (M) भैरमगढ़",
+   "o": [
+    "केवल J और K",
+    "केवल K और M",
+    "केवल L और M",
+    "केवल K और L"
+   ],
+   "a": 1,
+   "topic": "Chhattisgarh GK",
+   "sol": "पामेड़ और भैरमगढ़ अभयारण्य दोनों बीजापुर जिले में हैं।"
+  },
+  {
+   "h": "नवा रायपुर में किस प्रकार का विशेष आर्थिक क्षेत्र (SEZ) विकसित किया जा रहा है?",
+   "o": [
+    "सोलर एस इ झेड (SEZ)",
+    "IT / ITeS एस इ झेड (SEZ)",
+    "वस्त्र एस इ झेड (SEZ)",
+    "फूड पार्क एस इ झेड (SEZ)"
+   ],
+   "a": 1,
+   "topic": "Chhattisgarh GK",
+   "sol": "नवा रायपुर में IT एवं ITeS क्षेत्र के लिए SEZ विकसित किया जा रहा है।"
+  },
+  {
+   "h": "निम्नलिखित में से ‘लाला जगदलपुरी’ की रचना है–<br>(J) बस्तर: इतिहास एवं संस्कृति (K) हल्बी लोक कथाएँ (L) बस्तर की लोक कथाएँ (M) आदिवासी बस्तर का बृहद इतिहास",
+   "o": [
+    "J, K, L और M",
+    "केवल J, L और M",
+    "केवल K, L और M",
+    "केवल J, K और L"
+   ],
+   "a": 0,
+   "topic": "Chhattisgarh GK",
+   "sol": "लाला जगदलपुरी ने ये सभी रचनाएँ लिखी हैं।"
+  },
+  {
+   "h": "सही जोड़ी बनाइए–<br><b>कॉलम-I:</b> (a) उत्तराखण्ड (b) उत्तर प्रदेश (c) तमिल नाडु (d) तेलंगाना<br><b>कॉलम-II:</b> (I) हैदराबाद (II) चेन्नई (III) देहरादून (IV) लखनऊ",
+   "o": [
+    "a-IV, b-III, c-II, d-I",
+    "a-III, b-IV, c-II, d-I",
+    "a-III, b-IV, c-I, d-II",
+    "a-I, b-II, c-III, d-IV"
+   ],
+   "a": 1,
+   "topic": "Chhattisgarh GK",
+   "sol": "उत्तराखण्ड–देहरादून, उत्तर प्रदेश–लखनऊ, तमिलनाडु–चेन्नई, तेलंगाना–हैदराबाद।"
+  },
+  {
+   "h": "निम्नलिखित श्रृंखला में अगला अक्षर क्या होगा?<br><b>A B B D C F D H E J ?</b>",
+   "o": [
+    "N",
+    "K",
+    "O",
+    "F"
+   ],
+   "a": 3,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "विषम स्थानों पर A, B, C, D, E और सम स्थानों पर B, D, F, H, J हैं। अगला विषम स्थान F होगा।"
+  },
+  {
+   "h": "एक कॉन्फ्रेंस में बोलने से अधिक सुनने पर ध्यान देना चाहिए, क्योंकि–",
+   "o": [
+    "इससे विचारों के आदान-प्रदान में सुविधा होती है।",
+    "इससे आपको मदद मिलती है जब आपके बोलने की बारी आती है।",
+    "सुनना आसान कार्य है।",
+    "यह व्यक्तिगत प्रभावशीलता में वृद्धि करता है।"
+   ],
+   "a": 0,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "सक्रिय श्रवण से विचारों के आदान-प्रदान में सुविधा होती है।"
+  },
+  {
+   "h": "यदि 18 फरवरी 1997 को मंगलवार था, तो 18 फरवरी 2000 को है–",
+   "o": [
+    "सोमवार",
+    "बुधवार",
+    "शुक्रवार",
+    "शनिवार"
+   ],
+   "a": 2,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "18 फरवरी 1997 से 2000 तक 3 वर्ष = 1095 दिन = 156 सप्ताह + 3 दिन। मंगलवार + 3 = शुक्रवार।"
+  },
+  {
+   "h": "यदि CAT को 3120 लिखा जाए, तो DOG को किस प्रकार लिखा जाएगा?",
+   "o": [
+    "5147",
+    "4157",
+    "1547",
+    "4156"
+   ],
+   "a": 1,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "अक्षरों के क्रमांक: C=3, A=1, T=20। इसी तरह D=4, O=15, G=7 अतः 4157।"
+  },
+  {
+   "h": "यदि फूल को पेड़, पेड़ को लाल, लाल को स्वर्ण और स्वर्ण को श्वेत कहा जाए, तो आभूषण किससे बनते हैं?",
+   "o": [
+    "पेड़",
+    "लाल",
+    "श्वेत",
+    "फूल"
+   ],
+   "a": 2,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "आभूषण स्वर्ण से बनते हैं और स्वर्ण को ‘श्वेत’ कहा गया है।"
+  },
+  {
+   "h": "X, Y का पति है। A, X की बहन है। D, Y की बहन है। D, X से कैसे सम्बंधित है?<br>(J) बेटा (K) मामा (L) साली (M) बेटी",
+   "o": [
+    "केवल M सही है।",
+    "केवल J सही है।",
+    "केवल L सही है।",
+    "केवल K सही है।"
+   ],
+   "a": 2,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "उत्तरमाला के अनुसार सही विकल्प (C) केवल L है।"
+  },
+  {
+   "h": "कथन [As] : समुद्र तल पर पानी 100 डिग्री सेल्सियस पर उबलता है।<br>कारण [R] : वायुमण्डलीय दबाव पानी के क्वथनांक को प्रभावित करता है।",
+   "o": [
+    "[As] और [R] दोनों सत्य हैं, और [R], [As] की सही व्याख्या है।",
+    "[As] और [R] दोनों सत्य हैं, लेकिन [R], [As] की सही व्याख्या नहीं है।",
+    "[As] सत्य है, लेकिन [R] असत्य है।",
+    "[As] असत्य है, लेकिन [R] सत्य है।"
+   ],
+   "a": 0,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "सामान्य वायुमंडलीय दाब (समुद्र तल) पर क्वथनांक 100°C है; दाब बदलने पर क्वथनांक बदलता है।"
+  },
+  {
+   "h": "मोहित ने मोहन का परिचय उसके पिता की पत्नी के इकलौते भाई के बेटे के रूप में कराया। मोहन मोहित से किस प्रकार सम्बन्धित है?",
+   "o": [
+    "बेटा",
+    "अंकल",
+    "भाई",
+    "ममेरा भाई"
+   ],
+   "a": 3,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "पिता की पत्नी = माँ; माँ का इकलौता भाई = मामा; मामा का बेटा = ममेरा भाई।"
+  },
+  {
+   "h": "मास्लो के आवश्यकता के पदानुक्रम के आधार पर निम्नलिखित प्रवृत्तियों को व्यवस्थित कीजिए–<br>(K) भोजन (L) रोजगार (M) मित्रता (N) आत्मविश्वास (O) नैतिकता",
+   "o": [
+    "L → M → O → N → K",
+    "N → O → M → K → L",
+    "K → L → M → N → O",
+    "O → N → M → L → K"
+   ],
+   "a": 2,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "शारीरिक (भोजन) → सुरक्षा (रोजगार) → सामाजिक (मित्रता) → सम्मान (आत्मविश्वास) → आत्मसिद्धि (नैतिकता)।"
+  },
+  {
+   "h": "गार्टनर के ई-गवर्नेंस के मॉडल की चार अवस्थाओं का सही क्रम है–<br>(K) उपस्थिति (L) इंटरैक्शन (M) लेन-देन (N) परिवर्तन",
+   "o": [
+    "N → M → L → K",
+    "K → L → M → N",
+    "L → K → N → M",
+    "K → M → L → N"
+   ],
+   "a": 1,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "गार्टनर के चार चरण: उपस्थिति → इंटरैक्शन → लेन-देन → परिवर्तन।"
+  },
+  {
+   "h": "आरेख (diagram) का अध्ययन करें और निम्नलिखित का मिलान करें–<br><img src=\"data:image/jpeg;base64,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\" alt=\"figure\" style=\"max-width:100%;background:#fff;border-radius:6px\"><br><b>कॉलम-I:</b> (a) केवल वृत्त के अंदर नंबर (b) केवल वृत्त और त्रिभुज में उभयनिष्ठ संख्या (c) केवल आयत और त्रिभुज में उभयनिष्ठ संख्या (d) सभी आकृतियों के अंदर की संख्या<br><b>कॉलम-II:</b> (I) 4 (II) 5 (III) 3 (IV) 9",
+   "o": [
+    "a-II, b-III, c-IV, d-I",
+    "a-IV, b-I, c-II, d-III",
+    "a-III, b-I, c-IV, d-II",
+    "a-III, b-IV, c-I, d-II"
+   ],
+   "a": 2,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "आरेख से: केवल वृत्त = 3, वृत्त∩त्रिभुज = 4, आयत∩त्रिभुज = 9, तीनों में = 5।"
+  },
+  {
+   "h": "निम्नलिखित आकृति देखें–<br><img src=\"data:image/jpeg;base64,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\" alt=\"figure\" style=\"max-width:100%;background:#fff;border-radius:6px\"><br>आकृति में कितनी सरल रेखाएँ, त्रिभुज और वर्ग हैं?<br>(J) 13 सरल रेखाएँ, 21 त्रिभुज और 7 वर्ग<br>(K) 13 सरल रेखाएँ, 22 त्रिभुज और 7 वर्ग<br>(L) 12 सरल रेखाएँ, 22 त्रिभुज और 7 वर्ग<br>(M) 13 सरल रेखाएँ, 22 त्रिभुज और 8 वर्ग",
+   "o": [
+    "केवल K",
+    "केवल L",
+    "केवल J",
+    "केवल M"
+   ],
+   "a": 0,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "आकृति गिनने पर 13 सरल रेखाएँ, 22 त्रिभुज और 7 वर्ग प्राप्त होते हैं।"
+  },
+  {
+   "h": "निम्नांकित श्रेणी में अगला अंक कौन सा होना चाहिए?<br><b>3, 5, 9, 15, 23, 33, 45, 59, ?</b>",
+   "o": [
+    "60",
+    "81",
+    "72",
+    "75"
+   ],
+   "a": 3,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "अंतर 2, 4, 6, 8, 10, 12, 14 बढ़ रहा है; अगला अंतर 16, इसलिए 59 + 16 = 75।"
+  },
+  {
+   "h": "भोपाल : मध्य प्रदेश :: भुवनेश्वर : ?",
+   "o": [
+    "गुजरात",
+    "ओड़िशा",
+    "राजस्थान",
+    "अरुणाचल प्रदेश"
+   ],
+   "a": 1,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "भोपाल मध्य प्रदेश की राजधानी है, भुवनेश्वर ओड़िशा की।"
+  },
+  {
+   "h": "निम्न का सही अनुक्रम है–<br>(K) सामवेद (L) यजुर्वेद (M) ऋग्वेद (N) अथर्ववेद",
+   "o": [
+    "M → K → L → N",
+    "M → L → K → N",
+    "L → M → K → N",
+    "M → N → K → L"
+   ],
+   "a": 1,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "वेदों का क्रम: ऋग्वेद → यजुर्वेद → सामवेद → अथर्ववेद।"
+  },
+  {
+   "h": "निम्नलिखित संख्याओं को सही क्रम में व्यवस्थित करें–<br>(K) 9 (L) 13 (M) 21 (N) 25 (O) 5",
+   "o": [
+    "O → M → L → K → N",
+    "O → K → L → M → N",
+    "O → K → N → M → L",
+    "O → L → K → M → N"
+   ],
+   "a": 1,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "आरोही क्रम: 5, 9, 13, 21, 25 अर्थात् O → K → L → M → N।"
+  },
+  {
+   "h": "निम्नलिखित संख्याओं को सही क्रम में व्यवस्थित करें–<br>(K) 37 (L) 10 (M) 26 (N) 17 (O) 50",
+   "o": [
+    "O → M → K → N → L",
+    "M → K → N → O → L",
+    "L → N → K → M → O",
+    "L → N → M → K → O"
+   ],
+   "a": 3,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "आरोही क्रम: 10, 17, 26, 37, 50 अर्थात् L → N → M → K → O।"
+  },
+  {
+   "h": "कथन [As] : तार बनाने के लिए चांदी का प्रयोग नहीं किया जाता है।<br>कारण [R] : चांदी कुचालक है।",
+   "o": [
+    "[As] और [R] दोनों सत्य हैं, और [R], [As] की सही व्याख्या है।",
+    "[As] और [R] दोनों सत्य हैं, लेकिन [R], [As] की सही व्याख्या नहीं है।",
+    "[As] सत्य है, लेकिन [R] असत्य है।",
+    "[As] असत्य है, लेकिन [R] सत्य है।"
+   ],
+   "a": 2,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "चांदी महँगी होने से तारों में नहीं लगती (As सत्य); चांदी वास्तव में सर्वश्रेष्ठ सुचालक है (R असत्य)।"
+  },
+  {
+   "h": "जब व्यक्ति यह अनुभव करते हैं कि उनके व्यवहार को प्रतिबंधित किया जा रहा है, तो वे एक विशेष प्रकार से प्रतिक्रिया करते हैं जिसे _____ कहा जाता है।",
+   "o": [
+    "मनोवैज्ञानिक सुरक्षा",
+    "मनोवैज्ञानिक सतर्कता",
+    "मनोवैज्ञानिक प्रतिघात",
+    "मनोवैज्ञानिक दृढ़ता"
+   ],
+   "a": 2,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "स्वतंत्रता पर रोक लगने पर होने वाली विरोधी प्रतिक्रिया को मनोवैज्ञानिक प्रतिघात (Psychological Reactance) कहते हैं।"
+  },
+  {
+   "h": "निम्न आकृति के दर्पण में (ऊर्ध्वाधर) छवि के लिए सही विकल्प ज्ञात करें–<br><img src=\"data:image/jpeg;base64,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oQOoruaACiiigAr5/wD2cf8Akqnxn/7DQ/8AR93X0BXz/wDs4/8AJVPjP/2Gh/6Pu6APoCg9DRQehoA4/wAQeFDq/j/wfr/23yf7BF4fs/lbvPE0Sx/e3Dbt4PQ59q7CvMvHN/eWvxn+GFlbXlxDZ3n9qG5gjlZY59tupXeoOG2nkZHBr02gAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAD0r580srf/ALZWrh+Tp2kqE39sxxfd/wC/p/WvoOvnvUH/ALD/AGw9PkmGI9b0nYr9ACEbr+MAH4igD6EopMiloA+f/wBtP/klml/9hqL/ANET17+OleAftp/8ks0v/sNRf+iJ69/HSgBaKKKACiiigAopCwHWlyM4oAKKKKACiiigAr5//Zx/5Kp8Z/8AsND/ANH3dfQFfP8A+zj/AMlU+M//AGGh/wCj7ugD6AoNFB6GgDmtZ8T2Wk+MfDOg3MVw15rYuhbOiqY08lFkbeSQRkdMA8+ldLXH+IPCv9r+P/B+v/bfJ/sEXh+z+Vu88TRLH97cNu3g9Dn2rsKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigArwL9qnTLuytfDXjvR1ze+HbxWkGOCjMpUt7BlAx/tn3r309OKpatptrq2m3Wn6jAtxZ3UbQzRP0ZGGCKAKvhfW7HxJoGn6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w3/35T/5Fo/4Rb9oX/oe/Df/AH5T/wCRaAPf6K8A/wCEW/aF/wCh78N/9+U/+RaP+EW/aF7+OvDeP+uKf/ItAHU/tREH4FeJsH/n2/8ASqKvVVIIGDx6182eKPht8cfFGhXWj694w8OXenXO3zYgnl7trh15W2BGGUHrX0iAcgkfWgB9FFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAAeleVfDz/ku3xc/7hH/pK1eqnocV4X4r8A/FCP4j+JPEHgHxDoml2esG23pcjfI3kwhBkGFwOd54PcUAe6UV4B/wi37Qv/Q9+G/+/Kf/ACLR/wAIt+0L/wBD34b/AO/Kf/ItAHv9FeAf8It+0L/0Pfhv/vyn/wAi0f8ACLftC/8AQ9+G/wDvyn/yLQB7/RXgH/CLftC/9D34b/78p/8AItH/AAi37Qv/AEPfhv8A78p/8i0Ae/0V4B/wi37Qv/Q9+G/+/Kf/ACLR/wAIt+0L/wBD34b/AO/Kf/ItAHv5IA5NeU/sunHwM8MA9f8ASv8A0qlrlT4W/aFIwfHfhvH/AFxX/wCRa9K+DfhS+8E/DjR/D+qy2015Z+d5j2zM0Z3zPIMFgD0YDoOc0AdtRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABQelFB6HFAHlXw8/5Lt8XP+4R/wCkrV6rXhfivwD8UI/iP4k8QeAfEOiaXZ6wbbelyN8jeTCEGQYXA53ng9xVT/hFv2hf+h78N/8AflP/AJFoA9/orwD/AIRb9oX/AKHvw3/35T/5Fo/4Rb9oX/oe/Df/AH5T/wCRaAPf6K8A/wCEW/aF/wCh78N/9+U/+RaP+EW/aF/6Hvw3/wB+U/8AkWgD3+ivAP8AhFv2hf8Aoe/Df/flP/kWj/hFv2hf+h78N/8AflP/AJFoA9/oJAHJrwD/AIRb9oX/AKHvw3/35T/5FpD4W/aFIwfHfhvH/XFf/kWgDqv2XTj4GeGAev8ApX/pVLXq1cT8G/Cl94J+HGj+H9Vltpryz87zHtmZozvmeQYLAHowHQc5rtqACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//9k=\" alt=\"figure\" style=\"max-width:100%;background:#fff;border-radius:6px\"><br>",
+   "o": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "a": 1,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "ऊर्ध्वाधर रेखा के दाईं ओर दर्पण होने पर बायाँ-दायाँ उलट जाता है: अर्धवृत्त दाईं ओर आएगा, × और △ का ऊपर-नीचे क्रम वही रहेगा। यह विकल्प (B) है।"
+  },
+  {
+   "h": "समूह संचार की विशेषताओं पर विचार कीजिए–<br>(I) समूहों के मध्य विचारों का आदान-प्रदान संभव है।<br>(II) समूह संचार जन संचार की भाँति बिखरे हुए श्रोताओं पर आधारित नहीं होती।<br>(III) सूचना, प्रेषक समूह और श्रोता समूह के हित का एक रूप होता है।<br>(IV) समूह संचार में श्रोता और सम्प्रेषक के मध्य स्थानीय निकटता आवश्यक है।",
+   "o": [
+    "केवल I",
+    "केवल I और II",
+    "केवल I, II और III",
+    "केवल III और IV"
+   ],
+   "a": 2,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "I, II, III सही हैं; IV में स्थानीय निकटता को अनिवार्य बताया गया है, जो आवश्यक नहीं।"
+  },
+  {
+   "h": "जन सम्पर्क अधिकारियों के कार्यों में शामिल है–<br>(I) द्विपक्षीय संवाद स्थापित करना (II) मतभेदों और संघर्षों को समाप्त करना (III) विभिन्न मुद्दों पर लोगों को जोड़ना (IV) राष्ट्रीय मुद्दों की जानकारी देना",
+   "o": [
+    "केवल I, II और III",
+    "केवल I, III और IV",
+    "I, II, III और IV",
+    "केवल I, II और IV"
+   ],
+   "a": 2,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "जन सम्पर्क अधिकारी के कार्यों में चारों कथन शामिल हैं।"
+  },
+  {
+   "h": "निम्नलिखित में से किस शहर में मेट्रो रेल चलती है?<br>(J) दिल्ली (K) जयपुर (L) नागपुर (M) बिलासपुर",
+   "o": [
+    "केवल J सही है।",
+    "J, K और L तीनों सही हैं।",
+    "केवल M सही है।",
+    "केवल J और K सही हैं।"
+   ],
+   "a": 1,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "दिल्ली, जयपुर और नागपुर तीनों में मेट्रो चलती है; बिलासपुर में नहीं।"
+  },
+  {
+   "h": "सम्प्रेषण का सही अनुक्रम है–<br>(K) संदेश (L) प्रेषक (M) पाने वाला (N) पढ़ने वाला",
+   "o": [
+    "K → L → M → N",
+    "N → M → L → K",
+    "L → K → M → N",
+    "L → M → K → N"
+   ],
+   "a": 2,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "प्रेषक संदेश भेजता है और पाने वाला उसे प्राप्त करता है: प्रेषक → संदेश → पाने वाला → पढ़ने वाला।"
+  },
+  {
+   "h": "अभिकथन [As] : अधिक ऊँचाई पर भोजन पकाने के लिए नमक डाला जाता है।<br>कारण [R] : अधिक ऊँचाई पर तापमान कम होता है।",
+   "o": [
+    "[As] और [R] दोनों सत्य हैं, और [R], [As] की सही व्याख्या है।",
+    "[As] और [R] दोनों सत्य हैं, लेकिन [R], [As] की सही व्याख्या नहीं है।",
+    "[As] सत्य है, लेकिन [R] असत्य है।",
+    "[As] असत्य है, लेकिन [R] सत्य है।"
+   ],
+   "a": 1,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "ऊँचाई पर वायुदाब कम होने से क्वथनांक घटता है, नमक डालने से क्वथनांक बढ़ाया जाता है। दोनों सत्य पर R पूर्ण व्याख्या नहीं (उत्तरमाला के अनुसार)।"
+  },
+  {
+   "h": "यदि “+” को “π”, “×” को “#”, “÷” को “$” और “−” को “Δ” माना जाए तो निम्नलिखित को सुमेलित कीजिए–<br><b>कॉलम-I:</b> (a) 2 # 7 Δ 4 (b) 72 π 27 Δ 99 (c) 17 # 12 $ 3 (d) 17 # 12 $ 17<br><b>कॉलम-II:</b> (I) 0 (II) 10 (III) 12 (IV) 68",
+   "o": [
+    "a-I, b-II, c-III, d-IV",
+    "a-II, b-I, c-IV, d-III",
+    "a-IV, b-III, c-II, d-I",
+    "a-III, b-IV, c-II, d-I"
+   ],
+   "a": 1,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "चिह्न बदलने पर: (a) 2×7−4 = 10, (b) 72+27−99 = 0, (c) 17×12÷3 = 68, (d) 17×12÷17 = 12। अतः a-II, b-I, c-IV, d-III।"
+  },
+  {
+   "h": "आप विश्वविद्यालय के प्रमुख हैं तथा आपके सामने छात्र संघ ने शिकायत रखी है कि विश्वविद्यालय में आयोजित परीक्षाओं में अनियमितताएँ हो रही हैं। ऐसी स्थिति में आप क्या करेंगे?",
+   "o": [
+    "छात्र संघ के प्रतिनिधियों को अनियमितताओं का ठोस साक्ष्य रखने कहेंगे।",
+    "एक परिपत्र जारी करेंगे जिसमें साफ-साफ लिखा होगा कि अनियमितताओं के दोषी लोगों के खिलाफ सख्त कार्यवाही की जाएगी।",
+    "एक जाँच समिति बनाएंगे जो अनियमितताओं की शिकायत की जाँच करेगी।",
+    "निजी तौर पर इस बात की जाँच करेंगे कि कौन-कौन इन अनियमितताओं में शामिल है।"
+   ],
+   "a": 2,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "निष्पक्ष और संस्थागत समाधान के लिए जाँच समिति बनाना सबसे उचित कदम है।"
+  },
+  {
+   "h": "यदि + का अर्थ ÷, − का अर्थ +, × का अर्थ − तथा ÷ का अर्थ × है, तो निम्नलिखित व्यंजक का मान क्या होगा?<br><b>18 ÷ 6 − 27 + 3 × 12 = ?</b>",
+   "o": [
+    "92",
+    "105",
+    "95",
+    "107"
+   ],
+   "a": 1,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "चिह्न बदलने पर: 18 × 6 + 27 ÷ 3 − 12 = 108 + 9 − 12 = 105।"
+  },
+  {
+   "h": "नीचे बनी आकृति में कुल कितने त्रिकोण हैं?<br><img src=\"data:image/jpeg;base64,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\" alt=\"figure\" style=\"max-width:100%;background:#fff;border-radius:6px\"><br>",
+   "o": [
+    "9",
+    "10",
+    "12",
+    "7"
+   ],
+   "a": 2,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "शीर्ष से आने वाली 4 रेखाओं से आधार पर 6 त्रिकोण, और बीच की क्षैतिज रेखा से 6 और, कुल 12।"
+  },
+  {
+   "h": "3 सेमी के एक घन को 1 सेमी भुजा वाले छोटे घनों में विभाजित किया गया है–<br>(J) छोटे घनों की संख्या 27 है। (K) केन्द्रीय घनों की संख्या 6 है। (L) मध्य घन 10 है। (M) भीतरी केन्द्रीय घन की संख्या 1 है।",
+   "o": [
+    "केवल J और M",
+    "केवल K और M",
+    "केवल J, K और M",
+    "केवल J और K"
+   ],
+   "a": 2,
+   "topic": "Reasoning & Mental Ability",
+   "sol": "कुल 27 घन, 6 फलकों के केंद्रीय घन और 1 भीतरी केंद्रीय घन होता है; मध्य घन 10 नहीं हैं।"
+  },
+  {
+   "h": "भिन्न 14⅖ बराबर है–",
+   "o": [
+    "14.2",
+    "14.4",
+    "14.6",
+    "14.5"
+   ],
+   "a": 1,
+   "topic": "Numerical Aptitude",
+   "sol": "⅖ = 0.4, इसलिए 14⅖ = 14.4।"
+  },
+  {
+   "h": "एक कार की चाल 72 कि.मी./घण्टा है, इसकी चाल मी./सेकेण्ड होगी–",
+   "o": [
+    "10 मी./से.",
+    "20 मी./से.",
+    "30 मी./से.",
+    "40 मी./से."
+   ],
+   "a": 1,
+   "topic": "Numerical Aptitude",
+   "sol": "72 × 5/18 = 20 मी./से.।"
+  },
+  {
+   "h": "संख्याओं में संक्रियाओं का सही क्रम है–<br>(a) ब्रैकेट खोलना (b) विभाजित करना (c) गुणा करना (d) जोड़ना (e) घटाना",
+   "o": [
+    "a → c → b → d → e",
+    "a → b → c → d → e",
+    "b → d → c → a → e",
+    "c → a → b → e → d"
+   ],
+   "a": 1,
+   "topic": "Numerical Aptitude",
+   "sol": "BODMAS: कोष्ठक, भाग, गुणा, जोड़, घटाव।"
+  },
+  {
+   "h": "सुमेलित कीजिए–<br><b>कॉलम-I:</b> (a) LCM (6, 20) (b) HCF (6, 20) (c) LCM (9, 20) (d) HCF (9, 20)<br><b>कॉलम-II:</b> (I) 60 (II) 2 (III) 180 (IV) 1",
+   "o": [
+    "a-I, b-II, c-III, d-IV",
+    "a-II, b-III, c-I, d-IV",
+    "a-III, b-I, c-IV, d-II",
+    "a-IV, b-III, c-II, d-I"
+   ],
+   "a": 0,
+   "topic": "Numerical Aptitude",
+   "sol": "LCM(6,20)=60, HCF(6,20)=2, LCM(9,20)=180, HCF(9,20)=1।"
+  },
+  {
+   "h": "संख्याओं को आरोही क्रम में व्यवस्थित करने की विधि है–<br>(K) निम्नलिखित संख्याओं को आरोही क्रम में व्यवस्थित करें 1971, 45321, 88715, 92547.<br>(L) सबसे बड़ी संख्या 92547 है और सबसे छोटी संख्या 1971 है।<br>(M) 1971 से बड़ी अगली संख्या खोजें।<br>(N) इसी प्रकार, पिछली छोटी संख्या से बड़ी अगली संख्या खोजें।<br>(O) आरोही क्रम दिया जाता है 1971, 45321, 88715, 92547.",
+   "o": [
+    "K → M → L → N → O",
+    "O → L → M → N → K",
+    "K → L → M → N → O",
+    "L → K → N → M → O"
+   ],
+   "a": 2,
+   "topic": "Numerical Aptitude",
+   "sol": "पहले समस्या, फिर सबसे बड़ी-छोटी संख्या पहचानना, अगली बड़ी संख्या खोजना, प्रक्रिया दोहराना और अंत में क्रम लिखना।"
+  },
+  {
+   "h": "निम्नलिखित में से कौन शून्य को प्रदर्शित नहीं करता है?",
+   "o": [
+    "1 + 0",
+    "0 × 0",
+    "0 / 2",
+    "(10 − 10) / 2"
+   ],
+   "a": 0,
+   "topic": "Numerical Aptitude",
+   "sol": "1 + 0 = 1 है, शेष तीनों का मान 0 है।"
+  },
+  {
+   "h": "यदि A : B = 3 : 5 तथा B : C = 7 : 2 हो, तो A : C बराबर होगा–",
+   "o": [
+    "21 : 10",
+    "12 : 17",
+    "14 : 19",
+    "4 : 5"
+   ],
+   "a": 0,
+   "topic": "Numerical Aptitude",
+   "sol": "A:B:C = 21:35:10, इसलिए A:C = 21:10।"
+  },
+  {
+   "h": "लाभ प्रतिशत की गणना करने के लिए निम्नलिखित में से कौन-सा क्रम सही है?<br>(K) लाभ राशि की गणना करें। (L) लाभ को लागत मूल्य से विभाजित करें। (M) परिणाम को 100 से गुणा करें। (N) लागत मूल्य और विक्रय मूल्य निर्धारित करें। (O) परिणाम लिखें।",
+   "o": [
+    "M → N → K → L → O",
+    "L → K → N → M → O",
+    "N → K → L → M → O",
+    "K → L → M → N → O"
+   ],
+   "a": 2,
+   "topic": "Numerical Aptitude",
+   "sol": "लाभ% = (लाभ ÷ लागत मूल्य) × 100: पहले CP-SP पता करें, लाभ निकालें, विभाजित करें, 100 से गुणा करें।"
+  },
+  {
+   "h": "भिन्न को दशमलव के रूप में व्यक्त करने के चरणों को क्रमबद्ध करें–<br>(K) व्यंजक 48/100 बना। (L) हर को 100 के बराबर करें। (M) 12/25 को दशमलव में व्यक्त करें। (N) 12/25 का दशमलव रूप 0.48 है। (O) अंश और हर को 4 से गुणा करें।",
+   "o": [
+    "K → M → L → O → N",
+    "M → L → O → K → N",
+    "L → N → K → M → O",
+    "L → O → N → K → M"
+   ],
+   "a": 1,
+   "topic": "Numerical Aptitude",
+   "sol": "12/25 → हर 100 करना → अंश-हर ×4 → 48/100 → 0.48।"
+  },
+  {
+   "h": "नीचे दिए गए कथन [As] और कारण [R] के लिए सही विकल्प चुनें–<br>कथन [As] : किन्ही दो धनात्मक पूर्णांकों a और b के लिए HCF(a,b) × LCM(a,b) = a × b<br>कारण [R] : तीन संख्याओं का गुणनफल उनके HCF और LCM के गुणनफल के बराबर नहीं होता है।",
+   "o": [
+    "[As] और [R] दोनों सत्य हैं, और [R], [As] की सही व्याख्या है।",
+    "[As] और [R] दोनों सत्य हैं, लेकिन [R], [As] की सही व्याख्या नहीं है।",
+    "[As] सत्य है, लेकिन [R] असत्य है।",
+    "[As] असत्य है, लेकिन [R] सत्य है।"
+   ],
+   "a": 1,
+   "topic": "Numerical Aptitude",
+   "sol": "दो संख्याओं के लिए HCF × LCM = गुणनफल (As सत्य); तीन संख्याओं के लिए यह लागू नहीं (R सत्य), पर R, As की व्याख्या नहीं करता।"
+  },
+  {
+   "h": "निम्नलिखित में से कौन-सा सत्य है?<br>(J) 30 का 40%, 12 के बराबर है। (K) 50 का 60%, 30 के बराबर है। (L) 60 का 100%, 100 के बराबर है। (M) 8 का 10%, 1 के बराबर है।",
+   "o": [
+    "केवल J और K",
+    "केवल J और L",
+    "केवल J, K और L",
+    "केवल J, K और M"
+   ],
+   "a": 0,
+   "topic": "Numerical Aptitude",
+   "sol": "30 का 40% = 12 ✓, 50 का 60% = 30 ✓, 60 का 100% = 60 ✗, 8 का 10% = 0.8 ✗।"
+  },
+  {
+   "h": "8 किताबों का 20 किताबों से अनुपात है–<br>(J) 2 : 5 (K) 4 : 10 (L) 5 : 2 (M) 4 : 5",
+   "o": [
+    "केवल J",
+    "केवल K",
+    "केवल J तथा K",
+    "केवल L तथा M"
+   ],
+   "a": 2,
+   "topic": "Numerical Aptitude",
+   "sol": "8 : 20 = 2 : 5 = 4 : 10, इसलिए J और K सही हैं।"
+  },
+  {
+   "h": "1400 रु. का 6% वार्षिक साधारण ब्याज की दर से 2½ साल का साधारण ब्याज होगा–",
+   "o": [
+    "185 रु.",
+    "200 रु.",
+    "215 रु.",
+    "210 रु."
+   ],
+   "a": 3,
+   "topic": "Numerical Aptitude",
+   "sol": "SI = (1400 × 6 × 2.5)/100 = 210 रु.।"
+  },
+  {
+   "h": "8% ब्याज दर से 10 वर्षों का साधारण ब्याज 17,600 रु. है, तो मूलधन होगा–",
+   "o": [
+    "24,000 रु.",
+    "25,000 रु.",
+    "22,000 रु.",
+    "26,000 रु."
+   ],
+   "a": 2,
+   "topic": "Numerical Aptitude",
+   "sol": "P = (SI × 100)/(R × T) = (17600 × 100)/(8 × 10) = 22,000 रु.।"
+  },
+  {
+   "h": "साधारण ब्याज का सूत्र है–<br>(J) SI = (P × R × T)/100 (K) P = (SI × 100)/(R × T) (L) R = (SI × 100)/(P × T) (M) T = (SI × 100)/(P × R)",
+   "o": [
+    "केवल J",
+    "केवल K",
+    "केवल J तथा K",
+    "J, K, L तथा M सभी"
+   ],
+   "a": 3,
+   "topic": "Numerical Aptitude",
+   "sol": "चारों सूत्र साधारण ब्याज के सही रूप हैं।"
+  },
+  {
+   "h": "निम्नलिखित में से कौन-सा भिन्न सबसे छोटा है?",
+   "o": [
+    "11 / 9",
+    "11 / 7",
+    "11 / 10",
+    "11 / 6"
+   ],
+   "a": 2,
+   "topic": "Numerical Aptitude",
+   "sol": "अंश समान हों तो हर बड़ा होने पर भिन्न छोटा होता है; 11/10 सबसे छोटा है।"
+  },
+  {
+   "h": "कथन [As] : यदि किसी वस्तु का विक्रय मूल्य (SP) उसके क्रय मूल्य (CP) से अधिक है, तो लाभ होता है।<br>कारण [R] : लाभ की गणना SP − CP के रूप में की जाती है।",
+   "o": [
+    "[As] और [R] दोनों सत्य हैं, और [R], [As] की सही व्याख्या है।",
+    "[As] और [R] दोनों सत्य हैं, लेकिन [R], [As] की सही व्याख्या नहीं है।",
+    "[As] सत्य है, लेकिन [R] असत्य है।",
+    "[As] असत्य है, लेकिन [R] सत्य है।"
+   ],
+   "a": 0,
+   "topic": "Numerical Aptitude",
+   "sol": "SP > CP पर लाभ होता है और लाभ = SP − CP, इसलिए R, As की सही व्याख्या है।"
+  },
+  {
+   "h": "नीचे दी गई संख्याओं में से अभाज्य (Prime) संख्या की पहचान कीजिए–<br>(J) 11 (K) 21 (L) 9 (M) 2",
+   "o": [
+    "केवल J और K",
+    "केवल J और M",
+    "केवल J, K और L",
+    "केवल J, K और M"
+   ],
+   "a": 1,
+   "topic": "Numerical Aptitude",
+   "sol": "11 और 2 अभाज्य हैं; 21 = 3×7 और 9 = 3×3 भाज्य हैं।"
+  },
+  {
+   "h": "25 में से 72% छात्र गणित में रुचि रखते हैं। कितने छात्र गणित में रुचि नहीं रखते?",
+   "o": [
+    "18",
+    "7",
+    "5",
+    "12"
+   ],
+   "a": 1,
+   "topic": "Numerical Aptitude",
+   "sol": "25 का 72% = 18, इसलिए रुचि न रखने वाले 25 − 18 = 7।"
+  },
+  {
+   "h": "सुमेलित कीजिए–<br><b>कॉलम-I:</b> (a) लागत मूल्य (CP) (b) विक्रय मूल्य (SP) (c) लाभ (d) हानि<br><b>कॉलम-II:</b> (I) वह मूल्य जिस पर कोई वस्तु बेची जाती है। (II) विक्रय मूल्य और क्रय मूल्य का अंतर जब विक्रय मूल्य > क्रय मूल्य (III) वह मूल्य जिस पर कोई वस्तु खरीदी जाती है। (IV) क्रय मूल्य और विक्रय मूल्य के बीच का अंतर जब क्रय मूल्य > विक्रय मूल्य",
+   "o": [
+    "a-III, b-I, c-II, d-IV",
+    "a-III, b-II, c-I, d-IV",
+    "a-IV, b-III, c-II, d-I",
+    "a-I, b-II, c-III, d-IV"
+   ],
+   "a": 0,
+   "topic": "Numerical Aptitude",
+   "sol": "CP = खरीद मूल्य, SP = बिक्री मूल्य, लाभ = SP > CP का अंतर, हानि = CP > SP का अंतर।"
+  }
+ ]
+}
