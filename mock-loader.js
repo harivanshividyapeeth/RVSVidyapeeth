@@ -24,18 +24,41 @@
   }
   function toast(msg) { try { if (window.rvsToast) return rvsToast(msg); } catch (e) {} alert(msg); }
 
+  /* JSON-only mock: sirf questions ki JSON file chahiye; page mocks/_template.html se apne aap ban jata hai */
+  var TPL = null;
+  function jsSafe(v) { return JSON.stringify(v).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029'); }
+  function buildFromData(url) {
+    return Promise.all([
+      TPL ? Promise.resolve(TPL) : fetch('mocks/_template.html', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('template'); return r.text(); }),
+      fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('json'); return r.json(); })
+    ]).then(function (x) {
+      TPL = x[0]; var j = x[1], qs = j.questions || [];
+      if (!qs.length) throw new Error('no questions');
+      var mins = Math.max(1, Math.round(+j.minutes || 20)), title = String(j.title || 'Mock Test').slice(0, 80), exam = String(j.exam || 'Mock Test').slice(0, 80);
+      var Q = qs.map(function (q) { var o = (q.o || []).slice(0, 4).map(String); while (o.length < 4) o.push('-'); return { h: String(q.h || q.e || ''), e: String(q.e || q.h || ''), o: o, a: Math.max(0, Math.min(3, +q.a || 0)) }; });
+      var Tn = qs.map(function (q) { return String(q.topic || 'General'); });
+      var Xp = qs.map(function (q) { return [String(q.sol || ''), String(q.trick || '')]; });
+      var up = title.toUpperCase().replace(/[\\"<>\r\n]/g, ' '), sl = slug(title).replace(/^_+|_+$/g, '') || 'Mock';
+      var map = { TITLE: esc(title), EXAM: esc(exam), TITLE_UP: up, SLUG: sl, NQ: String(Q.length), MIN: String(mins), MMSS: mins + ':00', SECONDS: String(mins * 60),
+                  QUESTIONS: jsSafe(Q), TOPICS: jsSafe(Tn), EXPLS: jsSafe(Xp) };
+      var html = x[0];
+      Object.keys(map).forEach(function (k) { html = html.split('{{' + k + '}}').join(map[k]); });
+      return html;
+    });
+  }
+
   function build(list) {
     var mockSec = $('mock'), testSec = $('test');
     if (!mockSec || !testSec || !window.RVS_TESTS || !list || !list.folders) return;
     list.folders.forEach(function (f) {
-      var mocks = (f.mocks || []).filter(function (m) { return m && m.file && m.name; });
+      var mocks = (f.mocks || []).filter(function (m) { return m && (m.file || m.data) && m.name; });
       if (!f.name || !mocks.length) return;
       var secId = 'mock-dyn-' + slug(f.id || f.name);
       if ($(secId)) return;
       var inner = '';
       mocks.forEach(function (m) {
-        var key = 'D_' + slug(m.file);
-        DYN[key] = { file: m.file, folder: f.name, secId: secId };
+        var key = 'D_' + slug(m.file || m.data);
+        DYN[key] = { file: m.file, data: m.data, folder: f.name, secId: secId };
         window.RVS_TESTS[key] = { name: m.name, total: +m.total || 0 };
         inner += panel('\uD83D\uDCC4', m.name, m.desc || 'Scorecard & Explanations', "openExtraTest('" + key + "')");
       });
@@ -56,8 +79,7 @@
   window.openExtraTest = function (k) {
     var d = DYN[k];
     if (!d) return prevOpen.apply(this, arguments);
-    fetch(d.file, { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    (d.data ? buildFromData(d.data) : fetch(d.file, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }))
       .then(function (t) { EXTRA_TEST_DATA[k] = toB64(t); prevOpen(k); })
       .catch(function () { toast('Could not load this mock. Check your internet and try again.'); });
   };
