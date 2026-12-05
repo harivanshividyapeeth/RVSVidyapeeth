@@ -63,7 +63,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2800)};
 const okUrl=u=>/^https?:\/\//i.test(u)||/^[\w\-./]+\.(html|pdf)$/i.test(u);
 const KIND={video:['🎬','YouTube Video'],test:['📝','Mock Test (page URL)'],pdf:['📎','PDF / Notes'],link:['🔗','Other Link']};
-const TABS={free:'🎓 Free Classes',mock:'📝 Mock Tests',notice:'📢 Notice',results:'🏆 Results',top:'🥇 Top 10',testi:'💬 Reviews',prog:'📋 Student Progress',rank:'⚙️ Settings'};
+const TABS={free:'🎓 Free Classes',mock:'📝 Mock Tests',notice:'📢 Notice',results:'🏆 Results',top:'🥇 Top 10',testi:'💬 Reviews',prog:'📋 Student Progress',users:'👥 Users',pause:'⏸ Pause Log',rank:'⚙️ Settings'};
 const QUICK={free:[['Maths','free-maths'],['Short Trick','free-short'],['Calculation','free-calc'],['Vocabulary','free-vocab']],mock:[['Maths','maths'],['Chhattisgarh Tribes','mock-cg-tribes']]};
 let S={tab:'free',cur:'',F:[],I:[]};
 
@@ -120,7 +120,7 @@ function form(title,fields,v,onSave){
 /* ---------- views ---------- */
 function go(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
-  ({free:content,mock:content,notice:notice,results:results,top:top10,testi:reviews,prog:progress,rank:rankSettings})[S.tab]();
+  ({free:content,mock:content,notice:notice,results:results,top:top10,testi:reviews,prog:progress,users:usersTab,pause:pauseLog,rank:rankSettings})[S.tab]();
 }
 function pathOf(id){const p=[];while(id){const f=S.F.find(x=>x.id===id);if(!f)break;p.unshift(f);id=f.parentId}return p}
 
@@ -349,6 +349,68 @@ function progDetail(id) {
   $('view').onclick = async (e) => { const b = e.target.closest('[data-k]'); if (!b) return; toast('Preparing…');
     try { await plCapture(pModel(p, $('pper').value), b.dataset.k); toast('Done ✔'); } catch (er) { toast('Download fail - internet check karein'); } };
   $('psn').onclick = async () => { try { const note = $('pnote').value.trim().slice(0, 300); await setDoc(doc(db, 'planner', id), { note: note, noteAt: Date.now() }, { merge: true }); p.note = note; draw(); toast('Note saved ✔'); } catch (er) { toast('Save fail: ' + (er.code || '')); } };
+}
+
+/* ---------- Users (email/password + Google dono) ---------- */
+let ULIST = [], UQ = '', UF = 'all';
+const uProv = (p) => p === 'google.com' ? 'Google' : (p === 'password' || !p) ? 'Email & Password' : p;
+const uMs = (t) => t && t.toMillis ? t.toMillis() : 0;
+async function usersTab() {
+  $('view').innerHTML = '<div class="card empty">Loading…</div>';
+  try {
+    const L = []; (await getDocs(collection(db, 'users'))).forEach((d) => L.push({ id: d.id, ...d.data() }));
+    const rs = {}; try { (await getDocs(query(collection(db, 'results'), orderBy('createdAt', 'desc'), limit(5000)))).forEach((d) => { const r = d.data(); if (!r.uid) return; const o = rs[r.uid] = rs[r.uid] || { n: 0, ph: '' }; o.n++; if (!o.ph && r.phone) o.ph = r.phone; }); } catch (e) {}
+    ULIST = L.map((x) => ({ name: x.name || '', email: x.email || '', prov: uProv(x.provider), phone: (rs[x.id] || {}).ph || '', mocks: (rs[x.id] || {}).n || 0, joined: uMs(x.createdAt), last: uMs(x.lastLoginAt) }));
+    ULIST.sort((a, b) => (b.last || b.joined) - (a.last || a.joined)); usersDraw();
+  } catch (e) { $('view').innerHTML = '<div class="card empty">Load nahi hua: ' + esc(e.code || e.message) + (e.code === 'permission-denied' ? '<br><br><b>Fix:</b> Firebase Rules me latest <b>firestore_final.rules</b> publish karein.' : '') + '</div>'; }
+}
+function usersRows() { const q = UQ.toLowerCase(); return ULIST.filter((u) => (UF === 'all' || u.prov === UF) && (!q || (u.name + ' ' + u.email + ' ' + u.phone).toLowerCase().includes(q))); }
+function usersDraw() {
+  const rows = usersRows(), cnt = (p) => ULIST.filter((u) => u.prov === p).length;
+  $('view').innerHTML = '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="uq" placeholder="Search name / email / phone" value="' + esc(UQ) + '" style="flex:2 1 180px;margin:0"><select id="uf" style="flex:1 1 150px">' +
+    [['all', 'All (' + ULIST.length + ')'], ['Google', 'Google (' + cnt('Google') + ')'], ['Email & Password', 'Email & Password (' + cnt('Email & Password') + ')']].map((o) => '<option value="' + o[0] + '"' + (UF === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
+    '</select><button class="btn sm gold" id="ux">Download Excel</button></div><p class="hint">' + rows.length + ' users. Jo log email/password se account banate hain wo "Email & Password" me aate hain. Phone tabhi dikhta hai jab unhone kisi mock me daala ho.</p></div>' +
+    '<div class="card sc"><table><tr><th>Name</th><th>Email</th><th>Phone</th><th>Sign-in</th><th>Joined</th><th>Last login</th><th>Mocks</th></tr>' +
+    (rows.map((u) => '<tr><td>' + esc(u.name || '(no name)') + '</td><td>' + esc(u.email) + '</td><td>' + esc(u.phone) + '</td><td>' + esc(u.prov) + '</td><td>' + esc(pFmt(u.joined)) + '</td><td>' + esc(pFmt(u.last)) + '</td><td>' + u.mocks + '</td></tr>').join('') || '<tr><td colspan="7" class="empty">Koi user nahi</td></tr>') + '</table></div>';
+  $('uq').oninput = (e) => { UQ = e.target.value; const p = e.target.selectionStart; usersDraw(); const i = $('uq'); i.focus(); i.setSelectionRange(p, p); };
+  $('uf').onchange = (e) => { UF = e.target.value; usersDraw(); };
+  $('ux').onclick = () => { if (!rows.length) return toast('No data'); if (!window.XLSX) return toast('Excel library load nahi hui');
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows.map((u) => ({ Name: u.name, Email: u.email, Phone: u.phone, 'Sign-in': u.prov, Joined: pFmt(u.joined), 'Last login': pFmt(u.last), 'Mocks taken': u.mocks }))), 'Users');
+    XLSX.writeFile(wb, 'RVS_Users_' + plToday() + '.xlsx'); };
+}
+
+/* ---------- Pause Log (mock-wise, date-wise har pause aur uska time) ---------- */
+let LG = [], LT = '', LFr = '', LTo = '', LQ = '';
+const lgDur = (ms) => { const s = Math.round(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h ? h + 'h ' + m + 'm' : m ? m + 'm ' + x + 's' : x + 's'; };
+const lgSt = (s) => ({ running: 'Left open / running', paused: 'Paused (not resumed yet)', exited: 'Exited', finished: 'Finished' }[s] || s);
+async function pauseLog() {
+  $('view').innerHTML = '<div class="card empty">Loading…</div>';
+  try {
+    LG = []; (await getDocs(query(collection(db, 'attempt_logs'), orderBy('startedAt', 'desc'), limit(3000)))).forEach((d) => { const x = d.data();
+      LG.push({ name: x.name || '', email: x.email || '', title: x.testTitle || x.testKey || 'Unknown', status: x.status, start: x.startedAt || 0, n: x.pauseCount || 0, ms: x.pauseMs || 0, ps: x.pauses || [] }); });
+    pauseDraw();
+  } catch (e) { $('view').innerHTML = '<div class="card empty">Load nahi hua: ' + esc(e.code || e.message) + (e.code === 'permission-denied' ? '<br><br><b>Fix:</b> Firebase Rules me latest <b>firestore_final.rules</b> publish karein.' : '') + '</div>'; }
+}
+function pauseRows() {
+  const q = LQ.toLowerCase(), f = LFr ? new Date(LFr + 'T00:00:00').getTime() : null, t = LTo ? new Date(LTo + 'T00:00:00').getTime() + 864e5 - 1 : null;
+  return LG.filter((r) => (!LT || r.title === LT) && (!q || (r.name + ' ' + r.email).toLowerCase().includes(q)) && (f == null || r.start >= f) && (t == null || r.start <= t))
+    .map((r, i) => [r, i]).sort((a, b) => a[0].title.localeCompare(b[0].title) || a[1] - b[1]).map((x) => x[0]);      // mock-wise, phir naya pehle
+}
+function pauseDetail(r) { return r.ps.map((p, i) => (i + 1) + ') ' + pFmt(p.f) + ' → ' + pFmt(p.t) + ' (' + lgDur(p.ms) + ')' + (p.k === 'break' ? ' *' : '')).join('\n'); }
+function pauseDraw() {
+  const rows = pauseRows(), titles = [...new Set(LG.map((r) => r.title))].sort();
+  $('view').innerHTML = '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><select id="lt" style="flex:2 1 200px"><option value="">All mocks</option>' + titles.map((t) => '<option' + (t === LT ? ' selected' : '') + '>' + esc(t) + '</option>').join('') + '</select>' +
+    '<label style="flex:1 1 130px;font-size:12px;font-weight:700">From<input id="lf" type="date" value="' + esc(LFr) + '" style="width:100%;margin:4px 0 0"></label><label style="flex:1 1 130px;font-size:12px;font-weight:700">To<input id="ltt" type="date" value="' + esc(LTo) + '" style="width:100%;margin:4px 0 0"></label>' +
+    '<input id="lq" placeholder="Search student" value="' + esc(LQ) + '" style="flex:1 1 140px;margin:0"><button class="btn sm gold" id="lx">Download Excel</button></div>' +
+    '<p class="hint">' + rows.length + ' attempts. Har attempt me jitni baar student ne Pause kiya, kab kiya, kab wapas aaya aur kitna time laga. <b>*</b> = student ne Pause dabaye bina app band kiya / net gaya. Sirf email/Google login wale students ka record banta hai.</p></div>' +
+    '<div class="card sc"><table><tr><th>Date</th><th>Student</th><th>Mock</th><th>Status</th><th>Pauses</th><th>Total pause</th><th>Details</th></tr>' +
+    (rows.map((r) => '<tr><td>' + esc(pFmt(r.start)) + '</td><td>' + esc(r.name || r.email) + '<div class="hint">' + esc(r.email) + '</div></td><td>' + esc(r.title) + '</td><td>' + esc(lgSt(r.status)) + '</td><td>' + r.n + '</td><td>' + (r.n ? esc(lgDur(r.ms)) : '-') + '</td><td style="white-space:pre-line;font-size:12px">' + esc(pauseDetail(r) || '-') + '</td></tr>').join('') || '<tr><td colspan="7" class="empty">Koi record nahi (pause tabhi record hota hai jab student mock me aaye)</td></tr>') + '</table></div>';
+  $('lt').onchange = (e) => { LT = e.target.value; pauseDraw(); }; $('lf').onchange = (e) => { LFr = e.target.value; pauseDraw(); }; $('ltt').onchange = (e) => { LTo = e.target.value; pauseDraw(); };
+  $('lq').oninput = (e) => { LQ = e.target.value; const p = e.target.selectionStart; pauseDraw(); const i = $('lq'); i.focus(); i.setSelectionRange(p, p); };
+  $('lx').onclick = () => { if (!rows.length) return toast('No data'); if (!window.XLSX) return toast('Excel library load nahi hui');
+    const wb = XLSX.utils.book_new(), used = new Set(), g = {}; rows.forEach((r) => { (g[r.title] = g[r.title] || []).push(r); });
+    Object.keys(g).sort().forEach((t) => XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(g[t].map((r) => ({ Date: pFmt(r.start), Name: r.name, Email: r.email, Mock: r.title, Status: lgSt(r.status), Pauses: r.n, 'Total pause (min)': Math.round(r.ms / 6000) / 10, 'Pause details': pauseDetail(r) }))), sheetName(t, used)));
+    XLSX.writeFile(wb, 'RVS_Pause_Log_' + plToday() + '.xlsx'); };
 }
 
 /* ---------- Top 10 (cheating karne wale ko hatane ka option) ---------- */

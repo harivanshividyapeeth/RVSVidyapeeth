@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noai, noimageai, noarchive, nosnippet">
 <title>RVS VIDYAPEETH | Coaching & Mock Test</title>
 <meta name="theme-color" content="#101b32">
 <style>
@@ -603,6 +604,7 @@ function rvsShim(getUid){
 
 function rvsGuard(cfg){
  if(window.__rvsGuardOn)return;window.__rvsGuardOn=true;
+ function adm(){try{var f=window.rvsFirebase||window.parent.rvsFirebase,u=f&&f.auth&&f.auth.currentUser;return !!(u&&String(u.email||'').toLowerCase()==='sagarbose99@gmail.com')}catch(e){return false}}
  var d=document,st=d.createElement('style');st.id='rvs-guard-css';
  st.textContent='@media print{body *{display:none!important}body::before{content:"Printing is disabled - RVS VIDYAPEETH";display:block!important;font:700 20px Arial;padding:40px}}'
  +'*{-webkit-touch-callout:none}body *{-webkit-user-select:none;user-select:none}input,textarea,select{-webkit-user-select:text!important;user-select:text!important}'
@@ -627,7 +629,7 @@ function rvsGuard(cfg){
  pop.querySelector('button').addEventListener('click',function(){pop.classList.remove('on')});
  var lastW=0;
  function logoutNow(){try{sessionStorage.removeItem('RVS_SESSION');localStorage.removeItem('RVS_SESSION');localStorage.removeItem('RVS_SECWARN')}catch(e){}try{if(window.parent&&window.parent!==window)window.parent.location.reload()}catch(e){}location.reload()}
- function warn(){var now=Date.now();if(now-lastW<2500)return;lastW=now;
+ function warn(){if(adm())return;var now=Date.now();if(now-lastW<2500)return;lastW=now;
   var n=0;try{n=(parseInt(localStorage.getItem('RVS_SECWARN'),10)||0)+1;localStorage.setItem('RVS_SECWARN',String(n))}catch(e){n=1}
   try{hide();setTimeout(function(){show()},1800)}catch(e){}
   try{if(navigator.clipboard)navigator.clipboard.writeText('RVS VIDYAPEETH - protected content').catch(function(){})}catch(e){}
@@ -635,6 +637,7 @@ function rvsGuard(cfg){
   if(n>=3){p.textContent='Warning 3 of 3. Taking screenshots or recording the screen is strictly prohibited. You have used all your warnings, so you are being logged out now.';b.style.display='none';pop.classList.add('on');setTimeout(logoutNow,2500)}
   else{p.textContent='Warning '+n+' of 3. This content is protected. Taking screenshots or recording the screen is not allowed. If you continue, you will be logged out automatically on the 3rd warning.';b.style.display='';pop.classList.add('on')}}
  function combo(e){
+  if(adm())return false;
   var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey;
   if(e.key==='PrintScreen'||e.code==='PrintScreen'){warn();return true}
   if(e.metaKey&&e.shiftKey&&(k==='3'||k==='4'||k==='5'||k==='s')){warn();return true}
@@ -644,10 +647,10 @@ function rvsGuard(cfg){
   return false;
  }
  d.addEventListener('keydown',combo,true);d.addEventListener('keyup',function(e){if(e.key==='PrintScreen'||e.code==='PrintScreen')warn()},true);
- d.addEventListener('contextmenu',function(e){e.preventDefault()},true);
- d.addEventListener('copy',function(e){if(!/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))e.preventDefault()},true);
- d.addEventListener('dragstart',function(e){e.preventDefault()},true);
- function hide(){sh.classList.add('on')}function show(){sh.classList.remove('on')}
+ d.addEventListener('contextmenu',function(e){if(adm())return;e.preventDefault()},true);
+ d.addEventListener('copy',function(e){if(adm())return;if(!/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))e.preventDefault()},true);
+ d.addEventListener('dragstart',function(e){if(adm())return;e.preventDefault()},true);
+ function hide(){if(adm())return;sh.classList.add('on')}function show(){sh.classList.remove('on')}
  d.addEventListener('visibilitychange',function(){d.hidden?hide():show()});
  window.addEventListener('pagehide',hide);window.addEventListener('pageshow',show);
  var fine=false;try{fine=matchMedia('(pointer:fine)').matches}catch(e){}
@@ -655,7 +658,7 @@ function rvsGuard(cfg){
  window.addEventListener('focus',show);
  d.addEventListener('touchstart',function(e){if(e.touches&&e.touches.length>=3){warn()}},{passive:true,capture:true});
  try{d.addEventListener('keydown',function(e){var k=e.key||'';if(k==='AudioVolumeDown'||k==='VolumeDown'||e.keyCode===174||e.keyCode===25)warn()},true)}catch(e){}
- try{var md=navigator.mediaDevices;if(md&&md.getDisplayMedia){md.getDisplayMedia=function(){warn();return Promise.reject(new DOMException('Blocked','NotAllowedError'))}}}catch(e){}
+ try{var md=navigator.mediaDevices;if(md&&md.getDisplayMedia){var og=md.getDisplayMedia;md.getDisplayMedia=function(){if(adm())return og.apply(md,arguments);warn();return Promise.reject(new DOMException('Blocked','NotAllowedError'))}}}catch(e){}
  try{d.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();if((e.metaKey||e.ctrlKey)&&e.shiftKey&&(k==='s'||k==='4'||k==='3'||k==='5'))warn()},true)}catch(e){}
 }
 
