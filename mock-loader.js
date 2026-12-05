@@ -61,7 +61,26 @@
     });
   }
 
+  /* mock-list.json ka dhancha thoda alag ho tab bhi samajh leta hai (array, tests/items naam, "file" me .json, seedha mocks ki list ...) */
+  function normalize(list) {
+    var fo = [];
+    if (Array.isArray(list)) fo = list;
+    else if (list && typeof list === 'object') fo = list.folders || list.folder || list.categories || list.sections || ((list.mocks || list.tests) ? [{ name: list.name || 'Mock Tests', mocks: list.mocks || list.tests }] : []);
+    if (!Array.isArray(fo)) fo = [];
+    var f0 = fo[0];
+    if (f0 && !f0.mocks && !f0.tests && !f0.items && !f0.files && (f0.name || f0.title) && (f0.file || f0.data || f0.json || f0.path)) fo = [{ name: 'Mock Tests', mocks: fo }];   // seedha mocks ki list
+    return { folders: fo.map(function (f) {
+      var ms = f.mocks || f.tests || f.items || f.files || [];
+      if (!Array.isArray(ms)) ms = [];
+      return { id: f.id, name: f.name || f.title || f.id, desc: f.desc || f.description, mocks: ms.map(function (m) {
+        var q = (m && (m.data || m.json || m.file || m.path || m.url || m.html)) || '', isJson = /\.json(\?|#|$)/i.test(q);
+        return { name: m && (m.name || m.title), total: m && (m.total || m.questions), desc: m && (m.desc || m.description), data: isJson ? q : undefined, file: isJson ? undefined : q };
+      }) };
+    }) };
+  }
+
   function build(list) {
+    list = normalize(list);
     var mockSec = $('mock'), testSec = $('test');
     if (!mockSec || !testSec || !window.RVS_TESTS || !list || !list.folders) return;
     list.folders.forEach(function (f) {
@@ -116,6 +135,7 @@
 
   tryFetch([LIST_URL, 'mock-list.json'])
     .then(function (r) { return r.json(); })
-    .then(function (list) { var fs = (list && list.folders) || []; dbg('mock-list.json loaded - ' + fs.length + ' folder(s), ' + fs.reduce(function (a, f) { return a + ((f.mocks || []).length); }, 0) + ' mock(s)', true); build(list); })
+    .then(function (list) { var fs = normalize(list).folders, n = fs.reduce(function (a, f) { return a + f.mocks.filter(function (m) { return m && (m.file || m.data) && m.name; }).length; }, 0);
+      dbg('mock-list.json loaded - ' + fs.length + ' folder(s), ' + n + ' valid mock(s)' + (n ? '' : '  | file ki shakal: ' + (Array.isArray(list) ? 'array' : 'keys=' + JSON.stringify(Object.keys(list || {}))) + ' (har mock me name aur file/data hona chahiye)'), n > 0); build(list); })
     .catch(function (err) { dbg('mock-list.json problem - ' + (err && err.message) + ' (file na mile ya JSON me comma/bracket ki galti)', false); });
 })();
