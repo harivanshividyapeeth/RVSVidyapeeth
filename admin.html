@@ -63,7 +63,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2800)};
 const okUrl=u=>/^https?:\/\//i.test(u)||/^[\w\-./]+\.(html|pdf)$/i.test(u);
 const KIND={video:['🎬','YouTube Video'],test:['📝','Mock Test (page URL)'],pdf:['📎','PDF / Notes'],link:['🔗','Other Link']};
-const TABS={free:'🎓 Free Classes',mock:'📝 Mock Tests',notice:'📢 Notice',results:'🏆 Results',top:'🥇 Top 10',testi:'💬 Reviews',rank:'⚙️ Settings'};
+const TABS={free:'🎓 Free Classes',mock:'📝 Mock Tests',notice:'📢 Notice',results:'🏆 Results',top:'🥇 Top 10',testi:'💬 Reviews',prog:'📋 Student Progress',rank:'⚙️ Settings'};
 const QUICK={free:[['Maths','free-maths'],['Short Trick','free-short'],['Calculation','free-calc'],['Vocabulary','free-vocab']],mock:[['Maths','maths'],['Chhattisgarh Tribes','mock-cg-tribes']]};
 let S={tab:'free',cur:'',F:[],I:[]};
 
@@ -120,7 +120,7 @@ function form(title,fields,v,onSave){
 /* ---------- views ---------- */
 function go(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
-  ({free:content,mock:content,notice:notice,results:results,top:top10,testi:reviews,rank:rankSettings})[S.tab]();
+  ({free:content,mock:content,notice:notice,results:results,top:top10,testi:reviews,prog:progress,rank:rankSettings})[S.tab]();
 }
 function pathOf(id){const p=[];while(id){const f=S.F.find(x=>x.id===id);if(!f)break;p.unshift(f);id=f.parentId}return p}
 
@@ -227,6 +227,130 @@ async function rankSettings(){
       try{await setDoc(doc(db,'cms_settings','rank'),{defaultThreshold:d,tests:out,updatedAt:Date.now()});toast('Saved ✔');rankSettings()}catch(e){toast('Save fail: '+(e.code||''))}};
   }catch(e){$('view').innerHTML='<div class="card empty">Load nahi hua: '+esc(e.code||e.message)+(e.code==='permission-denied'?'<br><br><b>Fix:</b> Firebase Console > Firestore Database > Rules me latest <b>firestore_final.rules</b> ka poora content paste karke <b>Publish</b> karein. Phir yahan Reload karein.':'')+'</div>'}
 }
+/* ---------- Student Progress (planner data, card, note, Excel) ---------- */
+/* ===== RVS Planner core (student module + admin dono me same) ===== */
+const H2C = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+const JSPDF = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+const plPad = (n) => String(n).padStart(2, '0');
+const plYmd = (d) => d.getFullYear() + '-' + plPad(d.getMonth() + 1) + '-' + plPad(d.getDate());
+const plToday = () => plYmd(new Date());
+const plAdd = (s, n) => { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + n); return plYmd(d); };
+const plDays = (s) => s ? Math.round((new Date(s + 'T00:00:00') - new Date(plToday() + 'T00:00:00')) / 864e5) : null;
+const plNice = (s) => new Date(s + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+const plT12 = (t) => { if (!t) return ''; const a = t.split(':').map(Number); return (a[0] % 12 || 12) + ':' + plPad(a[1]) + ' ' + (a[0] < 12 ? 'AM' : 'PM'); };
+function plRange(p) {
+  const t = new Date(), td = plYmd(t);
+  if (p === 'all') return { from: '0000-00-00', to: '9999-99-99', label: 'All time' };
+  if (p === 'month') {
+    const a = new Date(t.getFullYear(), t.getMonth(), 1), b = new Date(t.getFullYear(), t.getMonth() + 1, 0);
+    return { from: plYmd(a), to: plYmd(b), label: t.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }) };
+  }
+  const a = plAdd(td, -((t.getDay() + 6) % 7)), b = plAdd(a, 6);
+  return { from: a, to: b, label: plNice(a) + ' – ' + plNice(b) };
+}
+function plStreaks(tasks) {
+  const set = new Set(tasks.filter((x) => x.done && x.dd).map((x) => x.dd)), days = [...set].sort();
+  let best = 0, run = 0, prev = null;
+  days.forEach((d) => { run = (prev && plAdd(prev, 1) === d) ? run + 1 : 1; if (run > best) best = run; prev = d; });
+  let cur = 0, c = set.has(plToday()) ? plToday() : (set.has(plAdd(plToday(), -1)) ? plAdd(plToday(), -1) : null);
+  while (c && set.has(c)) { cur++; c = plAdd(c, -1); }
+  return { cur: cur, best: best };
+}
+function plCalc(tasks, p) {
+  const r = plRange(p), L = tasks.filter((x) => x.d >= r.from && x.d <= r.to);
+  const done = L.filter((x) => x.done).length, total = L.length, sub = {};
+  L.forEach((x) => { const k = x.s || 'General'; (sub[k] = sub[k] || { s: k, d: 0, t: 0 }); sub[k].t++; if (x.done) sub[k].d++; });
+  const st = plStreaks(tasks);
+  return { label: r.label, from: r.from, to: r.to, total: total, done: done, pct: total ? Math.round(done / total * 100) : 0, streak: st.cur, best: st.best,
+           subjects: Object.values(sub).sort((a, b) => b.t - a.t).slice(0, 6),
+           recent: L.filter((x) => x.done).sort((a, b) => (b.dd || '').localeCompare(a.dd || '')).slice(0, 8) };
+}
+function plCard(m) {
+  const C = 314.16, off = (C * (1 - (m.pct || 0) / 100)).toFixed(1);
+  const box = (v, l) => '<div style="flex:1;background:rgba(255,255,255,.08);border-radius:14px;padding:12px 6px;text-align:center"><div style="font-size:24px;font-weight:800;color:#f8e08e">' + v + '</div><div style="font-size:12px;opacity:.8;margin-top:2px">' + l + '</div></div>';
+  const sub = (m.subjects || []).map((x) => { const p = x.t ? Math.round(x.d / x.t * 100) : 0;
+    return '<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>' + esc(x.s) + '</span><span>' + x.d + '/' + x.t + '</span></div><div style="height:8px;background:rgba(255,255,255,.15);border-radius:9px;overflow:hidden;margin-top:3px"><div style="height:100%;width:' + p + '%;background:linear-gradient(90deg,#f6cf5b,#e2a82b)"></div></div></div>'; }).join('') || '<div style="opacity:.7;font-size:13px">No tasks in this period</div>';
+  const rec = (m.recent || []).map((x) => '<div style="font-size:13px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1)">✔ ' + esc(x.t) + (x.s ? ' <span style="opacity:.6">• ' + esc(x.s) + '</span>' : '') + '</div>').join('') || '<div style="opacity:.7;font-size:13px">Nothing completed yet</div>';
+  const mk = m.mocks && m.mocks.n ? box(m.mocks.n, 'Mocks taken') + box(Math.round(m.mocks.best) + '%', 'Best mock score') : '';
+  return '<div style="box-sizing:border-box;width:720px;padding:30px;border-radius:22px;color:#fff;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#0d1b3a,#17305f);border:3px solid #d5a642">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13px;letter-spacing:3px;color:#f8e08e">RVS VIDYAPEETH</div><div style="font-size:26px;font-weight:800;margin-top:4px">Progress Card</div></div><div style="text-align:right;font-size:13px;opacity:.9">' + esc(m.label) + (m.examDays != null && m.examDays >= 0 ? '<div style="color:#f8e08e;margin-top:3px">🎯 ' + (m.examDays === 0 ? 'Exam today' : m.examDays + ' days to exam') + '</div>' : '') + '</div></div>' +
+    '<div style="margin:18px 0 4px;font-size:21px;font-weight:700">' + esc(m.name || 'Student') + '</div>' +
+    '<div style="display:flex;gap:22px;align-items:center;margin-top:12px"><svg width="132" height="132" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="10"/>' +
+    '<circle cx="60" cy="60" r="50" fill="none" stroke="#f6cf5b" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + off + '" transform="rotate(-90 60 60)"/>' +
+    '<text x="60" y="68" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Arial">' + (m.pct || 0) + '%</text></svg>' +
+    '<div style="flex:1;display:flex;gap:10px;flex-wrap:wrap">' + box(m.done + '/' + m.total, 'Tasks done') + box('🔥 ' + m.streak, 'Day streak') + box(m.best, 'Best streak') + mk + '</div></div>' +
+    '<div style="display:flex;gap:26px;margin-top:20px"><div style="flex:1"><div style="font-weight:700;color:#f8e08e;font-size:14px">Subjects</div>' + sub + '</div><div style="flex:1"><div style="font-weight:700;color:#f8e08e;font-size:14px;margin-bottom:4px">Recently completed</div>' + rec + '</div></div>' +
+    (m.note ? '<div style="margin-top:18px;padding:12px 14px;border-radius:12px;background:rgba(246,207,91,.12);border:1px solid rgba(246,207,91,.4);font-size:13px"><b style="color:#f8e08e">📝 Mentor note:</b> ' + esc(m.note) + '</div>' : '') +
+    '<div style="margin-top:20px;font-size:11px;opacity:.65;display:flex;justify-content:space-between"><span>Generated on ' + new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) + '</span><span>rvsvidyapeeth.in</span></div></div>';
+}
+function plLoad(src) {
+  return new Promise((ok, no) => { if (document.querySelector('script[data-pl="' + src + '"]')) return ok();
+    const s = document.createElement('script'); s.src = src; s.dataset.pl = src; s.onload = ok; s.onerror = () => no(new Error('load')); document.head.appendChild(s); });
+}
+async function plCapture(m, kind) {      // kind: 'pdf' | 'img'  (card ko tasveer bana kar -> Hindi bhi sahi dikhti hai)
+  await plLoad(H2C); if (kind === 'pdf') await plLoad(JSPDF);
+  const st = document.createElement('div'); st.style.cssText = 'position:fixed;left:-10000px;top:0;width:720px;z-index:-1';
+  st.innerHTML = plCard(m); document.body.appendChild(st);
+  try {
+    const cv = await window.html2canvas(st.firstElementChild, { scale: 2, backgroundColor: null, useCORS: true });
+    const name = 'RVS_Progress_' + String(m.name || 'Student').replace(/[^A-Za-z0-9]+/g, '_') + '_' + plToday();
+    if (kind === 'img') { const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = name + '.png'; document.body.appendChild(a); a.click(); a.remove(); }
+    else {
+      const w = 210, h = cv.height * w / cv.width, pdf = new window.jspdf.jsPDF({ unit: 'mm', format: h <= 297 ? 'a4' : [w, h] });
+      pdf.addImage(cv.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, w, h); pdf.save(name + '.pdf');
+    }
+  } finally { st.remove(); }
+}
+
+let PDATA = [], PQ = '', PF = 'all';
+const pFmt = (ms) => ms ? new Date(ms).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '-';
+async function progress() {
+  $('view').innerHTML = '<div class="card empty">Loading…</div>';
+  try {
+    const snap = await getDocs(collection(db, 'planner')), rs = {};
+    try { (await getDocs(query(collection(db, 'results'), orderBy('createdAt', 'desc'), limit(5000)))).forEach((d) => { const r = d.data(); if (!r.uid) return;
+      (rs[r.uid] = rs[r.uid] || []).push({ ms: r.createdAt && r.createdAt.toMillis ? r.createdAt.toMillis() : 0, pct: r.total ? r.score / r.total * 100 : 0 }); }); } catch (e) {}
+    PDATA = []; snap.forEach((d) => { const x = d.data(), T = x.tasks || [], st = plStreaks(T);
+      PDATA.push({ id: d.id, name: x.name || '', email: x.email || '', tasks: T, note: x.note || '', exam: x.exam || '', total: T.length, done: T.filter((t) => t.done).length, streak: st.cur, best: st.best, last: x.lastActive || 0, mocks: rs[d.id] || [] }); });
+    PDATA.sort((a, b) => b.last - a.last); progList();
+  } catch (e) { $('view').innerHTML = '<div class="card empty">Load nahi hua: ' + esc(e.code || e.message) + (e.code === 'permission-denied' ? '<br><br><b>Fix:</b> Firebase > Firestore > Rules me latest <b>firestore_final.rules</b> paste karke Publish karein.' : '') + '</div>'; }
+}
+function pRows() {
+  const q = PQ.toLowerCase(), wk = Date.now() - 7 * 864e5;
+  return PDATA.filter((p) => (!q || (p.name + ' ' + p.email).toLowerCase().includes(q)) && (PF === 'all' || (PF === 'act' ? p.last >= wk : p.last < wk)));
+}
+function progList() {
+  const rows = pRows();
+  $('view').innerHTML = '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="pq" placeholder="Search name / email" value="' + esc(PQ) + '" style="flex:2 1 180px;margin:0"><select id="pf" style="flex:1 1 140px"><option value="all">All students</option><option value="act"' + (PF === 'act' ? ' selected' : '') + '>Active (7 days)</option><option value="ina"' + (PF === 'ina' ? ' selected' : '') + '>Inactive 7+ days</option></select><button class="btn sm gold" id="px">Download Excel</button></div>' +
+    '<p class="hint">' + rows.length + ' of ' + PDATA.length + ' students with a planner. Tap a row to open the progress card.</p></div><div class="card sc"><table><tr><th>Name</th><th>Email</th><th>Tasks done</th><th>Streak</th><th>Mocks</th><th>Last active</th></tr>' +
+    (rows.map((p) => '<tr data-p="' + esc(p.id) + '" style="cursor:pointer"><td>' + esc(p.name || '(no name)') + '</td><td>' + esc(p.email) + '</td><td>' + p.done + '/' + p.total + ' (' + (p.total ? Math.round(p.done / p.total * 100) : 0) + '%)</td><td>🔥 ' + p.streak + '</td><td>' + p.mocks.length + '</td><td>' + esc(pFmt(p.last)) + '</td></tr>').join('') || '<tr><td colspan="6" class="empty">Koi student nahi mila</td></tr>') + '</table></div>';
+  $('pq').oninput = (e) => { PQ = e.target.value; const pos = e.target.selectionStart; progList(); const i = $('pq'); i.focus(); i.setSelectionRange(pos, pos); };
+  $('pf').onchange = (e) => { PF = e.target.value; progList(); };
+  $('px').onclick = () => { if (!rows.length) return toast('No data'); if (!window.XLSX) return toast('Excel library load nahi hui');
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows.map((p) => ({ Name: p.name, Email: p.email, 'Total tasks': p.total, 'Done tasks': p.done, 'Done %': p.total ? Math.round(p.done / p.total * 100) : 0, 'Current streak': p.streak, 'Best streak': p.best, 'Mocks taken': p.mocks.length, 'Last active': pFmt(p.last) }))), 'Student Progress');
+    XLSX.writeFile(wb, 'RVS_Student_Progress_' + plToday() + '.xlsx'); };
+  $('view').onclick = (e) => { const r = e.target.closest('[data-p]'); if (r) progDetail(r.dataset.p); };
+}
+function pModel(p, per) {
+  const m = plCalc(p.tasks, per), n = p.mocks.filter((x) => { const d = plYmd(new Date(x.ms)); return d >= m.from && d <= m.to; });
+  m.name = p.name; m.note = p.note; m.examDays = plDays(p.exam); m.mocks = n.length ? { n: n.length, best: Math.max(...n.map((x) => x.pct)) } : null; return m;
+}
+function progDetail(id) {
+  const p = PDATA.find((x) => x.id === id); if (!p) return;
+  const draw = () => { $('pcard').innerHTML = plCard(pModel(p, $('pper').value)); };
+  const tl = p.tasks.slice().sort((a, b) => (b.d + (b.tm || '')).localeCompare(a.d + (a.tm || '')));
+  $('view').onclick = null;
+  $('view').innerHTML = '<div class="card"><button class="btn sm ghost" id="pback">← Back</button> <b style="margin-left:8px">' + esc(p.name || p.email) + '</b><div class="hint">' + esc(p.email) + ' • last active ' + esc(pFmt(p.last)) + '</div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><select id="pper" style="flex:1 1 120px"><option value="week">This week</option><option value="month">This month</option><option value="all">All time</option></select><button class="btn sm gold" data-k="pdf">Download PDF</button><button class="btn sm ghost" data-k="img">Download Image</button></div></div>' +
+    '<div class="card sc" style="padding:10px"><div id="pcard" style="min-width:720px"></div></div>' +
+    '<div class="card"><b>Mentor note</b> <span class="hint">(student ko apne planner me dikhega)</span><textarea id="pnote" rows="3" maxlength="300" style="width:100%;margin-top:6px">' + esc(p.note) + '</textarea><div class="mb"><button class="btn gold" id="psn">Save note</button></div></div>' +
+    '<div class="card sc"><table><tr><th>Date</th><th>Time</th><th>Task</th><th>Subject</th><th>Status</th></tr>' + (tl.map((t) => '<tr><td>' + esc(t.d) + '</td><td>' + esc(plT12(t.tm)) + '</td><td>' + esc(t.t) + '</td><td>' + esc(t.s) + '</td><td>' + (t.done ? '✔ Done' : '—') + '</td></tr>').join('') || '<tr><td colspan="5" class="empty">No tasks</td></tr>') + '</table></div>';
+  draw(); $('pper').onchange = draw; $('pback').onclick = progList.bind(null) && (() => progress());
+  $('view').onclick = async (e) => { const b = e.target.closest('[data-k]'); if (!b) return; toast('Preparing…');
+    try { await plCapture(pModel(p, $('pper').value), b.dataset.k); toast('Done ✔'); } catch (er) { toast('Download fail - internet check karein'); } };
+  $('psn').onclick = async () => { try { const note = $('pnote').value.trim().slice(0, 300); await setDoc(doc(db, 'planner', id), { note: note, noteAt: Date.now() }, { merge: true }); p.note = note; draw(); toast('Note saved ✔'); } catch (er) { toast('Save fail: ' + (er.code || '')); } };
+}
+
 /* ---------- Top 10 (cheating karne wale ko hatane ka option) ---------- */
 let TSEL='',TN=10;
 async function top10(){
