@@ -80,6 +80,7 @@ async function plCapture(m, kind) {      // kind: 'pdf' | 'img'  (card ko tasvee
 
 const KEY = 'RVS_PLAN::';
 let S = null, W = null, curId = null, dirty = false, pushT = null;
+let OPEN = (() => { try { return sessionStorage.getItem('RVS_PL_OPEN') === '1'; } catch (e) { return false; } })();
 async function fb() { let n = 0; while (!window.rvsFirebase && n++ < 100) await sleep(100); return window.rvsFirebase || null; }
 async function who() {
   const F0 = await fb(); if (!F0) return null;
@@ -134,7 +135,12 @@ function render() {
   const C = 251.3, off = (C * (1 - pct / 100)).toFixed(1);
   const dd = plDays(S.exam), cd = '<div class="rpl-cd" data-a="exam">' + (S.exam ? (dd < 0 ? '🎯 Exam date passed — tap to change' : dd === 0 ? '🎯 Exam is today! All the best' : '🎯 <b>' + dd + '</b> days to your exam') : '🎯 Set your exam date') + ' <span>✎</span></div>';
   const sg = (S.sg || []).map((t) => '<div class="rpl-sg" data-t="' + esc(t) + '"><span>💡 Revise ' + esc(t) + '</span><button data-a="sgadd">＋ Tomorrow</button><button data-a="sgx">×</button></div>').join('');
-  box.innerHTML = '<div class="rpl-top"><div><div class="rpl-t">📋 My Study Planner</div><div class="rpl-s">Your progress is visible to the RVS team to help you prepare better.</div></div></div>' +
+  box.classList.toggle('rpl-c', !OPEN);
+  if (!OPEN) {      // band hone par sirf ek premium button
+    box.innerHTML = '<button class="rpl-open" data-a="open"><span class="rpl-oi">📋</span><span class="rpl-ot"><b>My Study Planner &amp; Progress Card</b><small>Today ' + tdone + '/' + tt.length + ' • 🔥 ' + st.cur + ' day streak' + (S.exam && dd >= 0 ? ' • 🎯 ' + dd + ' days to exam' : '') + '</small></span><span class="rpl-oa">›</span></button>';
+    return;
+  }
+  box.innerHTML = '<div class="rpl-top"><div><div class="rpl-t">📋 My Study Planner</div><div class="rpl-s">Your progress is visible to the RVS team to help you prepare better.</div></div><button class="rpl-cl" data-a="close">✕ Close</button></div>' +
     (S.note ? '<div class="rpl-note"><b>📝 Message from RVS team:</b> ' + esc(S.note) + '</div>' : '') + cd +
     '<div class="rpl-stats"><svg width="92" height="92" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="9"/><circle cx="50" cy="50" r="40" fill="none" stroke="#f6cf5b" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + off + '" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Arial">' + (tt.length ? pct + '%' : '—') + '</text></svg>' +
     '<div class="rpl-g"><div><b>' + tdone + '/' + tt.length + '</b><small>Today</small></div><div><b>🔥 ' + st.cur + '</b><small>Day streak</small></div><div><b>' + wk.done + '/' + wk.total + '</b><small>This week</small></div></div></div>' +
@@ -196,6 +202,7 @@ window.addEventListener('message', (e) => {
 });
 function onClick(e) {
   const b = e.target.closest('[data-a]'); if (!b || !S) return; const a = b.dataset.a, id = b.closest('[data-id]') && b.closest('[data-id]').dataset.id;
+  if (a === 'open' || a === 'close') { OPEN = a === 'open'; try { sessionStorage.setItem('RVS_PL_OPEN', OPEN ? '1' : '0'); } catch (x) {} return render(); }
   if (a === 'dl') return dlModal();
   if (a === 'exam') return examModal();
   if (a === 'cal') return icsDownload(S.tasks.find((y) => y.id === id));
@@ -216,7 +223,7 @@ function css() {
     '.rpl-stats{display:flex;align-items:center;gap:14px;margin:12px 0}.rpl-g{flex:1;display:flex;gap:8px}.rpl-g div{flex:1;background:rgba(255,255,255,.08);border-radius:12px;padding:9px 4px;text-align:center}.rpl-g b{display:block;font-size:17px;color:#f8e08e}.rpl-g small{font-size:11px;opacity:.8}' +
     '.rpl-h{font-size:12px;font-weight:700;color:#f8e08e;margin:12px 0 4px}.rpl-e{font-size:13px;opacity:.75;padding:6px 0}.rpl-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}' +
     '.rpl-row.dn .rpl-tx b{text-decoration:line-through;opacity:.55}.rpl-tx{flex:1;min-width:0}.rpl-tx b{display:block;font-size:14px;word-break:break-word}.rpl-tx small{font-size:11px;opacity:.7}' +
-    '.rpl-ck{width:26px;height:26px;border-radius:8px;border:2px solid #f6cf5b;background:transparent;color:#f6cf5b;font-weight:800;cursor:pointer;flex:none}.rpl-row.dn .rpl-ck{background:#f6cf5b;color:#0d1b3a}.rpl-x{background:none;border:0;color:#fff;opacity:.6;font-size:22px;cursor:pointer}.rpl-x.s{font-size:16px;opacity:.9}.rpl-cd{margin:10px 0 0;display:inline-block;padding:6px 12px;border-radius:99px;background:rgba(246,207,91,.14);border:1px solid rgba(246,207,91,.45);font-size:13px;cursor:pointer}.rpl-cd span{opacity:.7}.rpl-cd b{color:#f8e08e}.rpl-sg{display:flex;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px}.rpl-sg span{flex:1}.rpl-sg button{border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer;background:rgba(246,207,91,.2);color:#f8e08e}' +
+    '.rpl-ck{width:26px;height:26px;border-radius:8px;border:2px solid #f6cf5b;background:transparent;color:#f6cf5b;font-weight:800;cursor:pointer;flex:none}.rpl-row.dn .rpl-ck{background:#f6cf5b;color:#0d1b3a}.rpl-x{background:none;border:0;color:#fff;opacity:.6;font-size:22px;cursor:pointer}.rpl-x.s{font-size:16px;opacity:.9}.rpl-cd{margin:12px 0 0;display:block;text-align:center;padding:13px 16px;border-radius:14px;background:linear-gradient(135deg,#f8e08e,#e0a82b);color:#0d1b3a;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(224,168,43,.35)}.rpl-cd span{opacity:.75}.rpl-cd b{color:#0d1b3a;font-size:20px}.rpl-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.rpl-cl{border:0;border-radius:99px;padding:6px 12px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;cursor:pointer;flex:none}#rvsPlanner.rpl-c{padding:0}.rpl-open{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;background:transparent;color:#fff;text-align:left;font:inherit;cursor:pointer}.rpl-oi{font-size:28px}.rpl-ot{flex:1;min-width:0}.rpl-ot b{display:block;font-size:16px}.rpl-ot small{display:block;font-size:12px;opacity:.85;margin-top:2px}.rpl-oa{font-size:30px;color:#f6cf5b}.rpl-sg{display:flex;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px}.rpl-sg span{flex:1}.rpl-sg button{border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer;background:rgba(246,207,91,.2);color:#f8e08e}' +
     '.rpl-add{margin-top:14px}.rpl-add input,.rpl-bx select{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:inherit;margin-bottom:8px}' +
     '.rpl-f{display:flex;gap:8px}.rpl-f>*{flex:1;min-width:0}.rpl-b{border:0;border-radius:10px;padding:11px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#f8e08e,#d5a642);color:#0d1b3a}.rpl-b.g{background:rgba(255,255,255,.12);color:#fff}' +
     '.rpl-ov{position:fixed;inset:0;z-index:2147483646;background:rgba(16,27,50,.6);display:flex;align-items:center;justify-content:center;padding:16px}.rpl-bx{background:#0d1b3a;color:#fff;border-radius:16px;padding:18px;max-width:340px;width:100%;border:1.5px solid #d5a642}';
@@ -228,7 +235,12 @@ function mount() {
     box = document.createElement('section'); box.id = 'rvsPlanner'; box.addEventListener('click', onClick); a.insertAdjacentElement('afterend', box); }
   render();
 }
+function hidePopular() {     // home se "Popular Mock Tests" wala section hata do
+  document.querySelectorAll('#home .hp-h').forEach((h) => { const t = h.querySelector('h3');
+    if (t && /popular mock tests/i.test(t.textContent)) { h.style.display = 'none'; const n = h.nextElementSibling; if (n && n.classList.contains('hp-tests')) n.style.display = 'none'; } });
+}
 async function tick() {
+  hidePopular();
   try {
     const w = await who();
     if (!w) { if (curId) { curId = null; S = null; const b = $('rvsPlanner'); if (b) b.remove(); } return; }

@@ -207,28 +207,55 @@ let practice = null;
 })();
 
 /* ---- Share My Score (WhatsApp). Rank sirf tab jata hai jab publish ho chuka ho ---- */
-async function shareScore(doc) {
-  let text = '';
+function shLoad() {
+  return new Promise((ok, no) => { if (window.html2canvas) return ok();
+    const x = document.createElement('script'); x.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'; x.onload = ok; x.onerror = () => no(new Error('load')); document.head.appendChild(x); });
+}
+function shCard(d) {
+  const bx = (v, l, c) => '<div style="flex:1;background:rgba(255,255,255,.09);border-radius:14px;padding:12px 4px;text-align:center"><div style="font-size:26px;font-weight:800;color:' + c + '">' + v + '</div><div style="font-size:12px;opacity:.8;margin-top:2px">' + l + '</div></div>';
+  return '<div style="box-sizing:border-box;width:640px;padding:34px;border-radius:26px;color:#fff;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(145deg,#0d1b3a,#1a3668);border:4px solid #d5a642;text-align:center">' +
+    '<div style="font-size:14px;letter-spacing:4px;color:#f8e08e">RVS VIDYAPEETH</div><div style="font-size:15px;opacity:.85;margin-top:14px">' + esc(d.title) + '</div>' +
+    '<div style="margin:16px 0 4px;font-size:15px;opacity:.9">🏆 My Score</div>' +
+    '<div style="font-size:70px;font-weight:800;line-height:1;color:#f8e08e">' + esc(d.score) + '<span style="font-size:30px;color:#fff;opacity:.8"> / ' + esc(d.total) + '</span></div>' +
+    (d.rank ? '<div style="margin-top:14px;display:inline-block;padding:8px 18px;border-radius:99px;background:rgba(246,207,91,.18);border:1px solid rgba(246,207,91,.5);font-size:17px;font-weight:700;color:#f8e08e">Rank ' + d.rank + ' / ' + d.of + ' • Percentile ' + d.pct + '</div>' : '') +
+    '<div style="display:flex;gap:10px;margin-top:22px">' + bx(d.right, 'Correct', '#7be2a0') + bx(d.wrong, 'Wrong', '#ff9a9a') + bx(d.un, 'Skipped', '#f8e08e') + bx(d.acc + '%', 'Accuracy', '#9cc7ff') + '</div>' +
+    '<div style="margin-top:26px;padding:18px;border-radius:16px;background:linear-gradient(135deg,#f8e08e,#d5a642);color:#0d1b3a"><div style="font-size:19px;font-weight:800">Free Mock Tests • Free Classes • Study Material</div><div style="font-size:13px;margin-top:4px">Prepare smarter for government exams — completely free!</div><div style="font-size:24px;font-weight:800;margin-top:10px">rvsvidyapeeth.in</div></div></div>';
+}
+async function shareScore(doc, btn) {      // score card ko IMAGE bana kar share karta hai (link + free content ke message ke saath)
+  const label = btn ? btn.textContent : '';
+  if (btn) { btn.textContent = 'Preparing…'; btn.disabled = true; }
+  const d = { title: ((doc.title || '').trim() || 'a mock test').slice(0, 60), score: '-', total: '-', right: 0, wrong: 0, un: 0, acc: 0 };
   try {
-    const f = $('testFrame'), w = f.contentWindow;
-    const r = JSON.parse(w.eval('JSON.stringify({s:finalResult&&finalResult.score,t:finalResult&&finalResult.total})'));
-    const title = ((doc.title || '').trim() || 'a mock test').slice(0, 60);
-    text = '🏆 I scored ' + r2(r.s) + '/' + r2(r.t) + ' in ' + title + ' on RVS Vidyapeeth!';
+    const r = JSON.parse($('testFrame').contentWindow.eval('JSON.stringify({s:finalResult.score,t:finalResult.total,r:finalResult.right,w:finalResult.wrong,u:finalResult.unattempted,a:finalResult.accuracy})'));
+    d.score = r2(r.s); d.total = r2(r.t); d.right = r.r || 0; d.wrong = r.w || 0; d.un = r.u || 0; d.acc = Math.round(parseFloat(r.a) || 0);
     try {
       const F0 = await fb(), u = F0 && F0.auth.currentUser, key = window.__rvsCurKey, rec = u && key && loadRec(u.uid, key);
       if (rec) { const cfg = await rankCfg(key), P = await poolCount(key);
-        if (canShow(cfg, P)) { const o = (await ranks(rec)).overall; text += ' Rank ' + o.rank + '/' + o.of + ' • Percentile ' + o.pct + '.'; } }
+        if (canShow(cfg, P)) { const o = (await ranks(rec)).overall; d.rank = o.rank; d.of = o.of; d.pct = o.pct; } }
     } catch (e) {}
-  } catch (e) { text = '🏆 I just took a mock test on RVS Vidyapeeth!'; }
-  text += ' Try it free: ' + location.origin;
-  try { if (navigator.share) { await navigator.share({ text: text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+  } catch (e) {}
+  const text = '🏆 I scored ' + d.score + '/' + d.total + ' in ' + d.title + ' on RVS Vidyapeeth!' + (d.rank ? ' Rank ' + d.rank + '/' + d.of + '.' : '') +
+    '\n\n📚 Free mock tests, free classes & study material for govt exam preparation: ' + location.origin;
+  const viaText = async () => { try { if (navigator.share) await navigator.share({ text: text }); else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank'); } catch (x) {} };
+  try {
+    await shLoad();
+    const st = document.createElement('div'); st.style.cssText = 'position:fixed;left:-10000px;top:0;width:640px;z-index:-1'; st.innerHTML = shCard(d); document.body.appendChild(st);
+    let cv; try { cv = await window.html2canvas(st.firstElementChild, { scale: 2, backgroundColor: null, useCORS: true }); } finally { st.remove(); }
+    const blob = await new Promise((ok) => cv.toBlob(ok, 'image/png')), file = new File([blob], 'RVS_Scorecard.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], text: text });
+    else {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'RVS_Scorecard.png'; document.body.appendChild(a); a.click(); a.remove();
+      try { if (window.rvsToast) window.rvsToast('Scorecard image saved - attach it in WhatsApp'); } catch (x) {}
+      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+    }
+  } catch (e) { if (!(e && e.name === 'AbortError')) await viaText(); }
+  finally { if (btn) { btn.textContent = label; btn.disabled = false; } }
 }
 function ensureExtras(doc) {
   const dl = doc.getElementById('downloadScoreBtn');
   if (dl && !doc.getElementById('rvsShareBtn')) {
     const b = doc.createElement('button'); b.type = 'button'; b.id = 'rvsShareBtn'; b.className = dl.className; b.textContent = '📤 Share My Score';
-    b.style.marginLeft = '8px'; b.addEventListener('click', () => shareScore(doc)); dl.insertAdjacentElement('afterend', b);
+    b.style.marginLeft = '8px'; b.addEventListener('click', () => shareScore(doc, b)); dl.insertAdjacentElement('afterend', b);
   }
   const wp = doc.getElementById('weakPanel');
   if (wp && practice && !doc.getElementById('rvsPracticeBtn')) {
