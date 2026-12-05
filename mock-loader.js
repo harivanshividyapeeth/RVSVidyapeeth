@@ -5,6 +5,20 @@
   'use strict';
   var LIST_URL = 'mocks/mock-list.json';
   var DYN = {};
+  /* Files 'mocks/' folder me ho ya seedha repo ke upar (root) me - dono jagah dhundhta hai. ?rvsdebug=1 laga kar link kholo to status dikhta hai */
+  var DEBUG = /[?&]rvsdebug=1/.test(location.search);
+  function dbg(msg, ok) {
+    if (!DEBUG) return;
+    var c = document.getElementById('rvsMockDbg');
+    if (!c) { c = document.createElement('div'); c.id = 'rvsMockDbg'; c.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483647;padding:8px 12px;border-radius:10px;font:700 12px Arial,sans-serif;color:#fff;white-space:pre-line;max-height:40vh;overflow:auto'; document.body.appendChild(c); }
+    c.style.background = ok ? '#0a7a3d' : '#b42318'; c.textContent += (c.textContent ? '\n' : '') + 'Mocks: ' + msg;
+  }
+  function alts(p) { var q = p.indexOf('mocks/') === 0 ? p.slice(6) : 'mocks/' + p; return q === p ? [p] : [p, q]; }
+  function tryFetch(paths) {
+    return paths.reduce(function (pr, p) {
+      return pr.catch(function () { return fetch(p, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r; }); });
+    }, Promise.reject()).catch(function () { throw new Error('not found: ' + paths.join(' | ')); });
+  }
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -29,8 +43,8 @@
   function jsSafe(v) { return JSON.stringify(v).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029'); }
   function buildFromData(url) {
     return Promise.all([
-      TPL ? Promise.resolve(TPL) : fetch('mocks/_template.html', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('template'); return r.text(); }),
-      fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('json'); return r.json(); })
+      TPL ? Promise.resolve(TPL) : tryFetch(['mocks/_template.html', '_template.html']).then(function (r) { return r.text(); }),
+      tryFetch(alts(url)).then(function (r) { return r.json(); })
     ]).then(function (x) {
       TPL = x[0]; var j = x[1], qs = j.questions || [];
       if (!qs.length) throw new Error('no questions');
@@ -79,9 +93,9 @@
   window.openExtraTest = function (k) {
     var d = DYN[k];
     if (!d) return prevOpen.apply(this, arguments);
-    (d.data ? buildFromData(d.data) : fetch(d.file, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }))
+    (d.data ? buildFromData(d.data) : tryFetch(alts(d.file)).then(function (r) { return r.text(); }))
       .then(function (t) { EXTRA_TEST_DATA[k] = toB64(t); prevOpen(k); })
-      .catch(function () { toast('Could not load this mock. Check your internet and try again.'); });
+      .catch(function (err) { dbg('open failed - ' + (err && err.message), false); toast('Could not load this mock. Check your internet and try again.'); });
   };
 
   /* back button of the test screen returns to the mock's own folder */
@@ -100,8 +114,8 @@
     }).observe(tb, { childList: true, characterData: true, subtree: true });
   }
 
-  fetch(LIST_URL, { cache: 'no-store' })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(build)
-    .catch(function () {});
+  tryFetch([LIST_URL, 'mock-list.json'])
+    .then(function (r) { return r.json(); })
+    .then(function (list) { var fs = (list && list.folders) || []; dbg('mock-list.json loaded - ' + fs.length + ' folder(s), ' + fs.reduce(function (a, f) { return a + ((f.mocks || []).length); }, 0) + ' mock(s)', true); build(list); })
+    .catch(function (err) { dbg('mock-list.json problem - ' + (err && err.message) + ' (file na mile ya JSON me comma/bracket ki galti)', false); });
 })();
