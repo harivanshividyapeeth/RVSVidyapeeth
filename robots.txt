@@ -1,0 +1,59 @@
+# Google Search ko allow rakhein taaki site search me dikhe
+User-agent: Googlebot
+Allow: /
+
+# Gemini aur Google AI training bots ko rokein
+User-agent: Google-Extended
+Disallow: /
+
+# ChatGPT / OpenAI bots ko rokein
+User-agent: GPTBot
+Disallow: /
+User-agent: ChatGPT-User
+Disallow: /
+User-agent: OAI-SearchBot
+Disallow: /
+
+# Claude / Anthropic bots ko rokein
+User-agent: ClaudeBot
+Disallow: /
+User-agent: anthropic-ai
+Disallow: /
+User-agent: Claude-Web
+Disallow: /
+
+# Perplexity AI ko rokein
+User-agent: PerplexityBot
+Disallow: /
+User-agent: Perplexity-User
+Disallow: /
+
+# Meta AI (Facebook/Instagram AI) ko rokein
+User-agent: FacebookBot
+Disallow: /
+User-agent: Meta-ExternalAgent
+Disallow: /
+User-agent: Meta-ExternalFetcher
+Disallow: /
+
+# Apple Intelligence / Siri AI ko rokein
+User-agent: Applebot-Extended
+Disallow: /
+
+# ByteDance / TikTok AI ko rokein
+User-agent: Bytespider
+Disallow: /
+
+# Common Crawl (Jisse zyada tar AI data lete hain)
+User-agent: CCBot
+Disallow: /
+
+# Amazon, Cohere, aur baaki AI bots
+User-agent: Amazonbot
+Disallow: /
+User-agent: cohere-ai
+Disallow: /
+User-agent: YouBot
+Disallow: /
+User-agent: Diffbot
+Disallow: /
