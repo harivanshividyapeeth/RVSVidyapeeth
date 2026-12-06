@@ -1,0 +1,1407 @@
+{
+  "title": "CGPSC 2023 Pre Paper 1 (GS)",
+  "exam": "CGPSC Prelims",
+  "minutes": 120,
+  "questions": [
+    {
+      "h": "रॉलेट सत्याग्रह के बारे में निम्नलिखित कथनों पर विचार करें। (1) रॉलेट सत्याग्रह ब्रिटिश सरकार के खिलाफ पहला अखिल भारतीय संघर्ष साबित हुआ, हालाँकि यह काफी हद तक शहरों तक ही सीमित था। (2) रॉलेट एक्ट ने अभिव्यक्ति की स्वतंत्रता जैसे मौलिक अधिकारों पर अंकुश लगाया और पुलिस की शक्तियों को मजबूत किया। नीचे दिए गए सही विकल्प का चयन करें।",
+      "e": "Consider the following statements about The Rowlatt Satyagraha. (1) The Rowlatt Satyagraha turned out to be the first all-India struggle against the British government although it was largely restricted to cities. (2) The Rowlatt Act curbed fundamental rights such as the freedom of expression and strengthened police powers. Choose the right option given below.",
+      "o": [
+        "कथन (1) और (2) दोनों सही हैं / Both the statements (1) and (2) are correct",
+        "केवल कथन (1) सही हैं / Only the statement (1) is correct",
+        "केवल कथन (2) सही हैं / Only the statement (2) is correct",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 0,
+      "topic": "Indian History & Culture",
+      "sol": "1919 का रॉलेट सत्याग्रह गांधीजी के नेतृत्व में ब्रिटिश सरकार के विरुद्ध पहला अखिल भारतीय जन-आंदोलन था (मुख्यतः शहरों तक सीमित), और रॉलेट एक्ट ने नागरिक स्वतंत्रताओं पर अंकुश लगाकर पुलिस शक्तियों को बढ़ाया।",
+      "trick": "1919 रॉलेट = पहला अखिल भारतीय आंदोलन + दोनों कथन सही"
+    },
+    {
+      "h": "भारतीय संविधान का निम्नलिखित में से कौन-सा अनुच्छेद वार्षिक वित्तीय विवरण से संबंधित है ?",
+      "e": "Which of the following Articles of the Indian Constitution deals with the Annual Financial Statement?",
+      "o": [
+        "अनुच्छेद 72 / Article 72",
+        "अनुच्छेद 88 / Article 88",
+        "अनुच्छेद 112 / Article 112",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 2,
+      "topic": "Indian Polity",
+      "sol": "संविधान के अनुच्छेद 112 में प्रत्येक वित्तीय वर्ष के लिए भारत सरकार की अनुमानित प्राप्तियों और व्ययों के 'वार्षिक वित्तीय विवरण' (बजट) का प्रावधान है।",
+      "trick": "बजट (AFS) = अनुच्छेद 112"
+    },
+    {
+      "h": "निम्नलिखित में से कौन-सी नास्तिक विचारधारा है?",
+      "e": "Which of the following is the Nastika school of thought?",
+      "o": [
+        "सांख्य / Sankhya",
+        "योग / Yoga",
+        "न्याय / Nyaya",
+        "बौद्ध / Bauddha"
+      ],
+      "a": 3,
+      "topic": "Indian History & Culture",
+      "sol": "भारतीय दर्शन में वेदों की प्रामाणिकता को न मानने वाले दर्शन नास्तिक कहलाते हैं, जिनमें चार्वाक, जैन और बौद्ध दर्शन शामिल हैं; सांख्य, योग और न्याय आस्तिक दर्शन हैं।",
+      "trick": "चार्वाक-जैन-बौद्ध = नास्तिक"
+    },
+    {
+      "h": "भारत के उप-राष्ट्रपति के संबंध में निम्नलिखित कथनों पर विचार करें। (1) वह राज्य सभा का पदेन अध्यक्ष है। (2) वह संसद के दोनों सदनों के सदस्यों से बने एक निर्वाचक मंडल के सदस्यों द्वारा चुना जाता है। उपरोक्त में से कौन-सा/कौन-से कथन सत्य हैं ?",
+      "e": "Consider the following statements about Vice-President of India. (1) He is an ex-officio Chairman of the Rajya Sabha. (2) He is elected by members of an electoral college consisting of members of both Houses of Parliament. Which of the statement/s given above is/are correct?",
+      "o": [
+        "केवल (1) / (1) only",
+        "केवल (2) / (2) only",
+        "दोनों (1) और (2) / Both (1) and (2)",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 2,
+      "topic": "Indian Polity",
+      "sol": "अनुच्छेद 64 के अनुसार उपराष्ट्रपति राज्यसभा का पदेन सभापति होता है तथा अनुच्छेद 66 के तहत उसका निर्वाचन संसद के दोनों सदनों (लोकसभा व राज्यसभा) के सभी सदस्यों द्वारा किया जाता है।",
+      "trick": "उपराष्ट्रपति = राज्यसभा सभापति + दोनों सदन वोट"
+    },
+    {
+      "h": "जमीन से वायुमंडल के शीर्ष तक हवा के एक स्तंभ में ओजोन की मोटाई को के रूप में मापा जाता है।",
+      "e": "The thickness of the ozone in a column of air from the ground to the top of the atmosphere is measured in terms of",
+      "o": [
+        "ओजोन इकाई / Ozone unit",
+        "थॉमसन यूनिट / Thomson unit",
+        "डॉब्सन इकाईयाँ / Dobson units",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 2,
+      "topic": "General Science & Environment",
+      "sol": "वायुमंडल के ऊर्ध्वाधर स्तंभ में ओजोन परत की कुल सांद्रता या मोटाई को डॉब्सन इकाई (Dobson Units - DU) में मापा जाता है।",
+      "trick": "ओजोन मोटाई = Dobson Unit (DU)"
+    },
+    {
+      "h": "भारत की 12 वीं पंचवर्षीय योजना की अवधि क्या थी ?",
+      "e": "What was the period of India's 12th Five Year Plan?",
+      "o": [
+        "2001-2006",
+        "2007-2012",
+        "2012-2017",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 2,
+      "topic": "Indian Economy",
+      "sol": "भारत की 12वीं और अंतिम पंचवर्षीय योजना 1 अप्रैल 2012 से 31 मार्च 2017 तक की अवधि के लिए थी, जिसका लक्ष्य 'तीव्रतर, अधिक समावेशी और धारणीय विकास' था।",
+      "trick": "12वीं योजना = 2012–2017"
+    },
+    {
+      "h": "माजुली, विश्व का सबसे बडा आबाद नदी द्वीप है, जिसका निर्माण किसके द्वारा हुआ है ?",
+      "e": "Majuli, is the largest inhabited riverine island in the World is formed by",
+      "o": [
+        "गंगा नदी / Ganga river",
+        "नर्मदा नदी / Narmada river",
+        "ब्रह्मपुत्र नदी / Brahmaputra river",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 2,
+      "topic": "Indian Geography",
+      "sol": "असम में ब्रह्मपुत्र नदी द्वारा निर्मित माजुली विश्व का सबसे बड़ा आबाद नदी द्वीप (Riverine Island) है।",
+      "trick": "माजुली = असम + ब्रह्मपुत्र"
+    },
+    {
+      "h": "मध्ययुगीन भारत के संदर्भ में \"SARAIS\" शब्द का अर्थ है",
+      "e": "In context of medieval India, the term \"SARAIS\" refers to",
+      "o": [
+        "धार्मिक स्थानों को दी गई भूमि जो कर मुक्त थी / A land given to religious places which was tax free",
+        "किसानों पर लगाए गए कर का प्रकार / Type of tax imposed on peasants",
+        "एक स्थान जिसका उद्देश्य भारतीय और विदेशी यात्रियों, तीर्थयात्रियों, व्यापारियों आदि को अस्थाई आवास प्रदान करना है / A place meant to provide temporary accommodation to Indian and Foreign travellers, pilgrims, merchants, traders, etc.",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 2,
+      "topic": "Indian History & Culture",
+      "sol": "मध्यकालीन भारत में मुख्य मार्गों पर यात्रियों, व्यापारियों और तीर्थयात्रियों के सुरक्षित ठहरने व विश्राम के लिए बनाए गए अस्थायी आवास स्थलों को 'सराय' (Sarais) कहा जाता था।",
+      "trick": "सराय = यात्रियों का विश्राम गृह"
+    },
+    {
+      "h": "इसरो के चंद्रयान-3 के बारे में निम्नलिखित में से कौन-सा कथन सत्य है ? (1) चंद्रयान-3 एक छोर से दूसरे छोर पर सुरक्षित रूप से उतरने और चंद्रमा के तल पर घूमने के लिए क्षमता का प्रदर्शन करने के लिए चंद्रयान-2 का अनुवर्ती था। (2) इसे प्रक्षेपास्त्र LVM3 द्वारा प्रक्षेपित किया गया था।",
+      "e": "Which of the following statement is/are true about Chandrayaan-3 of ISRO? (1) Chandrayaan-3 is a follow-on mission to Chandrayaan-2 to demonstrate end-to-end capability in safe landing and roving on the lunar surface. (2) It was launched by Launch vehicle LVM3.",
+      "o": [
+        "केवल (1) / Only (1)",
+        "केवल (2) / Only (2)",
+        "दोनों (1) और (2) / Both (1) and (2)",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 2,
+      "topic": "General Science & Environment",
+      "sol": "चंद्रयान-3 को 14 जुलाई 2023 को LVM3-M4 रॉकेट से प्रक्षेपित किया गया था और यह चंद्रमा की सतह पर सॉफ्ट लैंडिंग व रोविंग का प्रदर्शन करने वाला चंद्रयान-2 का अनुवर्ती मिशन था।",
+      "trick": "चंद्रयान-3 = LVM3 + दोनों सही"
+    },
+    {
+      "h": "निम्नलिखित में से कौन-सा आधुनिक भारतीय इतिहास में घटनाओं के सही कालानुक्रमिक क्रम को इंगित करता है ?",
+      "e": "Which one of the following indicates the correct chronological order of the events in modern Indian history?",
+      "o": [
+        "मोर्ले-मिंटो सुधार, गाँधी-इरविन समझौता, अगस्त प्रस्ताव, जलियाँवाला बाग त्रासदी / Morley-Minto Reforms, Gandhi-Irwin Pact, August Offer, Jallianwala Bagh Tragedy",
+        "अगस्त प्रस्ताव, मोर्ले-मिंटो सुधार, जलियाँवाला बाग त्रासदी, गाँधी-इरविन समझौता / August Offer, Morley-Minto Reforms, Jallianwala Bagh Tragedy, Gandhi-Irwin Pact",
+        "मोर्ले-मिंटो सुधार, जलियाँवाला बाग त्रासदी, गाँधी इरविन समझौता, अगस्त प्रस्ताव / Morley-Minto Reforms, Jallianwala Bagh Tragedy, Gandhi-Irwin Pact, August Offer",
+        "जलियाँवाला बाग त्रासदी, गाँधी-इरविन समझौता, अगस्त प्रस्ताव, मोर्ले-मिंटो सुधार / Jallianwala Bagh Tragedy, Gandhi-Irwin Pact, August Offer, Morley-Minto Reforms"
+      ],
+      "a": 2,
+      "topic": "Indian History & Culture",
+      "sol": "सही कालानुक्रम: मोर्ले-मिंटो सुधार (1909) -> जलियाँवाला बाग त्रासदी (13 अप्रैल 1919) -> गाँधी-इरविन समझौता (5 मार्च 1931) -> अगस्त प्रस्ताव (8 अगस्त 1940)।",
+      "trick": "1909 -> 1919 -> 1931 -> 1940"
+    },
+    {
+      "h": "ग्रेफाइट और हीरा मूलतः के परमाणुओं से बने हैं।",
+      "e": "Graphite and diamonds are basically made up of atoms of",
+      "o": [
+        "सिलिका / Silica",
+        "कार्बन / Carbon",
+        "नाइट्रोजन / Nitrogen",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 1,
+      "topic": "General Science & Environment",
+      "sol": "ग्रेफाइट और हीरा दोनों शुद्ध कार्बन (Carbon) के क्रिस्टलीय अपररूप (Allotropes) हैं, जिनकी परमाण्विक संरचना भिन्न होती है।",
+      "trick": "हीरा व ग्रेफाइट = कार्बन के अपररूप"
+    },
+    {
+      "h": "निम्नलिखित कथनों पर विचार करें और नीचे दिए गये सही विकल्प चुने। (1) प्लास्टिक कचरे से प्राप्त ईंधन की ऑक्टेन रेटिंग कम होती है। (2) ऑक्टेन संख्या जितनी कम होगी, विस्फोट के बिना संपीडन झेलने की ईंधन की क्षमता उतनी ही अधिक होगी।",
+      "e": "Consider the following statements and choose the right options given below. (1) Fuel obtained from plastic waste has low octane rating. (2) Lower the octane number, more is the ability of the fuel to withstand compression without detonating.",
+      "o": [
+        "केवल कथन (1) सही है / Only the statement (1) is correct",
+        "केवल कथन (2) सही है / Only the statement (2) is correct",
+        "कथन (1) और (2) दोनों सही नहीं हैं / Both the statements (1) and (2) are in-correct",
+        "कथन (1) और (2) दोनों सही हैं / Both the statements (1) and (2) are correct"
+      ],
+      "a": 2,
+      "topic": "General Science & Environment",
+      "sol": "प्लास्टिक कचरे (पायरोलिसिस) से प्राप्त ईंधन की ऑक्टेन रेटिंग सामान्यतः उच्च होती है, और जितनी अधिक (न कि कम) ऑक्टेन संख्या होती है उतनी ही अधिक संपीडन झेलने की क्षमता होती है। अतः दोनों कथन गलत हैं।",
+      "trick": "उच्च ऑक्टेन = कम नॉकिंग (दोनों कथन गलत)"
+    },
+    {
+      "h": "हिमालय की सबसे बाहरी श्रृंखला को क्या कहा जाता है ?",
+      "e": "The outer-most range of the Himalayas is called as",
+      "o": [
+        "शिवालिक / Shiwaliks",
+        "कुमाऊँ हिमालय / Kumaon Himalayas",
+        "कश्मीर हिमालय / Kashmir Himalayas",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 0,
+      "topic": "Indian Geography",
+      "sol": "हिमालय की सबसे दक्षिणी और सबसे बाहरी (Outer Himalayas) पर्वत श्रृंखला को शिवालिक श्रेणी कहा जाता है।",
+      "trick": "सबसे बाहरी/दक्षिणी हिमालय = शिवालिक"
+    },
+    {
+      "h": "इसरो द्वारा हाल ही में शुरू किए गए XPoSat (एक्सरे-पोलारीमीटर सैटेलाइट) के बारे में निम्नलिखित कथनों पर विचार करें। (1) यह चरम स्थिति में चमकदार खगोलीय एक्स-रे स्त्रोतों की विभिन्न गतियों का अध्ययन करने वाला भारत का पहला समर्पित पोलारिमेट्री मिशन है। (2) अंतरिक्ष यान पृथ्वी की निचली कक्षा में दो वैज्ञानिक पेलोड ले जाएगा। उपरोक्त में से कौन-सा/से कथन सत्य हैं ?",
+      "e": "Consider the following statements about recently launched XPoSat (X-ray Polarimeter Satellite) by ISRO. (1) It is India's first dedicated polarimetry mission to study various dynamics of bright astronomical X-ray sources in extreme conditions. (2) The spacecraft will carry two scientific payloads in a low earth orbit. Which of the statement/s given above is/are true?",
+      "o": [
+        "केवल (1) / (1) only",
+        "केवल (2) / (2) only",
+        "दोनों (1) और (2) / Both (1) and (2)",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 2,
+      "topic": "General Science & Environment",
+      "sol": "1 जनवरी 2024 को PSLV-C58 से प्रक्षेपित XPoSat भारत का पहला समर्पित एक्स-रे पोलारिमेट्री मिशन है, जो पृथ्वी की निचली कक्षा में दो पेलोड (POLIX और XSPECT) ले जाता है।",
+      "trick": "XPoSat = POLIX + XSPECT (दोनों सही)"
+    },
+    {
+      "h": "स्कर्वी एक बीमारी है की कमी के कारण होती है।",
+      "e": "Scurvy is a disease caused by the deficiency of",
+      "o": [
+        "विटामिन B2 / Vitamin B2",
+        "विटामिन A / Vitamin A",
+        "विटामिन C / Vitamin C",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 2,
+      "topic": "General Science & Environment",
+      "sol": "विटामिन C (एस्कॉर्बिक एसिड) की कमी से स्कर्वी रोग होता है, जिसमें मसूड़ों से खून आना और घाव देर से भरने जैसे लक्षण होते हैं।",
+      "trick": "Vitamin C = Scurvy"
+    },
+    {
+      "h": "भारतीय राष्ट्रीय कांग्रेस (INC) की स्थापना के बारे में निम्नलिखित में से कौन-सा/से कथन सही है/हैं ? (1) भारतीय राष्ट्रीय कांग्रेस (INC) का गठन 1885 में हुआ था। (2) भारतीय राष्ट्रीय कांग्रेस (INC) के पहले अध्यक्ष व्योमेश चंद्र बनर्जी। नीचे दिए गए विकल्पों में से सही उत्तर चुनें।",
+      "e": "Which of the following statements about the founding of the Indian National Congress (INC) is/are correct? (1) The Indian National Congress (INC) was formed in 1885. (2) The first president of the Indian National Congress (INC) was Womesh Chandra Banerjee. Select the correct answer using the options given below:",
+      "o": [
+        "केवल (1) / (1) only",
+        "केवल (2) / (2) only",
+        "दोनों (1) और (2) / Both (1) and (2)",
+        "न तो (1) और न ही (2) / Neither (1) nor (2)"
+      ],
+      "a": 2,
+      "topic": "Indian History & Culture",
+      "sol": "भारतीय राष्ट्रीय कांग्रेस की स्थापना 28 दिसंबर 1885 को बंबई में हुई थी और इसके प्रथम अधिवेशन की अध्यक्षता व्योमेश चंद्र बनर्जी (W. C. Bonnerjee) ने की थी।",
+      "trick": "1885 बंबई + W.C. बनर्जी = दोनों सही"
+    },
+    {
+      "h": "फातिमा बीवी जिनका हाल ही में निधन हो गया, वह भारत की पहली महिला हैं",
+      "e": "Fathima Beevi, who recently passes away, she is the India's first",
+      "o": [
+        "माउंट एवरेस्ट पर चढने वाली / Woman to climb Mount Everest",
+        "सर्वोच्च न्यायालय की प्रथम महिला न्यायाधीश / Woman Judge of Supreme Court",
+        "प्रथम महिला मुख्यमंत्री / Woman Chief Minister",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 1,
+      "topic": "Current Affairs & Schemes",
+      "sol": "न्यायमूर्ति एम. फातिमा बीवी 1989 में भारत के सर्वोच्च न्यायालय की न्यायाधीश नियुक्त होने वाली पहली महिला थीं; वे तमिलनाडु की राज्यपाल भी रहीं।",
+      "trick": "फातिमा बीवी = SC की पहली महिला जज"
+    },
+    {
+      "h": "राष्ट्रीय आय (एनआई) है।",
+      "e": "National Income (NI) is",
+      "o": [
+        "एनआई = मूल मूल्य पर एनएनपी - (अप्रत्यक्ष कर - सब्सिडी) / NI = NNP at Basic price - (Indirect taxes - Subsidies)",
+        "एनआई = बाजार मूल्य पर एनएनपी - (अप्रत्यक्ष कर - सब्सिडी) / NI = NNP at Market price - (Indirect taxes - Subsidies)",
+        "एनआई = बाजार मूल्य पर एनएनपी - (प्रत्यक्ष कर - सब्सिडी) / NI = NNP at Market price - (Direct taxes - Subsidies)",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 1,
+      "topic": "Indian Economy",
+      "sol": "साधन लागत पर निवल राष्ट्रीय उत्पाद (NNP at Factor Cost) ही राष्ट्रीय आय है, जिसे बाजार मूल्य पर NNP से शुद्ध अप्रत्यक्ष कर (अप्रत्यक्ष कर - सब्सिडी) घटाकर प्राप्त किया जाता है।",
+      "trick": "NI = NNP(MP) - Net Indirect Taxes"
+    },
+    {
+      "h": "जापान ओपन 2023 पुरुष एकल का खिताब किस बैडमिंटन खिलाडी ने जीता है ?",
+      "e": "Which Badminton Player has clinched the Japan Open 2023 singles men's title ?",
+      "o": [
+        "केन्टा निशिमोतो / Kenta Nishimoto",
+        "जोनाथन क्रिस्टी / Jonatan Christie",
+        "विक्टर एक्जेलसन / Viktor Axelsen",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 2,
+      "topic": "Current Affairs & Schemes",
+      "sol": "डेनमार्क के स्टार बैडमिंटन खिलाड़ी विक्टर एक्जेलसन ने फाइनल में जोनाथन क्रिस्टी को हराकर जापान ओपन 2023 पुरुष एकल खिताब जीता था।",
+      "trick": "जापान ओपन 2023 = विक्टर एक्जेलसन"
+    },
+    {
+      "h": "भारत छोडो आंदोलन वर्ष में शुरु किया गया था।",
+      "e": "Quit India Movement was launched in the year",
+      "o": [
+        "1942",
+        "1940",
+        "1944",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 0,
+      "topic": "Indian History & Culture",
+      "sol": "महात्मा गांधी के नेतृत्व में भारत छोड़ो आंदोलन (अगस्त क्रांति) 8-9 अगस्त 1942 को प्रारंभ किया गया था।",
+      "trick": "भारत छोड़ो = अगस्त 1942"
+    },
+    {
+      "h": "जैना दर्शन के संबंध में निम्नलिखित कथनों पर विचार करें। (1) जैन दर्शन दो मुख्य सिद्धांतों के इर्द-गिर्द घूमता है। अर्थात् अनेकांतवाद और स्यादवाद । (2) अनेकांतवाद के अनुसार, प्रत्येक प्राणी में कई गुण होते है। वह स्थायी गुण जो किसी वस्तु की प्रकृति का निर्माण करता है, गुण कहलाता है। उपर्युक्त में से कौन-सा कथन सही है ?",
+      "e": "Consider the following statements about Jaina Philosophy. (1) The Jaina philosophy revolves around two main doctrines, i.e., Anekantavada and Syadvada. (2) According to anekantavada, every being has numerous properties. The permanent property that constitutes the nature of a thing is called attribute (guna). Which of the statement/s given above is/are correct?",
+      "o": [
+        "केवल (1) / (1) only",
+        "केवल (2) / (2) only",
+        "(1) और (2) दोनों / Both (1) and (2)",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 2,
+      "topic": "Indian History & Culture",
+      "sol": "जैन तत्वमीमांसा और ज्ञानमीमांसा के दो प्रमुख सिद्धांत अनेकांतवाद और स्यादवाद हैं, तथा वस्तु के स्थायी स्वाभाविक धर्म को 'गुण' और परिवर्तनशील अवस्था को 'पर्याय' कहते हैं।",
+      "trick": "जैन दर्शन = अनेकांतवाद + स्यादवाद (दोनों सही)"
+    },
+    {
+      "h": "निम्नलिखित कथनों पर विचार करें और नीचे दिए गए सही विकल्पों पर विचार करें। (1) पृथ्वी की सतह पराबैंगनी विकिरणों के रूप में ऊष्मा को पुनः उत्सर्जित करती है। (2) बादल और गैसें आने वाले सौर विकिरण का लगभग एक-चौथाई को प्रतिबिंबित करते हैं।",
+      "e": "Consider the following statements and choose the right options given below. (1) Earth's surface re-emits heat in the form of Ultra-violet radiation. (2) Clouds and gases reflect about one fourth of the incoming solar radiation.",
+      "o": [
+        "केवल कथन (1) सही है / Only the statement (1) is correct",
+        "केवल कथन (2) सही है / Only the statement (2) is correct",
+        "दोनों कथन (1) और (2) सही नहीं हैं / Both the statements (1) and (2) are in-correct",
+        "दोनों कथन (1) और (2) सही हैं / Both the statements (1) and (2) are correct"
+      ],
+      "a": 1,
+      "topic": "Indian Geography",
+      "sol": "पृथ्वी की सतह ऊष्मा को पराबैंगनी (UV) नहीं बल्कि दीर्घतरंग अवरक्त (Infrared / Terrestrial) विकिरण के रूप में पुनः उत्सर्जित करती है (कथन 1 गलत); बादल और गैसें आने वाले सौर विकिरण का लगभग एक-चौथाई भाग परावर्तित करती हैं (कथन 2 सही)।",
+      "trick": "पृथ्वी विकिरण = अवरक्त (IR), केवल (2) सही"
+    },
+    {
+      "h": "भारत के सर्वोच्च न्यायालय में सरकार का मुख्य विधिक सलाहकार और इसका प्राथमिक अधिवक्ता कौन है ?",
+      "e": "Who is the government's chief legal advisor and its primary lawyer in the Supreme Court of India?",
+      "o": [
+        "भारत के महान्यायाभिकर्ता / The Solicitor General of India",
+        "भारत के मुख्य न्यायाधीश / Chief Justice of India",
+        "भारत के नियंत्रक एवं महालेखापरीक्षक / Comptroller and Auditor General of India",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 3,
+      "topic": "Indian Polity",
+      "sol": "संविधान के अनुच्छेद 76 के तहत 'भारत का महान्यायवादी' (Attorney General of India) केंद्र सरकार का सर्वोच्च विधिक सलाहकार और सुप्रीम कोर्ट में प्राथमिक अधिवक्ता होता है (न कि Solicitor General)।",
+      "trick": "महान्यायवादी (AG) विकल्प में नहीं -> None of the above"
+    },
+    {
+      "h": "निम्नलिखित कथनों पर विचार करें और नीचे दिए गए सही विकल्प चुने। (1) पानी में बडी मात्रा में पोषक तत्वों की उपस्थिति प्लवन (मुक्त तैरने वाले) शैवाल की अत्यधिक वृद्धि का कारण बनती है, जिसे शैवाल प्रस्फुटन कहते हैं। (2) शैवाल प्रस्फुटन पानी की गुणवत्ता और मछली मृत्यु दर में गिरावट का कारण बनता है।",
+      "e": "Consider the following statements and choose the right options given below. (1) Presence of large amounts of nutrients in water also causes excessive growth of planktonic (free-floating) algae, called an algal bloom. (2) Algal bloom causes deterioration of water quality and fish mortality.",
+      "o": [
+        "केवल कथन (1) सही है / Only the statement (1) is correct",
+        "केवल कथन (2) सही है / Only the statement (2) is correct",
+        "कथन (1) और (2) दोनों सही नहीं हैं / Both the statements (1) and (2) are in-correct",
+        "कथन (1) और (2) दोनों सही हैं / Both the statements (1) and (2) are correct"
+      ],
+      "a": 3,
+      "topic": "General Science & Environment",
+      "sol": "सुपोषण (Eutrophication) के कारण जल में पोषक तत्व बढ़ने से शैवाल प्रस्फुटन (Algal Bloom) होता है, जिससे घुलित ऑक्सीजन घटती है, जल गुणवत्ता गिरती है और मछलियाँ मरने लगती हैं।",
+      "trick": "Algal Bloom = जल प्रदूषण + मछली मृत्यु (दोनों सही)"
+    },
+    {
+      "h": "शासक राजवंश संगमा, सालुव, तुलुव किससे संबंधित थे ?",
+      "e": "The Ruling Dynasties Sangama, Saluva, Tuluva were associated with",
+      "o": [
+        "वारंगल / Warangal",
+        "कश्मीर / Kashmir",
+        "विजयनगर / Vijayanagara",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 2,
+      "topic": "Indian History & Culture",
+      "sol": "विजयनगर साम्राज्य (स्थापना 1336 ई.) पर क्रमशः चार राजवंशों—संगम, सालुव, तुलुव और अराविदु वंश ने शासन किया था।",
+      "trick": "संगम-सालुव-तुलुव-अराविदु = विजयनगर"
+    },
+    {
+      "h": "भौतिकी में नोबेल पुरस्कार 2023 प्रदान किया गया",
+      "e": "2023 Nobel Prize in Physics awarded for",
+      "o": [
+        "प्रायोगिक विधियाँ जो पदार्थ में इलेक्ट्रॉन गतिशीलता के अध्ययन के लिए प्रकाश की अॅटोसेकंड कंपन उत्पन्न करती है / Experimental methods that generate attosecond pulses of light for the study of electron dynamics in matter",
+        "उलझे हुए फोटोन के साथ प्रयोग, बेल असमानताओं का उल्लंघन स्थापित करना और क्वांटम सूचना विज्ञान का नेतृत्व करना / Experiments with entangled photons, establishing the violation of Bell inequalities and pioneering quantum information science",
+        "पृथ्वी की जलवायु का भौतिक मॉडलिंग, परिवर्तनशीलता की मात्रा निर्धारित करना और भूमंडल तापन की विश्वसनीय भविष्यवाणी करना / Physical modelling of Earth's climate, quantifying variability and reliably predicting global warming",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 0,
+      "topic": "Current Affairs & Schemes",
+      "sol": "भौतिकी का नोबेल पुरस्कार 2023 पियरे एगोस्टिनी, फेरेंक क्रॉस्ज़ और ऐनी एल'हुइलियर को पदार्थ में इलेक्ट्रॉन गतिशीलता के अध्ययन हेतु प्रकाश के एटोसेकंड पल्स उत्पन्न करने की प्रायोगिक विधियों के लिए दिया गया।",
+      "trick": "2023 Physics Nobel = Attosecond pulses"
+    },
+    {
+      "h": "केंद्रीय औद्योगिक सुरक्षा बल (CISF) के महानिदेशक के रूप में नियुक्त होने वाली पहली महिला अधिकारी कौन हैं ?",
+      "e": "Who is the first Woman Officer to be appointed as Director General of the Central Industrial Security Force (CISF)?",
+      "o": [
+        "नैना सिंह / Nina Singh",
+        "फातिमा वसीम / Fatima Wasim",
+        "शिव चौहान / Shiva Chouhan",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 0,
+      "topic": "Current Affairs & Schemes",
+      "sol": "वरिष्ठ IPS अधिकारी नीना सिंह (Nina Singh) दिसंबर 2023 में CISF की पहली महिला महानिदेशक (DG) नियुक्त हुई थीं। (विकल्प में नाम 'नैना सिंह' लिखा है, जो नीना सिंह के लिए ही है।)",
+      "trick": "पहली महिला CISF DG = नीना सिंह"
+    },
+    {
+      "h": "भारतीय रेगिस्तान के बारे में निम्नलिखित में से कौन-सा/से कथन सही हैं ? (A) भारतीय रेगिस्तान अरावली पहाडियों के पश्चिमी किनारे पर स्थित हैं (B) इस क्षेत्र में प्रतिवर्ष 150 मिमी से बहुत कम वर्षा होती है (C) लूनी इस क्षेत्र की एकमात्र बडी नदी है (D) उक्त सभी",
+      "e": "Which one of the following statements about the Indian desert is/are correct? (A) The Indian desert lies towards the western margins of the Aravali Hills (B) This region receives very low rainfall below 150 mm per year (C) Luni is the only large river in this region (D) All the above",
+      "o": [
+        "भारतीय रेगिस्तान अरावली पहाडियों के पश्चिमी किनारे पर स्थित हैं / The Indian desert lies towards the western margins of the Aravali Hills",
+        "इस क्षेत्र में प्रतिवर्ष 150 मिमी से बहुत कम वर्षा होती है / This region receives very low rainfall below 150 mm per year",
+        "लूनी इस क्षेत्र की एकमात्र बडी नदी है / Luni is the only large river in this region",
+        "उक्त सभी / All the above"
+      ],
+      "a": 3,
+      "topic": "Indian Geography",
+      "sol": "थार मरुस्थल अरावली पर्वतमाला के पश्चिमी किनारे पर स्थित है, यहाँ वार्षिक वर्षा 150 मिमी से कम होती है और लूनी यहाँ की एकमात्र बड़ी नदी है।",
+      "trick": "थार मरुस्थल = अरावली पश्चिम + <150mm + लूनी"
+    },
+    {
+      "h": "निम्नलिखित में से कौन-सा मंदिर वास्तुकला की वेसर शैली का उदाहरण है ?",
+      "e": "Which of the following temple are an example for Vesara style of architecture?",
+      "o": [
+        "होयसलेश्वर मंदिर / Hoysaleshwara Temple",
+        "कंदरिया महादेव मंदिर / Kandariya Mahadeva Temple",
+        "श्रीराम मंदिर अयोध्या / Sri Rama Temple Ayodhya",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 0,
+      "topic": "Indian History & Culture",
+      "sol": "कर्नाटक के हलेबिदु में स्थित होयसलेश्वर मंदिर नागर और द्रविड़ शैलियों के मिश्रण से बनी वेसर (होयसल) मंदिर स्थापत्य शैली का उत्कृष्ट उदाहरण है।",
+      "trick": "होयसलेश्वर = वेसर शैली"
+    },
+    {
+      "h": "काटकर जलाने वाली कृषि, जिसे आमतौर पर झूम कृषि कहा जाता है",
+      "e": "Slash and burn agriculture, commonly called as Jhum cultivation practiced in the",
+      "o": [
+        "भारत के उत्तर पूर्वी राज्यों में प्रचलित है / North eastern States of India",
+        "भारत के उत्तर पश्चिमी राज्य में प्रचलित है / North western States of India",
+        "भारत का पश्चिमी तट में प्रचलित है / Western coast of India",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 0,
+      "topic": "Indian Geography",
+      "sol": "स्थानांतरित कृषि (Slash and Burn agriculture) को भारत के उत्तर-पूर्वी राज्यों (असम, मेघालय, मिजोरम, नागालैंड आदि) में 'झूम' खेती कहा जाता है।",
+      "trick": "झूम खेती = उत्तर-पूर्व भारत"
+    },
+    {
+      "h": "प्रायद्वीपीय पठार के बारे में निम्नलिखित कथनों पर विचार करें। (1) नदी के मैदानों से 150 मीटर की ऊँचाई से 600-900 मीटर की ऊँचाई तक उठने वाला अनियमित त्रिभुज प्रायद्वीपीय पठार के रूप में जाना जाता है। (2) उत्तर पश्चिम में दिल्ली पर्वतमाला, पूर्व में राजमहल की पहाडियाँ, पश्चिम में गिर पर्वतमाला और दक्षिण में कार्डामम पहाडियाँ प्रायद्विपीय पठार की बाहरी सीमा बनाती है। उपरोक्त में से कौन-सा/से कथन सही हैं ?",
+      "e": "Consider the following statements about Peninsular plateau. (1) Rising from the height of 150 m above the river plains up to an elevation of 600-900 m is the irregular triangle known as the Peninsular plateau. (2) Delhi ridge in the northwest, the Rajmahal hills in the east, Gir range in the west and the Cardamom hills in the south constitute the outer extent of the Peninsular plateau. Which of the statements given above is/are correct?",
+      "o": [
+        "केवल (1) / (1) only",
+        "केवल (2) / (2) only",
+        "दोनों (1) और (2) / Both (1) and (2)",
+        "न तो (1) न ही (2) / Neither (1) nor (2)"
+      ],
+      "a": 2,
+      "topic": "Indian Geography",
+      "sol": "NCERT भौतिक भूगोल के अनुसार प्रायद्वीपीय पठार एक अनियमित त्रिभुजाकार भूखंड है जिसकी सीमा उत्तर-पश्चिम में दिल्ली कटक, पूर्व में राजमहल पहाड़ियाँ, पश्चिम में गिर श्रेणी और दक्षिण में कार्डामम पहाड़ियाँ बनाती हैं।",
+      "trick": "प्रायद्वीपीय पठार = NCERT दोनों कथन सही"
+    },
+    {
+      "h": "एयर इंडिया के माइक्रोसॉफ्ट की एजुर ओपनएआई सेवा द्वारा शक्ति प्राप्त जनरेटिव एआई आभासी एजेंट का क्या नाम है ?",
+      "e": "What is the name of the Air India's a Generative AI virtual agent powered by Microsoft's Azure OpenAI service?",
+      "o": [
+        "महाराजा / Maharaja",
+        "विस्तारा / Vistara",
+        "सिरी / Siri",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 0,
+      "topic": "Current Affairs & Schemes",
+      "sol": "एयर इंडिया ने ग्राहक सहायता के लिए Azure OpenAI सेवा पर आधारित अपना जनरेटिव AI वर्चुअल असिस्टेंट 'महाराजा' (Maharaja) लॉन्च किया।",
+      "trick": "Air India AI = महाराजा"
+    },
+    {
+      "h": "संघ और उसके अधिकार क्षेत्र के संबंध में निम्नलिखित कथनों पर विचार करें। (1) भारत 28 राज्यों और 8 संघ शासित प्रदेशों से बना है। (2) भारत, राज्यों का एक संघ है जो एक संपूर्ण प्रभुता संपन्न, समाजवादी, पंथनिरपेक्ष, संसदीय व्यवस्था की सरकारवाला लोकतांत्रिक गणराज्य है। उपरोक्त में से कौन-सा/से कथन सत्य है ?",
+      "e": "Consider the following statements about Union and its Territory. (1) India comprises 28 States and 8 Union Territories. (2) India, a Union of States, is a Sovereign Socialist Secular Democratic Republic with a parliamentary system of Government. Which of the statement/s given above is/are correct?",
+      "o": [
+        "केवल (1) / (1) only",
+        "केवल (2) / (2) only",
+        "दोनों (1) और (2) / Both (1) and (2)",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 2,
+      "topic": "Indian Polity",
+      "sol": "वर्तमान में भारत संघ में 28 राज्य और 8 केंद्रशासित प्रदेश हैं, तथा संविधान की प्रस्तावना व अनुच्छेद 1 के अनुसार भारत राज्यों का संघ एवं संप्रभु, समाजवादी, पंथनिरपेक्ष, लोकतांत्रिक गणराज्य है।",
+      "trick": "28 राज्य + 8 UT = दोनों सही"
+    },
+    {
+      "h": "संगीत श्रेणी में किस भारतीय शहर को 'यूनेस्को क्रिएटीव सिटीज नेटवर्क' में जोडा गया है ?",
+      "e": "Which Indian city has been added to the 'UNESCO Creative Cities Network', in Music category?",
+      "o": [
+        "कोझीकोडे / Kozhikode",
+        "उडुपि / Udupi",
+        "ग्वालियर / Gwalior",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 2,
+      "topic": "Current Affairs & Schemes",
+      "sol": "अक्टूबर 2023 में यूनेस्को क्रिएटिव सिटीज नेटवर्क (UCCN) में मध्य प्रदेश के ग्वालियर को 'संगीत' (Music) श्रेणी में तथा केरल के कोझीकोड को 'साहित्य' श्रेणी में शामिल किया गया।",
+      "trick": "ग्वालियर = संगीत (Music)"
+    },
+    {
+      "h": "कैबिनेट सचिवालय के संबंध में निम्नलिखित कथनों पर विचार करें। (1) कैबिनेट सचिवालय प्रत्यक्षताः भारत के उप-राष्ट्रपति के अधीन कार्य करता है। (2) सचिवालय का प्रशासनिक प्रमुख कैबिनेट सचिव है जो लोकसेवा मंडल का पदेन अध्यक्ष भी होता है। उपरोक्त में से कौन-सा कथन सत्य हैं ?",
+      "e": "Consider the following statements about the Cabinet Secretariat. (1) The Cabinet Secretariat functions directly under the Vice-President of India. (2) The administrative head of the Secretariat is the Cabinet Secretary who is also the ex-officio Chairman of the Civil Services Board. Which of the statement/s given above is/are correct?",
+      "o": [
+        "केवल (1) / (1) only",
+        "केवल (2) / (2) only",
+        "दोनों (1) और (2) / Both (1) and (2)",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 1,
+      "topic": "Indian Polity",
+      "sol": "कैबिनेट सचिवालय सीधे भारत के प्रधानमंत्री (न कि उपराष्ट्रपति) के अधीन कार्य करता है (कथन 1 गलत); कैबिनेट सचिव इसका प्रशासनिक प्रमुख और सिविल सर्विसेज बोर्ड का पदेन अध्यक्ष होता है (कथन 2 सही)।",
+      "trick": "कैबिनेट सचिवालय = PM के अधीन, केवल (2) सही"
+    },
+    {
+      "h": "जहरीली गैसों को खत्म करने के लिए उत्प्रेरक रूपांतरणों में निम्नलिखित में से किस धातु का उपयोग उत्प्रेरक के रूप में किया जाता है?",
+      "e": "Which of the following metals are used as catalyst in the Catalytic converters to eliminate poisonous gases?",
+      "o": [
+        "सोडियम / Sodium",
+        "थोरियम / Thorium",
+        "रोडीयम / Rhodium",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 2,
+      "topic": "General Science & Environment",
+      "sol": "वाहनों के उत्प्रेरक परिवर्तकों (Catalytic Converters) में विषैली गैसों (CO, NOx, हाइड्रोकार्बन) को कम हानिकारक गैसों में बदलने के लिए प्लैटिनम, पैलेडियम और रोडियम (Rhodium) का उपयोग उत्प्रेरक के रूप में होता है।",
+      "trick": "Catalytic converter = Pt, Pd, Rhodium"
+    },
+    {
+      "h": "निम्नलिखित में से किस हॉर्मोन का प्रयोग गलत तरीके से जानवरों में दुग्ध उत्पादन बढ़ाने और सब्जियों जैसे कद्दू, तरबूज आदि का आकार बढ़ाने के लिए किया जाता है ?",
+      "e": "Which of the following hormones has been misused for increasing milk production in animals and to increase the size of vegetables such as pumpkins, watermelons etc. ?",
+      "o": [
+        "ह्यूमूलिन / Humulin",
+        "ऑक्सिटॉसिन / Oxytocin",
+        "थायरोक्सिन / Thyroxine",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 1,
+      "topic": "General Science & Environment",
+      "sol": "ऑक्सीटोसिन (Oxytocin) हार्मोन का अवैध उपयोग दुधारू पशुओं से अधिक दूध निकालने और सब्जियों-फलों का आकार बढ़ाने के लिए किया जाता है, जिसे सरकार ने प्रतिबंधित किया है।",
+      "trick": "दूध/सब्जी आकार दुरुपयोग = Oxytocin"
+    },
+    {
+      "h": "निम्नलिखित में से कौन-सी स्वतंत्र भारत की पहली बहुउद्देश्यीय नदी घाटी परियोजना है ?",
+      "e": "Which one of the following is the first multipurpose river valley project of independent India?",
+      "o": [
+        "भाखडा नंगल परियोजना / Bhakra-Nangal Project",
+        "दामोदर घाटी परियोजना / Damodar Valley Project",
+        "हीराकुड बहुउद्देश्यीय परियोजना / Hirakud Multipurpose Project",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 1,
+      "topic": "Indian Geography",
+      "sol": "दामोदर घाटी परियोजना (DVC, स्थापना 1948) स्वतंत्र भारत की पहली बहुउद्देश्यीय नदी घाटी परियोजना है, जिसे अमेरिका की टेनेसी घाटी प्राधिकरण (TVA) की तर्ज पर बनाया गया था।",
+      "trick": "पहली परियोजना (1948) = दामोदर घाटी"
+    },
+    {
+      "h": "अर्थशास्त्र में 2023 स्वेरिजेस रिक्सबैंक पुरस्कार (नोबेल पुरस्कार) से किसे सम्मानित किया गया ?",
+      "e": "Who was awarded 2023 Sveriges Riksbank Prize (Nobel prize) in Economic Sciences?",
+      "o": [
+        "अभिजीत बॅनर्जी / Abhijit Banerjee",
+        "क्लाउडिया गोल्डिन / Claudia Goldin",
+        "एस्तेर डुफ्लो / Esther Duflo",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 1,
+      "topic": "Current Affairs & Schemes",
+      "sol": "अर्थशास्त्र का नोबेल पुरस्कार 2023 हार्वर्ड की प्रोफेसर क्लाउडिया गोल्डिन (Claudia Goldin) को श्रम बाजार में महिलाओं की भागीदारी और लैंगिक अंतर के अध्ययन के लिए दिया गया।",
+      "trick": "2023 Economics Nobel = Claudia Goldin"
+    },
+    {
+      "h": "लक्षद्वीप द्वीपसमूह के बारे में निम्नलिखित कथनों पर विचार करें। (1) द्वीपों का यह समूह छोटे मूंगा द्वीपों से बना है। (2) पहले इन्हें लेकाडिव, मिनिकॉय और अमिंदिव के नाम से जाना जाता है। (3) तमिलनाडु के कोरोमंडल तट के निकट स्थित द्वीप समूह। उक्त में से कौन-सा/से कथन सही हैं ?",
+      "e": "Consider the following statements about Lakshadweep islands. (1) This group of islands is composed of small coral islands. (2) Earlier they were known as Laccadive, Minicoy and Amindive. (3) Islands group lying close to the Coramandal Coast of Tamil Nadu. Which of the statements given above is/are correct?",
+      "o": [
+        "केवल (1) / Only (1)",
+        "केवल (1) और (2) / Only (1) and (2)",
+        "केवल (3) / Only (3)",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 1,
+      "topic": "Indian Geography",
+      "sol": "लक्षद्वीप प्रवाल (मूंगा) द्वीपों का समूह है जिसे 1973 से पहले लक्कादीव, मिनिकॉय और अमीनदीवी कहा जाता था (कथन 1 व 2 सही); यह केरल के मालाबार तट के निकट अरब सागर में है, न कि कोरोमंडल तट पर (कथन 3 गलत)।",
+      "trick": "लक्षद्वीप = मालाबार तट (अरब सागर), केवल (1) व (2)"
+    },
+    {
+      "h": "बौद्ध दर्शन के विशेषता के संबंध में निम्नलिखित कथनों पर विचार करें। (1) बौद्ध दर्शन का बीज गौतम बुद्ध की शिक्षाओं में ही मिलता है। (2) बुद्ध ने हमेशा दार्शनिक समस्याओं में उलझने के बजाय मानवीय कष्टों से मुक्ति के लिए नैतिक जीवन जीने पर जोर दिया। उपर्युक्त में से कौन-सा कथन सही है ?",
+      "e": "Consider the following about the features of Buddhist philosophy. (1) The seed of Buddhist philosophy is traced in the teachings of Gautama Buddha itself. (2) Buddha always emphasised on leading a moral life for the emancipation of human sufferings rather than indulging into philosophical problems. Which of the statement/s given above is/are correct?",
+      "o": [
+        "केवल (1) / (1) only",
+        "केवल (2) / (2) only",
+        "(1) और (2) दोनों / Both (1) and (2)",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 2,
+      "topic": "Indian History & Culture",
+      "sol": "बौद्ध दर्शन का मूल गौतम बुद्ध के चार आर्य सत्य व उपदेशों में निहित है, और बुद्ध ने अव्याकृत दार्शनिक विवादों के बजाय दुख निवारण व नैतिक आचरण (अष्टांगिक मार्ग) पर बल दिया।",
+      "trick": "बौद्ध दर्शन = नैतिक जीवन + दोनों सही"
+    },
+    {
+      "h": "नाममात्र (जीडीपी) है",
+      "e": "Nominal (GDP) is",
+      "o": [
+        "जीडीपी का मूल्यांकन विनिमय दर पर किया जाता है / GDP evaluated at exchange rate",
+        "जीडीपी का मूल्यांकन मौजूदा बाजार कीमतों पर किया जाता है / GDP evaluated at current market prices",
+        "जीडीपी का मूल्यांकन स्थिर बाजार मूल्यों पर किया जाता है / GDP evaluated at constant market prices",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 1,
+      "topic": "Indian Economy",
+      "sol": "जब सकल घरेलू उत्पाद (GDP) की गणना चालू या मौजूदा बाजार कीमतों (Current Market Prices) पर की जाती है, तो उसे मौद्रिक या नाममात्र जीडीपी (Nominal GDP) कहते हैं।",
+      "trick": "Nominal = Current prices; Real = Constant prices"
+    },
+    {
+      "h": "निम्नलिखित में से किसने कहा, \"भारत भारतीयों के लिए\" ?",
+      "e": "Who among the following said, \"India for the Indians\"?",
+      "o": [
+        "सरदार वल्लभभाई पटेल / Sardar Vallabhbhai Patel",
+        "स्वामी विवेकानंद / Swami Vivekananda",
+        "दयानंद सरस्वती / Dayananda Saraswati",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 2,
+      "topic": "Indian History & Culture",
+      "sol": "आर्य समाज के संस्थापक स्वामी दयानंद सरस्वती ने स्वदेशी और स्वराज की भावना को जगाते हुए 'भारत भारतीयों के लिए' का नारा दिया था।",
+      "trick": "भारत भारतीयों के लिए = दयानंद सरस्वती"
+    },
+    {
+      "h": "गरबा नृत्य जिसे यूनेस्को की 'मानवता की अमूर्त सांस्कृतिक विरासत' की सूची में शामिल किया गया है, यह किस राज्य से संबंधित है ?",
+      "e": "Garba dance was included in the list of UNESCO's 'Intangible Cultural Heritage of Humanity', it belongs to which State?",
+      "o": [
+        "कर्नाटक / Karnataka",
+        "पंजाब / Punjab",
+        "गुजरात / Gujarat",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 2,
+      "topic": "Current Affairs & Schemes",
+      "sol": "दिसंबर 2023 में गुजरात के पारंपरिक लोकनृत्य 'गरबा' को यूनेस्को की मानवता की अमूर्त सांस्कृतिक विरासत (ICH) सूची में शामिल किया गया।",
+      "trick": "गरबा = गुजरात (15वीं भारतीय ICH)"
+    },
+    {
+      "h": "धावन सोडा का रासायनिक नाम क्या है ?",
+      "e": "What is the chemical name of Washing Soda ?",
+      "o": [
+        "सोडियम कार्बोनेट / Sodium carbonate",
+        "सोडियम बाइसल्फाइट / Sodium bisulphite",
+        "सोडियम बाइकार्बोनेट / Sodium bi carbonate",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 0,
+      "topic": "General Science & Environment",
+      "sol": "धावन सोडा (Washing Soda) का रासायनिक नाम सोडियम कार्बोनेट (Na2CO3·10H2O) है, जबकि खाने के सोडे (Baking Soda) का नाम सोडियम बाइकार्बोनेट है।",
+      "trick": "Washing = Carbonate; Baking = Bicarbonate"
+    },
+    {
+      "h": "भारत का संविधान को लागू हुआ।",
+      "e": "Constitution of India came into force on",
+      "o": [
+        "26 नवंबर 1949 / November 26, 1949",
+        "26 जनवरी 1950 / January 26, 1950",
+        "15 अगस्त 1950 / August 15, 1950",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 1,
+      "topic": "Indian Polity",
+      "sol": "भारतीय संविधान 26 नवंबर 1949 को अंगीकृत किया गया था और पूर्ण रूप से 26 जनवरी 1950 को लागू हुआ।",
+      "trick": "अंगीकृत: 26 Nov 1949 | लागू: 26 Jan 1950"
+    },
+    {
+      "h": "पानीपत का तीसरा युद्ध कब हुआ ?",
+      "e": "The Third Battle of Panipat took place on",
+      "o": [
+        "1765",
+        "1789",
+        "1761",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 2,
+      "topic": "Indian History & Culture",
+      "sol": "पानीपत का तीसरा युद्ध 14 जनवरी 1761 को मराठा साम्राज्य और अहमद शाह अब्दाली (दुर्रानी साम्राज्य) की सेना के बीच लड़ा गया था।",
+      "trick": "पानीपत युद्ध: 1526, 1556, 1761"
+    },
+    {
+      "h": "देवप्रयाग अलकनंदा और नदियों के संगम पर स्थित हैं ।",
+      "e": "Devprayag is situated at the confluence of rivers Alaknanda and",
+      "o": [
+        "भागीरथी / Bhagirathi",
+        "मंदाकिनी / Mandakini",
+        "नंदाकिनी / Nandakini",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 0,
+      "topic": "Indian Geography",
+      "sol": "उत्तराखंड के देवप्रयाग में अलकनंदा और भागीरथी नदियों का संगम होता है, जिसके बाद इस संयुक्त धारा को गंगा नदी कहा जाता है।",
+      "trick": "देवप्रयाग = अलकनंदा + भागीरथी"
+    },
+    {
+      "h": "मध्य भारत की मीनारों के बारे में निम्नलिखित पर विचार करें। (1) तेरहवीं शताब्दी में निर्मित कुतुब मीनार, 180 फीट ऊँची पतली मीनार है जो पाँच मंजिलों में विभाजित है। (2) पंद्रहवी शताब्दी में निर्मित चाँद मीनार, 210 फीट ऊँची एक पतली मीनार है जो चार मंजिलों में विभाजित है। उपर्युक्त में से कौन-सा कथन सही है ?",
+      "e": "Consider the following statements about Minars (Tower) of middle India. (1) The Qutub Minar, built in the Thirteenth century, is a 180-feet-high tapering tower divided into five storeys. (2) Chand Minar, built in the fifteenth century, is a 210-feet-high tapering tower divided into four storeys. Which of the statement/s given above is/are correct?",
+      "o": [
+        "केवल (1) / (1) only",
+        "केवल (2) / (2) only",
+        "दोनों (1) और (2) / Both (1) and (2)",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 1,
+      "topic": "Indian History & Culture",
+      "sol": "कुतुब मीनार की ऊँचाई लगभग 238-240 फीट (72.5 मी.) है न कि 180 फीट (कथन 1 गलत); दौलताबाद स्थित चाँद मीनार 15वीं शताब्दी में निर्मित 210 फीट ऊँची 4 मंजिला मीनार है (कथन 2 सही)।",
+      "trick": "कुतुब ~238 फीट, चाँद मीनार 210 फीट -> केवल (2)"
+    },
+    {
+      "h": "व्यक्तिगत प्रयोज्य आय (पीडीआई) एक है।",
+      "e": "Personal Disposable Income (PDI) is",
+      "o": [
+        "पीडीआई = व्यक्तिगत आय – व्यक्तिगत कर भुगतान / PDI = Personal income - Personal tax payments",
+        "पीडीआई = व्यक्तिगत आय - व्यक्तिगत कर भुगतान – गैर-कर भुगतान / PDI = Personal income - Personal tax payments - Non-tax payments",
+        "पीडीआई = व्यक्तिगत आय - गैर-कर भुगतान / PDI = Personal income - Non-tax payments",
+        "उपरोक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 1,
+      "topic": "Indian Economy",
+      "sol": "व्यक्तिगत प्रयोज्य आय (PDI) वह आय है जो व्यक्तियों के पास उपभोग और बचत के लिए बचती है: PDI = व्यक्तिगत आय (PI) – व्यक्तिगत कर भुगतान – गैर-कर भुगतान।",
+      "trick": "PDI = PI - Tax - Non-tax payments"
+    },
+    {
+      "h": "छत्तीसगढ़ में उद्योगों के स्थानीकरण को सुमेलित कीजिये। (a) भारत एल्युमीनियम कंपनी लिमिटेड - (i) सोनाडीह, (b) जूट उद्योग - (ii) जाँज़गीर-चाँपा, (c) लाफार्ज सीमेंट लिमिटेड - (iii) कोरबा, (d) कोसा कपड़ा उद्योग - (iv) रायगढ़",
+      "e": "Match the location of following industries in Chhattisgarh. (a) Bharat Aluminium Company Limited - (i) Sonadih, (b) Jute industry - (ii) Janjgir Champa, (c) Lafarge Cement Limited - (iii) Korba, (d) Kosa cloth industry - (iv) Raigarh",
+      "o": [
+        "(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)",
+        "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)",
+        "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)",
+        "(a)-(iii), (b)-(ii), (c)-(iv), (d)-(i)"
+      ],
+      "a": 0,
+      "topic": "Chhattisgarh Economy & Schemes",
+      "sol": "सही सुमेलन: BALCO – कोरबा (iii), जूट उद्योग (मोहन जूट मिल) – रायगढ़ (iv), लाफार्ज सीमेंट – सोनाडीह/बलौदाबाजार (i), कोसा कपड़ा उद्योग – जाँजगीर-चाँपा (ii)।",
+      "trick": "BALCO-कोरबा, जूट-रायगढ़, सीमेंट-सोनाडीह, कोसा-चांपा"
+    },
+    {
+      "h": "\"आदिवासी संगीत' नामक पुस्तक के लेखक कौन है ?",
+      "e": "Who is author of the book \"Adivasi Sangeet\"?",
+      "o": [
+        "डॉ. हीरालाल शुक्ल / Dr. Hiralal Shukla",
+        "शिवकुमार पाण्डेय / Shiv Kumar Pandey",
+        "श्रीमती तारा शुक्ल / Smt. Tara Shukla",
+        "वेरियर एल्विन / Verrier Elwin"
+      ],
+      "a": 0,
+      "topic": "Chhattisgarh History & Culture",
+      "sol": "जनजातीय संस्कृति एवं भाषाविद् डॉ. हीरालाल शुक्ल ने 'आदिवासी संगीत' नामक पुस्तक की रचना की है।",
+      "trick": "आदिवासी संगीत = डॉ. हीरालाल शुक्ल"
+    },
+    {
+      "h": "नीचे दो कथन दिए गए है, एक को अभिकथन (A) और दूसरे को कारण (R) का नाम दिया गया है। अभिकथन (A) : घोटुल की उत्पत्ति के जनक 'लिंगो पेन' है। कारण (R) : 'लिंगो पेन' बस्तर भूमि का खेतीहर देव भी है।",
+      "e": "Given below are two statements, one is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A): 'Lingo Pen' is the founder of origin of Ghotul. Reason (R): 'Lingo Pen' is also an agriculture god of Bastar land.",
+      "o": [
+        "(A) और (R) दोनों सही हैं / Both (A) and (R) are correct",
+        "(A) गलत है और (R) सही है / (A) is wrong and (R) is correct",
+        "(A) सही है और (R) गलत है / (A) is correct and (R) is wrong",
+        "(A) और (R) दोनों गलत हैं / Both (A) and (R) are wrong"
+      ],
+      "a": 2,
+      "topic": "Chhattisgarh History & Culture",
+      "sol": "मुरिया/गोंड जनजाति के युवागृह घोटुल की उत्पत्ति के जनक 'लिंगो पेन' माने जाते हैं (कथन A सही), जबकि वे मुख्यतः संगीत व संस्कृति के आराध्य देव हैं न कि खेतिहर देव (कारण R गलत)।",
+      "trick": "लिंगो पेन = घोटुल के जनक (A सही, R गलत)"
+    },
+    {
+      "h": "निम्न में से किस जिले में लिंगानुपात में महिलाओं की संख्या सर्वाधिक है ?",
+      "e": "In which of the following districts the number of women in sex ratio is highest ?",
+      "o": [
+        "कांकेर / Kanker",
+        "कोण्डागाँव / Kondagaon",
+        "कोरिया / Koriya",
+        "कोरबा / Korba"
+      ],
+      "a": 1,
+      "topic": "Chhattisgarh Geography",
+      "sol": "जनगणना 2011 के अनुसार छत्तीसगढ़ में सर्वाधिक लिंगानुपात कोण्डागाँव जिले (1033 प्रति हजार पुरुष) का है।",
+      "trick": "सर्वाधिक लिंगानुपात = कोण्डागाँव (1033)"
+    },
+    {
+      "h": "जनांकिकीय लाभांश की स्थिति में छत्तीसगढ़ में किस आयु वर्ग की बहुलता है ?",
+      "e": "With reference to Demographic Dividend in Chhattisgarh, which of the following age group has the highest population?",
+      "o": [
+        "0-14 वर्ष / 0-14 years",
+        "15-64 वर्ष / 15-64 years",
+        "64 वर्ष से अधिक / More than 64 years",
+        "100 वर्ष से अधिक / More than 100 years"
+      ],
+      "a": 1,
+      "topic": "Chhattisgarh Geography",
+      "sol": "जनांकिकीय लाभांश (Demographic Dividend) कार्यशील आयु वर्ग 15-64 वर्ष की जनसंख्या की अधिकता को दर्शाता है।",
+      "trick": "कार्यशील जनसंख्या = 15-64 वर्ष"
+    },
+    {
+      "h": "छत्तीसगढ़ में रोका छेका अभियान 2023 शुरु किया गया",
+      "e": "Roka-Chheka Abhiyan 2023 in Chhattisgarh is Started",
+      "o": [
+        "5 जून / 5 June",
+        "5 जुलाई / 5 July",
+        "6 जून / 6 June",
+        "6 जुलाई / 6 July"
+      ],
+      "a": 3,
+      "topic": "Chhattisgarh Economy & Schemes",
+      "sol": "खरीफ फसलों की खुली चराई से सुरक्षा के लिए छत्तीसगढ़ में 'रोका-छेका अभियान 2023' की शुरुआत 6 जुलाई 2023 को की गई थी।",
+      "trick": "रोका-छेका 2023 = 6 जुलाई"
+    },
+    {
+      "h": "'कप्पल पंडुम' किस जनजाति की स्त्रियाँ मनाती हैं ?",
+      "e": "Females of which tribe celebrated 'Kappal Pandum' festival ?",
+      "o": [
+        "डोरला/दोरला / Dorla",
+        "भतरा / Bhatra",
+        "हल्बा / Halba",
+        "मुरिया / Muria"
+      ],
+      "a": 0,
+      "topic": "Chhattisgarh History & Culture",
+      "sol": "'कप्पल पंडुम' (मेढक विवाह उत्सव) दक्षिण बस्तर की दोरला जनजाति की महिलाओं द्वारा वर्षा की कामना के लिए मनाया जाने वाला पारंपरिक पर्व है।",
+      "trick": "कप्पल पंडुम = दोरला जनजाति"
+    },
+    {
+      "h": "छत्तीसगढ़ के निम्नलिखित जिलों को उनकी घोषणा-वर्ष के आरोही-क्रम में सही अनुक्रम बताइए ।",
+      "e": "Identify the correct sequence of the following districts of Chhattisgarh in ascending order of their year of declaration.",
+      "o": [
+        "बिलासपुर -> सरगुजा -> बस्तर -> दुर्ग / Bilaspur -> Surguja -> Bastar -> Durg",
+        "सरगुजा -> बस्तर -> दुर्ग -> बिलासपुर / Surguja -> Bastar -> Durg -> Bilaspur",
+        "बिलासपुर -> बस्तर -> सरगुजा -> दुर्ग / Bilaspur -> Bastar -> Surguja -> Durg",
+        "सरगुजा -> दुर्ग -> बस्तर -> बिलासपुर / Surguja -> Durg -> Bastar -> Bilaspur"
+      ],
+      "a": 0,
+      "topic": "Chhattisgarh Geography",
+      "sol": "उत्तरमाला के अनुसार सही क्रम विकल्प (A) है: बिलासपुर → सरगुजा → बस्तर → दुर्ग।",
+      "trick": "CGPSC Key = बिलासपुर -> सरगुजा -> बस्तर -> दुर्ग"
+    },
+    {
+      "h": "आईएसीपी (IACP) अन्तर्राष्ट्रीय पुरस्कार प्राप्त करने वाली छत्तीसगढ़ की प्रथम महिला आईपीएस कौन है ?",
+      "e": "Who is the winner of the IACP International Award of first female IPS of Chhattisgarh ?",
+      "o": [
+        "रिचा शर्मा / Richa Sharma",
+        "ललिता मेहर / Lalita Mehar",
+        "अंकिता शर्मा / Ankita Sharma",
+        "भावना गुप्ता / Bhavana Gupta"
+      ],
+      "a": 3,
+      "topic": "Current Affairs & Schemes",
+      "sol": "छत्तीसगढ़ की महिला IPS अधिकारी भावना गुप्ता को सामुदायिक पुलिसिंग में उत्कृष्ट कार्य के लिए प्रतिष्ठित अंतरराष्ट्रीय IACP पुरस्कार से सम्मानित किया गया।",
+      "trick": "IACP पुरस्कार = IPS भावना गुप्ता"
+    },
+    {
+      "h": "सिरपुर के पांडु वंशी शासक महाशिवगुप्त बालार्जुन के अभिलेखों में निम्नलिखित कवि अथवा प्रशस्तिकार का नाम नहीं है",
+      "e": "In the inscriptions of Mahashivagupta Balarjuna, the ruler of Pandu dynasty of Sirpur, the name of following poet or citation writer is not found",
+      "o": [
+        "ईशान / Ishan",
+        "देव दण्डी / Dev Dandi",
+        "सुमंगल / Sumangal",
+        "भास्कर / Bhaskar"
+      ],
+      "a": 1,
+      "topic": "Chhattisgarh History & Culture",
+      "sol": "महाशिवगुप्त बालार्जुन के अभिलेखों के प्रशस्तिकारों में ईशान, सुमंगल और भास्कर के नाम मिलते हैं, जबकि देवदण्डी का नाम इनमें शामिल नहीं है।",
+      "trick": "ईशान, सुमंगल, भास्कर हैं; देवदण्डी नहीं"
+    },
+    {
+      "h": "निम्न में से कौन-सा/से कथन सही नहीं है ? (i) छत्तीसगढ़ में जवांफूल एवं मोतीचूर धान की सुगंधित किस्में है । (ii) रेनफेड एरिया डेव्हलपमेंट (RAD) का उद्देश्य वर्षा आधारित क्षेत्रों में एकीकृत फसल पद्धति के माध्यम से कृषि को उत्पादक वा वर्धक एवं टिकाऊ बनाना है। (iii) काली कमोद एवं लोक्टीमांछी दलहन-तिलहन फसलें है ।",
+      "e": "Which of the following is/are not true? (i) Javanphool and motichoor are aromatic varieties of paddy in Chhattisgarh. (ii) Rainfed Area Development aims to increase the productivity and sustainability of agriculture through integrated cropping. (iii) Kali Kamod and Loctimanchi are pulse and oil-seed crops.",
+      "o": [
+        "केवल (iii) / Only (iii)",
+        "(ii) एवं (iii) / (ii) and (iii)",
+        "(i) एवं (iii) / (i) and (iii)",
+        "केवल (i) / Only (i)"
+      ],
+      "a": 0,
+      "topic": "Chhattisgarh Geography",
+      "sol": "काली कमोद और लोक्टीमांछी दलहन-तिलहन नहीं बल्कि छत्तीसगढ़ की पारंपरिक धान (चावल) की किस्में हैं, इसलिए केवल कथन (iii) असत्य है।",
+      "trick": "काली कमोद व लोक्टीमांछी = धान की किस्में"
+    },
+    {
+      "h": "निम्नलिखित में से किसे 'हल्बी' का प्रथम साहित्यकार माना जाता है ?",
+      "e": "Who among the following is regarded as the first literary in 'Halbi'?",
+      "o": [
+        "लाला जगदलपुरी / Lala Jagdalpuri",
+        "ठाकुर पूरन सिंह / Thakur Puran Singh",
+        "बाबू रेवाराम / Babu Rewaram",
+        "हरिसिंह ठाकुर / Harisingh Thakur"
+      ],
+      "a": 1,
+      "topic": "Chhattisgarh History & Culture",
+      "sol": "ठाकुर पूरन सिंह को हल्बी भाषा का प्रथम साहित्यकार माना जाता है।",
+      "trick": "हल्बी के प्रथम साहित्यकार = ठाकुर पूरन सिंह"
+    },
+    {
+      "h": "छत्तीसगढ़ पंचायत राज अधिनियम 1993 के बारे में निम्नलिखित को सुमेलित कीजिए । (a) ग्राम के सम्बन्ध में अधिसूचना - (1) धारा- 2, (b) परिभाषाएं - (2) धारा - 3, (c) जनपद पंचायत के अध्यक्ष और उपाध्यक्ष का निर्वाचन - (3) धारा - 21, (d) सरपंच और उप सरपंच के विरुद्ध अविश्वास प्रस्ताव - (4) धारा 25",
+      "e": "Match the following about Chhattisgarh Panchayat Raj Adhiniyam 1993. (a) Notification of village - (1) Article - 2, (b) Definitions - (2) Article - 3, (c) Election of President and Vice President of Janpad Panchayat - (3) Article - 21, (d) No confidence motion against Sarpanch and Upsarpanch - (4) Article - 25",
+      "o": [
+        "(a)-(1), (b)-(2), (c)-(3), (d)-(4)",
+        "(a)-(2), (b)-(1), (c)-(4), (d)-(3)",
+        "(a)-(2), (b)-(3), (c)-(1), (d)-(4)",
+        "(a)-(4), (b)-(3), (c)-(2), (d)-(1)"
+      ],
+      "a": 1,
+      "topic": "Chhattisgarh Polity & Administration",
+      "sol": "ग्राम की अधिसूचना धारा 3 (2), परिभाषाएं धारा 2 (1), जनपद अध्यक्ष-उपाध्यक्ष निर्वाचन धारा 25 (4) तथा सरपंच-उपसरपंच अविश्वास प्रस्ताव धारा 21 (3) में वर्णित है।",
+      "trick": "3-अधिसूचना, 2-परिभाषा, 25-जनपद चुनाव, 21-अविश्वास"
+    },
+    {
+      "h": "छत्तीसगढ़ में ब्रिटिश नियंत्रक काल में ब्रिटिश प्रशासकों को सेवाकाल के क्रम से सही विकल्प में चुनिए । (i) कैप्टन क्रॉफर्ड, (ii) मेजर एगेन्यू, (iii) मि. सेण्डीस, (iv) कैप्टन एडमण्ड",
+      "e": "Select the right option of the British administrators, according to their period of service here, in right order, during the period of British control in Chhattisgarh. (i) Captain Crafaurd, (ii) Major Agnew, (iii) Mr. Sendis, (iv) Captain Edmand",
+      "o": [
+        "(iii), (i), (iv), (ii)",
+        "(i), (ii), (iii), (iv)",
+        "(iv), (ii), (iii), (i)",
+        "(ii), (iv), (i), (iii)"
+      ],
+      "a": 2,
+      "topic": "Chhattisgarh History & Culture",
+      "sol": "ब्रिटिश अधीक्षकों का सही कालक्रम: कैप्टन एडमण्ड (1818) -> मेजर एगेन्यू (1818-1825) -> कैप्टन हंटर -> मि. सैंडिस (1825-1828) -> कैप्टन विल्किंसन -> कैप्टन क्रॉफर्ड (1828-1830)।",
+      "trick": "एडमण्ड -> एगेन्यू -> सैंडिस -> क्रॉफर्ड"
+    },
+    {
+      "h": "'गड़वा बाजा' के प्रमुख वाद्य यंत्रों के नाम हैं (a) झांझ, (b) नगाड़ा, (c) मोहरी, (d) बांसुरी",
+      "e": "Names of major musical instruments of 'Gadwa Baja' are (a) Jhanjh, (b) Nagada, (c) Mohri, (d) Bansuri",
+      "o": [
+        "(a), (b) एवं (d) / (a), (b) and (d)",
+        "(b), (c) एवं (d) / (b), (c) and (d)",
+        "(a), (c) एवं (d) / (a), (c) and (d)",
+        "(a), (b) एवं (c) / (a), (b) and (c)"
+      ],
+      "a": 3,
+      "topic": "Chhattisgarh History & Culture",
+      "sol": "छत्तीसगढ़ के पारंपरिक 'गड़वा बाजा' दल में मुख्य रूप से झांझ, नगाड़ा (गुदुम/नगाड़ा) और मोहरी वाद्ययंत्र बजाए जाते हैं; बांसुरी इसका हिस्सा नहीं है।",
+      "trick": "गड़वा बाजा = झांझ + नगाड़ा + मोहरी"
+    },
+    {
+      "h": "छत्तीसगढ नगरपालिका अधिनियम 1961 की धारा 3 में क्या परिभाषित हैं ? (1) निर्धारण सूची, (2) तुलन पत्र, (3) कलेक्टर, (4) कालोनाईजेशन",
+      "e": "What are defined under Article 3 of Chhattisgarh Municipalities Act 1961? (1) Assessment list, (2) Balance Sheet, (3) Collector, (4) Colonization",
+      "o": [
+        "(1), (2), (3), (4)",
+        "(1), (2), (4)",
+        "(1), (3), (4)",
+        "(2), (3), (4)"
+      ],
+      "a": 0,
+      "topic": "Chhattisgarh Polity & Administration",
+      "sol": "छत्तीसगढ़ नगरपालिका अधिनियम 1961 की धारा 3 (परिभाषाएं) के अंतर्गत निर्धारण सूची, तुलन पत्र, कलेक्टर और कॉलोनाइजेशन चारों शब्द परिभाषित हैं।",
+      "trick": "धारा 3 (परिभाषा) = चारों शामिल"
+    },
+    {
+      "h": "प्रति वर्ष किस तिथि को 'छत्तीसगढ़ी राजभाषा दिवस' मनाते हैं ?",
+      "e": "Every year on which date 'Chhattisgarhi Rajbhasa Diwas' is celebrated?",
+      "o": [
+        "01 नवंबर / 01st November",
+        "14 नवंबर / 14th November",
+        "27 नवंबर / 27th November",
+        "28 नवंबर / 28th November"
+      ],
+      "a": 3,
+      "topic": "Chhattisgarh History & Culture",
+      "sol": "28 नवंबर 2007 को छत्तीसगढ़ विधानसभा में छत्तीसगढ़ी को राजभाषा का दर्जा देने संबंधी विधेयक पारित हुआ था, इसलिए प्रतिवर्ष 28 नवंबर को 'छत्तीसगढ़ी राजभाषा दिवस' मनाया जाता है।",
+      "trick": "28 नवंबर 2007 = राजभाषा दिवस"
+    },
+    {
+      "h": "साफ्टवेयर टेक्नोलाजी पार्कस आफ इण्डिया का सेंटर निम्नलिखित में से कहां है?",
+      "e": "STPI-Software Technology Parks of India's Centre is situated at",
+      "o": [
+        "नवा रायपुर / Nawa Raipur",
+        "भिलाई / Bhilai",
+        "राजनंदगांव / Rajnand Gaon",
+        "बिलासपुर / Bilaspur"
+      ],
+      "a": 1,
+      "topic": "Chhattisgarh Economy & Schemes",
+      "sol": "छत्तीसगढ़ में सॉफ्टवेयर टेक्नोलॉजी पार्क्स ऑफ इंडिया (STPI) का केंद्र भिलाई (दुर्ग जिला) में स्थापित है।",
+      "trick": "STPI सेंटर = भिलाई"
+    },
+    {
+      "h": "बाबू रेवाराम के अनुसार रायपुर के निम्नलिखित कल्चुरी शासकों का उनके शासन काल के क्रम के सही विकल्प का चयन करें। (i) चामुण्ड सिंग देव, (ii) सोमदत्त, (iii) जैत सिंगदेव, (iv) मान सिंग देव",
+      "e": "Select the right option of the reign of the following Kalchuri rulers of Raipur, according to Babu Revaram. (i) Chamund Singh Dev, (ii) Somdatt, (iii) Jait Singh Dev, (iv) Man Singh Dev",
+      "o": [
+        "(i) (ii) (iii) (iv)",
+        "(iv) (i) (iii) (ii)",
+        "(iv) (iii) (ii) (i)",
+        "(i) (iii) (iv) (ii)"
+      ],
+      "a": 2,
+      "topic": "Chhattisgarh History & Culture",
+      "sol": "बाबू रेवाराम की पांडुलिपि/वंशावली के अनुसार रायपुर के कलचुरी शासकों का सही क्रम: मान सिंह देव (iv) -> जैत सिंह देव (iii) -> सोमदत्त (ii) -> चामुण्ड सिंह देव (i)।",
+      "trick": "मान -> जैत -> सोमदत्त -> चामुण्ड"
+    },
+    {
+      "h": "छत्तीसगढ पंचायत राज अधिनियम 1993 के अनुसार \"प्रत्येक पंचायत एक निधि स्थापित करेगी जो पंचायत निधि कहलाएगी और पंचायत द्वारा प्राप्त समस्त राशिया उक्त निधि का भाग होगी।\" कथित है",
+      "e": "As per Chhattisgarh Panchayat Raj Adhiniyam 1993 \"Every Panchayat shall establish a fund to be called the Panchayat fund and all sums received by the Panchayat shall form part of the fund.\" It is stated in",
+      "o": [
+        "धारा 62 में / Article - 62",
+        "धारा 63 में / Article - 63",
+        "धारा 65 में / Article - 65",
+        "धारा 66 में / Article - 66"
+      ],
+      "a": 3,
+      "topic": "Chhattisgarh Polity & Administration",
+      "sol": "छत्तीसगढ़ पंचायत राज अधिनियम 1993 की धारा 66 में 'पंचायत निधि' (Panchayat Fund) की स्थापना और उसमें जमा होने वाली राशियों का प्रावधान है।",
+      "trick": "पंचायत निधि = धारा 66"
+    },
+    {
+      "h": "मुड़िया जनजाति में मृत्यु के अवसर पर बुजुर्गों द्वारा गाए जाने वाला गीत कहलाता है",
+      "e": "In Muria tribe, the song sung at the time of death by the aged people is known as",
+      "o": [
+        "लिंगो पाटा / Lingo Pata",
+        "घोटुल पाटा / Ghotul Pata",
+        "मरम पाटा / Maram Pata",
+        "हुलकी पाटा / Hulki Pata"
+      ],
+      "a": 1,
+      "topic": "Chhattisgarh History & Culture",
+      "sol": "बस्तर की मुरिया जनजाति में मृत्यु के अवसर पर बुजुर्गों द्वारा गाया जाने वाला पारंपरिक शोक/दार्शनिक गीत 'घोटुल पाटा' (जिसमें राजा जोलोग साय की कथा होती है) कहलाता है।",
+      "trick": "मृत्यु गीत (मुरिया) = घोटुल पाटा"
+    },
+    {
+      "h": "सन् 1937 के चुनाव के पश्चात् मध्यप्रान्त एवं बरार के विधानसभा के प्रथम मंत्रिमंडल में पं. रविशंकर शुक्ल किस पद पर थे ?",
+      "e": "In the first cabinet of the legislative council of the Central Provinces and Berar, after the elections of 1937, Pt. Ravishankar Shukla was on which position?",
+      "o": [
+        "प्रधानमंत्री / Prime Minister",
+        "मुख्यमंत्री / Chief Minister",
+        "जनकार्यमंत्री / P.W.D. Minister",
+        "शिक्षामंत्री / Education Minister"
+      ],
+      "a": 3,
+      "topic": "Chhattisgarh History & Culture",
+      "sol": "1937 के चुनाव के बाद डॉ. एन. बी. खरे के नेतृत्व में बने मध्यप्रांत एवं बरार के प्रथम मंत्रिमंडल में पं. रविशंकर शुक्ल शिक्षामंत्री थे (बाद में 1938 में वे प्रधानमंत्री बने)।",
+      "trick": "1937 प्रथम मंत्रिमंडल = शिक्षामंत्री"
+    },
+    {
+      "h": "छत्तीसगढ़ के प्रथम उप मुख्यमंत्री कौन है ?",
+      "e": "Who is the first Deputy Chief Minister of Chhattisgarh ?",
+      "o": [
+        "अरुण साव / Arun Sao",
+        "मोहन मरकाम / Mohan Markam",
+        "टी. एस. सिंहदेव / T. S. Singhdeo",
+        "विजय शर्मा / Vijay Sharma"
+      ],
+      "a": 2,
+      "topic": "Chhattisgarh Polity & Administration",
+      "sol": "जून 2023 में टी. एस. सिंहदेव को छत्तीसगढ़ राज्य का पहला उप-मुख्यमंत्री नियुक्त किया गया था।",
+      "trick": "प्रथम उप-मुख्यमंत्री = टी. एस. सिंहदेव"
+    },
+    {
+      "h": "छत्तीसगढ़ में बहुमूल्य खनिजों के प्राप्ति स्थलों को सुमेलित कीजिये। (a) एलेक्जेंड्राइट - (i) बीजापुर, (b) कोरंडम - (ii) देवभोग, (c) स्वर्ण धातु - (iii) मैनपुर, (d) हीरा - (iv) बलौदाबाजार",
+      "e": "Match the following sites of precious minerals in Chhattisgarh. (a) Alexandrite - (i) Bijapur, (b) Corundum - (ii) Devbhog, (c) Gold - (iii) Mainpur, (d) Diamond - (iv) Balodabazar",
+      "o": [
+        "(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)",
+        "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)",
+        "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)",
+        "(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)"
+      ],
+      "a": 3,
+      "topic": "Chhattisgarh Geography",
+      "sol": "सही सुमेलन: एलेक्जेंड्राइट – मैनपुर/सेंदमुड़ा (iii), कोरंडम – बीजापुर/भोपालपट्टनम (i), स्वर्ण धातु – बलौदाबाजार/सोनाखान (iv), हीरा – देवभोग/पायलीखंड (ii)।",
+      "trick": "हीरा-देवभोग, सोना-बलौदाबाजार, कोरंडम-बीजापुर, एलेक्जेंड्राइट-मैनपुर"
+    },
+    {
+      "h": "निम्नलिखित में से कहां-कहां फैमिली कोर्ट (परिवार न्यायालय) स्थित है ? (1) कांकेर, (2) बालोद, (3) जांजगीर चांपा, (4) कबीरधाम",
+      "e": "Where are the Family Courts are established in following? (1) Kanker, (2) Balod, (3) Janjgeer Champa, (4) Kabirdham",
+      "o": [
+        "(1), (2), (3), (4)",
+        "(2), (3), (4)",
+        "(1), (3), (4)",
+        "(1) एवं (3) / (1) and (3)"
+      ],
+      "a": 0,
+      "topic": "Chhattisgarh Polity & Administration",
+      "sol": "छत्तीसगढ़ उच्च न्यायालय के अधीन कांकेर, बालोद, जांजगीर-चांपा और कबीरधाम चारों जिलों में परिवार न्यायालय (Family Courts) स्थापित हैं।",
+      "trick": "परिवार न्यायालय = चारों जिलों में"
+    },
+    {
+      "h": "कल्चुरी कालीन रतनपुर से शासित होने वाले गढ़ो के निम्नलिखित समूहों में से सही गढ़ों की समूह चुनिए ।",
+      "e": "Select the right group of forts from the following group of forts being ruled from Ratanpur during the Kalchuri period.",
+      "o": [
+        "खरौद, लाफ़ा, छुरी, पंडर भट्ठा / Kharod, Lafa, Chhuri, Pander Bhattha",
+        "उपरोडा, खल्लारी, नवागढ़, मोहंदी / Uparoda, Khallari, Navagarh, Mohandi",
+        "लाफ़ा, नवागढ़, सिमगा, मातिन / Lafa, Navagarh, Simga, Matin",
+        "अकलवाड़ा, तेंगनगढ़, लवन, मारो / Akalvada, Tengangarh, Lavan, Maaro"
+      ],
+      "a": 0,
+      "topic": "Chhattisgarh History & Culture",
+      "sol": "शिवनाथ नदी के उत्तर में रतनपुर शाखा के अंतर्गत आने वाले 18 गढ़ों में खरौद, लाफा, छुरी और पंडरभट्ठा शामिल हैं (जबकि खल्लारी, नवागढ़, सिमगा, लवन, मारो रायपुर शाखा के गढ़ थे)।",
+      "trick": "रतनपुर शाखा = खरौद, लाफा, छुरी, पंडरभट्ठा"
+    },
+    {
+      "h": "आर्थिक सर्वेक्षण 2022 - 23 के अनुसार प्रदेश का वन क्षेत्रफल है",
+      "e": "According to the Economic Survey 2022-23 the forest area of the State is",
+      "o": [
+        "60,038 वर्ग किलोमीटर / 60,038 square kilometer",
+        "59,772 वर्ग किलोमीटर / 59,772 square kilometer",
+        "59,702 वर्ग किलोमीटर / 59,702 square kilometer",
+        "57,972 वर्ग किलोमीटर / 57,972 square kilometer"
+      ],
+      "a": 1,
+      "topic": "Chhattisgarh Geography",
+      "sol": "छत्तीसगढ़ आर्थिक सर्वेक्षण 2022-23 के अनुसार राज्य का कुल अभिलिखित वन क्षेत्रफल 59,772 वर्ग किलोमीटर (राज्य के भौगोलिक क्षेत्रफल का 44.21%) है।",
+      "trick": "छ.ग. वन क्षेत्रफल = 59,772 वर्ग किमी"
+    },
+    {
+      "h": "बस्तर की लोकसंस्कृति में 'विवाह-माँडो' (मण्डप) पर 'मोंगरहन खाम' गाड़ने के लिए निम्नलिखित में से किस लकड़ी का प्रयोग किया जाता है ?",
+      "e": "In folk culture of Bastar which among the following wood is used to prepare 'Mongrahan Kham' in 'Vivah-Mando' (Mandap)?",
+      "o": [
+        "महुआ / Mahua",
+        "बेल / Bel",
+        "आम / Aam",
+        "सरई / Sarai"
+      ],
+      "a": 0,
+      "topic": "Chhattisgarh History & Culture",
+      "sol": "बस्तर की पारंपरिक विवाह संस्कृति में विवाह मण्डप (माँडो) के बीच 'मोंगरहन खाम' (मंगरोहन) गाड़ने के लिए महुआ की लकड़ी का उपयोग किया जाता है।",
+      "trick": "मोंगरहन खाम = महुआ"
+    },
+    {
+      "h": "छत्तीसगढ़ राज्य के प्रथम राज्यपाल कौन थे ?",
+      "e": "Who was the first Governor of Chhattisgarh State ?",
+      "o": [
+        "डी. एन. सहाय / D. N. Sahay",
+        "ई. एल. एस. नरसिम्हन / E. L. S. Narasimhan",
+        "के. एम. सेठ / K. M. Seth",
+        "शेखर दत्त / Shekhar Dutt"
+      ],
+      "a": 0,
+      "topic": "Chhattisgarh Polity & Administration",
+      "sol": "1 नवंबर 2000 को छत्तीसगढ़ राज्य के गठन के बाद दिनेश नंदन सहाय (D. N. Sahay) राज्य के प्रथम राज्यपाल बने थे।",
+      "trick": "प्रथम राज्यपाल = डी. एन. सहाय"
+    },
+    {
+      "h": "बस्तर के कृषि पर आधारित लोकोत्सव को कृषि कार्य से सुमेलित कीजिए । (a) कारे पण्डुम - (i) कटाई परब, (b) बोटिगटी पण्डुम - (ii) बियासी परब, (c) पच्चिग पण्डुम - (iii) वृक्ष काटने, जलाने का परब, (d) तोरम पण्डुम - (iv) बीज बोने का परब",
+      "e": "Match the folk festival based on agriculture of Bastar with the agriculture work. (a) Kare Pandum - (i) Festival of cutting, (b) Botigati Pandum - (ii) Festival of Biyasi, (c) Pachchig Pandum - (iii) Festival of cutting tree and burning, (d) Toram Pandum - (iv) Festival of seed sowing",
+      "o": [
+        "(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)",
+        "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)",
+        "(a)-(iv), (b)-(iii), (c)-(ii), (d)-(i)",
+        "(a)-(ii), (b)-(iv), (c)-(iii), (d)-(i)"
+      ],
+      "a": 0,
+      "topic": "Chhattisgarh History & Culture",
+      "sol": "बस्तर के कृषि पर्वों का सही मिलान: कारे पण्डुम – वृक्ष काटने-जलाने का परब (iii), बोटिगटी पण्डुम – बीज बोने का परब (iv), पच्चिग पण्डुम – बियासी परब (ii), तोरम पण्डुम – कटाई परब (i)।",
+      "trick": "कारे-जलाना, बोटिगटी-बोना, पच्चिग-बियासी, तोरम-कटाई"
+    },
+    {
+      "h": "छत्तीसगढ़ में निम्नलिखित में से किस वृक्ष से 'लाख' प्राप्त नहीं होता ?",
+      "e": "'Lakh' is not obtained from which of the following trees of Chhattisgarh ?",
+      "o": [
+        "पलाश / Palash",
+        "कुसुम / Kusum",
+        "पारिजात / Parijat",
+        "बेर / Ber"
+      ],
+      "a": 2,
+      "topic": "Chhattisgarh Economy & Schemes",
+      "sol": "छत्तीसगढ़ में लाख (Lac) का उत्पादन मुख्य रूप से कुसुम, पलाश और बेर के वृक्षों पर लाख कीट पालन से किया जाता है; पारिजात से लाख प्राप्त नहीं होता।",
+      "trick": "लाख वृक्ष = कुसुम, पलाश, बेर (पारिजात नहीं)"
+    },
+    {
+      "h": "छत्तीसगढ़ पंचायत राज अधिनियम 1993 के अनुसार ग्राम पंचायत के कृत्य के बारे में क्या सही है ? (1) यह धारा 49 में वर्णित हैं। (2) धारा 49 में 30 उपधाराएं हैं। (3) मांस के विक्रय तथा परीक्षण का विनियमन । (4) सार्वजनिक वितरण प्रणाली के अन्तर्गत उचित मूल्य की दुकानों की स्थापना संचालन देखरेख एवं निगरानी करना ।",
+      "e": "What are right about Chhattisgarh Panchayat Raj Adhiniyam 1993, functions of Gram Panchayat ? (1) It is mentioned in Article 49. (2) Article 49 has 30 subclauses. (3) Regulation of sale and preservation of meat. (4) The establishment maintenance and supervision of fair price shops under public distribution system.",
+      "o": [
+        "(1), (2), (3), (4)",
+        "(1), (2), (4)",
+        "(2), (3), (4)",
+        "(1) एवं (4) / (1) and (4)"
+      ],
+      "a": 0,
+      "topic": "Chhattisgarh Polity & Administration",
+      "sol": "CG पंचायत राज अधिनियम 1993 की धारा 49 में ग्राम पंचायत के कृत्यों का वर्णन है जिसमें 30 उपधाराएं (खंड) हैं और मांस विक्रय विनियमन व PDS दुकानों की निगरानी दोनों शामिल हैं।",
+      "trick": "धारा 49 = 30 कृत्य + सभी सही"
+    },
+    {
+      "h": "2011 की जनसंख्या के अनुसार छत्तीसगढ़ राज्य के कितने जिलों में अनुसूचित जनजातियों की संख्या 25% से अधिक है ?",
+      "e": "As per the Census 2011, how many districts of the Chhattisgarh State have more than 25% scheduled tribe population?",
+      "o": [
+        "14",
+        "16",
+        "17",
+        "15"
+      ],
+      "a": 2,
+      "topic": "Chhattisgarh Geography",
+      "sol": "जनगणना 2011 (तत्कालीन 27 जिलों के आधार पर) के आंकड़ों के अनुसार छत्तीसगढ़ के 17 जिलों में अनुसूचित जनजाति (ST) की जनसंख्या 25% से अधिक है।",
+      "trick": "25%+ ST जनसंख्या वाले जिले = 17"
+    },
+    {
+      "h": "रोहिणी नैय्यर पुरस्कार 2023 से किसे सम्मानित किया गया है ?",
+      "e": "Who is awarded with Rohini Nayyer Award 2023?",
+      "o": [
+        "अमोलकर संगम / Amolkar Sangam",
+        "दीनानाथ राजपूत / Deenanath Rajput",
+        "नील शंकर / Neil Shanker",
+        "सूर्य चरण / Surya Charan"
+      ],
+      "a": 1,
+      "topic": "Current Affairs & Schemes",
+      "sol": "बस्तर में आदिवासी महिलाओं के सशक्तिकरण और ग्रामीण विकास में उत्कृष्ट योगदान के लिए दीनानाथ राजपूत को दूसरे रोहिणी नैय्यर पुरस्कार 2023 से सम्मानित किया गया।",
+      "trick": "रोहिणी नैय्यर 2023 = दीनानाथ राजपूत (बस्तर)"
+    },
+    {
+      "h": "कुछ अनुसूचित जनजातियों को 'पी.वी.टी.जी.' के रूप में वर्गीकृत करने का आधार क्या है ? (i) जाति, (ii) घटती जनसंख्या या स्टेटिक जनसंख्या, (iii) साक्षरता का निम्न स्तर, (iv) लिंग अनुपात",
+      "e": "What are the criteria of classify some of the scheduled tribes as 'PVTG'? (i) Caste, (ii) Declining population or static population, (iii) Extremely low literacy, (iv) Sex ratio",
+      "o": [
+        "(i) एवं (ii) सही हैं / (i) and (ii) are correct",
+        "(iii) एवं (iv) सही हैं / (iii) and (iv) are correct",
+        "(i) एवं (iv) सही हैं / (i) and (iv) are correct",
+        "(ii) एवं (iii) सही हैं / (ii) and (iii) are correct"
+      ],
+      "a": 3,
+      "topic": "Indian Polity",
+      "sol": "विशेष रूप से कमजोर जनजातीय समूह (PVTG) के निर्धारण के चार मानदंड हैं: कृषि-पूर्व स्तर की तकनीक, घटती या स्थिर जनसंख्या (ii), अत्यंत कम साक्षरता (iii) और निर्वाह स्तर की अर्थव्यवस्था।",
+      "trick": "PVTG मानदंड = स्थिर/घटती आबादी + निम्न साक्षरता"
+    },
+    {
+      "h": "रतनपुर के मराठा शासक अपने प्रशासनिक दस्तावेजों में निम्नलिखित भाषा का प्रयोग करते थे",
+      "e": "The Maratha rulers of Ratanpur used the following language in their administrative documents",
+      "o": [
+        "मराठी / Marathi",
+        "मोड़ी / Modi",
+        "उर्दू / Urdu",
+        "उपरोक्त सभी / All the above"
+      ],
+      "a": 3,
+      "topic": "Chhattisgarh History & Culture",
+      "sol": "रतनपुर के भोंसले मराठा शासकों के प्रशासनिक दस्तावेजों में मराठी (मोड़ी लिपि) के साथ-साथ उर्दू/फ़ारसी शब्दावली व भाषाओं का प्रयोग होता था (CGPSC Key के अनुसार उपरोक्त सभी)।",
+      "trick": "मराठा दस्तावेज (CGPSC Key) = उपरोक्त सभी"
+    },
+    {
+      "h": "निम्नलिखित कथनों को पढ़िए तथा सही विकल्प को चुनिए । कथन - I: वर्तमान में प्रदेश के सभी सिंचाई स्त्रोतों से लगभग 49 प्रतिशत से अधिक क्षेत्र में सिंचाई सुविधा उपलब्ध है । कथन - II : शाकम्भरी योजना लघु सीमान्त कृषकों को सिंचाई कूप एवं पंप स्थापना हेतु सहयोग करती है। कथन - III : प्रमाणित बीज का उपयोग कृषि उत्पादन एवं उत्पादकता वृद्धि का प्रमुख आधार है।",
+      "e": "Read the following statements and choose the correct option. Statement I: At present irrigation facility is available in more than 49 percent area from all the irrigation sources of the State. Statement-II: Shakambhari scheme helps small marginal farmers to install irrigation wells and pumps. Statement-III: Use of treated seeds is the main basis for increasing agricultural production and productivity.",
+      "o": [
+        "कथन I, II एवं III सभी सही है / Statement I, II and III all are correct",
+        "कथन I, II एवं III सभी गलत है / Statement I, II and III all are incorrect",
+        "केवल कथन I एवं III सही है / Only Statement I and III are correct",
+        "केवल कथन I गलत है / Only Statement I is incorrect"
+      ],
+      "a": 3,
+      "topic": "Chhattisgarh Economy & Schemes",
+      "sol": "आर्थिक सर्वेक्षण के अनुसार राज्य की सृजित सिंचाई क्षमता कुल बुआई क्षेत्र का लगभग 38-39% थी (49% से अधिक नहीं, अतः कथन I गलत); शाकम्भरी योजना और प्रमाणित बीज से जुड़े कथन II व III सही हैं।",
+      "trick": "सिंचाई ~38% (49% गलत) -> केवल कथन I गलत"
+    },
+    {
+      "h": "बस्तर के 'काकतीय वंश' के संस्थापक कौन थे ?",
+      "e": "Who was founder of 'Kaktiya dynasty' in Bastar?",
+      "o": [
+        "भैरव देव / Bhairav Dev",
+        "जयसिंह देव / Jaysingh Dev",
+        "अन्नमदेव / Annamdev",
+        "प्रवीरचंद्र भंजदेव / Praveerchandra Bhanjdev"
+      ],
+      "a": 2,
+      "topic": "Chhattisgarh History & Culture",
+      "sol": "वारंगल के काकतीय शासक प्रतापरुद्र देव के भाई अन्नमदेव ने 14वीं शताब्दी (लगभग 1324 ई.) में बस्तर में काकतीय राजवंश की स्थापना की थी।",
+      "trick": "बस्तर काकतीय संस्थापक = अन्नमदेव"
+    },
+    {
+      "h": "छत्तीसगढ़ में भू-तापीय ऊर्जा संयंत्र किस जिले में प्रस्तावित है ?",
+      "e": "In which of the following districts of Chhattisgarh Geo-thermal Power Plant is proposed for establishment ?",
+      "o": [
+        "कोरबा / Korba",
+        "बलरामपुर / Balrampur",
+        "दुर्ग / Durg",
+        "काँकेर / Kanker"
+      ],
+      "a": 1,
+      "topic": "Chhattisgarh Geography",
+      "sol": "बलरामपुर जिले के तातापानी (गर्म जल स्रोत क्षेत्र) में देश का पहला/छत्तीसगढ़ का भू-तापीय (Geothermal) विद्युत संयंत्र प्रस्तावित है।",
+      "trick": "तातापानी (भू-तापीय) = बलरामपुर"
+    },
+    {
+      "h": "क्षेत्रफल की दृष्टि से छत्तीसगढ़ का सबसे छोटा जिला कौन-सा है ?",
+      "e": "Which is the smallest district of Chhattisgarh in area?",
+      "o": [
+        "कोरिया / Koriya",
+        "दुर्ग / Durg",
+        "गौरेला-पेण्ड्रा-मरवाही / Gaurella-Pendra-Marwahi",
+        "बेमेतरा / Bemetara"
+      ],
+      "a": 2,
+      "topic": "Chhattisgarh Geography",
+      "sol": "दिए गए विकल्पों (कोरिया, दुर्ग, GPM, बेमेतरा) में क्षेत्रफल की दृष्टि से सबसे छोटा जिला गौरेला-पेण्ड्रा-मरवाही (लगभग 1,682 वर्ग किमी) है।",
+      "trick": "विकल्पों में सबसे छोटा = GPM"
+    },
+    {
+      "h": "बिलासपुर हाइकोर्ट के प्रथम मुख्य न्यायाधीश कौन थे ?",
+      "e": "Who was the first Chief Justice of Bilaspur High Court ?",
+      "o": [
+        "डब्ल्यू. ए. शीशक / W. A. Shishak",
+        "रमेश सिन्हा / Ramesh Sinha",
+        "ए. के. पटनायक / A. K. Patnaik",
+        "ए. एस. वी. मूर्ति / A. S. V. Moorthy"
+      ],
+      "a": 0,
+      "topic": "Chhattisgarh Polity & Administration",
+      "sol": "न्यायमूर्ति डब्ल्यू. ए. शीशक (W. A. Shishak) छत्तीसगढ़ उच्च न्यायालय (बिलासपुर) के प्रथम स्थायी मुख्य न्यायाधीश थे (उनसे पहले न्यायमूर्ति आर. एस. गर्ग कार्यवाहक मुख्य न्यायाधीश थे)।",
+      "trick": "प्रथम स्थायी CJ = W. A. Shishak"
+    },
+    {
+      "h": "निम्नलिखित में से कौन-सी अक्षांश रेखा छत्तीसगढ़ से गुजरती है ?",
+      "e": "Which of the following latitudes passes through Chhattisgarh ?",
+      "o": [
+        "0° अक्षांश / 0° latitude",
+        "23 1/2° उत्तरी अक्षांश / 23 1/2° North latitude",
+        "23 1/2° दक्षिणी अक्षांश / 23 1/2° South latitude",
+        "66 1/2° उत्तरी अक्षांश / 66 1/2° North latitude"
+      ],
+      "a": 1,
+      "topic": "Chhattisgarh Geography",
+      "sol": "कर्क रेखा (23½° उत्तरी अक्षांश) छत्तीसगढ़ के उत्तरी जिलों (मनेन्द्रगढ़-चिरमिरी-भरतपुर, कोरिया, सूरजपुर और बलरामपुर) से होकर गुजरती है।",
+      "trick": "कर्क रेखा = 23.5° उत्तरी अक्षांश"
+    },
+    {
+      "h": "छत्तीसगढ़ में रघु जी तृतीय के शासन काल के समय निम्नलिखित घटना नहीं हुई थी",
+      "e": "The following event did not happen during the reign of Raghuji third in Chhattisgarh",
+      "o": [
+        "सती प्रथा उन्मूलन / Eradication of the Sati system",
+        "धमधा के गोंड राजा का विद्रोह / The revolt of the Gond King of Dhamdha",
+        "नरबलि पर रोक / Ban on human sacrifice",
+        "ब्रिटिश यात्री जार्ज फारेस्टर का छत्तीसगढ़ आगमन / The arrival of British Traveller George Forester to Chhattisgarh"
+      ],
+      "a": 3,
+      "topic": "Chhattisgarh History & Culture",
+      "sol": "रघुजी तृतीय का शासनकाल 1830-1854 ई. था (इस दौरान सती प्रथा व नरबलि पर रोक तथा धमधा विद्रोह हुआ), जबकि यूरोपीय यात्री जॉर्ज फोर्स्टर इससे बहुत पहले (1790 ई. में, सूबा शासन के आरंभ में) छत्तीसगढ़ आए थे।",
+      "trick": "जॉर्ज फोर्स्टर = 1790 (रघुजी तृतीय के समय नहीं)"
+    },
+    {
+      "h": "सूची-I में मदों को सूची-II की मदों के साथ सुमेलित करें । सूची-I: (a) 'तत्' वाद्य यंत्र, (b) 'वितत्' वाद्य यंत्र, (c) 'घन' वाद्य यंत्र, (d) 'सुषिर' वाद्य यंत्र | सूची-II: (i) 'चिटकुल', (ii) 'करनाल', (iii) 'तासा', (iv) 'धनकुल'",
+      "e": "Match an item in List - I with an item in List II. List-I: (a) 'Tat' musical instrument, (b) 'Vitat' musical instrument, (c) 'Ghan' musical instrument, (d) 'Sushir' musical instrument | List - II: (i) 'Chitkul', (ii) 'Karnal', (iii) 'Tasa', (iv) 'Dhankul'",
+      "o": [
+        "(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)",
+        "(a)-(iv), (b)-(iii), (c)-(i), (d)-(ii)",
+        "(a)-(iv), (b)-(ii), (c)-(i), (d)-(iii)",
+        "(a)-(ii), (b)-(iv), (c)-(iii), (d)-(i)"
+      ],
+      "a": 1,
+      "topic": "Chhattisgarh History & Culture",
+      "sol": "तत् (तार युक्त) – धनकुल (iv), वितत् (चमड़े से मढ़ा) – तासा (iii), घन (धातु/काष्ठ आघात) – चिटकुल (i), सुषिर (फूंक से बजने वाला) – करनाल (ii)।",
+      "trick": "तत्-धनकुल, वितत्-तासा, घन-चिटकुल, सुषिर-करनाल"
+    },
+    {
+      "h": "छत्तीसगढ़ पंचायत राज अधिनियम 1993 के बारे में निम्नलिखित में से क्या सही है ? (1) इस पर राज्यपाल की सहमति 24 जनवरी 1994 को प्राप्त हुई । (2) 26 जनवरी 1994 को मध्यप्रदेश राजपत्र (असाधारण) में पहली बार प्रकाशित हुआ । (3) \"भारत गणराज्य के चवालिसवें वर्ष में मध्यप्रदेश विधानमण्डल द्वारा निम्नलिखित रूप में यह अधिनियमित हो\"। (4) अध्याय 1, प्रारम्भिक धारा 1 (2) इसका विस्तार सम्पूर्ण छत्तीसगढ़ पर हैं। परन्तु इसका विस्तार उन अपवादों एवं उपान्तरणों के अध्यधीन रहते हुए जो कि अध्याय 14-क में उपबन्धित किए गए हैं, अनुसूचित क्षेत्रों पर होगा ।",
+      "e": "Which are the right about the Chhattisgarh Panchayat Raj Adhiniyam 1993 from the following? (1) It received assent of the governor on 24th January 1994. (2) First published in the Madhya Pradesh gazette (extraordinary) dated 26th January 1994. (3) \"Be it enacted by the Madhya Pradesh Legislature in the forty-fourth year of the Republic of India as follows.\" (4) Chapter 1, Preliminary Article 1(2) it extends to the whole of Chhattisgarh provided that it extends to the scheduled areas subject to the exceptions and modifications are provided in Chapter XIV-A.",
+      "o": [
+        "(1), (2), (3), (4)",
+        "(2), (3), (4)",
+        "(1), (3), (4)",
+        "केवल (1) एवं (2) / Only (1) and (2)"
+      ],
+      "a": 0,
+      "topic": "Chhattisgarh Polity & Administration",
+      "sol": "म.प्र./छ.ग. पंचायत राज अधिनियम 1993 को 24 जनवरी 1994 को राज्यपाल की सहमति मिली, 26 जनवरी 1994 को राजपत्र में प्रकाशित हुआ तथा धारा 1(2) में अध्याय 14-क के तहत अनुसूचित क्षेत्रों का प्रावधान है। चारों कथन सही हैं।",
+      "trick": "24 Jan सहमति + 26 Jan राजपत्र = सभी सही"
+    },
+    {
+      "h": "छत्तीसगढ़ पंचायत राज अधिनियम 1993 की धारा 88 के तहत पंचायतों के पदाधिकारियों द्वारा हानि एवं दुरुपयोग के लिए वसूल की जाने वाली राशि की वसूली किस प्रकार की जाती है ? (स्पष्ट स्कैन आधारित प्रश्न 96)",
+      "e": "Under Section 88 of the Chhattisgarh Panchayat Raj Act, 1993, how is the amount recoverable for loss and misappropriation by office bearers of Panchayats recovered? (Q.96)",
+      "o": [
+        "भू-राजस्व के बकाया के रूप में / As arrears of land revenue",
+        "पुलिस जुर्माने के रूप में / As police fine",
+        "बैंक ऋण के रूप में / As bank loan",
+        "उपर्युक्त में से कोई नहीं / None of the above"
+      ],
+      "a": 0,
+      "topic": "Chhattisgarh Polity & Administration",
+      "sol": "छत्तीसगढ़ पंचायत राज अधिनियम 1993 की धारा 88 के अंतर्गत निर्धारित राशि की वसूली भू-राजस्व के बकाया (Arrears of land revenue) के रूप में की जाती है।",
+      "trick": "धारा 88 वसूली = भू-राजस्व बकाया"
+    },
+    {
+      "h": "कितने राज्य छत्तीसगढ़ की सीमा को स्पर्श करते हैं ?",
+      "e": "How many States touch Chhattisgarh State?",
+      "o": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "a": 2,
+      "topic": "Chhattisgarh Geography",
+      "sol": "छत्तीसगढ़ की सीमा कुल 7 राज्यों—उत्तर प्रदेश, झारखंड, ओडिशा, आंध्र प्रदेश, तेलंगाना, महाराष्ट्र और मध्य प्रदेश को स्पर्श करती है।",
+      "trick": "छ.ग. पड़ोसी राज्य = 7"
+    },
+    {
+      "h": "छत्तीसगढ़ ग्राम पंचायत (स्थायी समिति के सदस्यों की पदावधि और कामकाज के संचालन की प्रक्रिया) नियम 1994 के अनुसार निम्नलिखित को सुमेलित कीजिए । (a) स्थायी समिति के सदस्यों की अवधि - (1) धारा - 11, (b) कतिपय मामलों का विनिश्चय - (2) धारा - 15, (c) गणपूर्ति - (3) धारा - 4, (d) निरसन - (4) धारा - 9",
+      "e": "Match the following about Chhattisgarh Gram Panchayat (Terms of office of members of Standing Committee and procedure for the conduct of business) Rules 1994. (a) Terms of the members of the Standing Committee - (1) Article-11, (b) Decision of the certain matters - (2) Article - 15, (c) Quorum - (3) Article-4, (d) Repeal - (4) Article-9",
+      "o": [
+        "(a)-(1), (b)-(2), (c)-(3), (d)-(4)",
+        "(a)-(2), (b)-(1), (c)-(4), (d)-(3)",
+        "(a)-(3), (b)-(1), (c)-(4), (d)-(2)",
+        "(a)-(4), (b)-(3), (c)-(1), (d)-(2)"
+      ],
+      "a": 2,
+      "topic": "Chhattisgarh Polity & Administration",
+      "sol": "स्थायी समिति नियम 1994 के अनुसार: सदस्यों की पदावधि नियम-4 (3), कतिपय मामलों का विनिश्चय नियम-11 (1), गणपूर्ति नियम-9 (4) तथा निरसन नियम-15 (2) में है।",
+      "trick": "4-अवधि, 11-विनिश्चय, 9-गणपूर्ति, 15-निरसन"
+    },
+    {
+      "h": "गोदावरी-सबरी नदियों का जलग्रहण क्षेत्र छत्तीसगढ़ के किस भौतिक विभाग में स्थित है ?",
+      "e": "Godawari Sabri catchment area lies in which of the physical region of Chhattisgarh ?",
+      "o": [
+        "महानदी का मैदान / Plain of Mahanadi",
+        "जशपुर-सामरी पाट / Jashpur-Samri pat",
+        "बघेलखण्ड पठार का पूर्वी भाग / Eastern part of Baghelkhand plateau",
+        "दण्डकारण्य / Dandakaranya"
+      ],
+      "a": 3,
+      "topic": "Chhattisgarh Geography",
+      "sol": "दक्षिणी छत्तीसगढ़ का दण्डकारण्य पठार भौतिक विभाग गोदावरी और उसकी सहायक नदियों (इंद्रावती, सबरी आदि) के अपवाह/जलग्रहण क्षेत्र के अंतर्गत आता है।",
+      "trick": "गोदावरी-सबरी बेसिन = दण्डकारण्य"
+    },
+    {
+      "h": "सूची-I में दिए गए मदों को सूची-II की मदों से सुमेलित कीजिए। नीचे दिए गए कूटों का उपयोग करें। सूची-I: (a) अड़र बड़र बंधना छोड़ । तीन मूड़ छै गौड़ ।।, (b) अड़गड़ ऊपर बड़गड़, बड़गड़ ऊपर डोर । गाय भइस ला छोड़ के, कोठा ला लेगे चोर।।, (c) अड़की तीके टिकाई पीला। पर्वत जाके लड़ाई हेला ।।, (d) अटपटी छेरी के फटफटी कान । औ छेरी खाय कई गोना धान ।। | सूची-II: (i) ढेंकी, (ii) गाय और बछड़ा, (iii) मधुमक्खी का छत्ता, (iv) टंगिया, कुल्हाड़ी",
+      "e": "Match an item in List - I with an item in List-II. Use the codes given below. List-I: (a) Arar barar bandhna chor, Teen Mur chai Gorh., (b) Argar upar Bargar upar Dor. Gai Bhains la chor ke, Kotha la lege chor., (c) Arki tike tikai Peela. Parvat jake ladai hela, (d) Atpati cheri ke Fatfati kan Aau cheri Khay kai gona Dhan. | List - II: (i) Dhenki, (ii) Gai aur Bachra, (iii) Madhumakhi ka Chatta, (iv) Tangiya, Kulhari",
+      "o": [
+        "(a)-(i), (b)-(iii), (c)-(iv), (d)-(ii)",
+        "(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)",
+        "(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)",
+        "(a)-(i), (b)-(ii), (c)-(iv), (d)-(iii)"
+      ],
+      "a": 1,
+      "topic": "Chhattisgarh History & Culture",
+      "sol": "छत्तीसगढ़ी जनउला मिलान: (a) तीन मूड़ छै गोड़ – गाय और बछड़ा (ii), (b) कोठा ला लेगे चोर – मधुमक्खी का छत्ता (iii), (c) पर्वत जाके लड़ाई हेला – टंगिया/कुल्हाड़ी (iv), (d) खाय कई गोना धान – ढेंकी (i)।",
+      "trick": "तीन मूड़ छै गोड़-गाय बछड़ा, धान खाने वाली-ढेंकी"
+    }
+  ]
+}
