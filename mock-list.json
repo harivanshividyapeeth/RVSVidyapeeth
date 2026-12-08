@@ -7,25 +7,25 @@
       "mocks": [
         {
           "name": "CGPSC Prelims 2025 Paper 1 (GS)",
-          "data": "cgpsc-prelims-2025-gs-1.json",
+          "data": "cgpsc-prelims-2025-paper-1.json",
           "total": 100,
           "desc": "Scorecard & Explanations"
         },
         {
           "name": "CGPSC Prelims 2024 Paper 1 (GS)",
-          "data": "cgpsc-prelims-2024-gs-1.json",
+          "data": "cgpsc-prelims-2024-paper-1.json",
           "total": 100,
           "desc": "Scorecard & Explanations"
         },
         {
           "name": "CGPSC Prelims 2023 Paper 1 (GS)",
-          "data": "cgpsc-prelims-2023-gs-1.json",
+          "data": "cgpsc-prelims-2023-paper-1.json",
           "total": 100,
           "desc": "Scorecard & Explanations"
         },
         {
           "name": "CGPSC Prelims 2022 Paper 1 (GS)",
-          "data": "cgpsc-prelims-2022-gs-1.json",
+          "data": "cgpsc-prelims-2022-paper-1.json",
           "total": 100,
           "desc": "Scorecard & Explanations"
         }
