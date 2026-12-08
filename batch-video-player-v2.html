@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch Video Player</title>
+<style>
+  :root { --accent:#6c5ce7; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#0e0e12; font-family:system-ui,-apple-system,sans-serif; color:#fff; }
+  .wrap { max-width:900px; margin:auto; padding:12px; }
+
+  /* Reason: controls video ke ANDAR (overlay) hain, jaise YouTube/Netflix me, isse screen ki jagah bachti hai */
+  .player { position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:14px; overflow:hidden; user-select:none; -webkit-user-select:none; }
+  .player:fullscreen { border-radius:0; aspect-ratio:auto; }
+  .player iframe { position:absolute; left:0; width:100%; top:-72px; height:calc(100% + 144px); border:0; pointer-events:none; }
+  /* Reason: iframe ko upar-neeche 72px bada kiya; YouTube ka title/logo/link iframe ke kinaare par hota hai, wo box ke bahar (overflow:hidden) kat jaata hai. Video ka size same rehta hai. */
+  .endcover { position:absolute; inset:0; z-index:2; background:#000; display:none; } /* Reason: video khatam hone par YouTube ke suggested videos/logo chhupane ke liye */
+  .player.ended .endcover { display:block; }
+  /* Shorts: portrait player (9:16). Reason: height screen se zyada na ho, isliye width 80dvh ke hisaab se limit ki */
+  .player.short { width:min(100%, calc(80dvh * 9 / 16)); aspect-ratio:9/16; margin:0 auto; }
+  .player.short:fullscreen { width:100%; aspect-ratio:auto; }
+
+  /* Reason: shield YouTube ke title/share links ko click hone se rokta hai */
+  .shield { position:absolute; inset:0; z-index:2; }
+
+  /* Beech ka bada play icon (sirf pause me dikhta hai) */
+  .bigplay { position:absolute; inset:0; z-index:3; display:flex; align-items:center; justify-content:center; pointer-events:none; transition:opacity .2s; }
+  .bigplay span { width:72px; height:72px; border-radius:50%; background:rgba(108,92,231,.9); display:flex; align-items:center; justify-content:center; box-shadow:0 8px 30px rgba(0,0,0,.5); }
+  .bigplay.hide { opacity:0; }
+
+  /* Double-tap par +10 / -10 ka chhota feedback */
+  .flash { position:absolute; top:50%; transform:translateY(-50%); z-index:3; padding:10px 16px; border-radius:30px; background:rgba(0,0,0,.6); font-size:14px; opacity:0; transition:opacity .25s; pointer-events:none; }
+  .flash.l { left:12%; } .flash.r { right:12%; }
+  .flash.show { opacity:1; }
+
+  /* Neeche ka controls bar: gradient ke upar, taaki video ke upar bhi saaf dikhe */
+  .bar { position:absolute; left:0; right:0; bottom:0; z-index:4; padding:28px 14px 10px; background:linear-gradient(transparent, rgba(0,0,0,.85)); transition:opacity .25s, transform .25s; }
+  .player.idle .bar { opacity:0; transform:translateY(8px); pointer-events:none; } /* Reason: video chalte waqt controls apne aap chhup jaate hain */
+  .player.idle { cursor:none; }
+
+  /* Seek bar */
+  #seek { -webkit-appearance:none; appearance:none; width:100%; height:5px; border-radius:5px; outline:none; cursor:pointer; margin:0 0 10px;
+          background:linear-gradient(to right, var(--accent) var(--p,0%), rgba(255,255,255,.28) var(--p,0%)); }
+  #seek::-webkit-slider-thumb { -webkit-appearance:none; width:14px; height:14px; border-radius:50%; background:#fff; box-shadow:0 0 0 4px rgba(108,92,231,.35); }
+  #seek::-moz-range-thumb { width:14px; height:14px; border:0; border-radius:50%; background:#fff; }
+
+  .row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .grp { display:flex; align-items:center; gap:4px; }
+  .ib { background:none; border:0; color:#fff; width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background .15s; }
+  .ib:hover, .ib:active { background:rgba(255,255,255,.18); }
+  .ib svg { width:22px; height:22px; fill:#fff; }
+  .time { font-size:13px; opacity:.9; margin-left:6px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+
+  /* Speed ka chhota popup menu */
+  .speedwrap { position:relative; }
+  .speedbtn { background:rgba(255,255,255,.14); border:0; color:#fff; padding:6px 10px; border-radius:16px; font-size:13px; cursor:pointer; }
+  .menu { position:absolute; right:0; bottom:46px; background:rgba(20,20,28,.96); border-radius:12px; padding:6px; display:none; min-width:84px; box-shadow:0 10px 30px rgba(0,0,0,.5); }
+  .menu.open { display:block; }
+  .menu button { display:block; width:100%; background:none; border:0; color:#fff; padding:8px 12px; text-align:left; border-radius:8px; font-size:14px; cursor:pointer; }
+  .menu button:hover { background:rgba(255,255,255,.12); }
+  .menu button.on { color:#a29bfe; font-weight:600; }
+
+  @media (max-width:520px) { .time{font-size:11px;margin-left:2px;} .ib{width:32px;height:32px;} .ib svg{width:20px;height:20px;} .row{gap:4px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="player" id="box">
+    <div id="yt"></div>
+    <div class="shield" id="shield"></div>
+    <div class="endcover"></div>
+
+    <div class="bigplay" id="bigplay"><span>
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+    </span></div>
+    <div class="flash l" id="flashL">⏪ 10s</div>
+    <div class="flash r" id="flashR">10s ⏩</div>
+
+    <div class="bar" id="bar">
+      <input type="range" id="seek" min="0" max="100" step="0.1" value="0">
+      <div class="row">
+        <div class="grp">
+          <button class="ib" id="playBtn" title="Play/Pause"></button>
+          <button class="ib" id="back10" title="10 sec peeche"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 11-6 6H4a8 8 0 108-8z"/></svg></button>
+          <button class="ib" id="fwd10" title="10 sec aage"><svg viewBox="0 0 24 24"><path d="M12 5V1l5 5-5 5V7a6 6 0 106 6h2a8 8 0 11-8-8z"/></svg></button>
+          <button class="ib vol" id="muteBtn" title="Mute"></button>
+          <span class="time" id="time">0:00 / 0:00</span>
+        </div>
+        <div class="grp">
+          <div class="speedwrap">
+            <button class="speedbtn" id="speedBtn">1x</button>
+            <div class="menu" id="menu"></div>
+          </div>
+          <button class="ib" id="fsBtn" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M5 5h5v2H7v3H5zm9 0h5v5h-2V7h-3zM5 14h2v3h3v2H5zm12 0h2v5h-5v-2h3z"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== 1. Video ID: login ke baad Firestore se lo =====
+   Reason: ID HTML me likhi hogi to koi bhi utha lega */
+async function getVideoId() {
+  // const snap = await getDoc(doc(db, "batches", batchId, "videos", videoId));
+  // return snap.data().youtubeId;
+  // Shorts ke liye: document.getElementById("box").classList.add("short");  // player portrait ho jayega
+  return "VIDEO_ID_YAHAN"; // testing ke liye
+}
+
+/* ===== 2. YouTube IFrame API ===== */
+const s = document.createElement("script");
+s.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(s);
+
+let player, ticker, seeking = false, idleTimer;
+const $ = (id) => document.getElementById(id);
+const box = $("box");
+
+// SVG icons (Reason: emoji ki jagah SVG, taaki har phone par ek jaisa aur saaf dikhe)
+const ICON = {
+  play:  '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',
+  vol:   '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3a4.5 4.5 0 00-2.5-4v8a4.5 4.5 0 002.5-4z"/></svg>',
+  mute:  '<svg viewBox="0 0 24 24"><path d="M16.5 12a4.5 4.5 0 00-2.5-4v2.2l2.5 2.5zM19 12c0 .9-.2 1.8-.5 2.6l1.5 1.5A9 9 0 0021 12a9 9 0 00-6-8.5v2.1A7 7 0 0119 12zM4.3 3L3 4.3 7.7 9H3v6h4l5 5v-6.7l4.2 4.2c-.7.5-1.4.9-2.2 1.2v2.1a9 9 0 003.7-1.8l2 2 1.3-1.3L4.3 3zM12 4L9.9 6.1 12 8.2z"/></svg>'
+};
+$("playBtn").innerHTML = ICON.play;
+$("muteBtn").innerHTML = ICON.vol;
+
+window.onYouTubeIframeAPIReady = async function () {
+  const id = await getVideoId();
+  player = new YT.Player("yt", {
+    videoId: id,
+    host: "https://www.youtube-nocookie.com", // Reason: kam tracking
+    playerVars: { controls:0, modestbranding:1, rel:0, disablekb:1, fs:0, playsinline:1, iv_load_policy:3 },
+    events: { onReady: () => { ticker = setInterval(update, 400); }, onStateChange }
+  });
+};
+
+/* ===== 3. Controls ===== */
+const isPlaying = () => player && player.getPlayerState() === YT.PlayerState.PLAYING;
+
+function onStateChange(e) {
+  box.classList.toggle("ended", e.data === 0);   // Reason: end hone par black cover
+  const p = e.data === YT.PlayerState.PLAYING;
+  $("playBtn").innerHTML = p ? ICON.pause : ICON.play;
+  $("bigplay").classList.toggle("hide", p);   // Reason: pause me bada play icon dikhao
+  p ? armIdle() : showBar();                  // Reason: pause me controls hamesha dikhen
+}
+
+function togglePlay() { isPlaying() ? player.pauseVideo() : player.playVideo(); }
+function skip(sec) { player.seekTo(player.getCurrentTime() + sec, true); }
+
+const fmt = (t) => Math.floor(t/60) + ":" + String(Math.floor(t%60)).padStart(2,"0");
+
+function update() {
+  if (!player || !player.getDuration) return;
+  const cur = player.getCurrentTime(), dur = player.getDuration();
+  if (!dur) return;
+  if (!seeking) setSeek((cur/dur)*100);
+  $("time").textContent = fmt(cur) + " / " + fmt(dur);
+}
+function setSeek(v) { $("seek").value = v; $("seek").style.setProperty("--p", v + "%"); }
+
+$("seek").addEventListener("input", (e) => { seeking = true; setSeek(e.target.value); });
+$("seek").addEventListener("change", (e) => {
+  player.seekTo((e.target.value/100) * player.getDuration(), true);
+  seeking = false;
+});
+
+$("playBtn").onclick = togglePlay;
+$("back10").onclick = () => skip(-10);
+$("fwd10").onclick  = () => skip(10);
+$("muteBtn").onclick = () => {
+  const m = player.isMuted();
+  m ? player.unMute() : player.mute();
+  $("muteBtn").innerHTML = m ? ICON.vol : ICON.mute;
+};
+
+/* Speed menu */
+const speeds = [0.75, 1, 1.25, 1.5, 2];
+$("menu").innerHTML = speeds.map(v => `<button data-v="${v}" class="${v===1?'on':''}">${v}x</button>`).join("");
+$("speedBtn").onclick = (e) => { e.stopPropagation(); $("menu").classList.toggle("open"); };
+$("menu").onclick = (e) => {
+  const v = e.target.dataset.v; if (!v) return;
+  player.setPlaybackRate(parseFloat(v));
+  $("speedBtn").textContent = v + "x";
+  [...$("menu").children].forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  $("menu").classList.remove("open");
+};
+document.addEventListener("click", () => $("menu").classList.remove("open"));
+
+/* Fullscreen: poora box (Reason: overlay aur controls bhi saath me aayein) */
+$("fsBtn").onclick = () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else (box.requestFullscreen || box.webkitRequestFullscreen).call(box);
+};
+
+/* ===== 4. Video par tap: single = play/pause, double = +/-10 sec =====
+   Reason: mobile par double-tap se aage-peeche karna sabko aata hai */
+let lastTap = 0, tapTimer;
+$("shield").addEventListener("click", (e) => {
+  showBar();
+  const now = Date.now();
+  const rect = box.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  if (now - lastTap < 300) {
+    clearTimeout(tapTimer);
+    const left = x < rect.width / 2;
+    skip(left ? -10 : 10);
+    const f = $(left ? "flashL" : "flashR");
+    f.classList.add("show"); setTimeout(() => f.classList.remove("show"), 600);
+  } else {
+    tapTimer = setTimeout(togglePlay, 300);
+  }
+  lastTap = now;
+});
+
+/* ===== 5. Controls auto-hide =====
+   Reason: video chalte waqt screen saaf rahe, mouse/touch par wapas aa jaye */
+function showBar() { box.classList.remove("idle"); clearTimeout(idleTimer); }
+function armIdle() { clearTimeout(idleTimer); idleTimer = setTimeout(() => { if (isPlaying()) box.classList.add("idle"); }, 3000); }
+["mousemove","touchstart"].forEach(ev => box.addEventListener(ev, () => { showBar(); if (isPlaying()) armIdle(); }, { passive:true }));
+
+// Reason: right-click band, taaki "Copy video URL" na dikhe (sirf casual users ke liye)
+box.addEventListener("contextmenu", (e) => e.preventDefault());
+</script>
+
+<!--
+Firestore rules (Reason: sirf enrolled student video ID padh sake):
+
+match /batches/{batchId}/videos/{videoId} {
+  allow read: if request.auth != null
+    && exists(/databases/$(database)/documents/batches/$(batchId)/students/$(request.auth.uid));
+  allow write: if false;
+}
+-->
+</body>
+</html>
