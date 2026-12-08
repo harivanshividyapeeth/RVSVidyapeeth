@@ -81,7 +81,8 @@ function render({F,I,S}){
           fr.removeAttribute('src');fr.srcdoc=window.rvsFrameFx?window.rvsFrameFx(h):h;
         }).catch(()=>{window.__rvsCfg=null;fr.removeAttribute('srcdoc');fr.src=i.url});   /* fetch fail: purana tareeka */
         show('test');
-      }else window.open(i.url,'_blank','noopener');
+      }else if(i.kind==='video'&&/(youtu\.be|youtube(-nocookie)?\.com)\//i.test(i.url||'')){location.href='watch.html?i='+encodeURIComponent(i.id);}   /* YouTube video: apne custom player me */
+      else window.open(i.url,'_blank','noopener');
     }));
   });
 }

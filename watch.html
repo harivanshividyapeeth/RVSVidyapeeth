@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class Video | RVS Vidyapeeth</title>
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<style>
+  :root { --accent:#d5a642; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#0a1630; font-family:system-ui,-apple-system,sans-serif; color:#fff; }
+  .wrap { max-width:900px; margin:auto; padding:12px; }
+
+  /* Reason: controls video ke ANDAR (overlay) hain, jaise YouTube/Netflix me, isse screen ki jagah bachti hai */
+  .player { position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:14px; overflow:hidden; user-select:none; -webkit-user-select:none; }
+  .player:fullscreen { border-radius:0; aspect-ratio:auto; }
+  .player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; pointer-events:none; }
+
+  /* Reason: shield YouTube ke title/share links ko click hone se rokta hai */
+  .shield { position:absolute; inset:0; z-index:2; }
+
+  /* Beech ka bada play icon (sirf pause me dikhta hai) */
+  .bigplay { position:absolute; inset:0; z-index:3; display:flex; align-items:center; justify-content:center; pointer-events:none; transition:opacity .2s; }
+  .bigplay span { width:72px; height:72px; border-radius:50%; background:rgba(213,166,66,.92); display:flex; align-items:center; justify-content:center; box-shadow:0 8px 30px rgba(0,0,0,.5); }
+  .bigplay.hide { opacity:0; }
+
+  /* Double-tap par +10 / -10 ka chhota feedback */
+  .flash { position:absolute; top:50%; transform:translateY(-50%); z-index:3; padding:10px 16px; border-radius:30px; background:rgba(0,0,0,.6); font-size:14px; opacity:0; transition:opacity .25s; pointer-events:none; }
+  .flash.l { left:12%; } .flash.r { right:12%; }
+  .flash.show { opacity:1; }
+
+  /* Neeche ka controls bar: gradient ke upar, taaki video ke upar bhi saaf dikhe */
+  .bar { position:absolute; left:0; right:0; bottom:0; z-index:4; padding:28px 14px 10px; background:linear-gradient(transparent, rgba(0,0,0,.85)); transition:opacity .25s, transform .25s; }
+  .player.idle .bar { opacity:0; transform:translateY(8px); pointer-events:none; } /* Reason: video chalte waqt controls apne aap chhup jaate hain */
+  .player.idle { cursor:none; }
+
+  /* Seek bar */
+  #seek { -webkit-appearance:none; appearance:none; width:100%; height:5px; border-radius:5px; outline:none; cursor:pointer; margin:0 0 10px;
+          background:linear-gradient(to right, var(--accent) var(--p,0%), rgba(255,255,255,.28) var(--p,0%)); }
+  #seek::-webkit-slider-thumb { -webkit-appearance:none; width:14px; height:14px; border-radius:50%; background:#fff; box-shadow:0 0 0 4px rgba(213,166,66,.4); }
+  #seek::-moz-range-thumb { width:14px; height:14px; border:0; border-radius:50%; background:#fff; }
+
+  .row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .grp { display:flex; align-items:center; gap:4px; }
+  .ib { background:none; border:0; color:#fff; width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background .15s; }
+  .ib:hover, .ib:active { background:rgba(255,255,255,.18); }
+  .ib svg { width:22px; height:22px; fill:#fff; }
+  .time { font-size:13px; opacity:.9; margin-left:6px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+
+  /* Speed ka chhota popup menu */
+  .speedwrap { position:relative; }
+  .speedbtn { background:rgba(255,255,255,.14); border:0; color:#fff; padding:6px 10px; border-radius:16px; font-size:13px; cursor:pointer; }
+  .menu { position:absolute; right:0; bottom:46px; background:rgba(20,20,28,.96); border-radius:12px; padding:6px; display:none; min-width:84px; box-shadow:0 10px 30px rgba(0,0,0,.5); }
+  .menu.open { display:block; }
+  .menu button { display:block; width:100%; background:none; border:0; color:#fff; padding:8px 12px; text-align:left; border-radius:8px; font-size:14px; cursor:pointer; }
+  .menu button:hover { background:rgba(255,255,255,.12); }
+  .menu button.on { color:#f8e08e; font-weight:600; }
+
+  @media (max-width:520px) { .time{font-size:11px;margin-left:2px;} .ib{width:32px;height:32px;} .ib svg{width:20px;height:20px;} .row{gap:4px;} }
+  .top { display:flex; align-items:center; gap:10px; padding:4px 2px 10px; }
+  .top button { background:rgba(255,255,255,.12); color:#fff; border:0; border-radius:20px; padding:8px 14px; font-weight:700; cursor:pointer; }
+  .top b { font-size:15px; line-height:1.3; word-break:break-word; }
+  .msg { background:#14213d; border:1px solid rgba(213,166,66,.5); border-radius:14px; padding:22px 16px; text-align:center; line-height:1.5; }
+  .msg a, .msg button { display:inline-block; margin-top:12px; background:linear-gradient(135deg,#f8e08e,#d5a642); color:#0d1b3a; border:0; border-radius:10px; padding:10px 18px; font-weight:800; text-decoration:none; cursor:pointer; }
+  .wm { position:absolute; z-index:3; pointer-events:none; color:rgba(255,255,255,.38); font-size:12px; text-shadow:0 0 3px #000; transition:left 1.5s, top 1.5s; white-space:nowrap; }
+  .player iframe { transform-origin:center; transition:transform .25s; }
+  .wrap.theater { max-width:none; padding:0; } .wrap.theater .player { border-radius:0; }
+  .ib.on svg { fill:#d5a642; }
+  .cover { position:absolute; inset:0; z-index:9; background:#000; color:#fff; display:flex; align-items:center; justify-content:center; text-align:center; padding:16px; font-weight:700; }
+  .cover[hidden] { display:none; }
+  .expand { display:none; position:absolute; top:6px; right:6px; z-index:8; width:30px; height:30px; border:0; border-radius:8px; background:rgba(0,0,0,.65); color:#fff; font-size:16px; cursor:pointer; }
+  .player.mini { position:fixed; right:10px; bottom:10px; width:min(52vw,280px); z-index:60; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.6); }
+  .player.mini .bar { display:none; } .player.mini .expand { display:block; } .player.mini .bigplay span { width:40px; height:40px; }
+  .more { margin-top:14px; } .more h4 { margin:0 0 8px; font-size:14px; color:#f8e08e; }
+  .more a { display:block; padding:11px 12px; margin-bottom:6px; background:rgba(255,255,255,.07); border-radius:10px; color:#fff; text-decoration:none; font-size:14px; }
+  .more a.cur { background:rgba(213,166,66,.22); border:1px solid rgba(213,166,66,.5); }
+  @media (orientation:landscape) and (max-height:540px) {      /* phone ghumane par apne aap bada (landscape) */
+    .top, .more { display:none; } .wrap { padding:0; max-width:none; }
+    .player:not(.mini) { position:fixed; inset:0; z-index:50; width:100vw; height:100vh; aspect-ratio:auto; border-radius:0; }
+  }
+  @media print { body { display:none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><button id="back">← Back</button><b id="vt">Loading…</b></div>
+  <div class="msg" id="msg" hidden></div>
+  <div class="player" id="box">
+    <div id="yt"></div>
+    <div class="shield" id="shield"></div>
+    <div class="wm" id="wm"></div>
+    <div class="cover" id="cover" hidden></div>
+    <button class="expand" id="expandBtn" title="Expand">⤢</button>
+
+    <div class="bigplay" id="bigplay"><span>
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+    </span></div>
+    <div class="flash l" id="flashL">⏪ 10s</div>
+    <div class="flash r" id="flashR">10s ⏩</div>
+
+    <div class="bar" id="bar">
+      <input type="range" id="seek" min="0" max="100" step="0.1" value="0">
+      <div class="row">
+        <div class="grp">
+          <button class="ib" id="playBtn" title="Play/Pause"></button>
+          <button class="ib" id="back10" title="10 sec peeche"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 11-6 6H4a8 8 0 108-8z"/></svg></button>
+          <button class="ib" id="fwd10" title="10 sec aage"><svg viewBox="0 0 24 24"><path d="M12 5V1l5 5-5 5V7a6 6 0 106 6h2a8 8 0 11-8-8z"/></svg></button>
+          <button class="ib vol" id="muteBtn" title="Mute"></button>
+          <span class="time" id="time">0:00 / 0:00</span>
+        </div>
+        <div class="grp">
+          <div class="speedwrap"><button class="speedbtn" id="viewBtn" title="Fit / Fill / Zoom">Fit</button><div class="menu" id="vmenu"></div></div>
+          <div class="speedwrap">
+            <button class="speedbtn" id="speedBtn">1x</button>
+            <div class="menu" id="menu"></div>
+          </div>
+          <button class="ib" id="thBtn" title="Theater mode"><svg viewBox="0 0 24 24"><path d="M19 7H5a2 2 0 00-2 2v6a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2zm0 8H5V9h14z"/></svg></button>
+          <button class="ib" id="miniBtn" title="Mini player"><svg viewBox="0 0 24 24"><path d="M19 11h-8v6h8v-6zm4 8V4.98C23 3.88 22.1 3 21 3H3c-1.1 0-2 .88-2 1.98V19c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2zm-2 .02H3V4.97h18v14.05z"/></svg></button>
+          <button class="ib" id="fsBtn" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M5 5h5v2H7v3H5zm9 0h5v5h-2V7h-3zM5 14h2v3h3v2H5zm12 0h2v5h-5v-2h3z"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="more" id="more" hidden><h4>More videos in this folder</h4><div id="list"></div></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+const app = initializeApp({ apiKey: "AIzaSyBHLhAhSG3anWGDSwuO9HneZNbCvvP3ddg", authDomain: "rvsvidyapeeth.firebaseapp.com", projectId: "rvsvidyapeeth",
+  storageBucket: "rvsvidyapeeth.firebasestorage.app", messagingSenderId: "1047753716503", appId: "1:1047753716503:web:db57298127b64d1ba8fd52" });
+const auth = getAuth(app), db = getFirestore(app);
+const ITEM = (new URLSearchParams(location.search).get("i") || "").replace(/[^A-Za-z0-9_-]/g, "");
+let WM = "", PK = "", FOLDER = "", IS_ADMIN = false;
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function say(html) { document.getElementById("msg").innerHTML = html; document.getElementById("msg").hidden = false; document.getElementById("box").hidden = true; }
+document.getElementById("back").onclick = () => { if (history.length > 1) history.back(); else location.href = "/"; };
+function ytId(u) {
+  try { const x = new URL(u), h = x.hostname.replace(/^(www|m)\./, ""); let id = "";
+    if (h === "youtu.be") id = x.pathname.slice(1).split("/")[0];
+    else if (/^youtube(-nocookie)?\.com$/.test(h)) { if (x.pathname === "/watch") id = x.searchParams.get("v") || ""; else { const m = x.pathname.match(/^\/(embed|shorts|live|v)\/([\w-]{11})/); if (m) id = m[2]; } }
+    return /^[\w-]{11}$/.test(id) ? id : "";
+  } catch (e) { return ""; }
+}
+async function getVideoId() {
+  if (!ITEM) throw { msg: "No video selected." };
+  const user = await new Promise((res) => { const un = onAuthStateChanged(auth, (u) => { un(); res(u); }); });
+  if (!user) throw { msg: 'Please log in on RVS Vidyapeeth to watch this class.<br><a href="/">Go to login</a>' };
+  WM = user.email || user.displayName || "RVS student"; IS_ADMIN = (user.email || "").toLowerCase() === "sagarbose99@gmail.com"; PK = "RVS_VIDPOS::" + user.uid + "::" + ITEM;
+  const sn = await getDoc(doc(db, "cms_items", ITEM));
+  if (!sn.exists() || sn.data().published === false) throw { msg: "This video is not available." };
+  const d = sn.data(); FOLDER = d.folderId || ""; document.getElementById("vt").textContent = d.title || "Class video"; document.title = (d.title || "Class video") + " | RVS Vidyapeeth";
+  const id = ytId(d.url || "");
+  if (!id) { if (d.url) { location.replace(d.url); } throw { msg: "Opening link…" }; }
+  return id;
+}
+function startWM() {        // 3 jagah naam/email + date ka halka watermark (admin ko nahi dikhta)
+  if (IS_ADMIN) return;
+  const txt = WM + " • " + new Date().toLocaleDateString("en-IN");
+  const mk = (id, ms, op) => { const w = id ? document.getElementById(id) : document.createElement("div"); if (!id) { w.className = "wm"; document.getElementById("box").appendChild(w); }
+    w.textContent = txt; w.style.opacity = op; const mv = () => { w.style.left = (3 + Math.random() * 60) + "%"; w.style.top = (6 + Math.random() * 78) + "%"; }; mv(); setInterval(mv, ms); };
+  mk("wm", 7000, 1); mk(null, 11000, 0.8); mk(null, 5000, 0.65);
+}
+
+/* ===== 2. YouTube IFrame API ===== */
+const s = document.createElement("script");
+s.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(s);
+
+let player, ticker, seeking = false, idleTimer;
+const $ = (id) => document.getElementById(id);
+const box = $("box");
+
+// SVG icons (Reason: emoji ki jagah SVG, taaki har phone par ek jaisa aur saaf dikhe)
+const ICON = {
+  play:  '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',
+  vol:   '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3a4.5 4.5 0 00-2.5-4v8a4.5 4.5 0 002.5-4z"/></svg>',
+  mute:  '<svg viewBox="0 0 24 24"><path d="M16.5 12a4.5 4.5 0 00-2.5-4v2.2l2.5 2.5zM19 12c0 .9-.2 1.8-.5 2.6l1.5 1.5A9 9 0 0021 12a9 9 0 00-6-8.5v2.1A7 7 0 0119 12zM4.3 3L3 4.3 7.7 9H3v6h4l5 5v-6.7l4.2 4.2c-.7.5-1.4.9-2.2 1.2v2.1a9 9 0 003.7-1.8l2 2 1.3-1.3L4.3 3zM12 4L9.9 6.1 12 8.2z"/></svg>'
+};
+$("playBtn").innerHTML = ICON.play;
+$("muteBtn").innerHTML = ICON.vol;
+
+window.onYouTubeIframeAPIReady = async function () {
+  let id;
+  try { id = await getVideoId(); } catch (e) { say((e && e.msg) || "Could not load this video. Please check your internet and try again."); return; }
+  startWM(); loadList();
+  let start = 0; try { start = parseInt(localStorage.getItem(PK) || "0", 10) || 0; } catch (e) {}   // pichli baar jahan chhoda wahin se
+  player = new YT.Player("yt", {
+    videoId: id,
+    host: "https://www.youtube-nocookie.com", // Reason: kam tracking
+    playerVars: { controls:0, modestbranding:1, rel:0, disablekb:1, fs:0, playsinline:1, iv_load_policy:3, start: start },
+    events: {
+      onReady: () => { applyView(); ticker = setInterval(update, 400); setInterval(() => { try { if (isPlaying()) localStorage.setItem(PK, String(Math.floor(player.getCurrentTime()))); } catch (e) {} }, 5000); },
+      onStateChange: (e) => { onStateChange(e); if (e.data === 0) { try { localStorage.removeItem(PK); } catch (x) {} } },
+      onError: () => say("This video cannot be played right now. Please try again later or contact RVS Vidyapeeth.")
+    }
+  });
+};
+
+/* ===== 3. Controls ===== */
+const isPlaying = () => player && player.getPlayerState() === YT.PlayerState.PLAYING;
+
+function onStateChange(e) {
+  const p = e.data === YT.PlayerState.PLAYING;
+  $("playBtn").innerHTML = p ? ICON.pause : ICON.play;
+  $("bigplay").classList.toggle("hide", p);   // Reason: pause me bada play icon dikhao
+  p ? armIdle() : showBar();                  // Reason: pause me controls hamesha dikhen
+}
+
+function togglePlay() { isPlaying() ? player.pauseVideo() : player.playVideo(); }
+function skip(sec) { player.seekTo(player.getCurrentTime() + sec, true); }
+
+const fmt = (t) => Math.floor(t/60) + ":" + String(Math.floor(t%60)).padStart(2,"0");
+
+function update() {
+  if (!player || !player.getDuration) return;
+  const cur = player.getCurrentTime(), dur = player.getDuration();
+  if (!dur) return;
+  if (!seeking) setSeek((cur/dur)*100);
+  $("time").textContent = fmt(cur) + " / " + fmt(dur);
+}
+function setSeek(v) { $("seek").value = v; $("seek").style.setProperty("--p", v + "%"); }
+
+$("seek").addEventListener("input", (e) => { seeking = true; setSeek(e.target.value); });
+$("seek").addEventListener("change", (e) => {
+  player.seekTo((e.target.value/100) * player.getDuration(), true);
+  seeking = false;
+});
+
+$("playBtn").onclick = togglePlay;
+$("back10").onclick = () => skip(-10);
+$("fwd10").onclick  = () => skip(10);
+$("muteBtn").onclick = () => {
+  const m = player.isMuted();
+  m ? player.unMute() : player.mute();
+  $("muteBtn").innerHTML = m ? ICON.vol : ICON.mute;
+};
+
+/* Speed menu */
+const speeds = [0.75, 1, 1.25, 1.5, 2];
+$("menu").innerHTML = speeds.map(v => `<button data-v="${v}" class="${v===1?'on':''}">${v}x</button>`).join("");
+$("speedBtn").onclick = (e) => { e.stopPropagation(); $("menu").classList.toggle("open"); };
+$("menu").onclick = (e) => {
+  const v = e.target.dataset.v; if (!v) return;
+  player.setPlaybackRate(parseFloat(v));
+  $("speedBtn").textContent = v + "x";
+  [...$("menu").children].forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  $("menu").classList.remove("open");
+};
+document.addEventListener("click", () => $("menu").classList.remove("open"));
+
+/* Fullscreen: poora box (Reason: overlay aur controls bhi saath me aayein) */
+$("fsBtn").onclick = () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else (box.requestFullscreen || box.webkitRequestFullscreen).call(box);
+};
+
+/* ===== 4. Video par tap: single = play/pause, double = +/-10 sec =====
+   Reason: mobile par double-tap se aage-peeche karna sabko aata hai */
+let lastTap = 0, tapTimer;
+$("shield").addEventListener("click", (e) => {
+  showBar();
+  const now = Date.now();
+  const rect = box.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  if (now - lastTap < 300) {
+    clearTimeout(tapTimer);
+    const left = x < rect.width / 2;
+    skip(left ? -10 : 10);
+    const f = $(left ? "flashL" : "flashR");
+    f.classList.add("show"); setTimeout(() => f.classList.remove("show"), 600);
+  } else {
+    tapTimer = setTimeout(togglePlay, 300);
+  }
+  lastTap = now;
+});
+
+/* ===== 5. Controls auto-hide =====
+   Reason: video chalte waqt screen saaf rahe, mouse/touch par wapas aa jaye */
+function showBar() { box.classList.remove("idle"); clearTimeout(idleTimer); }
+function armIdle() { clearTimeout(idleTimer); idleTimer = setTimeout(() => { if (isPlaying()) box.classList.add("idle"); }, 3000); }
+["mousemove","touchstart"].forEach(ev => box.addEventListener(ev, () => { showBar(); if (isPlaying()) armIdle(); }, { passive:true }));
+
+// Reason: right-click band, taaki "Copy video URL" na dikhe (sirf casual users ke liye)
+box.addEventListener("contextmenu", (e) => e.preventDefault());
+
+/* ===== Screen modes: Fit / Fill / Zoom, Theater, Mini player, Fullscreen + landscape ===== */
+const wrap = document.querySelector(".wrap");
+let viewMode = "fit";
+function applyView() {
+  const ifr = box.querySelector("iframe"); if (!ifr || !box.clientHeight) return;
+  const r = box.clientWidth / box.clientHeight, va = 16 / 9, cov = Math.max(r / va, va / r);     // cover = video poori jagah bhare
+  ifr.style.transform = "scale(" + (viewMode === "fit" ? 1 : viewMode === "fill" ? cov : cov * 1.25).toFixed(3) + ")";
+}
+const VIEWS = { fit: "Fit", fill: "Fill", zoom: "Zoom" };
+$("vmenu").innerHTML = Object.keys(VIEWS).map((k) => `<button data-v="${k}" class="${k === "fit" ? "on" : ""}">${VIEWS[k]}</button>`).join("");
+$("viewBtn").onclick = (e) => { e.stopPropagation(); $("menu").classList.remove("open"); $("vmenu").classList.toggle("open"); };
+$("vmenu").onclick = (e) => { const v = e.target.dataset.v; if (!v) return; viewMode = v; $("viewBtn").textContent = VIEWS[v];
+  [...$("vmenu").children].forEach((b) => b.classList.toggle("on", b.dataset.v === v)); $("vmenu").classList.remove("open"); applyView(); };
+document.addEventListener("click", () => $("vmenu").classList.remove("open"));
+["resize", "orientationchange", "fullscreenchange", "webkitfullscreenchange"].forEach((ev) => window.addEventListener(ev, () => setTimeout(applyView, 120)));
+document.addEventListener("fullscreenchange", () => { try { const o = screen.orientation;
+  if (document.fullscreenElement) { if (o && o.lock) o.lock("landscape").catch(() => {}); } else if (o && o.unlock) o.unlock(); } catch (e) {} });
+$("thBtn").onclick = () => { wrap.classList.toggle("theater"); $("thBtn").classList.toggle("on"); setTimeout(applyView, 120); };
+function setMini(on) { if (on && document.fullscreenElement) document.exitFullscreen(); box.classList.toggle("mini", on); setTimeout(applyView, 120); }
+$("miniBtn").onclick = () => setMini(true);
+$("expandBtn").onclick = (e) => { e.stopPropagation(); setMini(false); };
+
+/* ===== Isi folder ke baaki videos (mini player me dekhte hue chun sakte ho) ===== */
+async function loadList() {
+  try {
+    if (!FOLDER) return;
+    const sn = await getDocs(query(collection(db, "cms_items"), where("folderId", "==", FOLDER))), L = [];
+    sn.forEach((d) => { const x = d.data(); if (x.published !== false && x.kind === "video" && ytId(x.url || "")) L.push({ id: d.id, t: x.title || "Video", o: +x.order || +x.ord || 0 }); });
+    if (L.length < 2) return;
+    L.sort((a, b) => a.o - b.o || a.t.localeCompare(b.t));
+    $("list").innerHTML = L.map((v) => `<a href="watch.html?i=${encodeURIComponent(v.id)}" class="${v.id === ITEM ? "cur" : ""}">${v.id === ITEM ? "▶ " : ""}${esc(v.t)}</a>`).join("");
+    $("more").hidden = false;
+  } catch (e) {}
+}
+
+/* ===== Screenshot / recording ke deterrents (admin ko chhoot) =====
+   Dhyan: website phone ke volume+power screenshot ya bahar ke screen recorder ko rok nahi sakti; ye sirf kuch tareeke pakadta hai + watermark se leak trace hota hai */
+function showCover(msg) { const c = $("cover"); c.textContent = msg; c.hidden = false; try { player && player.pauseVideo(); } catch (e) {} setTimeout(() => { c.hidden = true; }, 2500); }
+const badKey = (e) => e.key === "PrintScreen" || ((e.metaKey || e.ctrlKey) && e.shiftKey && /^s$/i.test(e.key)) || ((e.ctrlKey || e.metaKey) && /^[psu]$/i.test(e.key));
+["keydown", "keyup"].forEach((t) => document.addEventListener(t, (e) => {
+  if (IS_ADMIN || !badKey(e)) return; e.preventDefault(); try { navigator.clipboard.writeText(" "); } catch (x) {}
+  showCover("Screenshots are not allowed on this video."); }, true));
+document.addEventListener("visibilitychange", () => { if (!IS_ADMIN && document.hidden) { try { player && player.pauseVideo(); } catch (e) {} } });
+try { const md = navigator.mediaDevices; if (md && md.getDisplayMedia) { const og = md.getDisplayMedia.bind(md);
+  md.getDisplayMedia = function () { if (IS_ADMIN) return og.apply(md, arguments); showCover("Screen recording is not allowed on this video."); return Promise.reject(new DOMException("Blocked", "NotAllowedError")); }; } } catch (e) {}
+</script>
+
+<!--
+Firestore rules (Reason: sirf enrolled student video ID padh sake):
+
+match /batches/{batchId}/videos/{videoId} {
+  allow read: if request.auth != null
+    && exists(/databases/$(database)/documents/batches/$(batchId)/students/$(request.auth.uid));
+  allow write: if false;
+}
+-->
+</body>
+</html>
