@@ -780,7 +780,7 @@ function startVocabMock(topic,letters,label){
  activeVocabTime=Math.max(600,Math.ceil(activeVocabQuestions.length*20));
  let sec=document.getElementById('vocab-live-test');if(!sec){sec=document.createElement('section');sec.id='vocab-live-test';document.querySelector('main').appendChild(sec);}sec.hidden=false;show('vocab-live-test');renderVocabQuestion();if(activeVocabTimer)clearInterval(activeVocabTimer);activeVocabTimer=setInterval(()=>{activeVocabTime--;const el=document.getElementById('timer');if(el)el.textContent=vocabTime(activeVocabTime);if(activeVocabTime<=0)submitVocabMock(true);},1000);
 }
-function vocabTime(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function vocabTime(n){var p=function(x){return String(x).padStart(2,'0')};if(typeof activeVocabTime!=='undefined'&&activeVocabTime>3600){return p(Math.floor(n/3600))+':'+p(Math.floor(n%3600/60))+':'+p(n%60)}return p(Math.floor(n/60))+':'+p(n%60)}
 function vocabPromptHtml(q){
  const p=String(q.prompt||'');let instruction='',target=p;
  const rules=[
@@ -1722,11 +1722,37 @@ if (!FB) {
     if (window.hpRefreshResume) { try { window.hpRefreshResume(); } catch (e) {} }
     flushPending();
   }
+  /* ---------- Email verification (email+password accounts only; Google accounts are already verified) ----------
+     Accounts created BEFORE VERIFY_AFTER are grandfathered. Set VERIFY_AFTER = 0 to force everyone to verify. */
+  const VERIFY_AFTER = 1796807716067;
+  function needsVerify(u) {
+    if (!u || u.emailVerified) return false;
+    const p = u.providerData && u.providerData[0] && u.providerData[0].providerId;
+    if (p && p !== 'password') return false;
+    const ct = u.metadata && u.metadata.creationTime ? Date.parse(u.metadata.creationTime) : 0;
+    return !(ct && ct < VERIFY_AFTER);
+  }
+  function setMsg(text, ok) { const e = $('lgErr'); if (!e) return; e.textContent = text; e.style.color = ok ? '#16834a' : ''; }
+  async function sendVerifyMail(user) {
+    const m = await import('https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js');
+    return m.sendEmailVerification(user);
+  }
+  async function blockUnverified(user, fresh) {
+    const mail = user.email || '';
+    let sent = true;
+    try { await sendVerifyMail(user); } catch (e) { sent = false; console.warn('[RVS] verify mail:', e && e.code); }
+    try { await signOut(auth); } catch (e) {}
+    clearSess();
+    setMode(false);
+    if (sent) setMsg((fresh ? 'Account created! ' : 'Email not verified. ') + 'We have sent a verification link to ' + mail + '. Please open it (check Spam folder too), then Login here.', true);
+    else setMsg('Email not verified. A verification link was already sent to ' + mail + ' - please check your inbox/Spam folder, wait a minute, then try again.', false);
+  }
   async function doLogin(signIn) {
-    const err = $('lgErr'); if (err) err.textContent = '';
+    const err = $('lgErr'); if (err) { err.textContent = ''; err.style.color = ''; }
     busy = true; setBusy(true);
     try {
       const cred = await signIn();          // signIn() runs synchronously inside the click, so the Google popup is not blocked
+      if (needsVerify(cred.user)) { await blockUnverified(cred.user, !!signup); if ($('lgPw')) $('lgPw').value = ''; if ($('lgPw2')) $('lgPw2').value = ''; return; }
       const mt = (cred.user && cred.user.metadata) || {};
       const isNew = !!(signup || (mt.creationTime && mt.creationTime === mt.lastSignInTime));
       afterLogin(cred.user, !!($('lgKeep') && $('lgKeep').checked), isNew);
@@ -1792,6 +1818,7 @@ if (!FB) {
     if (busy) return;
     const s = readSess();
     if (user) {
+      if (needsVerify(user)) { signOut(auth).catch(() => {}); clearSess(); location.reload(); return; }
       if (s && s.fb && s.uid === user.uid) { renewSess(s); flushPending(); return; }   // valid, already unlocked by the app
       signOut(auth).catch(() => {});                                      // no record / other user / legacy-ID session
       if (s && s.fb) { clearSess(); location.reload(); }
