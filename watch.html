@@ -141,6 +141,7 @@ async function getVideoId() {
   if (!ITEM) throw { msg: "No video selected." };
   const user = await new Promise((res) => { const un = onAuthStateChanged(auth, (u) => { un(); res(u); }); });
   if (!user) throw { msg: 'Please log in on RVS Vidyapeeth to watch this class.<br><a href="/">Go to login</a>' };
+  if ((user.providerData || []).some((p) => p && p.providerId === 'password') && !user.emailVerified) throw { msg: 'Please verify your email first, then log in again.<br><a href="/">Go to login</a>' };
   WM = user.email || user.displayName || "RVS student"; PK = "RVS_VIDPOS::" + user.uid + "::" + ITEM;
   const sn = await getDoc(doc(db, "cms_items", ITEM));
   if (!sn.exists() || sn.data().published === false) throw { msg: "This video is not available." };

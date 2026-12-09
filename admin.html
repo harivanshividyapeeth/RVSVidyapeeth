@@ -53,7 +53,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {getAuth,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,sendEmailVerification} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import {getFirestore,collection,getDocs,addDoc,setDoc,deleteDoc,doc,getDoc,writeBatch,query,orderBy,limit,serverTimestamp,getCountFromServer,where} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const app=initializeApp({apiKey:"AIzaSyBHLhAhSG3anWGDSwuO9HneZNbCvvP3ddg",authDomain:"rvsvidyapeeth.firebaseapp.com",projectId:"rvsvidyapeeth",storageBucket:"rvsvidyapeeth.firebasestorage.app",messagingSenderId:"1047753716503",appId:"1:1047753716503:web:db57298127b64d1ba8fd52"},"cms");
@@ -70,6 +70,7 @@ let S={tab:'free',cur:'',F:[],I:[]};
 /* ---------- auth ---------- */
 onAuthStateChanged(auth,async u=>{
   if(!u){$('app').hidden=true;$('login').hidden=false;return}
+  if((u.providerData||[]).some(p=>p&&p.providerId==='password')&&!u.emailVerified){try{await sendEmailVerification(u)}catch(e){}await signOut(auth);$('lerr').textContent='Email verify nahi hai. Verification link '+(u.email||'')+' par bheja gaya hai (Spam bhi dekhein). Verify karke dobara login karein.';return}
   try{await getDocs(query(collection(db,'results'),limit(1)))}   // read allowed only for admin emails (see firestore.rules)
   catch(e){await signOut(auth);$('lerr').textContent='Yeh account admin nahi hai.';return}
   $('who').textContent=u.email;$('login').hidden=true;$('app').hidden=false;

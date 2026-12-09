@@ -630,6 +630,10 @@
     }
 
     onAuthStateChanged(auth, (user) => {
+      if (user && (user.providerData || []).some((p) => p && p.providerId === "password") && !user.emailVerified) {
+        signOut(auth).catch(() => {});   // email verify nahi hua: andar nahi
+        user = null;
+      }
       currentUser = user;
       if (!user) {
         profileBar.style.display = "none";

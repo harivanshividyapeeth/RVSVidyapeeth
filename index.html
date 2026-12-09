@@ -1585,7 +1585,7 @@ window.__tl={stop:stop};setup();
 <script type="module" src="cms-loader.js"></script>
 <script type="module" id="rvs-firebase-init">
   import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence, browserSessionPersistence, sendEmailVerification } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
   import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
   /* Agar window.rvsFirebase pehle se bana hua hai to dobara initialize nahi hota */
@@ -1602,7 +1602,7 @@ window.__tl={stop:stop};setup();
     window.rvsFirebase = {
       auth: getAuth(app), db: getFirestore(app), googleProvider: new GoogleAuthProvider(),
       signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged,
-      setPersistence, browserLocalPersistence, browserSessionPersistence,
+      setPersistence, browserLocalPersistence, browserSessionPersistence, sendEmailVerification,
       collection, addDoc, serverTimestamp
     };
     console.log("RVS Firebase Ready:", app.name);
@@ -1620,7 +1620,7 @@ if (!FB) {
 } else {
   const { auth, db, googleProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signInWithPopup, signOut,
           onAuthStateChanged, collection, addDoc, serverTimestamp,
-          setPersistence, browserLocalPersistence, browserSessionPersistence } = FB;
+          setPersistence, browserLocalPersistence, browserSessionPersistence, sendEmailVerification } = FB;
   let busy = false;               // true while an interactive login is in progress
 
   /* ---------- Remember me -> Firebase Auth persistence ----------
@@ -1694,6 +1694,7 @@ if (!FB) {
       const d = { uid: user.uid, name: str(user.displayName || '', 80), email: str((user.email || '').toLowerCase(), 120),
                   provider: prov, lastLoginAt: fs.serverTimestamp() };
       if (isNew) d.createdAt = fs.serverTimestamp();
+      else { try { const ct = user.metadata && user.metadata.creationTime; if (ct) d.createdAt = fs.Timestamp.fromDate(new Date(ct)); } catch (e) {} }
       await fs.setDoc(fs.doc(db, 'users', user.uid), d, { merge: true });
       console.info('[RVS] User saved to Firestore users/' + user.uid);
     } catch (e) {
@@ -1715,11 +1716,39 @@ if (!FB) {
     if (window.hpRefreshResume) { try { window.hpRefreshResume(); } catch (e) {} }
     flushPending();
   }
+  /* ---------- EMAIL VERIFICATION GATE ----------
+     Email+password account tab tak andar nahi aa sakta jab tak email verify na ho.
+     Google (aur future me phone) login me provider khud verify karta hai, unpar yeh rok nahi lagti. */
+  function needsVerify(user) {
+    if (!user || user.emailVerified) return false;
+    return (user.providerData || []).some((p) => p && p.providerId === 'password');
+  }
+  function say(msg, ok) {
+    const e = $('lgErr'); if (!e) return;
+    e.textContent = msg; e.style.color = ok ? '#15803d' : '';
+  }
+  async function blockUnverified(user, justCreated) {
+    const email = user.email || '';
+    let sent = true, tooMany = false;
+    try {
+      let sv = sendEmailVerification;
+      if (!sv) { const m = await import('https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js'); sv = m.sendEmailVerification; }
+      await sv(user);
+    } catch (e) { sent = false; tooMany = !!(e && e.code === 'auth/too-many-requests'); console.warn('[RVS] verification mail:', e && e.code); }
+    try { await signOut(auth); } catch (e) {}
+    clearSess();
+    if (justCreated) setMode(false);                       // signup ke baad Login screen par wapas
+    if (sent) say((justCreated ? 'Account ban gaya! ' : 'Email abhi verify nahi hua. ') + 'Verification link ' + email + ' par bheja gaya hai. Link kholkar verify karein (Spam folder bhi dekhein), phir Login karein.', true);
+    else if (tooMany) say('Verification link pehle hi bheja ja chuka hai. Inbox/Spam check karein ya thodi der baad dobara Login karein.', false);
+    else say('Verification email nahi bhej paye. Thodi der baad Login karke dobara koshish karein.', false);
+  }
   async function doLogin(signIn) {
-    const err = $('lgErr'); if (err) err.textContent = '';
+    const err = $('lgErr'); if (err) { err.textContent = ''; err.style.color = ''; }
+    const wasSignup = signup;
     busy = true; setBusy(true);
     try {
-      const cred = await signIn();          // signIn() runs synchronously inside the click, so the Google popup is not blocked
+      const cred = await signIn();
+      if (needsVerify(cred.user)) { await blockUnverified(cred.user, wasSignup); return; }          // signIn() runs synchronously inside the click, so the Google popup is not blocked
       const mt = (cred.user && cred.user.metadata) || {};
       const isNew = !!(signup || (mt.creationTime && mt.creationTime === mt.lastSignInTime));
       afterLogin(cred.user, !!($('lgKeep') && $('lgKeep').checked), isNew);
@@ -1784,6 +1813,9 @@ if (!FB) {
   onAuthStateChanged(auth, (user) => {
     if (busy) return;
     const s = readSess();
+    if (user && needsVerify(user)) {                                       // purane unverified / fake-email session ko bahar karo
+      signOut(auth).catch(() => {}); clearSess(); if (s && s.fb) location.reload(); return;
+    }
     if (user) {
       if (s && s.fb && s.uid === user.uid) { renewSess(s); flushPending(); return; }   // valid, already unlocked by the app
       signOut(auth).catch(() => {});                                      // no record / other user / legacy-ID session

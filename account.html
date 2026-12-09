@@ -231,7 +231,9 @@
       getAuth,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
-      updateProfile
+      updateProfile,
+      sendEmailVerification,
+      signOut
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore,
@@ -324,7 +326,28 @@
 
       try {
         if (mode === "login") {
-          await signInWithEmailAndPassword(auth, email, password);
+          const lc = await signInWithEmailAndPassword(auth, email, password);
+          if (!lc.user.emailVerified) {
+            let sent = true;
+            try { await sendEmailVerification(lc.user); } catch (e2) { sent = false; }
+            await signOut(auth);
+            setMessage(sent
+              ? "Email verify nahi hua. Naya verification link " + email + " par bheja gaya hai. Link kholkar verify karein (Spam bhi dekhein), phir Login karein."
+              : "Email verify nahi hua. Inbox/Spam me pehle bheja gaya link kholein, ya thodi der baad dobara Login karein.");
+            return;
+          }
+          // Verified user: student record (pehli baar) yahin banta hai
+          try {
+            let pPhone = "";
+            try { pPhone = localStorage.getItem("RVS_PENDING_PHONE_" + email.toLowerCase()) || ""; } catch (e3) {}
+            await setDoc(doc(db, "students", lc.user.uid), {
+              uid: lc.user.uid,
+              name: lc.user.displayName || "",
+              phone: pPhone,
+              email: lc.user.email || email,
+              createdAt: serverTimestamp()
+            }, { merge: true });
+          } catch (e4) { console.warn("students save:", e4 && e4.code); }
           setMessage("Login safal raha! Redirecting...", "ok");
           setTimeout(() => {
             window.location.href = "./index.html";
@@ -332,19 +355,16 @@
         } else {
           const cred = await createUserWithEmailAndPassword(auth, email, password);
           await updateProfile(cred.user, { displayName: name });
+          try { localStorage.setItem("RVS_PENDING_PHONE_" + email.toLowerCase(), phone || ""); } catch (e5) {}
 
-          await setDoc(doc(db, "students", cred.user.uid), {
-            uid: cred.user.uid,
-            name,
-            phone: phone || "",
-            email,
-            createdAt: serverTimestamp()
-          });
+          let sent = true;
+          try { await sendEmailVerification(cred.user); } catch (e6) { sent = false; }
+          await signOut(auth);              // verify hone tak andar nahi
 
-          setMessage("Account ban gaya! Details save ho gayi hain.", "ok");
-          setTimeout(() => {
-            window.location.href = "./index.html";
-          }, 900);
+          switchMode("login");
+          setMessage(sent
+            ? "Account ban gaya! Verification link " + email + " par bheja gaya hai. Link kholkar verify karein (Spam bhi dekhein), phir Login karein."
+            : "Account ban gaya, par verification email nahi bhej paye. Login karein, link dobara bhej diya jayega.", sent ? "ok" : "err");
         }
       } catch (err) {
         const code = err?.code || "";
