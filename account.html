@@ -227,6 +227,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
     import {
       getAuth,
       signInWithEmailAndPassword,
@@ -253,6 +254,15 @@
     };
 
     const app = initializeApp(firebaseConfig);
+
+    // App Check: sirf asli website se aayi requests ko Firebase maanega
+    const APPCHECK_SITE_KEY = "6LdKc0QuAAAAABAiW-ypHXUq09yalaTw30KJ5Y_f";
+    try {
+      initializeAppCheck(app, {
+        provider: new ReCaptchaEnterpriseProvider(APPCHECK_SITE_KEY),
+        isTokenAutoRefreshEnabled: true
+      });
+    } catch (e) { console.warn("App Check:", e); }
     const auth = getAuth(app);
     const db = getFirestore(app);
 
