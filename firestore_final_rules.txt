@@ -1,0 +1,136 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // FIX: email verified hona zaroori (sirf frontend check bypass ho sakta tha)
+    function verified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function isAdmin() {
+      return verified() && request.auth.token.email == 'sagarbose99@gmail.com';
+    }
+    function isOwner(id) {
+      return verified() && request.auth.uid == id;
+    }
+    // FIX: optional text field ki length limit
+    function okStr(d, k, n) {
+      return !(k in d) || (d[k] is string && d[k].size() <= n);
+    }
+    match /settings/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /videos/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /affairs/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /contentSets/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /materials/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /tests/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /students/{userId} {
+      // FIX: pehle koi bhi field (jaise 'premium: true') aur unlimited data likha ja sakta tha
+      allow create, update: if isOwner(userId)
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'phone', 'email', 'createdAt'])
+        && request.resource.data.uid == userId
+        && okStr(request.resource.data, 'name', 80)
+        && okStr(request.resource.data, 'phone', 15)
+        && okStr(request.resource.data, 'email', 120);
+      allow read: if isAdmin() || isOwner(userId);
+      allow delete: if isAdmin();
+    }
+
+    // CMS (admin.html se banaya content): sab padh sakte hain, sirf admin likh sakta hai
+    match /cms_folders/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /cms_items/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /cms_settings/{id} { allow read: if true; allow write: if isAdmin(); }
+
+    // NEW: har account ki detail (name, email, login time)
+    match /users/{uid} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.keys().hasOnly(
+             ['uid', 'name', 'email', 'provider', 'createdAt', 'lastLoginAt'])
+        && okStr(request.resource.data, 'name', 80)
+        && okStr(request.resource.data, 'email', 120)
+        && okStr(request.resource.data, 'provider', 40);
+      allow delete: if isAdmin();
+    }
+
+    // UPDATED: mock/vocab test ka poora result
+    match /results/{id} {
+      allow create: if request.resource.data.keys().hasOnly(
+             ['name', 'phone', 'email', 'uid', 'loginId', 'testTitle', 'testKey', 'source',
+              'attemptNo', 'score', 'total', 'correct', 'wrong', 'unattempted', 'attempted',
+              'accuracy', 'percentage', 'language', 'autoSubmitted', 'answers', 'marked',
+              'submittedAt', 'createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 15
+        && request.resource.data.testTitle is string && request.resource.data.testTitle.size() <= 120
+        && request.resource.data.score is number
+        // FIX: bahut bada data bhej kar free quota/storage bharne se roko
+        && okStr(request.resource.data, 'email', 120)
+        && okStr(request.resource.data, 'loginId', 120)
+        && okStr(request.resource.data, 'testKey', 120)
+        && okStr(request.resource.data, 'source', 60)
+        && (!('answers' in request.resource.data) || request.resource.data.answers.size() <= 500)
+        && (!('marked' in request.resource.data) || request.resource.data.marked.size() <= 500)
+        && (request.resource.data.get('uid', '') == ''
+            || isOwner(request.resource.data.uid));
+      allow read: if isAdmin()
+        || (request.auth != null && resource.data.get('uid', '') == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    // Rank / percentile: sirf anonymous score (naam/phone nahi). Pehla attempt hi likha ja sakta hai.
+    match /leaderboard/{testId}/entries/{uid} {
+      allow read: if request.auth != null;
+      allow create: if isOwner(uid)
+        && !exists(/databases/$(database)/documents/leaderboard_blocked/$(testId + '__' + uid))
+        && request.resource.data.uid == uid
+        && request.resource.data.keys().hasOnly(['uid', 'score', 'total', 'correct', 'wrong', 'sn', 'createdAt', 's0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's12', 's13', 's14'])
+        && request.resource.data.score is number
+        && request.resource.data.total is number
+        && request.resource.data.total <= 500
+        && request.resource.data.score <= request.resource.data.total
+        && request.resource.data.score >= -request.resource.data.total
+        && (!('sn' in request.resource.data)
+            || (request.resource.data.sn is list && request.resource.data.sn.size() <= 50));
+      allow update, delete: if isAdmin();
+    }
+
+    // Student ki history/profile ka backup: sirf khud student (ya admin) padh sakta hai
+    match /userdata/{uid}/items/{id} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['k', 'v', 'score', 'ts'])
+        && request.resource.data.k is string && request.resource.data.k.size() < 200
+        && request.resource.data.v is string && request.resource.data.v.size() < 400000;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Admin ne jise ranking/Top 10 se hataya (ek flag, koi personal data nahi)
+    match /leaderboard_blocked/{id} {
+      allow get: if request.auth != null;
+      allow list, write: if isAdmin();
+    }
+
+    // Students ke reviews: sirf 'approved' sab ko dikhte hain. Student apna pending review likh/badal sakta hai, approve sirf admin karta hai.
+    match /testimonials/{tid} {
+      allow read: if resource.data.status == 'approved'
+        || (request.auth != null && (request.auth.uid == tid || isAdmin()));
+      allow create: if isAdmin() || (isOwner(tid)
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'rating', 'text', 'status', 'createdAt'])
+        && request.resource.data.uid == tid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.rating is int && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+        && request.resource.data.text is string && request.resource.data.text.size() >= 5 && request.resource.data.text.size() <= 300
+        && request.resource.data.name is string && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 60);
+      allow update: if isAdmin() || (isOwner(tid)
+        && resource.data.status == 'pending'
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'rating', 'text', 'status', 'createdAt'])
+        && request.resource.data.uid == tid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.rating is int && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+        && request.resource.data.text is string && request.resource.data.text.size() >= 5 && request.resource.data.text.size() <= 300
+        && request.resource.data.name is string && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 60);
+      allow delete: if isAdmin() || (request.auth != null && request.auth.uid == tid);
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}

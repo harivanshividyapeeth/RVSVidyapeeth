@@ -50,7 +50,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 </div>
 <div id="toast"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,sendEmailVerification} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
@@ -528,7 +528,7 @@ function resXlsx(){
 }
 function resCsv(){
   const rows=resFiltered();if(!rows.length)return toast('No data');
-  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const q=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};   /* FIX: CSV formula injection */
   const c=[RCOLS.join(','),...rows.map(r=>RCOLS.map(k=>q(r[k])).join(','))].join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+c],{type:'text/csv'}));a.download='RVS_Results_'+stamp()+'.csv';a.click();
 }
