@@ -1585,6 +1585,7 @@ window.__tl={stop:stop};setup();
 <script type="module" src="cms-loader.js"></script>
 <script type="module" id="rvs-firebase-init">
   import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+  import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app-check.js";
   import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence, browserSessionPersistence, sendEmailVerification } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
   import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
@@ -1599,6 +1600,8 @@ window.__tl={stop:stop};setup();
       appId: "1:1047753716503:web:db57298127b64d1ba8fd52"
     };
     const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+    /* App Check: sirf asli website ki requests maani jayengi */
+    try { initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider("6LdKc0QuAAAAABAiW-ypHXUq09yalaTw30KJ5Y_f"), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn("App Check:", e); }
     window.rvsFirebase = {
       auth: getAuth(app), db: getFirestore(app), googleProvider: new GoogleAuthProvider(),
       signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged,
