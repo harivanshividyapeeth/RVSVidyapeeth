@@ -600,7 +600,7 @@ function rvsGuard(cfg){
  if(d.body)mount();else d.addEventListener('DOMContentLoaded',mount);
  pop.querySelector('button').addEventListener('click',function(){pop.classList.remove('on')});
  var lastW=0;
- function logoutNow(){try{sessionStorage.removeItem('RVS_SESSION');localStorage.removeItem('RVS_SESSION');localStorage.removeItem('RVS_SECWARN')}catch(e){}try{if(window.parent&&window.parent!==window)window.parent.location.reload()}catch(e){}location.reload()}
+ function logoutNow(){try{localStorage.setItem('RVS_BYE','1');sessionStorage.removeItem('RVS_SESSION');localStorage.removeItem('RVS_SESSION');localStorage.removeItem('RVS_SECWARN')}catch(e){}try{if(window.parent&&window.parent!==window)window.parent.location.reload()}catch(e){}location.reload()}
  function warn(){if(adm())return;var now=Date.now();if(now-lastW<2500)return;lastW=now;
   var n=0;try{n=(parseInt(localStorage.getItem('RVS_SECWARN'),10)||0)+1;localStorage.setItem('RVS_SECWARN',String(n))}catch(e){n=1}
   try{hide();setTimeout(function(){show()},1800)}catch(e){}
@@ -786,8 +786,23 @@ function submitVocabMock(auto=false){
  sec.innerHTML='<header class="vocab-exam-header"><div class="vocab-brand-row"><div class="vocab-brand">RVS VIDYAPEETH</div><div class="vocab-tagline">'+vocabLabels[activeVocabTopic]+' • RESULT</div></div></header><div class="vocab-exam-wrap vocab-result-wrap"><div class="welcome"><h2>Test Result</h2><p>'+vocabLabels[activeVocabTopic]+' – '+activeVocabLabel+(auto?' • Time over':'')+'</p></div><div class="vocab-result-grid"><div><strong>'+correct+'/'+total+'</strong><small>Score</small></div><div><strong>'+correct+'</strong><small>Correct</small></div><div><strong>'+wrong+'</strong><small>Incorrect</small></div><div><strong>'+unattempted+'</strong><small>Unattempted</small></div><div><strong>'+accuracy.toFixed(2)+'%</strong><small>Accuracy (Correct ÷ Attempted)</small></div><div><strong>'+percentage.toFixed(2)+'%</strong><small>Score Percentage</small></div></div><div class="vocab-download-row"><button class="primary" onclick="downloadVocabScorecard()">⬇ Download Scorecard</button></div><div class="panel vocab-answer-review"><h3>Answer Review</h3>'+activeVocabQuestions.map((q,i)=>'<div class="vocab-review"><b>Q'+(i+1)+'. '+vocabPromptHtml(q)+'</b><p>Your answer: '+escV(activeVocabAnswers[i]||'Not attempted')+'</p><p class="correct-answer">Correct answer: '+escV(q.answer)+'</p><small>'+escV(vocabCleanExplanation(q.explain))+'</small></div>').join('')+'</div><div class="vocab-nav"><button class="secondary" onclick="show(\'vocab-topic-'+activeVocabTopic+'\')">Back to Vocabulary</button><button class="primary" onclick="startVocabMock(\''+activeVocabTopic+'\',\'ALL\',\'Full Mock\')">Retake Full Test</button></div></div>';
 }
 
+/* FIX: video/doosre page se BACK aane par wahi folder khule jahan student tha, homepage nahi */
+var __rvsTrail=[],__rvsBackTo=null,__rvsBad=/^(home|test|vocab-live-test)$/;
+try{
+ var __st=history.state,__L=JSON.parse(localStorage.getItem('RVS_LAST_SCREEN')||'null');
+ var __fresh=__L&&__L.trail&&Date.now()-__L.t<3600000;
+ if(__st&&__st.rvsScreen&&!__rvsBad.test(__st.rvsScreen)){
+  __rvsTrail=(__fresh&&__L.trail.indexOf(__st.rvsScreen)>-1)?__L.trail.slice(0,__L.trail.indexOf(__st.rvsScreen)+1):[__st.rvsScreen];
+ }else if(__fresh&&/watch\.html|batch-video-player/i.test(document.referrer||''))__rvsTrail=__L.trail.slice();
+ __rvsTrail=__rvsTrail.filter(function(x){return x&&!__rvsBad.test(x)});
+ __rvsBackTo=__rvsTrail[__rvsTrail.length-1]||null;
+}catch(e){__rvsTrail=[];__rvsBackTo=null}
 history.replaceState({rvsScreen:'home',base:true},'',location.href);
 history.pushState({rvsScreen:'home',guard:true},'',location.href);
+if(__rvsBackTo){
+ __rvsTrail.forEach(function(x){history.pushState({rvsScreen:x},'',location.href)});   // back par ek-ek karke pichhle folder
+ (function(id,n){function go(){if(document.getElementById(id)){try{renderScreen(id)}catch(e){}}else if(n-->0)setTimeout(go,150)}setTimeout(go,0)})(__rvsBackTo,40);
+}
 function show(id){
   history.pushState({rvsScreen:id},'',location.href);
   renderScreen(id);
@@ -811,6 +826,12 @@ window.addEventListener('popstate',function(event){
   renderScreen(id);
   if(id==='home' && !(event.state && event.state.guard))history.pushState({rvsScreen:'home',guard:true},'',location.href);
 });
+(function(){var _rs=renderScreen;renderScreen=function(id){var out=_rs.apply(this,arguments);
+ try{if(id&&!/^(test|vocab-live-test)$/.test(id)){
+  var L=JSON.parse(localStorage.getItem('RVS_LAST_SCREEN')||'null'),tr=(L&&L.trail)||[];
+  if(id==='home')tr=[];else{var k=tr.indexOf(id);tr=k>-1?tr.slice(0,k+1):tr.concat(id).slice(-8)}
+  localStorage.setItem('RVS_LAST_SCREEN',JSON.stringify({id:id,trail:tr,t:Date.now()}))}}catch(e){}
+ return out}})();
 function openTest(){
   const bytes=Uint8Array.from(atob(TEST_DATA),c=>c.charCodeAt(0));
   const decoded=rvsPdfFix(new TextDecoder('utf-8').decode(bytes));
@@ -1116,7 +1137,7 @@ const RVS_LEGACY_LOGIN=true;
   b.onclick=function(){
    if(window.__rvsVocabActive||window.__rvsMockActive){
     rvsModal({icon:'⏸',title:'Test in progress',msg:'Please pause or exit your running test before logging out, so your progress is not lost.',buttons:[{t:'OK, got it',s:'',c:'primary',f:rvsCloseModal}]});return}
-   rvsModal({icon:'🚪',title:'Log out?',msg:'You are signed in as <b>'+(window.RVS_USER||'')+'</b>.<br>You will need your ID and password to sign in again.',buttons:[{t:'Yes, Log out',s:'',c:'solid',f:doLogout},{t:'Stay signed in',s:'',c:'soft',f:rvsCloseModal}]});
+   rvsModal({icon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg>',title:'Log out?',msg:'You are signed in as <b>'+(window.RVS_USER||'')+'</b>.<br>You will need your ID and password to sign in again.',buttons:[{t:'Yes, Log out',s:'',c:'solid',f:doLogout},{t:'Stay signed in',s:'',c:'soft',f:rvsCloseModal}]});
   };box.appendChild(b)}
 })();
 
@@ -1427,7 +1448,7 @@ body.dark #rvsSheet .sh-h b{color:#f5d27a}
   else if(a==='logout'){
    closeDrawer();
    if(window.__rvsVocabActive||window.__rvsMockActive){rvsModal({icon:'⏸',title:'Test in progress',msg:'Please pause or exit your running test before logging out, so your progress is not lost.',buttons:[{t:'OK, got it',s:'',c:'primary',f:rvsCloseModal}]});return}
-   rvsModal({icon:'🚪',title:'Log out?',msg:'You are signed in as <b>'+esc(uid())+'</b>.<br>You will need your ID and password to sign in again.',buttons:[{t:'Yes, Log out',s:'',c:'solid',f:function(){try{sessionStorage.removeItem('RVS_SESSION');localStorage.removeItem('RVS_SESSION')}catch(x){}location.reload()}},{t:'Stay signed in',s:'',c:'soft',f:rvsCloseModal}]});
+   rvsModal({icon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg>',title:'Log out?',msg:'You are signed in as <b>'+esc(uid())+'</b>.<br>You will need your ID and password to sign in again.',buttons:[{t:'Yes, Log out',s:'',c:'solid',f:function(){try{localStorage.setItem('RVS_BYE','1');sessionStorage.removeItem('RVS_SESSION');localStorage.removeItem('RVS_SESSION')}catch(x){}location.reload()}},{t:'Stay signed in',s:'',c:'soft',f:rvsCloseModal}]});
   }
  });
  $('rvsMenuBtn').onclick=openDrawer;$('rvsAvatar').onclick=rvsOpenProfile;
@@ -1812,7 +1833,11 @@ if (!FB) {
     }
     if (user) {
       if (s && s.fb && s.uid === user.uid) { renewSess(s); flushPending(); return; }   // valid, already unlocked by the app
-      signOut(auth).catch(() => {});                                      // no record / other user / legacy-ID session
+      /* FIX: Firebase me user login hai par is tab me session record nahi (jaise video naye tab me khula,
+         wahan se wapas aaye) - ab logout nahi, record dobara bana kar andar rakho */
+      let bye = false; try { bye = localStorage.getItem('RVS_BYE') === '1'; localStorage.removeItem('RVS_BYE'); } catch (e) {}
+      if (!s && !bye && !needsVerify(user)) { afterLogin(user, true, false); return; }
+      signOut(auth).catch(() => {});                                      // other user / legacy-ID session
       if (s && s.fb) { clearSess(); location.reload(); }
     } else if (s && s.fb) {                                               // Firebase session ended (revoked, disabled, cleared)
       clearSess(); location.reload();

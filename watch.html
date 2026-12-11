@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Speed: zaroori servers se pehle hi connection bana lo -->
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://www.google.com">
 <title>Class Video | RVS Vidyapeeth</title>
 <meta name="robots" content="noindex, nofollow, noai, noimageai">
 <style>
@@ -150,9 +157,15 @@ async function getVideoId() {
   if (!user) throw { msg: 'Please log in on RVS Vidyapeeth to watch this class.<br><a href="/">Go to login</a>' };
   if ((user.providerData || []).some((p) => p && p.providerId === 'password') && !user.emailVerified) throw { msg: 'Please verify your email first, then log in again.<br><a href="/">Go to login</a>' };
   WM = user.email || user.displayName || "RVS student"; PK = "RVS_VIDPOS::" + user.uid + "::" + ITEM;
-  const sn = await getDoc(doc(db, "cms_items", ITEM));
-  if (!sn.exists() || sn.data().published === false) throw { msg: "This video is not available." };
-  const d = sn.data(); document.getElementById("vt").textContent = d.title || "Class video"; document.title = (d.title || "Class video") + " | RVS Vidyapeeth";
+  // Speed: is session me yeh video pehle khula tha to Firestore ka wait nahi
+  const CK = "RVS_VID::" + user.uid + "::" + ITEM;
+  let d = null; try { d = JSON.parse(sessionStorage.getItem(CK) || "null"); } catch (e) {}
+  if (!d) {
+    const sn = await getDoc(doc(db, "cms_items", ITEM));
+    if (!sn.exists() || sn.data().published === false) throw { msg: "This video is not available." };
+    d = { title: sn.data().title || "", url: sn.data().url || "" };
+    try { sessionStorage.setItem(CK, JSON.stringify(d)); } catch (e) {}
+  } document.getElementById("vt").textContent = d.title || "Class video"; document.title = (d.title || "Class video") + " | RVS Vidyapeeth";
   const id = ytId(d.url || "");
   try { if (/^\/shorts\//.test(new URL(d.url).pathname)) document.getElementById("box").classList.add("short"); } catch (e) {}   // Reason: Shorts link = portrait player
   if (!id) { if (d.url && /^https?:\/\//i.test(d.url)) { location.replace(d.url); }   /* FIX: sirf http/https link khulega */ throw { msg: "Opening link…" }; }
@@ -189,9 +202,11 @@ const ICON = {
 $("playBtn").innerHTML = ICON.play;
 $("muteBtn").innerHTML = ICON.vol;
 
+// Speed: video ki jaankari YouTube player ke load hone ke saath-saath (parallel) laao, ek ke baad ek nahi
+const vidP = getVideoId(); vidP.catch(() => {});
 window.onYouTubeIframeAPIReady = async function () {
   let id;
-  try { id = await getVideoId(); } catch (e) { say((e && e.msg) || "Could not load this video. Please check your internet and try again."); return; }
+  try { id = await vidP; } catch (e) { say((e && e.msg) || "Could not load this video. Please check your internet and try again."); return; }
   startWM();
   let start = 0; try { start = parseInt(localStorage.getItem(PK) || "0", 10) || 0; } catch (e) {}   // pichli baar jahan chhoda wahin se
   player = new YT.Player("yt", {
