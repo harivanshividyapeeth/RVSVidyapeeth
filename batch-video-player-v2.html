@@ -156,14 +156,22 @@ window.onYouTubeIframeAPIReady = async function () {
   player = new YT.Player("yt", {
     videoId: id,
     host: "https://www.youtube-nocookie.com", // Reason: kam tracking
-    playerVars: { controls:0, modestbranding:1, rel:0, disablekb:1, fs:0, playsinline:1, iv_load_policy:3 },
-    events: { onReady: () => { ticker = setInterval(update, 400); }, onStateChange }
+    playerVars: { controls:0, modestbranding:1, rel:0, disablekb:1, fs:0, playsinline:1, iv_load_policy:3, cc_load_policy:0 },
+    events: { onReady: () => { ticker = setInterval(update, 400); noCC(); },
+              onStateChange: (e) => { if (e.data === 1) noCC(); onStateChange(e); },
+              onApiChange: noCC }
   });
 };
 
 /* ===== 3. Controls ===== */
 const isPlaying = () => player && player.getPlayerState() === YT.PlayerState.PLAYING;
 
+/* Captions/subtitles hamesha band: YouTube ki apni setting ho tab bhi */
+function noCC() {
+  try { player.unloadModule("captions"); } catch (e) {}
+  try { player.unloadModule("cc"); } catch (e) {}
+  try { player.setOption("captions", "track", {}); } catch (e) {}
+}
 function onStateChange(e) {
   box.classList.toggle("ended", e.data === 0);   // Reason: end hone par black cover
   const p = e.data === YT.PlayerState.PLAYING;
