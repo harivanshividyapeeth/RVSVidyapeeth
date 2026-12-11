@@ -18,6 +18,9 @@
   /* Reason: iframe ko upar-neeche 72px bada kiya; YouTube ka title/logo/link iframe ke kinaare par hota hai, wo box ke bahar (overflow:hidden) kat jaata hai. Video ka size same rehta hai. */
   .endcover { position:absolute; inset:0; z-index:2; background:#000; display:none; } /* Reason: video khatam hone par YouTube ke suggested videos/logo chhupane ke liye */
   .player.ended .endcover { display:block; }
+  /* Reason: shuru me YouTube ka thumbnail/title na dikhe, video chalne tak black cover */
+  .startcover { position:absolute; inset:0; z-index:2; background:radial-gradient(circle at 50% 45%, #1a1a24, #000 70%); transition:opacity .35s ease; }
+  .player.started .startcover { opacity:0; pointer-events:none; }
   /* Shorts: portrait player (9:16). Reason: height screen se zyada na ho, isliye width 80dvh ke hisaab se limit ki */
   .player.short { width:min(100%, calc(80dvh * 9 / 16)); aspect-ratio:9/16; margin:0 auto; }
   .player.short:fullscreen { width:100%; aspect-ratio:auto; }
@@ -88,6 +91,7 @@
     <div id="yt"></div>
     <div class="shield" id="shield"></div>
     <div class="endcover"></div>
+    <div class="startcover"></div>
     <div class="fstoast" id="fstoast">वीडियो कंट्रोल्स देखने के लिए <b>स्क्रीन पर टैप करें</b></div>
     <div class="wm" id="wm"></div>
 
@@ -193,10 +197,11 @@ window.onYouTubeIframeAPIReady = async function () {
   player = new YT.Player("yt", {
     videoId: id,
     host: "https://www.youtube-nocookie.com", // Reason: kam tracking
-    playerVars: { controls:0, modestbranding:1, rel:0, disablekb:1, fs:0, playsinline:1, iv_load_policy:3, start: start },
+    playerVars: { controls:0, modestbranding:1, rel:0, disablekb:1, fs:0, playsinline:1, iv_load_policy:3, cc_load_policy:0, start: start },
     events: {
-      onReady: () => { ticker = setInterval(update, 400); setInterval(() => { try { if (isPlaying()) localStorage.setItem(PK, String(Math.floor(player.getCurrentTime()))); } catch (e) {} }, 5000); },
-      onStateChange: (e) => { onStateChange(e); if (e.data === 0) { try { localStorage.removeItem(PK); } catch (x) {} } },
+      onReady: () => { noCC(); ticker = setInterval(update, 400); setInterval(() => { try { if (isPlaying()) localStorage.setItem(PK, String(Math.floor(player.getCurrentTime()))); } catch (e) {} }, 5000); },
+      onApiChange: noCC,
+      onStateChange: (e) => { if (e.data === 1) noCC(); onStateChange(e); if (e.data === 0) { try { localStorage.removeItem(PK); } catch (x) {} } },
       onError: () => say("This video cannot be played right now. Please try again later or contact RVS Vidyapeeth.")
     }
   });
@@ -205,9 +210,16 @@ window.onYouTubeIframeAPIReady = async function () {
 /* ===== 3. Controls ===== */
 const isPlaying = () => player && player.getPlayerState() === YT.PlayerState.PLAYING;
 
+/* Captions/subtitles hamesha band: YouTube ki apni setting ho tab bhi */
+function noCC() {
+  try { player.unloadModule("captions"); } catch (e) {}
+  try { player.unloadModule("cc"); } catch (e) {}
+  try { player.setOption("captions", "track", {}); } catch (e) {}
+}
 function onStateChange(e) {
   box.classList.toggle("ended", e.data === 0);   // Reason: end hone par black cover
   const p = e.data === YT.PlayerState.PLAYING;
+  if (p && !box.classList.contains("started")) setTimeout(() => box.classList.add("started"), 450);   // asli video frame aane ke baad cover hatao
   $("playBtn").innerHTML = p ? ICON.pause : ICON.play;
   $("bigplay").classList.toggle("hide", p);   // Reason: pause me bada play icon dikhao
   p ? armIdle() : showBar();                  // Reason: pause me controls hamesha dikhen

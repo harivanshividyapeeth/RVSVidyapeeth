@@ -17,6 +17,9 @@
   /* Reason: iframe ko upar-neeche 72px bada kiya; YouTube ka title/logo/link iframe ke kinaare par hota hai, wo box ke bahar (overflow:hidden) kat jaata hai. Video ka size same rehta hai. */
   .endcover { position:absolute; inset:0; z-index:2; background:#000; display:none; } /* Reason: video khatam hone par YouTube ke suggested videos/logo chhupane ke liye */
   .player.ended .endcover { display:block; }
+  /* Reason: shuru me YouTube ka thumbnail/title na dikhe, video chalne tak black cover */
+  .startcover { position:absolute; inset:0; z-index:2; background:radial-gradient(circle at 50% 45%, #1a1a24, #000 70%); transition:opacity .35s ease; }
+  .player.started .startcover { opacity:0; pointer-events:none; }
   /* Shorts: portrait player (9:16). Reason: height screen se zyada na ho, isliye width 80dvh ke hisaab se limit ki */
   .player.short { width:min(100%, calc(80dvh * 9 / 16)); aspect-ratio:9/16; margin:0 auto; }
   .player.short:fullscreen { width:100%; aspect-ratio:auto; }
@@ -38,9 +41,23 @@
   .bigplay.hide { opacity:0; }
 
   /* Double-tap par +10 / -10 ka chhota feedback */
-  .flash { position:absolute; top:50%; transform:translateY(-50%); z-index:3; padding:10px 16px; border-radius:30px; background:rgba(0,0,0,.6); font-size:14px; opacity:0; transition:opacity .25s; pointer-events:none; }
-  .flash.l { left:12%; } .flash.r { right:12%; }
-  .flash.show { opacity:1; }
+  /* Premium look: glass circle + 3 chalte hue arrows + "10 sec" (emoji hata diye) */
+  .flash { position:absolute; top:50%; margin-top:-46px; z-index:3; width:92px; height:92px; border-radius:50%;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+           background:radial-gradient(circle at 50% 40%, rgba(108,92,231,.45), rgba(10,10,18,.55) 72%);
+           -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+           border:1px solid rgba(255,255,255,.22); box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.15);
+           opacity:0; transform:scale(.82); transition:opacity .2s ease, transform .25s cubic-bezier(.2,.9,.3,1.3); pointer-events:none; }
+  .flash.l { left:9%; } .flash.r { right:9%; }
+  .flash.show { opacity:1; transform:scale(1); }
+  .flash .chev { display:flex; gap:1px; }
+  .flash.l .chev { transform:scaleX(-1); }
+  .flash .chev svg { width:15px; height:15px; fill:#fff; opacity:.25; }
+  .flash.show .chev svg { animation:chev .6s ease-out both; }
+  .flash.show .chev svg:nth-child(2) { animation-delay:.1s; }
+  .flash.show .chev svg:nth-child(3) { animation-delay:.2s; }
+  @keyframes chev { 0% { opacity:.25; } 45% { opacity:1; } 100% { opacity:.3; } }
+  .flash b { font-size:12px; font-weight:600; letter-spacing:.4px; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.5); }
 
   /* Neeche ka controls bar: gradient ke upar, taaki video ke upar bhi saaf dikhe */
   .bar { position:absolute; left:0; right:0; bottom:0; z-index:4; padding:28px 14px 10px; background:linear-gradient(transparent, rgba(0,0,0,.85)); transition:opacity .25s, transform .25s; }
@@ -78,21 +95,22 @@
     <div id="yt"></div>
     <div class="shield" id="shield"></div>
     <div class="endcover"></div>
+    <div class="startcover"></div>
     <div class="fstoast" id="fstoast">वीडियो कंट्रोल्स देखने के लिए <b>स्क्रीन पर टैप करें</b></div>
 
     <div class="bigplay" id="bigplay"><span>
       <svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
     </span></div>
-    <div class="flash l" id="flashL">⏪ 10s</div>
-    <div class="flash r" id="flashR">10s ⏩</div>
+    <div class="flash l" id="flashL"><span class="chev"><svg viewBox="0 0 24 24"><path d="M6 5l11 7-11 7z"/></svg><svg viewBox="0 0 24 24"><path d="M6 5l11 7-11 7z"/></svg><svg viewBox="0 0 24 24"><path d="M6 5l11 7-11 7z"/></svg></span><b>10 sec</b></div>
+    <div class="flash r" id="flashR"><span class="chev"><svg viewBox="0 0 24 24"><path d="M6 5l11 7-11 7z"/></svg><svg viewBox="0 0 24 24"><path d="M6 5l11 7-11 7z"/></svg><svg viewBox="0 0 24 24"><path d="M6 5l11 7-11 7z"/></svg></span><b>10 sec</b></div>
 
     <div class="bar" id="bar">
       <input type="range" id="seek" min="0" max="100" step="0.1" value="0">
       <div class="row">
         <div class="grp">
           <button class="ib" id="playBtn" title="Play/Pause"></button>
-          <button class="ib" id="back10" title="10 sec peeche"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 11-6 6H4a8 8 0 108-8z"/></svg></button>
-          <button class="ib" id="fwd10" title="10 sec aage"><svg viewBox="0 0 24 24"><path d="M12 5V1l5 5-5 5V7a6 6 0 106 6h2a8 8 0 11-8-8z"/></svg></button>
+          <button class="ib" id="back10" title="10 sec peeche"><svg viewBox="0 0 24 24"><path d="M4.5 12A7.5 7.5 0 1 0 6.7 6.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 2.8V7h4.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.3" text-anchor="middle" font-size="7.5" font-weight="700" font-family="system-ui,sans-serif" fill="#fff">10</text></svg></button>
+          <button class="ib" id="fwd10" title="10 sec aage"><svg viewBox="0 0 24 24"><path d="M19.5 12A7.5 7.5 0 1 1 17.3 6.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 2.8V7h-4.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.3" text-anchor="middle" font-size="7.5" font-weight="700" font-family="system-ui,sans-serif" fill="#fff">10</text></svg></button>
           <button class="ib vol" id="muteBtn" title="Mute"></button>
           <span class="time" id="time">0:00 / 0:00</span>
         </div>
@@ -142,17 +160,26 @@ window.onYouTubeIframeAPIReady = async function () {
   player = new YT.Player("yt", {
     videoId: id,
     host: "https://www.youtube-nocookie.com", // Reason: kam tracking
-    playerVars: { controls:0, modestbranding:1, rel:0, disablekb:1, fs:0, playsinline:1, iv_load_policy:3 },
-    events: { onReady: () => { ticker = setInterval(update, 400); }, onStateChange }
+    playerVars: { controls:0, modestbranding:1, rel:0, disablekb:1, fs:0, playsinline:1, iv_load_policy:3, cc_load_policy:0 },
+    events: { onReady: () => { ticker = setInterval(update, 400); noCC(); },
+              onStateChange: (e) => { if (e.data === 1) noCC(); onStateChange(e); },
+              onApiChange: noCC }
   });
 };
 
 /* ===== 3. Controls ===== */
 const isPlaying = () => player && player.getPlayerState() === YT.PlayerState.PLAYING;
 
+/* Captions/subtitles hamesha band: YouTube ki apni setting ho tab bhi */
+function noCC() {
+  try { player.unloadModule("captions"); } catch (e) {}
+  try { player.unloadModule("cc"); } catch (e) {}
+  try { player.setOption("captions", "track", {}); } catch (e) {}
+}
 function onStateChange(e) {
   box.classList.toggle("ended", e.data === 0);   // Reason: end hone par black cover
   const p = e.data === YT.PlayerState.PLAYING;
+  if (p && !box.classList.contains("started")) setTimeout(() => box.classList.add("started"), 450);   // asli video frame aane ke baad cover hatao
   $("playBtn").innerHTML = p ? ICON.pause : ICON.play;
   $("bigplay").classList.toggle("hide", p);   // Reason: pause me bada play icon dikhao
   p ? armIdle() : showBar();                  // Reason: pause me controls hamesha dikhen
@@ -225,7 +252,8 @@ $("shield").addEventListener("click", (e) => {
     const left = x < rect.width / 2;
     skip(left ? -10 : 10);
     const f = $(left ? "flashL" : "flashR");
-    f.classList.add("show"); setTimeout(() => f.classList.remove("show"), 600);
+    f.classList.remove("show"); void f.offsetWidth; f.classList.add("show");   // baar-baar tap par animation dobara chale
+    clearTimeout(f._t); f._t = setTimeout(() => f.classList.remove("show"), 650);
   } else {
     tapTimer = setTimeout(togglePlay, 300);
   }
