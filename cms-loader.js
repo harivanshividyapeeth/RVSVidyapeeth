@@ -13,16 +13,7 @@ import('./rvs-rank.js').catch(e=>console.warn('[RVS rank] load failed:',e&&e.mes
 const KEY='RVS_CMS_CACHE',$=id=>document.getElementById(id);
 const okUrl=u=>/^https?:\/\//i.test(u)||/^[\w\-./]+\.(html|pdf)$/i.test(u);
 const ord=(a,b)=>(a.order??0)-(b.order??0)||String(a.title).localeCompare(b.title);
-/* Premium look: emoji ki jagah saaf line icons */
-const SV=d=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
-const ICON={
-  video:SV('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>'),
-  test:SV('<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>'),
-  pdf:SV('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>'),
-  link:SV('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
-  folder:SV('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>')
-};
-(()=>{const st=document.createElement('style');st.textContent='.panel .ico .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:#8a5a00}body.dark .panel .ico .ic{color:#f5d27a}';document.head.appendChild(st)})();
+const ICON={video:'🎬',test:'📝',pdf:'📎',link:'🔗'};
 
 function render({F,I,S}){
   document.querySelectorAll('[data-cms]').forEach(e=>e.remove());
@@ -30,7 +21,7 @@ function render({F,I,S}){
   if(!main)return;
 
   if(S&&S.noticeOn&&S.notice&&home){
-    const n=document.createElement(S.link&&okUrl(S.link)?'a':'div');n.dataset.cms=1;n.textContent=S.notice;
+    const n=document.createElement(S.link&&okUrl(S.link)?'a':'div');n.dataset.cms=1;n.textContent='📢 '+S.notice;
     if(n.tagName==='A'){n.href=S.link;n.target='_blank';n.rel='noopener'}
     n.style.cssText='display:block;margin:0 0 14px;padding:12px 15px;border-radius:12px;background:#fff4d9;border:1px solid #d5a642;color:#14213d;font-weight:700;font-size:14px;text-decoration:none';
     home.insertBefore(n,home.firstChild);
@@ -48,7 +39,7 @@ function render({F,I,S}){
   const panel=(ico,title,sub,fn)=>{
     const d=document.createElement('div');d.className='panel';d.dataset.cms=1;
     d.innerHTML='<span class="ico"></span><div><strong></strong><small></small></div><span class="arrow">›</span>';
-    if(/^<svg/.test(ico))d.children[0].innerHTML=ico;else d.children[0].textContent=ico;   /* apna icon = SVG, admin ka emoji = text */d.querySelector('strong').textContent=title;d.querySelector('small').textContent=sub||'';
+    d.children[0].textContent=ico;d.querySelector('strong').textContent=title;d.querySelector('small').textContent=sub||'';
     d.onclick=fn;return d;
   };
 
@@ -67,7 +58,7 @@ function render({F,I,S}){
     if(id.startsWith('cms-')){
       const host=$(parentSec(f));
       if(host){const n=F.filter(x=>x.parentId===f.id).length+I.filter(x=>x.folderId===f.id&&x.published!==false).length;
-        host.appendChild(panel(f.icon||ICON.folder,f.title,(f.desc||'')+(f.desc?' • ':'')+n+' items',()=>show(id)));}
+        host.appendChild(panel(f.icon||'📁',f.title,(f.desc||'')+(f.desc?' • ':'')+n+' items',()=>show(id)));}
     }
   });
 
@@ -76,7 +67,7 @@ function render({F,I,S}){
   I.filter(i=>i.published!==false&&map[i.folderId]&&okUrl(i.url||'')).sort(ord).forEach(i=>{
     const f=map[i.folderId],id=secId(f),sec=$(id);if(!sec)return;
     if(!cleared.has(id)){cleared.add(id);sec.querySelectorAll('.panel[style*="cursor:default"]').forEach(p=>p.remove())}   // "No classes added yet" hatao
-    sec.appendChild(panel(ICON[i.kind]||ICON.link,i.title,i.desc||'',()=>{
+    sec.appendChild(panel(ICON[i.kind]||'🔗',i.title,i.desc||'',()=>{
       if(i.kind==='test'){
         const fr=$('testFrame'),b=$('testBack');if(!fr)return;
         window.__rvsMockActive=false;
@@ -90,10 +81,7 @@ function render({F,I,S}){
           fr.removeAttribute('src');fr.srcdoc=window.rvsFrameFx?window.rvsFrameFx(h):h;
         }).catch(()=>{window.__rvsCfg=null;fr.removeAttribute('srcdoc');fr.src=i.url});   /* fetch fail: purana tareeka */
         show('test');
-      }else if(i.kind==='video'&&/(youtu\.be|youtube(-nocookie)?\.com)\//i.test(i.url||'')){
-        /* Speed: video ki jaankari pehle hi de do, taaki player Firestore ka wait na kare */
-        try{const u=window.rvsFirebase&&window.rvsFirebase.auth&&window.rvsFirebase.auth.currentUser;if(u)sessionStorage.setItem('RVS_VID::'+u.uid+'::'+i.id,JSON.stringify({title:i.title||'',url:i.url}))}catch(e){}
-        location.href='watch.html?i='+encodeURIComponent(i.id);}   /* YouTube video: apne custom player me */
+      }else if(i.kind==='video'&&/(youtu\.be|youtube(-nocookie)?\.com)\//i.test(i.url||'')){location.href='watch.html?i='+encodeURIComponent(i.id);}   /* YouTube video: apne custom player me */
       else window.open(i.url,'_blank','noopener');
     }));
   });
