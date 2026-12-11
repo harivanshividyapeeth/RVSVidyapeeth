@@ -478,11 +478,21 @@ html body.rvs-locked>#rvsSplash,body>#rvsSplash{display:flex!important}
 <div class="hp-slider" id="hpSlider" aria-roledescription="carousel">
  <div class="hp-track" id="hpTrack">
   <article class="hp-slide s1"><div class="hp-copy"><span class="hp-tag">Welcome</span><h3>RVS VIDYAPEETH</h3><p>Your digital learning platform for Chhattisgarh competitive examinations.</p><button class="hp-cta" onclick="show('mock')">Start a Mock Test →</button></div><div class="hp-art" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div></article>
+  <article class="hp-slide s2"><div class="hp-copy"><span class="hp-tag">Mock Tests</span><h3>Real Exam Interface</h3><p>Previous-year papers with timer, question palette, scorecard and answer key.</p><button class="hp-cta" onclick="show('cspdcl-deo-maths-pyq')">Browse Papers →</button></div><div class="hp-art" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></div></article>
+  <article class="hp-slide s3"><div class="hp-copy"><span class="hp-tag">Vocabulary</span><h3>Daily Vocabulary Quiz</h3><p>One Word Substitution, Idioms, Synonyms, Antonyms and Spellings.</p><button class="hp-cta" onclick="show('vocabulary-quiz')">Practice Now →</button></div><div class="hp-art" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5c3-1 6.5-1 10 1 3.5-2 7-2 10-1v13c-3-1-6.5-1-10 1-3.5-2-7-2-10-1z"/><path d="M12 6.5v13"/></svg></div></article>
   <article class="hp-slide s4"><div class="hp-copy"><span class="hp-tag">Free Classes</span><h3>Learn on YouTube</h3><p>Maths, Short Tricks, Calculation and Vocabulary classes, organised folder-wise.</p><button class="hp-cta" onclick="show('freeclasses')">Open Classes →</button></div><div class="hp-art" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></div></article>
+  <article class="hp-slide s5"><div class="hp-copy"><span class="hp-tag">Pause &amp; Resume</span><h3>Never Lose Your Progress</h3><p>Leaving a test? Save it and continue later from the exact same question and time.</p><button class="hp-cta" onclick="show('mock')">Try a Test →</button></div><div class="hp-art" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg></div></article>
  </div>
  <button class="hp-arrow prev" id="hpPrev" aria-label="Previous slide">‹</button>
  <button class="hp-arrow next" id="hpNext" aria-label="Next slide">›</button>
  <div class="hp-dots" id="hpDots"></div>
+</div>
+
+<div class="hp-stats">
+ <div><b>4</b><span>Mock Tests</span></div>
+ <div><b id="hpWords">500+</b><span>Vocabulary Words</span></div>
+ <div><b>6</b><span>Quiz Topics</span></div>
+ <div><b>4</b><span>Class Folders</span></div>
 </div>
 
 <div id="hpProgress"></div>
@@ -494,6 +504,9 @@ html body.rvs-locked>#rvsSplash,body>#rvsSplash{display:flex!important}
  <button class="tile vocab-quiz-tile" onclick="show('vocabulary-quiz')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5c3-1 6.5-1 10 1 3.5-2 7-2 10-1v13c-3-1-6.5-1-10 1-3.5-2-7-2-10-1z"/><path d="M12 6.5v13"/></svg></span><strong>Vocabulary Quiz</strong><p>OWS, Idioms, Synonyms, Antonyms</p></button>
  <button class="tile" onclick="show('freeclasses')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><strong>Free Classes</strong><p>Topic-wise YouTube video folders</p></button>
  <button class="tile" onclick="show('typing-lab')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.5 14h9"/></svg></span><strong>Typing Practice</strong><p>Hindi &amp; English typing tests</p></button>
+ <button class="tile" onclick="rvsToast('Study Material is coming soon.')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 8h5"/></svg></span><strong>Study Material</strong><p>Notes and PDF resources</p><em class="hp-badge">Coming soon</em></button>
+ <button class="tile" onclick="rvsToast('Current Affairs is coming soon.')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></span><strong>Current Affairs</strong><p>Important current events</p><em class="hp-badge">Coming soon</em></button>
+ <button class="tile" onclick="rvsToast('Results is coming soon.')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg></span><strong>Results</strong><p>View your performance</p><em class="hp-badge">Coming soon</em></button>
 </div>
 
 <div class="hp-h"><h3>Popular Mock Tests</h3><button onclick="show('cspdcl-deo-maths-pyq')">See all ›</button></div>
@@ -507,13 +520,28 @@ html body.rvs-locked>#rvsSplash,body>#rvsSplash{display:flex!important}
 
 <div class="hp-h"><h3>Vocabulary Practice</h3><button onclick="show('vocabulary-quiz')">See all ›</button></div>
 <div class="hp-chips">
- <button onclick="show('vocab-topic-ows')">One Word Substitution</button>
- <button onclick="show('vocab-topic-idioms')">Idioms &amp; Phrases</button>
- <button onclick="show('vocab-topic-synonyms')">Synonyms</button>
- <button onclick="show('vocab-topic-antonyms')">Antonyms</button>
- <button onclick="show('vocab-topic-spellings')">Correct Spellings</button>
+ <button onclick="show('vocab-topic-ows')">📝 One Word Substitution</button>
+ <button onclick="show('vocab-topic-idioms')">💬 Idioms &amp; Phrases</button>
+ <button onclick="show('vocab-topic-synonyms')">🔁 Synonyms</button>
+ <button onclick="show('vocab-topic-antonyms')">↔️ Antonyms</button>
+ <button onclick="show('vocab-topic-spellings')">🔠 Correct Spellings</button>
 </div>
 
+<div class="hp-h"><h3>Why RVS VIDYAPEETH</h3></div>
+<div class="hp-feats">
+ <div><span>🖥️</span><strong>Real Exam Feel</strong><small>Timer, question palette and mark-for-review, just like the actual exam.</small></div>
+ <div><span>⏸️</span><strong>Pause &amp; Resume</strong><small>Leave anytime, save your progress and continue where you stopped.</small></div>
+ <div><span>📊</span><strong>Instant Scorecard</strong><small>Score, accuracy and a full answer review right after submission.</small></div>
+ <div><span>📱</span><strong>Mobile Friendly</strong><small>Designed for phones first, with dark mode for comfortable study.</small></div>
+</div>
+
+<div class="hp-join">
+ <div><h3>Join the RVS family</h3><p>Get new tests, classes and updates first.</p></div>
+ <div class="hp-join-btns">
+  <a class="yt" href="https://youtube.com/@rvsvidyapeeth?si=Enhd4PPuKKHUurPW" target="_blank" rel="noopener">▶ YouTube</a>
+  <a class="tg" href="https://t.me/RvsVidyapeeth" target="_blank" rel="noopener">✈ Telegram</a>
+ </div>
+</div>
 </section>
 <section id="vocabulary-quiz" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › Vocabulary Quiz</div><button class="back" onclick="show('home')">← Home</button><div class="welcome"><h2>Vocabulary Quiz</h2><p>Take timed MCQ mock tests for each topic. Smaller letter groups are combined into balanced sets.</p></div><div class="category-grid" id="vocabCategoryGrid"></div></section>
 <section id="freeclasses" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › Free Classes</div><button class="back" onclick="show('home')">← Home</button><div class="welcome"><h2>Free Classes</h2><p>Subject-wise folders for free RVS VIDYAPEETH YouTube content.</p></div>
@@ -600,7 +628,7 @@ function rvsGuard(cfg){
  if(d.body)mount();else d.addEventListener('DOMContentLoaded',mount);
  pop.querySelector('button').addEventListener('click',function(){pop.classList.remove('on')});
  var lastW=0;
- function logoutNow(){try{localStorage.setItem('RVS_BYE','1');sessionStorage.removeItem('RVS_SESSION');localStorage.removeItem('RVS_SESSION');localStorage.removeItem('RVS_SECWARN')}catch(e){}try{if(window.parent&&window.parent!==window)window.parent.location.reload()}catch(e){}location.reload()}
+ function logoutNow(){try{sessionStorage.removeItem('RVS_SESSION');localStorage.removeItem('RVS_SESSION');localStorage.removeItem('RVS_SECWARN')}catch(e){}try{if(window.parent&&window.parent!==window)window.parent.location.reload()}catch(e){}location.reload()}
  function warn(){if(adm())return;var now=Date.now();if(now-lastW<2500)return;lastW=now;
   var n=0;try{n=(parseInt(localStorage.getItem('RVS_SECWARN'),10)||0)+1;localStorage.setItem('RVS_SECWARN',String(n))}catch(e){n=1}
   try{hide();setTimeout(function(){show()},1800)}catch(e){}
@@ -1448,7 +1476,7 @@ body.dark #rvsSheet .sh-h b{color:#f5d27a}
   else if(a==='logout'){
    closeDrawer();
    if(window.__rvsVocabActive||window.__rvsMockActive){rvsModal({icon:'⏸',title:'Test in progress',msg:'Please pause or exit your running test before logging out, so your progress is not lost.',buttons:[{t:'OK, got it',s:'',c:'primary',f:rvsCloseModal}]});return}
-   rvsModal({icon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg>',title:'Log out?',msg:'You are signed in as <b>'+esc(uid())+'</b>.<br>You will need your ID and password to sign in again.',buttons:[{t:'Yes, Log out',s:'',c:'solid',f:function(){try{localStorage.setItem('RVS_BYE','1');sessionStorage.removeItem('RVS_SESSION');localStorage.removeItem('RVS_SESSION')}catch(x){}location.reload()}},{t:'Stay signed in',s:'',c:'soft',f:rvsCloseModal}]});
+   rvsModal({icon:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg>',title:'Log out?',msg:'You are signed in as <b>'+esc(uid())+'</b>.<br>You will need your ID and password to sign in again.',buttons:[{t:'Yes, Log out',s:'',c:'solid',f:function(){try{sessionStorage.removeItem('RVS_SESSION');localStorage.removeItem('RVS_SESSION')}catch(x){}location.reload()}},{t:'Stay signed in',s:'',c:'soft',f:rvsCloseModal}]});
   }
  });
  $('rvsMenuBtn').onclick=openDrawer;$('rvsAvatar').onclick=rvsOpenProfile;
@@ -1833,11 +1861,7 @@ if (!FB) {
     }
     if (user) {
       if (s && s.fb && s.uid === user.uid) { renewSess(s); flushPending(); return; }   // valid, already unlocked by the app
-      /* FIX: Firebase me user login hai par is tab me session record nahi (jaise video naye tab me khula,
-         wahan se wapas aaye) - ab logout nahi, record dobara bana kar andar rakho */
-      let bye = false; try { bye = localStorage.getItem('RVS_BYE') === '1'; localStorage.removeItem('RVS_BYE'); } catch (e) {}
-      if (!s && !bye && !needsVerify(user)) { afterLogin(user, true, false); return; }
-      signOut(auth).catch(() => {});                                      // other user / legacy-ID session
+      signOut(auth).catch(() => {});                                      // no record / other user / legacy-ID session
       if (s && s.fb) { clearSess(); location.reload(); }
     } else if (s && s.fb) {                                               // Firebase session ended (revoked, disabled, cleared)
       clearSess(); location.reload();

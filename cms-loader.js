@@ -48,7 +48,7 @@ function render({F,I,S}){
   const panel=(ico,title,sub,fn)=>{
     const d=document.createElement('div');d.className='panel';d.dataset.cms=1;
     d.innerHTML='<span class="ico"></span><div><strong></strong><small></small></div><span class="arrow">›</span>';
-    if(/^<svg/.test(ico))d.children[0].innerHTML=ico;else d.children[0].textContent=ico;   // apna icon = SVG, admin ka diya emoji = textd.querySelector('strong').textContent=title;d.querySelector('small').textContent=sub||'';
+    if(/^<svg/.test(ico))d.children[0].innerHTML=ico;else d.children[0].textContent=ico;   /* apna icon = SVG, admin ka emoji = text */d.querySelector('strong').textContent=title;d.querySelector('small').textContent=sub||'';
     d.onclick=fn;return d;
   };
 
