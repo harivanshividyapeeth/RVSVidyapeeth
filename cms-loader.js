@@ -25,6 +25,8 @@ const ICON={
 (()=>{const st=document.createElement('style');st.textContent='.panel .ico .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:#8a5a00}body.dark .panel .ico .ic{color:#f5d27a}';document.head.appendChild(st)})();
 
 function render({F,I,S}){
+  /* FIX: jis folder me student abhi khula hai, data refresh hone par wo gayab (blank screen) na ho */
+  const _vis=[...document.querySelectorAll('main > section')].find(x=>!x.hidden&&x.dataset.cms),keepId=_vis&&_vis.id;
   document.querySelectorAll('[data-cms]').forEach(e=>e.remove());
   const main=document.querySelector('main'),home=$('home');
   if(!main)return;
@@ -93,21 +95,36 @@ function render({F,I,S}){
       }else if(i.kind==='video'&&/(youtu\.be|youtube(-nocookie)?\.com)\//i.test(i.url||'')){
         /* Speed: video ki jaankari pehle hi de do, taaki player Firestore ka wait na kare */
         try{const u=window.rvsFirebase&&window.rvsFirebase.auth&&window.rvsFirebase.auth.currentUser;if(u)sessionStorage.setItem('RVS_VID::'+u.uid+'::'+i.id,JSON.stringify({title:i.title||'',url:i.url}))}catch(e){}
+        /* FIX: video se back aane par isi folder me wapas laane ke liye raasta (home -> folder -> subfolder) yaad rakho */
+        try{const chain=[];let x=f,t=f;while(x){chain.unshift(secId(x));t=x;x=x.parentId?map[x.parentId]:null}chain.unshift(root(t));sessionStorage.setItem('RVS_RET',JSON.stringify({t:Date.now(),c:chain}))}catch(e){}
         location.href='watch.html?i='+encodeURIComponent(i.id);}   /* YouTube video: apne custom player me */
       else window.open(i.url,'_blank','noopener');
     }));
   });
+  if(keepId){const n=$(keepId);if(n)n.hidden=false;else if(typeof renderScreen==='function')renderScreen('home')}
 }
 
+/* FIX: video (watch.html) se back aane par seedha home ke bajay usi folder me wapas */
+let _ret=null;try{_ret=JSON.parse(sessionStorage.getItem('RVS_RET')||'null')}catch(e){}
+function dropRet(){_ret=null;try{sessionStorage.removeItem('RVS_RET')}catch(e){}}
+function tryRestore(){
+  if(!_ret)return;
+  if(!Array.isArray(_ret.c)||Date.now()-_ret.t>30*60*1000){dropRet();return}
+  if(!_ret.c.every(id=>$(id)))return;                       // sections abhi bane nahi, agla render try karega
+  const path=_ret.c;dropRet();
+  path.forEach(id=>show(id));
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)dropRet()});   // page seedha memory se laut aaya, to screen pehle se wahi hai
+
 async function boot(){
-  try{const c=JSON.parse(localStorage.getItem(KEY)||'null');if(c)render(c)}catch(e){}      // offline/fast: purana cache
+  try{const c=JSON.parse(localStorage.getItem(KEY)||'null');if(c){render(c);tryRestore()}}catch(e){}      // offline/fast: purana cache
   let w=0;while(!window.rvsFirebase&&w++<100)await new Promise(r=>setTimeout(r,100));
-  if(!window.rvsFirebase)return;
+  if(!window.rvsFirebase){dropRet();return}
   try{
     const db=window.rvsFirebase.db;
     const [f,i,s]=await Promise.all([getDocs(collection(db,'cms_folders')),getDocs(collection(db,'cms_items')),getDoc(doc(db,'cms_settings','site'))]);
     const data={F:f.docs.map(d=>({id:d.id,...d.data()})),I:i.docs.map(d=>({id:d.id,...d.data()})),S:s.exists()?s.data():null};
-    render(data);
+    render(data);tryRestore();dropRet();
     try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
   }catch(e){console.warn('[RVS CMS] load failed:',e&&e.code||e)}
 }

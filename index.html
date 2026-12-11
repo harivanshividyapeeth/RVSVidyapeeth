@@ -1576,7 +1576,7 @@ window.__tl={stop:stop};setup();
 <script type="module" id="rvs-firebase-init">
   import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
   import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app-check.js";
-  import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence, browserSessionPersistence, sendEmailVerification } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence, browserSessionPersistence, sendEmailVerification, initializeAuth, indexedDBLocalPersistence } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
   import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
   /* Agar window.rvsFirebase pehle se bana hua hai to dobara initialize nahi hota */
@@ -1592,8 +1592,17 @@ window.__tl={stop:stop};setup();
     const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
     /* App Check: sirf asli website ki requests maani jayengi */
     try { initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider("6LdKc0QuAAAAABAiW-ypHXUq09yalaTw30KJ5Y_f"), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn("App Check:", e); }
+    /* FIX: har page (index/watch/history) ab EK HI persistence rule se Firebase auth chalu karta hai.
+       Pehle har page getAuth() ke default (IndexedDB) se khulta tha aur index setPersistence se localStorage me wapas le jata tha,
+       isse user ek storage se doosre me move hota rehta tha; video se turant back karne par user "gayab" dikhta tha => logout. */
+    function rvsMakeAuth(a) {
+      let keep = true;
+      try { if (localStorage.getItem("RVS_SESSION")) keep = true; else if (sessionStorage.getItem("RVS_SESSION")) keep = false; } catch (e) {}
+      try { return initializeAuth(a, { persistence: keep ? [browserLocalPersistence, indexedDBLocalPersistence] : [browserSessionPersistence] }); }
+      catch (e) { return getAuth(a); }
+    }
     window.rvsFirebase = {
-      auth: getAuth(app), db: getFirestore(app), googleProvider: new GoogleAuthProvider(),
+      auth: rvsMakeAuth(app), db: getFirestore(app), googleProvider: new GoogleAuthProvider(),
       signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged,
       setPersistence, browserLocalPersistence, browserSessionPersistence, sendEmailVerification,
       collection, addDoc, serverTimestamp
@@ -1753,7 +1762,22 @@ if (!FB) {
   }
   window.rvsFbEmailLogin = (email, pw) => doLogin(() => signInWithEmailAndPassword(auth, email.trim(), pw));
   const gBtn = $('lgGoogle');
-  if (gBtn) gBtn.addEventListener('click', () => doLogin(() => signInWithPopup(auth, googleProvider)));
+  /* FIX: Google login pehle popup se; mobile/PWA/in-app browser me popup block ya unsupported ho to redirect se (pehle seedha error aata tha) */
+  const AUTH_URL = 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+  async function googleSignIn() {
+    try { return await signInWithPopup(auth, googleProvider); }
+    catch (e) {
+      const c = e && e.code;
+      if (c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment') {
+        try { sessionStorage.setItem('RVS_G_REDIR', ($('lgKeep') && $('lgKeep').checked) ? 'keep' : 'tab'); } catch (x) {}
+        const m = await import(AUTH_URL);
+        await m.signInWithRedirect(auth, googleProvider);
+        return new Promise(() => {});          // page redirect ho raha hai
+      }
+      throw e;
+    }
+  }
+  if (gBtn) gBtn.addEventListener('click', () => doLogin(() => googleSignIn()));
 
   /* ---------- Create Account (email + password) ---------- */
   let signup = false;
@@ -1800,6 +1824,26 @@ if (!FB) {
     }, true);
   }
 
+  /* ---------- Google redirect se wapas aane par login poora karo ---------- */
+  let redirFlag = null; try { redirFlag = sessionStorage.getItem('RVS_G_REDIR'); } catch (e) {}
+  if (redirFlag) {
+    busy = true; setBusy(true);               // session record banne tak onAuthStateChanged user ko sign-out na kare
+    (async () => {
+      try {
+        const m = await import(AUTH_URL);
+        const cred = await m.getRedirectResult(auth);
+        if (cred && cred.user) {
+          if (needsVerify(cred.user)) { await blockUnverified(cred.user, false); }
+          else {
+            const mt = cred.user.metadata || {};
+            afterLogin(cred.user, redirFlag === 'keep', !!(mt.creationTime && mt.creationTime === mt.lastSignInTime));
+          }
+        }
+      } catch (e) { const t = errText(e); if (t && $('lgErr')) $('lgErr').textContent = t; }
+      finally { try { sessionStorage.removeItem('RVS_G_REDIR'); } catch (e) {} busy = false; setBusy(false); }
+    })();
+  }
+
   /* ---------- keep Firebase and the app's session in sync ----------
      The RVS_SESSION record decides "logged in". The app's existing logout buttons just delete it and reload;
      on that reload Firebase still has the user, finds no record, and signs out - so no logout code had to change. */
@@ -1814,7 +1858,8 @@ if (!FB) {
       signOut(auth).catch(() => {});                                      // no record / other user / legacy-ID session
       if (s && s.fb) { clearSess(); location.reload(); }
     } else if (s && s.fb) {                                               // Firebase session ended (revoked, disabled, cleared)
-      clearSess(); location.reload();
+      /* FIX: storage ek pal ke liye khali dikh sakta hai (doosra page user ko move kar raha ho) - turant logout na karo, 2.5s baad dobara check karo */
+      setTimeout(() => { if (busy || auth.currentUser || !readSess()) return; clearSess(); location.reload(); }, 2500);
     }
   });
 

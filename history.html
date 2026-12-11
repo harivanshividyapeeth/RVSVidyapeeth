@@ -356,6 +356,10 @@
     import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
     import {
       getAuth,
+      initializeAuth,
+      browserLocalPersistence,
+      browserSessionPersistence,
+      indexedDBLocalPersistence,
       onAuthStateChanged,
       signOut
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -382,7 +386,12 @@
     const app = initializeApp(firebaseConfig);
     /* App Check: sirf asli website ki requests maani jayengi */
     try { initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider("6LdKc0QuAAAAABAiW-ypHXUq09yalaTw30KJ5Y_f"), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn("App Check:", e); }
-    const auth = getAuth(app);
+    /* FIX: index.html jaisi hi persistence (nahi to user ek storage se doosre me move hota hai => random logout) */
+    let keepLogin = true;
+    try { if (localStorage.getItem("RVS_SESSION")) keepLogin = true; else if (sessionStorage.getItem("RVS_SESSION")) keepLogin = false; } catch (e) {}
+    let auth;
+    try { auth = initializeAuth(app, { persistence: keepLogin ? [browserLocalPersistence, indexedDBLocalPersistence] : [browserSessionPersistence] }); }
+    catch (e) { auth = getAuth(app); }
     const db = getFirestore(app);
 
     const profileBar = document.getElementById("profileBar");
@@ -648,7 +657,7 @@
           <div class="state-card">
             <h2>Aap abhi logged in nahi hain</h2>
             <p>Apni mock test history dekhne ke liye login karein ya naya account banayein.</p>
-            <a class="btn btn-primary" href="./account.html">Login / Create Account</a>
+            <a class="btn btn-primary" href="./index.html">Login / Create Account</a>
           </div>
         `;
         return;
@@ -669,6 +678,7 @@
     });
 
     logoutBtn.addEventListener("click", async () => {
+      try { sessionStorage.removeItem("RVS_SESSION"); localStorage.removeItem("RVS_SESSION"); } catch (e) {}   // app ka session record bhi hatao
       try {
         await signOut(auth);
       } catch (e) {

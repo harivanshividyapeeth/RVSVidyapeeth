@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Class Video | RVS Vidyapeeth</title>
+<!-- FIX (late play): YouTube/Firebase servers se connection pehle hi jod lo, aur YouTube API Firebase ke saath SAATH load ho (pehle Firebase ke baad shuru hoti thi) -->
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<script>window.__ytReady = new Promise(function (res) { window.onYouTubeIframeAPIReady = res; });</script>
+<script src="https://www.youtube.com/iframe_api" async></script>
 <meta name="robots" content="noindex, nofollow, noai, noimageai">
 <style>
   :root { --accent:#d5a642; }
@@ -121,14 +128,15 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app-check.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { getAuth, initializeAuth, browserLocalPersistence, browserSessionPersistence, indexedDBLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 const app = initializeApp({ apiKey: "AIzaSyBHLhAhSG3anWGDSwuO9HneZNbCvvP3ddg", authDomain: "rvsvidyapeeth.firebaseapp.com", projectId: "rvsvidyapeeth",
   storageBucket: "rvsvidyapeeth.firebasestorage.app", messagingSenderId: "1047753716503", appId: "1:1047753716503:web:db57298127b64d1ba8fd52" });
-/* App Check: sirf asli website ki requests maani jayengi */
-try { initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider("6LdKc0QuAAAAABAiW-ypHXUq09yalaTw30KJ5Y_f"), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn("App Check:", e); }
-const auth = getAuth(app), db = getFirestore(app);
+/* FIX (random logout): index.html jaisi hi persistence rule, taaki yahan khulne par user ek storage se doosre me move na ho */
+let keepLogin = true;
+try { if (localStorage.getItem("RVS_SESSION")) keepLogin = true; else if (sessionStorage.getItem("RVS_SESSION")) keepLogin = false; } catch (e) {}
+let auth;
+try { auth = initializeAuth(app, { persistence: keepLogin ? [browserLocalPersistence, indexedDBLocalPersistence] : [browserSessionPersistence] }); }
+catch (e) { auth = getAuth(app); }
 const ITEM = (new URLSearchParams(location.search).get("i") || "").replace(/[^A-Za-z0-9_-]/g, "");
 let WM = "", PK = "";
 function say(html) { document.getElementById("msg").innerHTML = html; document.getElementById("msg").hidden = false; document.getElementById("box").hidden = true; }
@@ -146,9 +154,22 @@ async function getVideoId() {
   if (!user) throw { msg: 'Please log in on RVS Vidyapeeth to watch this class.<br><a href="/">Go to login</a>' };
   if ((user.providerData || []).some((p) => p && p.providerId === 'password') && !user.emailVerified) throw { msg: 'Please verify your email first, then log in again.<br><a href="/">Go to login</a>' };
   WM = user.email || user.displayName || "RVS student"; PK = "RVS_VIDPOS::" + user.uid + "::" + ITEM;
-  const sn = await getDoc(doc(db, "cms_items", ITEM));
-  if (!sn.exists() || sn.data().published === false) throw { msg: "This video is not available." };
-  const d = sn.data(); document.getElementById("vt").textContent = d.title || "Class video"; document.title = (d.title || "Class video") + " | RVS Vidyapeeth";
+  /* FIX (late play): index.html video ki jaankari pehle hi sessionStorage me rakh deta hai, par yahan use kabhi padha hi nahi ja raha tha.
+     Ab wahi use hota hai => App Check + Firestore ka intezaar nahi. Cache na mile tabhi purana (Firestore) raasta chalta hai. */
+  let d = null;
+  try { const c = JSON.parse(sessionStorage.getItem("RVS_VID::" + user.uid + "::" + ITEM) || "null"); if (c && c.url) d = { title: c.title || "", url: c.url }; } catch (e) {}
+  if (!d) {
+    const [ac, fs] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/11.6.0/firebase-app-check.js"),
+      import("https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js")
+    ]);
+    /* App Check: sirf asli website ki requests maani jayengi */
+    try { ac.initializeAppCheck(app, { provider: new ac.ReCaptchaEnterpriseProvider("6LdKc0QuAAAAABAiW-ypHXUq09yalaTw30KJ5Y_f"), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn("App Check:", e); }
+    const sn = await fs.getDoc(fs.doc(fs.getFirestore(app), "cms_items", ITEM));
+    if (!sn.exists() || sn.data().published === false) throw { msg: "This video is not available." };
+    d = sn.data();
+  }
+  document.getElementById("vt").textContent = d.title || "Class video"; document.title = (d.title || "Class video") + " | RVS Vidyapeeth";
   const id = ytId(d.url || "");
   try { if (/^\/shorts\//.test(new URL(d.url).pathname)) document.getElementById("box").classList.add("short"); } catch (e) {}   // Reason: Shorts link = portrait player
   if (!id) { if (d.url && /^https?:\/\//i.test(d.url)) { location.replace(d.url); }   /* FIX: sirf http/https link khulega */ throw { msg: "Opening link…" }; }
@@ -166,10 +187,7 @@ function startWM() {
   setTimeout(blink, 3000);
 }
 
-/* ===== 2. YouTube IFrame API ===== */
-const s = document.createElement("script");
-s.src = "https://www.youtube.com/iframe_api";
-document.head.appendChild(s);
+/* ===== 2. YouTube IFrame API: <head> me parallel load hoti hai (window.__ytReady) ===== */
 
 let player, ticker, seeking = false, idleTimer;
 const $ = (id) => document.getElementById(id);
@@ -185,9 +203,11 @@ const ICON = {
 $("playBtn").innerHTML = ICON.play;
 $("muteBtn").innerHTML = ICON.vol;
 
-window.onYouTubeIframeAPIReady = async function () {
+(async function () {
   let id;
-  try { id = await getVideoId(); } catch (e) { say((e && e.msg) || "Could not load this video. Please check your internet and try again."); return; }
+  const idP = getVideoId();
+  try { id = await idP; } catch (e) { say((e && e.msg) || "Could not load this video. Please check your internet and try again."); return; }
+  await window.__ytReady;
   startWM();
   let start = 0; try { start = parseInt(localStorage.getItem(PK) || "0", 10) || 0; } catch (e) {}   // pichli baar jahan chhoda wahin se
   player = new YT.Player("yt", {
@@ -201,7 +221,7 @@ window.onYouTubeIframeAPIReady = async function () {
       onError: () => say("This video cannot be played right now. Please try again later or contact RVS Vidyapeeth.")
     }
   });
-};
+})();
 
 /* ===== 3. Controls ===== */
 const isPlaying = () => player && player.getPlayerState() === YT.PlayerState.PLAYING;
@@ -266,12 +286,17 @@ document.addEventListener("click", () => $("menu").classList.remove("open"));
 // Reason: browser ka asli fullscreen apna "exit full screen" notification dikhata hai jo hata nahi sakte.
 // Isliye page ke andar hi poori screen ka player (pfs) banaya, jisme koi browser notification nahi aata.
 let toastTimer;
+let pfsPushed = false;
 function setFS(on) {
+  /* FIX: full screen me Android Back dabane par pehle full screen band ho, seedha page se bahar (homepage) na jaye */
+  if (on && !pfsPushed) { try { history.pushState({ pfs: 1 }, "", location.href); pfsPushed = true; } catch (e) {} }
+  else if (!on && pfsPushed) { pfsPushed = false; if (history.state && history.state.pfs) { try { history.back(); } catch (e) {} } }
   box.classList.toggle("pfs", on); document.body.style.overflow = on ? "hidden" : "";
   const t = $("fstoast"); clearTimeout(toastTimer); t.classList.remove("show");
   if (on) { setTimeout(() => t.classList.add("show"), 250); toastTimer = setTimeout(() => t.classList.remove("show"), 3800); }  // Reason: sirf 3-4 sec dikhe, phir apne aap hat jaye
 }
 $("fsBtn").onclick = () => setFS(!box.classList.contains("pfs"));
+window.addEventListener("popstate", () => { if (box.classList.contains("pfs")) { pfsPushed = false; setFS(false); } });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setFS(false); });
 
 /* ===== 4. Video par tap: single = play/pause, double = +/-10 sec =====

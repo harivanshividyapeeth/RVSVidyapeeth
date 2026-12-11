@@ -73,15 +73,15 @@ let S={tab:'free',cur:'',F:[],I:[]};
 /* ---------- auth ---------- */
 onAuthStateChanged(auth,async u=>{
   if(!u){$('app').hidden=true;$('login').hidden=false;return}
-  if((u.providerData||[]).some(p=>p&&p.providerId==='password')&&!u.emailVerified){try{await sendEmailVerification(u)}catch(e){}await signOut(auth);$('lerr').textContent='Email verify nahi hai. Verification link '+(u.email||'')+' par bheja gaya hai (Spam bhi dekhein). Verify karke dobara login karein.';return}
+  if((u.providerData||[]).some(p=>p&&p.providerId==='password')&&!u.emailVerified){let sent=true,code='';try{await sendEmailVerification(u)}catch(e){sent=false;code=(e&&e.code)||''}await signOut(auth);$('lerr').textContent=(sent?'Email verify nahi hai. Verification link '+(u.email||'')+' par bheja gaya hai (Spam bhi dekhein). Verify karke dobara login karein.':'Email verify nahi hai'+(code==='auth/too-many-requests'?' (verification link pehle hi bheja ja chuka hai, Inbox/Spam dekhein).':' (link bhej nahi paye: '+code+').'))+' Ya "Login with Google" use karein.';return}
   try{await getDocs(query(collection(db,'results'),limit(1)))}   // read allowed only for admin emails (see firestore.rules)
-  catch(e){await signOut(auth);$('lerr').textContent='Yeh account admin nahi hai.';return}
+  catch(e){console.error('[admin] access check:',e);await signOut(auth);const c=(e&&e.code)||'';$('lerr').textContent=c==='permission-denied'?'Yeh account admin nahi hai, ya Firestore rules / App Check block kar raha hai. (permission-denied)':'Admin check fail hua: '+(c||(e&&e.message)||'unknown')+'. Internet / App Check check karein.';return}
   $('who').textContent=u.email;$('login').hidden=true;$('app').hidden=false;
   $('tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-t="${k}">${v}</button>`).join('');
   $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.t;S.cur='';go()}};
   await load();go();
 });
-$('lbtn').onclick=async()=>{$('lerr').textContent='';try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){$('lerr').textContent='Email ya password galat hai.'}};
+$('lbtn').onclick=async()=>{$('lerr').textContent='';try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){const c=(e&&e.code)||'';console.error('[admin] login:',c);$('lerr').textContent=/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)?'Email ya password galat hai.':c==='auth/too-many-requests'?'Bahut zyada koshish ho gayi. Thodi der baad try karein.':c==='auth/network-request-failed'?'Internet nahi hai.':'Login fail: '+(c||(e&&e.message)||'unknown')}};
 $('gbtn').onclick=async()=>{$('lerr').textContent='';try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){const c=e&&e.code;$('lerr').textContent=(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')?'':c==='auth/unauthorized-domain'?'Is domain ko Firebase > Authentication > Settings > Authorized domains me add karein.':c==='auth/popup-blocked'?'Popup block hai - allow karke dobara try karein.':'Google login fail: '+(c||e.message)}};
 $('pw').onkeydown=e=>{if(e.key==='Enter')$('lbtn').click()};
 $('out').onclick=()=>signOut(auth);
