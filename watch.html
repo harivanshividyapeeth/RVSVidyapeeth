@@ -83,6 +83,24 @@
   .top b { font-size:15px; line-height:1.3; word-break:break-word; }
   .msg { background:#14213d; border:1px solid rgba(213,166,66,.5); border-radius:14px; padding:22px 16px; text-align:center; line-height:1.5; }
   .msg a, .msg button { display:inline-block; margin-top:12px; background:linear-gradient(135deg,#f8e08e,#d5a642); color:#0d1b3a; border:0; border-radius:10px; padding:10px 18px; font-weight:800; text-decoration:none; cursor:pointer; }
+  /* PREMIUM POSTER: YouTube ka thumbnail pehli baar play hone tak is cover ke neeche chhupa rehta hai */
+  .poster { position:absolute; inset:0; z-index:2; pointer-events:none; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:8px; padding:9% 16px 0; text-align:center;
+            background:radial-gradient(120% 90% at 50% 0%, #1a2f5c 0%, #0a1630 58%, #050b1a 100%); transition:opacity .45s, visibility 0s; }
+  .poster::before { content:""; position:absolute; inset:10px; border:1px solid rgba(213,166,66,.28); border-radius:10px; }
+  .player.started .poster { opacity:0; visibility:hidden; transition:opacity .45s, visibility 0s .45s; }
+  .poster .pbrand { letter-spacing:.34em; font-size:11px; font-weight:800; color:#f8e08e; }
+  .poster .ptitle { font-size:14px; font-weight:600; color:rgba(255,255,255,.88); max-width:80%; line-height:1.35; }
+  /* Quality button + menu (premium gold look) */
+  .qbtn { display:flex; align-items:center; gap:6px; background:rgba(213,166,66,.14); border:1px solid rgba(213,166,66,.55); color:#f8e08e; padding:5px 10px; border-radius:16px; font-size:13px; font-weight:600; cursor:pointer; }
+  .qbtn svg { width:15px; height:15px; fill:#f8e08e; }
+  .qbtn:hover, .qbtn:active { background:rgba(213,166,66,.26); }
+  .hdtag { font-style:normal; font-size:9px; font-weight:800; letter-spacing:.06em; color:#0d1b3a; background:linear-gradient(135deg,#f8e08e,#d5a642); border-radius:4px; padding:1px 4px; }
+  .qbtn .hdtag { display:none; } .qbtn.hd .hdtag { display:inline-block; }
+  .menu.qm { min-width:156px; border:1px solid rgba(213,166,66,.4); backdrop-filter:blur(10px); }
+  .menu.qm .qh { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:rgba(248,224,142,.75); padding:6px 12px 4px; }
+  .menu.qm button { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .menu.qm button.on::after { content:"\2713"; color:#f8e08e; }
+  @media (max-width:520px) { .qbtn .qlab { display:none; } .qbtn { padding:5px 8px; } }
   .wm { position:absolute; z-index:3; pointer-events:none; color:rgba(255,255,255,.2); font-size:10px; text-shadow:0 0 2px rgba(0,0,0,.5); opacity:0; transition:opacity .8s ease-in-out; white-space:nowrap; }
   .wm.on { opacity:1; } /* Reason: email sirf kuch der halka sa fade-in/out hota hai, hamesha nahi dikhta */
 </style>
@@ -93,8 +111,10 @@
   <div class="msg" id="msg" hidden></div>
   <div class="player" id="box">
     <div id="yt"></div>
+    <div class="poster" id="poster"><div class="pbrand">RVS VIDYAPEETH</div><div class="ptitle" id="ptitle"></div></div>
     <div class="shield" id="shield"></div>
     <div class="endcover"></div>
+    <div class="fstoast" id="qtoast"></div>
     <div class="fstoast" id="fstoast">वीडियो कंट्रोल्स देखने के लिए <b>स्क्रीन पर टैप करें</b></div>
     <div class="wm" id="wm"></div>
 
@@ -115,6 +135,10 @@
           <span class="time" id="time">0:00 / 0:00</span>
         </div>
         <div class="grp">
+          <div class="speedwrap">
+            <button class="qbtn" id="qBtn" title="Video quality"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3.3h-4L10.7 6a7.4 7.4 0 00-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.7h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12 15.5A3.5 3.5 0 1112 8.500a3.5 3.5 0 010 7z"/></svg><span class="qlab">Auto</span><i class="hdtag">HD</i></button>
+            <div class="menu qm" id="qmenu"></div>
+          </div>
           <div class="speedwrap">
             <button class="speedbtn" id="speedBtn">1x</button>
             <div class="menu" id="menu"></div>
@@ -169,7 +193,7 @@ async function getVideoId() {
     if (!sn.exists() || sn.data().published === false) throw { msg: "This video is not available." };
     d = sn.data();
   }
-  document.getElementById("vt").textContent = d.title || "Class video"; document.title = (d.title || "Class video") + " | RVS Vidyapeeth";
+  document.getElementById("vt").textContent = d.title || "Class video"; document.title = (d.title || "Class video") + " | RVS Vidyapeeth"; document.getElementById("ptitle").textContent = d.title || "";
   const id = ytId(d.url || "");
   try { if (/^\/shorts\//.test(new URL(d.url).pathname)) document.getElementById("box").classList.add("short"); } catch (e) {}   // Reason: Shorts link = portrait player
   if (!id) { if (d.url && /^https?:\/\//i.test(d.url)) { location.replace(d.url); }   /* FIX: sirf http/https link khulega */ throw { msg: "Opening link…" }; }
@@ -189,7 +213,7 @@ function startWM() {
 
 /* ===== 2. YouTube IFrame API: <head> me parallel load hoti hai (window.__ytReady) ===== */
 
-let player, ticker, seeking = false, idleTimer;
+let player, ticker, seeking = false, idleTimer, curId = "";
 const $ = (id) => document.getElementById(id);
 const box = $("box");
 
@@ -208,7 +232,7 @@ $("muteBtn").innerHTML = ICON.vol;
   const idP = getVideoId();
   try { id = await idP; } catch (e) { say((e && e.msg) || "Could not load this video. Please check your internet and try again."); return; }
   await window.__ytReady;
-  startWM();
+  startWM(); curId = id;
   let start = 0; try { start = parseInt(localStorage.getItem(PK) || "0", 10) || 0; } catch (e) {}   // pichli baar jahan chhoda wahin se
   player = new YT.Player("yt", {
     videoId: id,
@@ -233,6 +257,8 @@ function noCC() {
   try { player.setOption("captions", "track", {}); } catch (e) {}
 }
 function onStateChange(e) {
+  if (e.data === 1) { box.classList.add("started"); qOnPlay(); }   // pehli baar play hote hi poster hat jata hai
+  if (e.data === 1 || e.data === 3) buildQ();
   box.classList.toggle("ended", e.data === 0);   // Reason: end hone par black cover
   const p = e.data === YT.PlayerState.PLAYING;
   $("playBtn").innerHTML = p ? ICON.pause : ICON.play;
@@ -280,7 +306,63 @@ $("menu").onclick = (e) => {
   [...$("menu").children].forEach(b => b.classList.toggle("on", b.dataset.v === v));
   $("menu").classList.remove("open");
 };
-document.addEventListener("click", () => $("menu").classList.remove("open"));
+document.addEventListener("click", () => { $("menu").classList.remove("open"); $("qmenu").classList.remove("open"); });
+$("speedBtn").addEventListener("click", () => $("qmenu").classList.remove("open"));
+
+/* ===== Quality menu =====
+   Reason: YouTube embedded player quality ko sirf "suggest" karne deta hai (guarantee nahi). Isliye pehle quality set karte hain,
+   aur agar na lage to wahi position se ek baar video dobara load karte hain. Video ke liye jo quality hai hi nahi, wo menu me nahi dikhti. */
+const QL = { hd2160: "2160p", hd1440: "1440p", hd1080: "1080p", hd720: "720p", large: "480p", medium: "360p", small: "240p", tiny: "144p" };
+const QHD = { hd2160: 1, hd1440: 1, hd1080: 1, hd720: 1 };
+let qPref = "auto", qTried = "", qAvail = [], qKey = "";
+try { const sv = localStorage.getItem("RVS_QPREF"); if (sv && (sv === "auto" || QL[sv])) qPref = sv; } catch (e) {}
+const curQ = () => { try { return player.getPlaybackQuality() || ""; } catch (e) { return ""; } };
+function buildQ() {
+  let av = []; try { av = (player.getAvailableQualityLevels() || []).filter((q) => QL[q]); } catch (e) {}
+  if (!av.length) av = ["hd1080", "hd720", "large", "medium", "small", "tiny"];   // jab tak YouTube list na de
+  qAvail = av;
+  const k = av.join(",");
+  if (k !== qKey) {
+    qKey = k;
+    $("qmenu").innerHTML = '<div class="qh">Video quality</div><button data-q="auto">Auto</button>' + av.map((q) => `<button data-q="${q}"><span>${QL[q]}</span>${QHD[q] ? '<i class="hdtag">HD</i>' : ""}</button>`).join("");
+  }
+  markQ();
+}
+function markQ() {
+  [...$("qmenu").querySelectorAll("button")].forEach((b) => b.classList.toggle("on", b.dataset.q === qPref));
+  const c = curQ(), shown = qPref === "auto" ? c : qPref;
+  $("qBtn").querySelector(".qlab").textContent = qPref === "auto" ? (QL[c] ? "Auto " + QL[c] : "Auto") : QL[qPref];
+  $("qBtn").classList.toggle("hd", !!QHD[shown]);
+}
+let qToastTimer;
+function qToast(m) { const t = $("qtoast"); t.textContent = m; t.classList.add("show"); clearTimeout(qToastTimer); qToastTimer = setTimeout(() => t.classList.remove("show"), 2000); }
+function applyQ(q) {
+  try {
+    if (q === "auto") { if (player.setPlaybackQualityRange) player.setPlaybackQualityRange("tiny", "highres"); player.setPlaybackQuality("default"); }
+    else { if (player.setPlaybackQualityRange) player.setPlaybackQualityRange(q, q); player.setPlaybackQuality(q); }
+  } catch (e) {}
+}
+function reloadWithQ(q) {
+  if (!player || !curId || !qAvail.includes(q)) return;
+  let t = 0; try { t = player.getCurrentTime(); } catch (e) {}
+  qTried = q; box.classList.remove("started");   // dobara load ke beech YouTube ka thumbnail na dikhe
+  try { player.loadVideoById({ videoId: curId, startSeconds: t, suggestedQuality: q }); } catch (e) {}
+}
+function qOnPlay() {
+  buildQ();
+  if (qPref === "auto" || qTried === qPref) return;
+  applyQ(qPref); qTried = qPref;
+  setTimeout(() => { if (curQ() !== qPref && isPlaying()) reloadWithQ(qPref); }, 1800);
+}
+$("qBtn").onclick = (e) => { e.stopPropagation(); $("menu").classList.remove("open"); buildQ(); $("qmenu").classList.toggle("open"); };
+$("qmenu").onclick = (e) => {
+  const b = e.target.closest("button"); if (!b || !b.dataset.q) return;
+  const q = b.dataset.q; qPref = q; qTried = "";
+  try { localStorage.setItem("RVS_QPREF", q); } catch (x) {}
+  applyQ(q); markQ(); $("qmenu").classList.remove("open");
+  qToast(q === "auto" ? "Quality: Auto" : "Quality: " + QL[q]);
+  if (q !== "auto" && isPlaying()) { qTried = q; setTimeout(() => { if (curQ() !== q) reloadWithQ(q); }, 1200); }
+};
 
 /* Fullscreen: poora box (Reason: overlay aur controls bhi saath me aayein) */
 // Reason: browser ka asli fullscreen apna "exit full screen" notification dikhata hai jo hata nahi sakte.
