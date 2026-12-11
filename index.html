@@ -1576,7 +1576,7 @@ window.__tl={stop:stop};setup();
 <script type="module" id="rvs-firebase-init">
   import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
   import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app-check.js";
-  import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence, browserSessionPersistence, sendEmailVerification, initializeAuth, indexedDBLocalPersistence } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence, browserSessionPersistence, sendEmailVerification, initializeAuth, indexedDBLocalPersistence, browserPopupRedirectResolver } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
   import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
   /* Agar window.rvsFirebase pehle se bana hua hai to dobara initialize nahi hota */
@@ -1598,7 +1598,7 @@ window.__tl={stop:stop};setup();
     function rvsMakeAuth(a) {
       let keep = true;
       try { if (localStorage.getItem("RVS_SESSION")) keep = true; else if (sessionStorage.getItem("RVS_SESSION")) keep = false; } catch (e) {}
-      try { return initializeAuth(a, { persistence: keep ? [browserLocalPersistence, indexedDBLocalPersistence] : [browserSessionPersistence] }); }
+      try { return initializeAuth(a, { persistence: keep ? [browserLocalPersistence, indexedDBLocalPersistence] : [browserSessionPersistence], popupRedirectResolver: browserPopupRedirectResolver /* Google popup/redirect ke liye zaroori */ }); }
       catch (e) { return getAuth(a); }
     }
     window.rvsFirebase = {
