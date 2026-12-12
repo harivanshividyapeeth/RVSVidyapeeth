@@ -66,7 +66,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2800)};
 const okUrl=u=>/^https?:\/\//i.test(u)||/^[\w\-./]+\.(html|pdf)$/i.test(u);
 const KIND={video:['🎬','YouTube Video'],test:['📝','Mock Test (page URL)'],pdf:['📎','PDF / Notes'],link:['🔗','Other Link']};
-const TABS={free:'🎓 Free Classes',mock:'📝 Mock Tests',notice:'📢 Notice',results:'🏆 Results',top:'🥇 Top 10',testi:'💬 Reviews',prog:'📋 Student Progress',users:'👥 Users',pause:'⏸ Pause Log',rank:'⚙️ Settings'};
+const TABS={free:'🎓 Free Classes',mock:'📝 Mock Tests',notice:'📢 Notice',results:'🏆 Results',top:'🥇 Top 10',testi:'💬 Reviews',prog:'📋 Student Progress',users:'👥 Users',pause:'⏸ Pause Log',rank:'⚙️ Settings',loc:'📍 Locations'};
 const QUICK={free:[['Maths','free-maths'],['Short Trick','free-short'],['Calculation','free-calc'],['Vocabulary','free-vocab']],mock:[['Maths','maths'],['Chhattisgarh Tribes','mock-cg-tribes']]};
 let S={tab:'free',cur:'',F:[],I:[]};
 
@@ -124,7 +124,7 @@ function form(title,fields,v,onSave){
 /* ---------- views ---------- */
 function go(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
-  ({free:content,mock:content,notice:notice,results:results,top:top10,testi:reviews,prog:progress,users:usersTab,pause:pauseLog,rank:rankSettings})[S.tab]();
+  ({free:content,mock:content,notice:notice,results:results,top:top10,testi:reviews,prog:progress,users:usersTab,pause:pauseLog,rank:rankSettings,loc:locTab})[S.tab]();
 }
 function pathOf(id){const p=[];while(id){const f=S.F.find(x=>x.id===id);if(!f)break;p.unshift(f);id=f.parentId}return p}
 
@@ -474,6 +474,25 @@ async function reviews(){
     $('aadd').onclick=async()=>{const n=$('an').value.trim(),t=$('at').value.trim(),r=parseInt($('ar').value,10);if(!n||t.length<5||!(r>=1&&r<=5))return toast('Naam, rating (1-5) aur feedback daalein');
       try{await addDoc(collection(db,'testimonials'),{name:n,rating:r,text:t,status:'approved',addedByAdmin:true,createdAt:serverTimestamp()});toast('Added ✔');reviews()}catch(er){toast('Fail: '+(er.code||''))}};
   }catch(e){$('view').innerHTML='<div class="card empty">Load nahi hua: '+esc(e.code||e.message)+(e.code==='permission-denied'?'<br><br><b>Fix:</b> Firebase Console > Firestore Database > Rules me latest <b>firestore_final.rules</b> ka poora content paste karke <b>Publish</b> karein. Phir yahan Reload karein.':'')+'</div>'}
+}
+
+/* ---------- Login locations (students ne allow kiya ho tabhi aati hain) ---------- */
+async function locTab(){
+  $('view').innerHTML='<div class="card empty">Loading…</div>';
+  try{
+    const L=[];(await getDocs(query(collection(db,'login_logs'),orderBy('at','desc'),limit(300)))).forEach(d=>L.push({id:d.id,...d.data()}));
+    const ts=x=>x.at&&x.at.toMillis?x.at.toMillis():0;
+    const rows=L.map(x=>`<tr><td>${ts(x)?esc(new Date(ts(x)).toLocaleString('en-IN')):'-'}</td><td>${esc(x.name||'-')}</td><td>${esc(x.email||'-')}</td>
+      <td><a href="https://www.google.com/maps?q=${encodeURIComponent(x.lat+','+x.lng)}" target="_blank" rel="noopener">${(+x.lat).toFixed(4)}, ${(+x.lng).toFixed(4)}</a></td><td>±${esc(x.acc||'?')} m</td></tr>`).join('');
+    $('view').innerHTML=`<div class="card"><b>Login locations:</b> ${L.length} (latest 300)
+      <p class="hint">Sirf wahi students dikhte hain jinhone login ke time location <b>Allow</b> ki. Location par tap karke Google Maps me dekhein. GPS na ho to andaaza kam sahi ho sakta hai (± meter).</p>
+      <div class="mb"><button class="btn sm red" id="locold">30 din se purane delete karein</button></div></div>
+      ${L.length?`<div class="card sc"><table><tr><th>Time</th><th>Name</th><th>Email</th><th>Location</th><th>Accuracy</th></tr>${rows}</table></div>`:'<div class="card empty">Abhi koi location record nahi hui</div>'}`;
+    $('locold').onclick=async()=>{if(!confirm('30 din se purane location records delete karein?'))return;
+      try{const q=await getDocs(query(collection(db,'login_logs'),where('at','<',new Date(Date.now()-30*864e5)),limit(400)));
+        if(q.empty)return toast('Purana kuch nahi mila');const b=writeBatch(db);q.forEach(d=>b.delete(d.ref));await b.commit();toast('Deleted '+q.size);locTab()}
+      catch(er){toast('Fail: '+(er.code||''))}};
+  }catch(e){$('view').innerHTML='<div class="card empty">Load nahi hua: '+esc(e.code||e.message)+(e.code==='permission-denied'?'<br><br><b>Fix:</b> Firestore Rules me <b>login_logs</b> ka rule add karke Publish karein.':'')+'</div>'}
 }
 
 let RES=[],RSEL='';
