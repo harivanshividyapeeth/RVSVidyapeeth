@@ -67,6 +67,9 @@ const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clear
 const okUrl=u=>/^https?:\/\//i.test(u)||/^[\w\-./]+\.(html|pdf)$/i.test(u);
 const KIND={video:['🎬','YouTube Video'],test:['📝','Mock Test (page URL)'],pdf:['📎','PDF / Notes'],link:['🔗','Other Link']};
 const TABS={free:'🎓 Free Classes',mock:'📝 Mock Tests',notice:'📢 Notice',results:'🏆 Results',top:'🥇 Top 10',testi:'💬 Reviews',prog:'📋 Student Progress',users:'👥 Users',pause:'⏸ Pause Log',rank:'⚙️ Settings',loc:'📍 Locations'};
+const CLASS_SECTIONS=['free'];   /* jin tabs ke har class folder me "Classwise Mock Test" folder rahega (paid class ka tab banao to yahan uska naam jod do) */
+const CW_TITLE='Classwise Mock Test';
+const cwDoc=(section,parentId)=>({section,parentId,title:CW_TITLE,desc:'Is class ke mock tests',icon:'📝',kind:'cwmock',order:-1,published:true});
 const QUICK={free:[['Maths','free-maths'],['Short Trick','free-short'],['Calculation','free-calc'],['Vocabulary','free-vocab']],mock:[['Maths','maths'],['Chhattisgarh Tribes','mock-cg-tribes']]};
 let S={tab:'free',cur:'',F:[],I:[]};
 
@@ -133,13 +136,16 @@ function content(){
   const folders=S.F.filter(f=>f.section===sec&&(f.parentId||'')===cur).sort(byOrder);
   const items=cur?S.I.filter(i=>i.folderId===cur).sort(byOrder):[];
   let h=`<div class="bar"><div class="crumb"><button data-c="">${TABS[sec]}</button>${path.map(p=>` › <button data-c="${p.id}">${esc(p.title)}</button>`).join('')}</div>
-   <div class="acts"><button class="btn sm ghost" id="addF">+ Folder</button>${cur?'<button class="btn sm gold" id="addI">+ Content</button>':''}</div></div>`;
+   <div class="acts">${(()=>{const isClass=CLASS_SECTIONS.includes(sec),top=S.F.filter(f=>f.section===sec&&!f.parentId),miss=top.filter(f=>!S.F.some(z=>z.parentId===f.id&&z.kind==='cwmock'));
+      if(!isClass)return '';
+      if(cur){const c=S.F.find(f=>f.id===cur);return c&&!c.parentId&&miss.some(f=>f.id===cur)?'<button class="btn sm gold" id="addCW">+ Classwise Mock Test</button>':''}
+      return miss.length?`<button class="btn sm gold" id="allCW">+ Classwise Mock Test (${miss.length} class)</button>`:''})()}<button class="btn sm ghost" id="addF">+ Folder</button>${cur?'<button class="btn sm gold" id="addI">+ Content</button>':''}</div></div>`;
   const row=(kind,x,list,col,sub)=>`<div class="row ${x.published===false?'off':''}"><div class="ico">${kind}</div>
     <div class="t" data-open="${kind==='📁'||x.icon?x.id:''}"><strong>${esc(x.title)}</strong><small>${esc(sub)}</small></div>
     <div class="acts"><span class="badge ${x.published===false?'d':''}">${x.published===false?'Hidden':'Live'}</span>
     <button class="btn sm ghost" data-m="${col}|${x.id}|-1">▲</button><button class="btn sm ghost" data-m="${col}|${x.id}|1">▼</button>
     <button class="btn sm ghost" data-e="${col}|${x.id}">Edit</button><button class="btn sm red" data-d="${col}|${x.id}">Delete</button></div></div>`;
-  h+=folders.map(f=>row(f.icon||'📁',f,folders,'cms_folders',`${S.F.filter(z=>z.parentId===f.id).length} folders • ${S.I.filter(z=>z.folderId===f.id).length} items${f.slug?' • site: '+f.slug:''}`)).join('');
+  h+=folders.map(f=>row(f.icon||(f.kind==='cwmock'?'📝':'📁'),f,folders,'cms_folders',`${S.F.filter(z=>z.parentId===f.id).length} folders • ${S.I.filter(z=>z.folderId===f.id).length} items${f.slug?' • site: '+f.slug:''}`)).join('');
   h+=items.map(i=>`<div class="row ${i.published===false?'off':''}"><div class="ico">${KIND[i.kind||'link'][0]}</div>
     <div class="t"><strong>${esc(i.title)}</strong><small>${esc(i.url)}</small></div>
     <div class="acts"><span class="badge ${i.published===false?'d':''}">${i.published===false?'Hidden':'Live'}</span>
@@ -150,6 +156,9 @@ function content(){
   v.onclick=async e=>{const t=e.target.closest('button,[data-open]');if(!t)return;
     if(t.dataset.c!==undefined&&t.tagName==='BUTTON'&&t.closest('.crumb')){S.cur=t.dataset.c;return content()}
     if(t.dataset.open){S.cur=t.dataset.open;return content()}
+    if(t.id==='addCW'){await save('cms_folders',null,cwDoc(sec,cur));return}
+    if(t.id==='allCW'){const b=writeBatch(db);S.F.filter(f=>f.section===sec&&!f.parentId&&!S.F.some(z=>z.parentId===f.id&&z.kind==='cwmock')).forEach(f=>b.set(doc(collection(db,'cms_folders')),cwDoc(sec,f.id)));
+      try{await b.commit();await load();toast('Saved ✔');go()}catch(e){toast('Save fail: '+(e.code||e.message))}return}
     if(t.id==='addF')return folderForm(sec,cur);
     if(t.id==='addI')return itemForm(cur);
     if(t.id==='qs'){const b=writeBatch(db);QUICK[sec].forEach(([title,slug],n)=>b.set(doc(collection(db,'cms_folders')),{section:sec,parentId:'',title,desc:'',icon:'📁',slug,order:n,published:true}));await b.commit();await load();return go()}
@@ -163,9 +172,13 @@ function content(){
 function folderForm(section,parentId,x){
   const f=[{k:'title',l:'Folder name',r:1},{k:'desc',l:'Short description'},{k:'icon',l:'Icon (emoji)',d:'📁'}];
   if(!parentId)f.push({k:'slug',l:'Existing site section ID (optional)',h:'Sirf tab bharein jab website ke kisi purane folder (jaise free-maths) mein content dikhana ho.'});
+  const isNewClass=!x&&!parentId&&CLASS_SECTIONS.includes(section);
+  if(isNewClass)f.push({k:'cw',l:'Is class me "Classwise Mock Test" folder bhi banayein',t:'chk',d:true});
   f.push({k:'published',l:'Website par dikhayein',t:'chk',d:true});
-  form(x?'Edit folder':'New folder',f,x||{published:true},o=>{if(!o.title)return'Name zaroori hai';
-    save('cms_folders',x?.id,{...o,section,parentId:parentId||'',order:x?.order??S.F.length})});
+  form(x?'Edit folder':'New folder',f,x||{published:true,cw:true},o=>{if(!o.title)return'Name zaroori hai';
+    const {cw,...data}=o;const doc0={...data,section,parentId:parentId||'',order:x?.order??S.F.length};
+    if(isNewClass&&cw){(async()=>{try{const r=await addDoc(collection(db,'cms_folders'),doc0);await addDoc(collection(db,'cms_folders'),cwDoc(section,r.id));await load();toast('Saved ✔');go()}catch(e){toast('Save fail: '+(e.code||e.message))}})();return}
+    save('cms_folders',x?.id,doc0)});
 }
 function itemForm(folderId,x){
   form(x?'Edit content':'New content',[

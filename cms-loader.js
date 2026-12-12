@@ -22,6 +22,12 @@ const ICON={
   link:SV('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
   folder:SV('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>')
 };
+/* PREMIUM FOLDER ICONS: har folder ka icon ek jaisa gold tile + navy folder. Gradient nahi (hidden section me gradient kabhi kabhi gayab ho jata hai), isliye solid colours */
+const PF_SVG='<svg class="pfi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9a3 3 0 0 1 3-3h6.2a3 3 0 0 1 2.2 1l1.4 1.6H26a3 3 0 0 1 3 3V13H3z" fill="#0d1b3a"/><path d="M3 12h26v11a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#1c3568"/><path d="M3.6 12.3h24.8" stroke="#f8e08e" stroke-width="1.4" stroke-linecap="round"/><path d="M16 15.4l1.25 2.5 2.75.4-2 1.95.5 2.75-2.5-1.3-2.5 1.3.5-2.75-2-1.95 2.75-.4z" fill="#f8e08e"/></svg>';
+const CW_SVG='<svg class="pfi" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9a3 3 0 0 1 3-3h6.2a3 3 0 0 1 2.2 1l1.4 1.6H26a3 3 0 0 1 3 3V13H3z" fill="#f8e08e"/><path d="M3 12h26v11a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#d5a642"/><path d="M3.6 12.3h24.8" stroke="#fff4c7" stroke-width="1.4" stroke-linecap="round"/><path d="M10.5 19.6l3.5 3.3 7.5-7.6" stroke="#0d1b3a" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+(()=>{const st=document.createElement('style');st.textContent='.panel .ico.pf{background:linear-gradient(145deg,#fff1bf,#f0c75e 55%,#c98f17);box-shadow:0 5px 12px rgba(180,130,20,.38),inset 0 1px 0 rgba(255,255,255,.65);transition:transform .18s}.panel .ico.pf.cw{background:linear-gradient(145deg,#2b4c8f,#0d1b3a);box-shadow:0 5px 12px rgba(13,27,58,.45),inset 0 1px 0 rgba(255,255,255,.2)}.panel:hover .ico.pf{transform:translateY(-1px) scale(1.04)}.panel .ico .pfi{width:30px;height:30px;display:block}';document.head.appendChild(st)})();
+/* website ke purane (hard-coded) folders ka emoji 📁 bhi isi premium icon se badal do */
+function premiumize(){document.querySelectorAll('.panel > .ico').forEach(e=>{if(e.querySelector('svg')||e.textContent.trim()!=='📁')return;e.classList.add('pf');e.innerHTML=PF_SVG})}
 (()=>{const st=document.createElement('style');st.textContent='.panel .ico .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:#8a5a00}body.dark .panel .ico .ic{color:#f5d27a}';document.head.appendChild(st)})();
 
 function render({F,I,S}){
@@ -64,12 +70,13 @@ function render({F,I,S}){
   const panel=(ico,title,sub,fn)=>{
     const d=document.createElement('div');d.className='panel';d.dataset.cms=1;
     d.innerHTML='<span class="ico"></span><div><strong></strong><small></small></div><span class="arrow">›</span>';
-    if(/^<svg/.test(ico))d.children[0].innerHTML=ico;else d.children[0].textContent=ico;   /* apna icon = SVG, admin ka emoji = text */d.querySelector('strong').textContent=title;d.querySelector('small').textContent=sub||'';
+    if(ico==='PF'||ico==='CW'){d.children[0].className='ico pf'+(ico==='CW'?' cw':'');d.children[0].innerHTML=ico==='CW'?CW_SVG:PF_SVG}
+    else if(/^<svg/.test(ico))d.children[0].innerHTML=ico;else d.children[0].textContent=ico;   /* apna icon = SVG, admin ka emoji = text */d.querySelector('strong').textContent=title;d.querySelector('small').textContent=sub||'';
     d.onclick=fn;return d;
   };
 
   /* 1) har folder ka section (naya ya existing static) */
-  F.sort(ord).forEach(f=>{
+  F.sort((a,b)=>((b.kind==='cwmock')-(a.kind==='cwmock'))||ord(a,b)).forEach(f=>{   /* Classwise Mock Test folder hamesha sabse pehle */
     const id=secId(f);let sec=$(id);
     if(!sec){
       sec=document.createElement('section');sec.id=id;sec.hidden=true;sec.dataset.cms=1;
@@ -83,7 +90,10 @@ function render({F,I,S}){
     if(id.startsWith('cms-')){
       const host=$(parentSec(f));
       if(host){const n=F.filter(x=>x.parentId===f.id).length+I.filter(x=>x.folderId===f.id&&x.published!==false).length;
-        host.appendChild(panel(f.icon||ICON.folder,f.title,(f.desc||'')+(f.desc?' • ':'')+n+' items',()=>show(id)));}
+        const cw=f.kind==='cwmock',dsc=f.desc||(cw?'Is class ke mock tests':'');
+        const p=panel(cw?'CW':(!f.icon||f.icon==='📁')?'PF':f.icon,f.title,dsc+(dsc?' • ':'')+n+' items',()=>show(id));
+        const wel=cw&&host.querySelector(':scope > .welcome');
+        if(wel)wel.after(p);else host.appendChild(p);}
     }
     else if(!f.parentId){const p=staticPanels[id];if(p&&p.parentNode){p.parentNode.appendChild(p);   /* purana folder panel: admin ke order me */
       /* FIX: admin me naam/description edit karne par purane folder ka panel, heading aur breadcrumb bhi badlo.
@@ -127,6 +137,7 @@ function render({F,I,S}){
       else window.open(i.url,'_blank','noopener');
     }));
   });
+  premiumize();
   if(keepId){const n=$(keepId);if(n)n.hidden=false;else if(typeof renderScreen==='function')renderScreen('home')}
 }
 
@@ -143,6 +154,7 @@ function tryRestore(){
 window.addEventListener('pageshow',e=>{if(e.persisted)dropRet()});   // page seedha memory se laut aaya, to screen pehle se wahi hai
 
 async function boot(){
+  premiumize();
   try{const c=JSON.parse(localStorage.getItem(KEY)||'null');if(c){render(c);tryRestore()}}catch(e){}      // offline/fast: purana cache
   let w=0;while(!window.rvsFirebase&&w++<100)await new Promise(r=>setTimeout(r,100));
   if(!window.rvsFirebase){dropRet();return}
