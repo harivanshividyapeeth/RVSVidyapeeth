@@ -25,6 +25,7 @@ const ICON={
 (()=>{const st=document.createElement('style');st.textContent='.panel .ico .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:#8a5a00}body.dark .panel .ico .ic{color:#f5d27a}';document.head.appendChild(st)})();
 
 function render({F,I,S}){
+  const ALL=F;   /* FIX: filter se pehle ki poori list (kaun se section Firestore se chalte hain, ye jaanne ke liye) */
   /* FIX: jis folder me student abhi khula hai, data refresh hone par wo gayab (blank screen) na ho */
   const _vis=[...document.querySelectorAll('main > section')].find(x=>!x.hidden&&x.dataset.cms),keepId=_vis&&_vis.id;
   document.querySelectorAll('[data-cms]').forEach(e=>e.remove());
@@ -46,6 +47,19 @@ function render({F,I,S}){
   const root=f=>f.section==='free'?'freeclasses':'mock';
   const parentSec=f=>f.parentId?secId(map[f.parentId]):root(f);
   const parentTitle=f=>f.parentId?map[f.parentId].title:(f.section==='free'?'Free Classes':'Mock Test');
+
+  /* FIX: index.html ke purane (hard-coded) folder panels bhi ab Firestore ke hisaab se chalenge:
+     - admin se delete/hide kiya hua folder website se bhi hat jayega
+     - admin ke order (up/down) ke hisaab se panels lagenge
+     Jis section ka koi folder Firestore me nahi hai, uske purane panels jaise the waise rahenge (safe). */
+  const managed=new Set(ALL.filter(f=>!f.parentId).map(f=>f.section==='free'?'freeclasses':'mock'));
+  const staticPanels={};
+  ['freeclasses','mock'].forEach(r=>{const s=$(r);if(!s)return;[...s.children].forEach(p=>{
+    if(!p.classList||!p.classList.contains('panel')||p.dataset.cms)return;
+    const m=/show\('([\w-]+)'\)/.exec(p.getAttribute('onclick')||'');if(!m)return;
+    p.style.display='';staticPanels[m[1]]=p;
+    if(managed.has(r)&&!F.some(f=>!f.parentId&&f.slug===m[1]))p.style.display='none';
+  })});
 
   const panel=(ico,title,sub,fn)=>{
     const d=document.createElement('div');d.className='panel';d.dataset.cms=1;
@@ -71,6 +85,7 @@ function render({F,I,S}){
       if(host){const n=F.filter(x=>x.parentId===f.id).length+I.filter(x=>x.folderId===f.id&&x.published!==false).length;
         host.appendChild(panel(f.icon||ICON.folder,f.title,(f.desc||'')+(f.desc?' • ':'')+n+' items',()=>show(id)));}
     }
+    else if(!f.parentId){const p=staticPanels[id];if(p&&p.parentNode)p.parentNode.appendChild(p)}   /* purana folder panel: admin ke order me */
   });
 
   /* 2) items */
