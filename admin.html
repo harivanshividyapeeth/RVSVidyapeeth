@@ -82,7 +82,7 @@ onAuthStateChanged(auth,async u=>{
   $('who').textContent=u.email;$('login').hidden=true;$('app').hidden=false;
   $('tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-t="${k}">${v}</button>`).join('');
   $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.t;S.cur='';go()}};
-  await load();go();
+  await load();ensureBundle();go();
 });
 $('lbtn').onclick=async()=>{$('lerr').textContent='';try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){const c=(e&&e.code)||'';console.error('[admin] login:',c);$('lerr').textContent=/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)?'Email ya password galat hai.':c==='auth/too-many-requests'?'Bahut zyada koshish ho gayi. Thodi der baad try karein.':c==='auth/network-request-failed'?'Internet nahi hai.':'Login fail: '+(c||(e&&e.message)||'unknown')}};
 $('gbtn').onclick=async()=>{$('lerr').textContent='';try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){const c=e&&e.code;$('lerr').textContent=(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')?'':c==='auth/unauthorized-domain'?'Is domain ko Firebase > Authentication > Settings > Authorized domains me add karein.':c==='auth/popup-blocked'?'Popup block hai - allow karke dobara try karein.':'Google login fail: '+(c||e.message)}};
@@ -95,15 +95,26 @@ async function load(){
   const [f,i]=await Promise.all([getDocs(collection(db,'cms_folders')),getDocs(collection(db,'cms_items'))]);
   S.F=f.docs.map(d=>({id:d.id,...d.data()}));S.I=i.docs.map(d=>({id:d.id,...d.data()}));
 }
+/* COST FIX: poora CMS ek document me (students 1 read me padhein). Admin se har badlav par apne aap update hota hai. */
+let bundleWarned=false;
+async function publishBundle(){
+  try{
+    const sn=await getDoc(doc(db,'cms_settings','site'));
+    const j=JSON.stringify({F:S.F,I:S.I,S:sn.exists()?sn.data():null});
+    if(j.length>900000){await deleteDoc(doc(db,'cms_bundle','site')).catch(()=>{});toast('CMS bahut bada hai, purana tareeka chalega');return}
+    await setDoc(doc(db,'cms_bundle','site'),{j,ts:Date.now()});
+  }catch(e){console.warn('[bundle]',e&&e.code);if(!bundleWarned){bundleWarned=true;toast('Bundle save nahi hua ('+(e.code||'error')+') - Firestore rules me cms_bundle ka rule add karein')}}
+}
+async function ensureBundle(){try{const b=await getDoc(doc(db,'cms_bundle','site'));if(!b.exists())publishBundle()}catch(e){publishBundle()}}
 async function save(col,id,data){
-  try{if(id)await setDoc(doc(db,col,id),data,{merge:true});else await addDoc(collection(db,col),data);await load();toast('Saved ✔');go()}
+  try{if(id)await setDoc(doc(db,col,id),data,{merge:true});else await addDoc(collection(db,col),data);await load();publishBundle();toast('Saved ✔');go()}
   catch(e){toast('Save fail: '+(e.code||e.message))}
 }
-async function del(col,id){try{await deleteDoc(doc(db,col,id));await load();toast('Deleted');go()}catch(e){toast('Delete fail: '+(e.code||e.message))}}
+async function del(col,id){try{await deleteDoc(doc(db,col,id));await load();publishBundle();toast('Deleted');go()}catch(e){toast('Delete fail: '+(e.code||e.message))}}
 async function move(list,col,x,dir){
   const a=[...list].sort(byOrder),i=a.findIndex(y=>y.id===x.id),j=i+dir;if(j<0||j>=a.length)return;
   [a[i],a[j]]=[a[j],a[i]];const b=writeBatch(db);a.forEach((y,n)=>b.set(doc(db,col,y.id),{order:n},{merge:true}));
-  try{await b.commit();await load();go()}catch(e){toast('Order fail')}
+  try{await b.commit();await load();publishBundle();go()}catch(e){toast('Order fail')}
 }
 
 /* ---------- form modal ---------- */
@@ -158,10 +169,10 @@ function content(){
     if(t.dataset.open){S.cur=t.dataset.open;return content()}
     if(t.id==='addCW'){await save('cms_folders',null,cwDoc(sec,cur));return}
     if(t.id==='allCW'){const b=writeBatch(db);S.F.filter(f=>f.section===sec&&!f.parentId&&!S.F.some(z=>z.parentId===f.id&&z.kind==='cwmock')).forEach(f=>b.set(doc(collection(db,'cms_folders')),cwDoc(sec,f.id)));
-      try{await b.commit();await load();toast('Saved ✔');go()}catch(e){toast('Save fail: '+(e.code||e.message))}return}
+      try{await b.commit();await load();publishBundle();toast('Saved ✔');go()}catch(e){toast('Save fail: '+(e.code||e.message))}return}
     if(t.id==='addF')return folderForm(sec,cur);
     if(t.id==='addI')return itemForm(cur);
-    if(t.id==='qs'){const b=writeBatch(db);QUICK[sec].forEach(([title,slug],n)=>b.set(doc(collection(db,'cms_folders')),{section:sec,parentId:'',title,desc:'',icon:'📁',slug,order:n,published:true}));await b.commit();await load();return go()}
+    if(t.id==='qs'){const b=writeBatch(db);QUICK[sec].forEach(([title,slug],n)=>b.set(doc(collection(db,'cms_folders')),{section:sec,parentId:'',title,desc:'',icon:'📁',slug,order:n,published:true}));await b.commit();await load();publishBundle();return go()}
     if(t.dataset.m){const[c,i,d]=t.dataset.m.split('|');const L=c==='cms_items'?items:folders;return move(L,c,L.find(x=>x.id===i),+d)}
     if(t.dataset.e){const[c,i]=t.dataset.e.split('|');return c==='cms_items'?itemForm(cur,S.I.find(x=>x.id===i)):folderForm(sec,cur,S.F.find(x=>x.id===i))}
     if(t.dataset.d){const[c,i]=t.dataset.d.split('|');
@@ -177,7 +188,7 @@ function folderForm(section,parentId,x){
   f.push({k:'published',l:'Website par dikhayein',t:'chk',d:true});
   form(x?'Edit folder':'New folder',f,x||{published:true,cw:true},o=>{if(!o.title)return'Name zaroori hai';
     const {cw,...data}=o;const doc0={...data,section,parentId:parentId||'',order:x?.order??S.F.length};
-    if(isNewClass&&cw){(async()=>{try{const r=await addDoc(collection(db,'cms_folders'),doc0);await addDoc(collection(db,'cms_folders'),cwDoc(section,r.id));await load();toast('Saved ✔');go()}catch(e){toast('Save fail: '+(e.code||e.message))}})();return}
+    if(isNewClass&&cw){(async()=>{try{const r=await addDoc(collection(db,'cms_folders'),doc0);await addDoc(collection(db,'cms_folders'),cwDoc(section,r.id));await load();publishBundle();toast('Saved ✔');go()}catch(e){toast('Save fail: '+(e.code||e.message))}})();return}
     save('cms_folders',x?.id,doc0)});
 }
 function itemForm(folderId,x){
@@ -198,7 +209,7 @@ async function notice(){
    <label class="chk"><input type="checkbox" id="no" ${s.noticeOn?'checked':''}> Notice ON</label>
    <div class="mb"><button class="btn gold" id="ns">Save</button></div></div>`;
   $('ns').onclick=async()=>{const l=$('nl').value.trim();if(l&&!okUrl(l))return toast('Link https:// se shuru karein');
-    try{await setDoc(doc(db,'cms_settings','site'),{notice:$('nt').value.trim(),link:l,noticeOn:$('no').checked});toast('Saved ✔')}catch(e){toast('Save fail')}};
+    try{await setDoc(doc(db,'cms_settings','site'),{notice:$('nt').value.trim(),link:l,noticeOn:$('no').checked});publishBundle();toast('Saved ✔')}catch(e){toast('Save fail')}};
 }
 
 async function rankSettings(){
