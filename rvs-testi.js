@@ -121,9 +121,16 @@ async function build(host) {
   css();
   let list = [];
   try {
-    const F0 = await fb(), F = await import(FS);
-    const sn = await F.getDocs(F.query(F.collection(F0.db, 'testimonials'), F.where('status', '==', 'approved'), F.limit(100)));
-    sn.forEach((d) => list.push(d.data()));
+    /* COST FIX: approved reviews (100 tak) har student ke har visit par padhe jate the = 100 reads. Ab 3 ghante tak phone me save rehte hain. */
+    let cached = null;
+    try { const c = JSON.parse(localStorage.getItem('RVS_TESTI_CACHE') || 'null'); if (c && Array.isArray(c.l) && Date.now() - c.t < 3 * 60 * 60 * 1000) cached = c.l; } catch (e) {}
+    if (cached) { list = cached.map((x) => Object.assign({}, x, { createdAt: { toMillis: () => x.createdAt || 0 } })); }
+    else {
+      const F0 = await fb(), F = await import(FS);
+      const sn = await F.getDocs(F.query(F.collection(F0.db, 'testimonials'), F.where('status', '==', 'approved'), F.limit(100)));
+      sn.forEach((d) => list.push(d.data()));
+      try { localStorage.setItem('RVS_TESTI_CACHE', JSON.stringify({ t: Date.now(), l: list.map((x) => Object.assign({}, x, { createdAt: ms(x.createdAt) })) })); } catch (e) {}
+    }
     list.sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
     chip(list.length ? 'loaded ' + list.length + ' approved review(s) - banner should show' : 'connected OK but 0 approved reviews found. Approve a review in admin > Reviews.', !!list.length);
   } catch (e) {

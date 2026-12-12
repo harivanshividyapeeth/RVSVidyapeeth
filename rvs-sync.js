@@ -27,7 +27,9 @@ function localKeys() {
   try { return (window.rvsUserKeys ? window.rvsUserKeys() : []).filter(isMine); } catch (e) { return []; }
 }
 
-const pushed = {};
+const pushedByUid = {};          // har student ke liye: kaun si key kis score par server par save ho chuki
+const jget = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const PULL_GAP = 12 * 60 * 60 * 1000;   // poora server data (har item = 1 read) padhna din me sirf 1-2 baar
 let running = false;
 async function sync() {
   if (running) return false;
@@ -39,10 +41,20 @@ async function sync() {
     if (!u || !sessId()) return false;                      // login session abhi ready nahi
     const F = await import(FS);
     const col = F.collection(F0.db, 'userdata', u.uid, 'items');
-    const snap = await F.getDocs(col);
-    const cloud = {}; snap.forEach((d) => { const x = d.data(); if (x && x.k) cloud[x.k] = x; });
+    /* COST FIX: pehle har sync par (login, background jana, internet aana) poori collection padhi jati thi => bahut reads.
+       Ab poora padhna sirf: pehli baar / naye phone / 12 ghante baad. Baaki samay sirf naya badla hua data upload hota hai (0 reads). */
+    const pk = 'RVS_SYNC_PUSHED::' + u.uid, pullKey = 'RVS_SYNC_PULLED::' + u.uid;
+    const pushed = pushedByUid[u.uid] || (pushedByUid[u.uid] = Object.assign({}, jget(pk) || {}));
+    const lk = localKeys(), lastPull = +localStorage.getItem(pullKey) || 0;
+    const needPull = !lastPull || Date.now() - lastPull > PULL_GAP || lk.length === 0;
+    const cloud = {};
+    if (needPull) {
+      const snap = await F.getDocs(col);
+      snap.forEach((d) => { const x = d.data(); if (x && x.k) cloud[x.k] = x; });
+      try { localStorage.setItem(pullKey, String(Date.now())); } catch (e) {}
+    }
     let restored = 0;
-    const keys = new Set(Object.keys(cloud).concat(localKeys()));
+    const keys = new Set(Object.keys(cloud).concat(lk));
     for (const k of keys) {
       if (!isMine(k)) continue;
       let ls = null, lo = null, co = null;
@@ -58,6 +70,7 @@ async function sync() {
         }
       } else pushed[k] = Math.max(lsc, csc);
     }
+    try { localStorage.setItem(pk, JSON.stringify(pushed)); } catch (e) {}
     if (restored && !window.__rvsMockActive) {
       let done = false; try { done = !!sessionStorage.getItem('RVS_SYNC_RELOADED'); } catch (e) {}
       if (!done) { try { sessionStorage.setItem('RVS_SYNC_RELOADED', '1'); } catch (e) {} location.reload(); }

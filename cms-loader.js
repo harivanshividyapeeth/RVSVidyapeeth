@@ -160,8 +160,14 @@ async function boot(){
   if(!window.rvsFirebase){dropRet();return}
   try{
     const db=window.rvsFirebase.db;
-    const [f,i,s]=await Promise.all([getDocs(collection(db,'cms_folders')),getDocs(collection(db,'cms_items')),getDoc(doc(db,'cms_settings','site'))]);
-    const data={F:f.docs.map(d=>({id:d.id,...d.data()})),I:i.docs.map(d=>({id:d.id,...d.data()})),S:s.exists()?s.data():null};
+    /* COST FIX: admin har badlav par poora CMS ek hi document (cms_bundle/site) me bhi rakhta hai => student ke liye 1 read.
+       Bundle na mile (ya padha na jaye) to purana tareeka (teeno collection) chalta hai. */
+    let data=null;
+    try{const b=await getDoc(doc(db,'cms_bundle','site'));if(b.exists()&&b.data().j){const p=JSON.parse(b.data().j);if(p&&Array.isArray(p.F)&&Array.isArray(p.I))data=p}}catch(e){}
+    if(!data){
+      const [f,i,s]=await Promise.all([getDocs(collection(db,'cms_folders')),getDocs(collection(db,'cms_items')),getDoc(doc(db,'cms_settings','site'))]);
+      data={F:f.docs.map(d=>({id:d.id,...d.data()})),I:i.docs.map(d=>({id:d.id,...d.data()})),S:s.exists()?s.data():null};
+    }
     render(data);tryRestore();dropRet();
     try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
   }catch(e){console.warn('[RVS CMS] load failed:',e&&e.code||e)}

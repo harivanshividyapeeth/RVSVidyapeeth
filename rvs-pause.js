@@ -37,6 +37,7 @@ function titleOf(key) {
   try { const t = window.RVS_TESTS && window.RVS_TESTS[key]; if (t && t.name) return t.name; } catch (e) {}
   try { return ($('testFrame').contentDocument.title || key).trim().slice(0, 80); } catch (e) { return key; }
 }
+const lastSig = {};   // COST FIX: jab kuch badla hi nahi (status/pause ginti), to dobara Firestore par write nahi
 window.addEventListener('message', async (e) => {
   const f = $('testFrame'); if (!f || e.source !== f.contentWindow) return;
   const ev = e.data && e.data.rvsMock; if (typeof ev !== 'string') return;
@@ -44,8 +45,10 @@ window.addEventListener('message', async (e) => {
   const w = await fb(), u = w && w.auth.currentUser; if (!u) return;
   const k = K + u.uid + '::' + key, rec = step(rd(k), ev, Date.now(), { uid: u.uid, key: key, title: titleOf(key) });
   if (!rec) return;
+  const sig = rec.status + '|' + rec.pauses.length + '|' + (rec.endedAt || 0);
+  if (lastSig[k] === sig && !rec.dirty) { wr(k, rec); return; }
   rec.dirty = true; wr(k, rec);
-  if (await push(u.uid, rec, w, u)) { rec.dirty = false; wr(k, rec); }
+  if (await push(u.uid, rec, w, u)) { rec.dirty = false; wr(k, rec); lastSig[k] = sig; }
 });
 /* test chalte waqt har 15 sec par "last seen" (band hone par break ka time nikalne ke liye) */
 setInterval(() => {

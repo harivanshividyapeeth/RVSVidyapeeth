@@ -82,7 +82,7 @@ async function recFromServer(key, uid) {      // student ka pehla attempt server
   return { key: key, title: '', score: r2(d.score), total: r2(d.total), correct: d.correct || 0, wrong: d.wrong || 0,
            subs: (d.sn || []).map((n, i) => ({ n: n, s: d['s' + i], c: 0 })), inPool: true, ts: Date.now(), fromServer: true };
 }
-async function ranks(rec) {
+async function ranks(rec, Ppre) {
   const F = await import(FS), db = window.rvsFirebase.db;
   const coll = F.collection(db, 'leaderboard', rec.key, 'entries');
   const cnt = (q) => F.getCountFromServer(q).then((s) => s.data().count);
@@ -90,10 +90,13 @@ async function ranks(rec) {
   const le = (f, v) => cnt(F.query(coll, F.where(f, '<=', v)));
   const fields = ['score'].concat(rec.subs.map((_, i) => 's' + i));
   const vals = [rec.score].concat(rec.subs.map((x) => x.s));
-  const res = await Promise.all([cnt(coll)].concat(fields.reduce((a, f, i) => a.concat([gt(f, vals[i]), le(f, vals[i])]), [])));
-  const P = res[0];
+  /* COST FIX: total pehle se pata ho to dobara ginti nahi; overall score ke liye "<=" ki ginti = total - ">" (har entry me score hota hi hai) */
+  const P = Ppre != null ? Ppre : await cnt(coll);
+  const qs = fields.reduce((a, f, i) => a.concat(i === 0 ? [gt(f, vals[i])] : [gt(f, vals[i]), le(f, vals[i])]), []);
+  const res = await Promise.all(qs);
+  let pos = 0;
   const out = fields.map((f, i) => {
-    const H = res[1 + i * 2], L = res[2 + i * 2];
+    const H = res[pos++], L = i === 0 ? P - H : res[pos++];
     let N = P, LL = L; if (!rec.inPool) { N = P + 1; LL = L + 1; }   // reattempt: pool me jod kar dekha
     return { rank: H + 1, of: N, pct: N ? Math.round(LL / N * 1000) / 10 : 0 };
   });
@@ -137,6 +140,16 @@ async function poolCount(key) {
   return (await F.getCountFromServer(F.collection(window.rvsFirebase.db, 'leaderboard', key, 'entries'))).data().count;
 }
 const canShow = (cfg, P) => cfg.mode === 'published' || (cfg.mode !== 'hold' && P >= cfg.threshold);
+/* COST FIX: rank + settings + total ginti ek baar nikal kar 10 minute tak yaad rakhte hain (Rank tab baar baar kholne / Share dabane par dobara reads nahi) */
+const RC_TTL = 10 * 60 * 1000;
+async function rankData(rec, uid, key) {
+  const ck = 'RVS_RANKCACHE::' + uid + '::' + key;
+  try { const c = JSON.parse(sessionStorage.getItem(ck) || 'null'); if (c && Date.now() - c.t < RC_TTL) return c.d; } catch (e) {}
+  const cfg = await rankCfg(key), P = await poolCount(key);
+  const d = { cfg: cfg, P: P, st: canShow(cfg, P) ? await ranks(rec, P) : null };
+  try { sessionStorage.setItem(ck, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+  return d;
+}
 function renderWaiting(panel, rec, cfg, P) {
   let h = '<h3>🏆 Rank &amp; Percentile' + (rec.title ? ' <span class="small" style="font-weight:400">— ' + esc(rec.title) + '</span>' : '') + '</h3>';
   if (cfg.mode === 'hold') h += '<div style="background:#fff4d9;border-radius:12px;padding:14px;margin:10px 0">Your rank for this test will be published soon. It will appear here automatically.</div>';
@@ -160,10 +173,14 @@ async function refresh(panel) {
   try { await busy; } catch (e) {}
   const F0 = await fb(), u = F0 && F0.auth.currentUser, key = window.__rvsCurKey;
   if (!u) return render(panel, null, 'Please log in with email or Google to see your rank. (Rank is not available for old ID logins.)');
-  try {   // admin ne is student ko is test ki ranking se hataya ho
-    const F = await import(FS);
-    const bl = await F.getDoc(F.doc(window.rvsFirebase.db, 'leaderboard_blocked', key + '__' + u.uid));
-    if (bl.exists()) return render(panel, null, 'Your attempt for this test is not eligible for ranking.');
+  try {   // admin ne is student ko is test ki ranking se hataya ho (10 min me ek hi baar check)
+    const bk = 'RVS_BLKOK::' + u.uid + '::' + key;
+    if (!(Date.now() - (+sessionStorage.getItem(bk) || 0) < RC_TTL)) {
+      const F = await import(FS);
+      const bl = await F.getDoc(F.doc(window.rvsFirebase.db, 'leaderboard_blocked', key + '__' + u.uid));
+      if (bl.exists()) return render(panel, null, 'Your attempt for this test is not eligible for ranking.');
+      try { sessionStorage.setItem(bk, String(Date.now())); } catch (e) {}
+    }
   } catch (e) {}
   let rec = key && loadRec(u.uid, key);
   if (!rec && key) {
@@ -172,9 +189,9 @@ async function refresh(panel) {
   }
   if (!rec) return render(panel, null, 'Your rank is not available for this test because it was attempted before ranking started. Attempt this test again to get a rank.');
   try {
-    const cfg = await rankCfg(key), P = await poolCount(key);
-    if (!canShow(cfg, P)) return renderWaiting(panel, rec, cfg, P);
-    render(panel, rec, await ranks(rec));
+    const d = await rankData(rec, u.uid, key);
+    if (!d.st) return renderWaiting(panel, rec, d.cfg, d.P);
+    render(panel, rec, d.st);
   }
   catch (e) {
     console.error('[RVS rank]', e && e.code, e && e.message);
@@ -202,7 +219,10 @@ function ensureTab(doc) {
 /* ---- Practice button (admin Settings se ON/OFF + link) ---- */
 let practice = null;
 (async () => {
-  try { const F0 = await fb(); const F = await import(FS); const sn = await F.getDoc(F.doc(F0.db, 'cms_settings', 'practice')); const c = sn.exists() ? sn.data() : null;
+  try { const F0 = await fb(); const F = await import(FS); let c = null;   // COST FIX: practice setting 30 min tak phone me yaad rakho (pehle har visit par 1 read)
+    try { const ck = JSON.parse(localStorage.getItem('RVS_PRACTICE_C') || 'null');
+      if (ck && Date.now() - ck.t < 30 * 60 * 1000) c = ck.c;
+      else { const sn = await F.getDoc(F.doc(F0.db, 'cms_settings', 'practice')); c = sn.exists() ? sn.data() : null; localStorage.setItem('RVS_PRACTICE_C', JSON.stringify({ t: Date.now(), c: c })); } } catch (e) {}
     if (c && c.on && c.url) practice = { label: String(c.label || 'Practice More').slice(0, 30), url: String(c.url) }; } catch (e) {}
 })();
 
@@ -230,8 +250,8 @@ async function shareScore(doc, btn) {      // score card ko IMAGE bana kar share
     d.score = r2(r.s); d.total = r2(r.t); d.right = r.r || 0; d.wrong = r.w || 0; d.un = r.u || 0; d.acc = Math.round(parseFloat(r.a) || 0);
     try {
       const F0 = await fb(), u = F0 && F0.auth.currentUser, key = window.__rvsCurKey, rec = u && key && loadRec(u.uid, key);
-      if (rec) { const cfg = await rankCfg(key), P = await poolCount(key);
-        if (canShow(cfg, P)) { const o = (await ranks(rec)).overall; d.rank = o.rank; d.of = o.of; d.pct = o.pct; } }
+      if (rec) { const dd = await rankData(rec, u.uid, key);
+        if (dd.st) { const o = dd.st.overall; d.rank = o.rank; d.of = o.of; d.pct = o.pct; } }
     } catch (e) {}
   } catch (e) {}
   const text = '🏆 I scored ' + d.score + '/' + d.total + ' in ' + d.title + ' on RVS Vidyapeeth!' + (d.rank ? ' Rank ' + d.rank + '/' + d.of + '.' : '') +
