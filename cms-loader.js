@@ -85,7 +85,18 @@ function render({F,I,S}){
       if(host){const n=F.filter(x=>x.parentId===f.id).length+I.filter(x=>x.folderId===f.id&&x.published!==false).length;
         host.appendChild(panel(f.icon||ICON.folder,f.title,(f.desc||'')+(f.desc?' • ':'')+n+' items',()=>show(id)));}
     }
-    else if(!f.parentId){const p=staticPanels[id];if(p&&p.parentNode)p.parentNode.appendChild(p)}   /* purana folder panel: admin ke order me */
+    else if(!f.parentId){const p=staticPanels[id];if(p&&p.parentNode){p.parentNode.appendChild(p);   /* purana folder panel: admin ke order me */
+      /* FIX: admin me naam/description edit karne par purane folder ka panel, heading aur breadcrumb bhi badlo.
+         Naam same ho to HTML ka original text hi rehta hai (kuch nahi badalta). */
+      const st=p.querySelector('strong'),sm=p.querySelector('small');
+      if(st){if(p.dataset.o1===undefined)p.dataset.o1=st.textContent;st.textContent=f.title||p.dataset.o1}
+      if(sm){if(p.dataset.o2===undefined)p.dataset.o2=sm.textContent;sm.textContent=f.desc||p.dataset.o2}
+      const changed=!!f.title&&f.title!==p.dataset.o1;
+      const h=sec&&sec.querySelector('.welcome h2');
+      if(h){if(h.dataset.o3===undefined)h.dataset.o3=h.textContent;h.textContent=changed?f.title:h.dataset.o3}
+      const bc=sec&&sec.querySelector('.breadcrumb'),lt=bc&&bc.lastChild;
+      if(lt&&lt.nodeType===3){if(bc.dataset.o4===undefined)bc.dataset.o4=lt.nodeValue;lt.nodeValue=changed?' › '+f.title:bc.dataset.o4}
+    }}
   });
 
   /* 2) items */
