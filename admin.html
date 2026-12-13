@@ -77,11 +77,15 @@ let S={tab:'free',cur:'',F:[],I:[]};
 onAuthStateChanged(auth,async u=>{
   if(!u){$('app').hidden=true;$('login').hidden=false;return}
   if((u.providerData||[]).some(p=>p&&p.providerId==='password')&&!u.emailVerified){let sent=true,code='';try{await sendEmailVerification(u)}catch(e){sent=false;code=(e&&e.code)||''}await signOut(auth);$('lerr').textContent=(sent?'Your email is not verified. A verification link has been sent to '+(u.email||'')+' (check Spam too). Verify it and log in again.':'Your email is not verified'+(code==='auth/too-many-requests'?' (a verification link was already sent, check Inbox/Spam).':' (could not send the link: '+code+').'))+' Or use "Login with Google".';return}
+  let uploader=false;
   try{await getDocs(query(collection(db,'results'),limit(1)))}   // read allowed only for admin emails (see firestore.rules)
-  catch(e){console.error('[admin] access check:',e);await signOut(auth);const c=(e&&e.code)||'';$('lerr').textContent=c==='permission-denied'?'This account is not an admin, or Firestore rules / App Check is blocking access. (permission-denied)':'Admin check failed: '+(c||(e&&e.message)||'unknown')+'. Check your internet / App Check.';return}
+  catch(first){let e=first;
+    if(e&&e.code==='permission-denied'){try{await getDoc(doc(db,'uploader_check','x'));uploader=true}catch(x){e=x}}
+    if(!uploader){console.error('[admin] access check:',e);await signOut(auth);const c=(e&&e.code)||'';$('lerr').textContent=c==='permission-denied'?'This account is not an admin, or Firestore rules / App Check is blocking access. (permission-denied)':'Admin check failed: '+(c||(e&&e.message)||'unknown')+'. Check your internet / App Check.';return}}
   $('who').textContent=u.email;$('login').hidden=true;$('app').hidden=false;
-  $('tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-t="${k}">${v}</button>`).join('');
+  $('tabs').innerHTML=Object.entries(TABS).filter(([k])=>!uploader||k==='mock').map(([k,v])=>`<button data-t="${k}">${v}</button>`).join('');
   $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.t;S.cur='';go()}};
+  S.tab=uploader?'mock':'free';S.cur='';
   await load();ensureBundle();go();
 });
 $('lbtn').onclick=async()=>{$('lerr').textContent='';try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){const c=(e&&e.code)||'';console.error('[admin] login:',c);$('lerr').textContent=/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)?'Incorrect email or password.':c==='auth/too-many-requests'?'Too many attempts. Please try again later.':c==='auth/network-request-failed'?'No internet connection.':'Login fail: '+(c||(e&&e.message)||'unknown')}};
@@ -99,13 +103,14 @@ async function load(){
 let bundleWarned=false;
 async function publishBundle(){
   try{
+    await load();   /* dusre admin ke badlav bhi shamil hon */
     const sn=await getDoc(doc(db,'cms_settings','site'));
     const j=JSON.stringify({F:S.F,I:S.I,S:sn.exists()?sn.data():null});
     if(j.length>900000){await deleteDoc(doc(db,'cms_bundle','site')).catch(()=>{});toast('CMS is too large for the bundle; the standard method will be used');return}
     await setDoc(doc(db,'cms_bundle','site'),{j,ts:Date.now()});
   }catch(e){console.warn('[bundle]',e&&e.code);if(!bundleWarned){bundleWarned=true;toast('Bundle was not saved ('+(e.code||'error')+') - add the cms_bundle rule to Firestore rules')}}
 }
-async function ensureBundle(){try{const b=await getDoc(doc(db,'cms_bundle','site'));if(!b.exists())publishBundle()}catch(e){publishBundle()}}
+async function ensureBundle(){await publishBundle()}   /* har login par taaza bundle */
 async function save(col,id,data){
   try{if(id)await setDoc(doc(db,col,id),data,{merge:true});else await addDoc(collection(db,col),data);await load();publishBundle();toast('Saved ✔');go()}
   catch(e){toast('Save fail: '+(e.code||e.message))}
@@ -123,7 +128,7 @@ function form(title,fields,v,onSave){
   m.innerHTML=`<form><h3>${esc(title)}</h3>${fields.map(f=>{
     const val=v[f.k]??f.d??'';
     if(f.t==='chk')return `<label class="chk"><input type="checkbox" name="${f.k}" ${val?'checked':''}> ${esc(f.l)}</label>`;
-    let inp=f.t==='sel'?`<select name="${f.k}">${f.o.map(([a,b])=>`<option value="${a}" ${a===val?'selected':''}>${esc(b)}</option>`).join('')}</select>`
+    let inp=f.t==='file'?`<input type="file" name="${f.k}" accept=".json,application/json">`:f.t==='sel'?`<select name="${f.k}">${f.o.map(([a,b])=>`<option value="${a}" ${a===val?'selected':''}>${esc(b)}</option>`).join('')}</select>`
       :f.t==='ta'?`<textarea name="${f.k}" rows="3">${esc(val)}</textarea>`
       :`<input type="${f.t||'text'}" name="${f.k}" value="${esc(val)}" ${f.r?'required':''}>`;
     return `<label>${esc(f.l)}${f.r?' *':''}</label>${inp}${f.h?`<div class="hint">${esc(f.h)}</div>`:''}`}).join('')}
@@ -131,7 +136,7 @@ function form(title,fields,v,onSave){
   document.body.appendChild(m);
   m.querySelector('#x').onclick=()=>m.remove();
   m.querySelector('form').onsubmit=e=>{e.preventDefault();const o={};
-    fields.forEach(f=>{const el=e.target.elements[f.k];o[f.k]=f.t==='chk'?el.checked:el.value.trim()});
+    fields.forEach(f=>{const el=e.target.elements[f.k];o[f.k]=f.t==='chk'?el.checked:f.t==='file'?el.files[0]:el.value.trim()});
     const err=onSave(o);if(err){toast(err);return}m.remove()};
 }
 
@@ -191,14 +196,34 @@ function folderForm(section,parentId,x){
     if(isNewClass&&cw){(async()=>{try{const r=await addDoc(collection(db,'cms_folders'),doc0);await addDoc(collection(db,'cms_folders'),cwDoc(section,r.id));await load();publishBundle();toast('Saved ✔');go()}catch(e){toast('Save fail: '+(e.code||e.message))}})();return}
     save('cms_folders',x?.id,doc0)});
 }
+/* Mock JSON Firestore me: mockfiles/{id}. Item ka URL "<id>.json" (id "fb-" se shuru) */
+async function uploadMock(file,oldUrl){
+  const text=(await file.text()).replace(/^\uFEFF/,'');
+  const qs=JSON.parse(text).questions;
+  if(!Array.isArray(qs)||!qs.length)throw new Error('No questions in file');
+  qs.forEach((q,n)=>{if(!(q.h||q.e)||!Array.isArray(q.o)||q.o.length<2||!(+q.a>=0&&+q.a<q.o.length))throw new Error('Check question '+(n+1))});
+  const j=JSON.stringify(JSON.parse(text));
+  if(new Blob([j]).size>1000000)throw new Error('File is larger than 1 MB');
+  const id=/^fb-[\w-]+\.json$/.test(oldUrl||'')?oldUrl.slice(0,-5):'fb-'+Date.now();
+  await setDoc(doc(db,'mockfiles',id),{j,ts:Date.now()});
+  return id+'.json';
+}
 function itemForm(folderId,x){
   form(x?'Edit content':'New content',[
     {k:'kind',l:'Type',t:'sel',o:Object.entries(KIND).map(([a,b])=>[a,b[1]]),d:'video'},
     {k:'title',l:'Title',r:1},{k:'desc',l:'Description'},
-    {k:'url',l:'URL',r:1,h:'YouTube/PDF link, or a mock file name on your site (e.g. maths-mock-1.json).'},
+    {k:'file',l:'Upload mock test (.json)',t:'file',h:'For a mock test, choose the file here and leave URL empty.'},
+    {k:'url',l:'URL',h:'YouTube/PDF link, or a mock file name on your site (e.g. maths-mock-1.json).'},
     {k:'published',l:'Show on website',t:'chk',d:true}],x||{published:true},o=>{
-    if(!o.title||!o.url)return'Title and URL are required';if(!okUrl(o.url))return'URL must start with https://';
-    save('cms_items',x?.id,{...o,folderId,order:x?.order??S.I.length})});
+    const {file,...d}=o;
+    if(file){
+      if(!o.title)return'Title is required';
+      uploadMock(file,x?.url).then(url=>save('cms_items',x?.id,{...d,kind:'test',url,folderId,order:x?.order??S.I.length}))
+        .catch(e=>toast('Upload fail: '+(e.code||e.message)));
+      return;
+    }
+    if(!o.title||!o.url)return'Title and URL (or a file) are required';if(!okUrl(o.url))return'URL must start with https://';
+    save('cms_items',x?.id,{...d,folderId,order:x?.order??S.I.length})});
 }
 
 async function notice(){

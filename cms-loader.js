@@ -31,7 +31,13 @@ async function jsonTest(url){
   const name=String(url).split(/[?#]/)[0].split('/').pop();
   const get=async p=>{const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw new Error(p+' '+r.status);return r};
   let html=await (await get('_template.html')).text();
-  const j=await (await get(name)).json(),qs=j.questions||[];
+  let j;
+  if(name.startsWith('fb-')){                       /* admin se upload hua mock: Firestore se */
+    const d=await getDoc(doc(window.rvsFirebase.db,'mockfiles',name.slice(0,-5)));
+    if(!d.exists())throw new Error('mock not found');
+    j=JSON.parse(d.data().j);
+  }else j=await (await get(name)).json();
+  const qs=j.questions||[];
   if(!qs.length)throw new Error('no questions');
   const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const js=v=>JSON.stringify(v).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
@@ -206,8 +212,12 @@ async function boot(){
   if(!window.rvsFirebase){dropRet();return}
   try{
     const db=window.rvsFirebase.db;
-    const [f,i,s]=await Promise.all([getDocs(collection(db,'cms_folders')),getDocs(collection(db,'cms_items')),getDoc(doc(db,'cms_settings','site'))]);
-    const data={F:f.docs.map(d=>({id:d.id,...d.data()})),I:i.docs.map(d=>({id:d.id,...d.data()})),S:s.exists()?s.data():null};
+    let data=null;                                   /* pehle bundle: poora CMS 1 read me */
+    try{const b=await getDoc(doc(db,'cms_bundle','site'));if(b.exists()){const x=JSON.parse(b.data().j);if(Array.isArray(x.F)&&Array.isArray(x.I))data=x}}catch(e){}
+    if(!data){
+      const [f,i,s]=await Promise.all([getDocs(collection(db,'cms_folders')),getDocs(collection(db,'cms_items')),getDoc(doc(db,'cms_settings','site'))]);
+      data={F:f.docs.map(d=>({id:d.id,...d.data()})),I:i.docs.map(d=>({id:d.id,...d.data()})),S:s.exists()?s.data():null};
+    }
     render(data);tryRestore();dropRet();
     try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
   }catch(e){console.warn('[RVS CMS] load failed:',e&&e.code||e)}
