@@ -576,7 +576,7 @@ function rvsShim(getUid){
 
 function rvsGuard(cfg){
  if(window.__rvsGuardOn)return;window.__rvsGuardOn=true;
- function adm(){try{var f=window.rvsFirebase||window.parent.rvsFirebase,u=f&&f.auth&&f.auth.currentUser;return !!(u&&String(u.email||'').toLowerCase()==='sagarbose99@gmail.com')}catch(e){return false}}
+ function adm(){try{var f=window.rvsFirebase||window.parent.rvsFirebase,u=f&&f.auth&&f.auth.currentUser;return !!(u&&['sagarbose99@gmail.com','surendra22d@gmail.com'].includes(String(u.email||'').toLowerCase()))}catch(e){return false}}
  var d=document,st=d.createElement('style');st.id='rvs-guard-css';
  st.textContent='@media print{body *{display:none!important}body::before{content:"Printing is disabled - RVS VIDYAPEETH";display:block!important;font:700 20px Arial;padding:40px}}'
  +'*{-webkit-touch-callout:none}body *{-webkit-user-select:none;user-select:none}input,textarea,select{-webkit-user-select:text!important;user-select:text!important}'
