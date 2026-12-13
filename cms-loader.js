@@ -33,9 +33,16 @@ async function jsonTest(url){
   let html=await (await get('_template.html')).text();
   let j;
   if(name.startsWith('fb-')){                       /* admin se upload hua mock: Firestore se */
-    const d=await getDoc(doc(window.rvsFirebase.db,'mockfiles',name.slice(0,-5)));
-    if(!d.exists())throw new Error('mock not found');
-    j=JSON.parse(d.data().j);
+    /* COST FIX: mock ki file student ke browser me 24 ghante save; dobara kholne par Firestore read nahi lagta */
+    const CK='RVS_MOCK_'+name,TTL=24*3600*1000;let raw=null;
+    try{const c=JSON.parse(localStorage.getItem(CK)||'null');if(c&&c.j&&Date.now()-c.t<TTL)raw=c.j}catch(e){}
+    if(!raw){
+      const d=await getDoc(doc(window.rvsFirebase.db,'mockfiles',name.slice(0,-5)));
+      if(!d.exists())throw new Error('mock not found');
+      raw=d.data().j;
+      try{localStorage.setItem(CK,JSON.stringify({t:Date.now(),j:raw}))}catch(e){}   /* storage full ho to bhi chalega */
+    }
+    j=JSON.parse(raw);
   }else j=await (await get(name)).json();
   const qs=j.questions||[];
   if(!qs.length)throw new Error('no questions');
