@@ -21,7 +21,9 @@
   /* Reason: controls video ke ANDAR (overlay) hain, jaise YouTube/Netflix me, isse screen ki jagah bachti hai */
   .player { position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:14px; overflow:hidden; user-select:none; -webkit-user-select:none; }
   .player:fullscreen { border-radius:0; aspect-ratio:auto; }
-  .player iframe { position:absolute; left:0; width:100%; top:-72px; height:calc(100% + 144px); border:0; pointer-events:none; }
+  /* HD mode: iframe ka andar ka size (--qk guna) bada hota hai aur transform se wapas utna hi dikhaya jata hai.
+     YouTube quality player ke size dekh kar chunta hai, bada size = zyada quality (agar internet allow kare). Dikhne wala size same rehta hai. */
+  .player iframe { position:absolute; left:0; width:calc(100% * var(--qk,1)); top:-72px; height:calc((100% + 144px) * var(--qk,1)); border:0; pointer-events:none; transform-origin:0 0; transform:scale(calc(1 / var(--qk,1))); }
   /* Reason: iframe ko upar-neeche 72px bada kiya; YouTube ka title/logo/link iframe ke kinaare par hota hai, wo box ke bahar (overflow:hidden) kat jaata hai. Video ka size same rehta hai. */
   .endcover { position:absolute; inset:0; z-index:2; background:#000; display:none; } /* Reason: video khatam hone par YouTube ke suggested videos/logo chhupane ke liye */
   .player.ended .endcover { display:block; }
@@ -30,8 +32,8 @@
   .player.short:fullscreen { width:100%; aspect-ratio:auto; }
   /* Full screen (page ke andar): video ka size nahi katta, YouTube ka logo/title wali patti ab bhi box ke bahar rehti hai */
   .player.pfs { position:fixed; inset:0; z-index:9999; width:100vw; height:100dvh; aspect-ratio:auto; border-radius:0; margin:0; }
-  .player.pfs iframe { width:min(100%, calc(100dvh * 16 / 9)); left:50%; transform:translateX(-50%); }
-  .player.short.pfs iframe { width:min(100%, calc(100dvh * 9 / 16)); }
+  .player.pfs iframe { width:calc(min(100%, calc(100dvh * 16 / 9)) * var(--qk,1)); left:50%; transform:translateX(calc(-50% / var(--qk,1))) scale(calc(1 / var(--qk,1))); }
+  .player.short.pfs iframe { width:calc(min(100%, calc(100dvh * 9 / 16)) * var(--qk,1)); }
   /* Apna Hindi notification (full screen me aate hi kuch second dikhta hai) */
   .fstoast { position:absolute; left:50%; bottom:96px; transform:translate(-50%,8px); z-index:5; max-width:88%; padding:9px 18px; border-radius:24px; background:rgba(10,22,48,.88); border:1px solid rgba(213,166,66,.55); color:#fff; font-size:13px; line-height:1.4; text-align:center; opacity:0; pointer-events:none; transition:opacity .4s, transform .4s; }
   .fstoast.show { opacity:1; transform:translate(-50%,0); }
@@ -46,6 +48,19 @@
   .bigplay.hide { opacity:0; }
 
   /* Double-tap par +10 / -10 ka chhota feedback */
+  /* PREMIUM double-tap seek: navy glass half-circle + gold arrows (emoji ki jagah) */
+  .seekfx { position:absolute; top:0; bottom:0; width:38%; z-index:3; pointer-events:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; opacity:0; transition:opacity .2s; color:#f8e08e; font-weight:700; font-size:13px; letter-spacing:.06em; text-shadow:0 1px 6px rgba(0,0,0,.6); }
+  .seekfx.l { left:0; background:radial-gradient(110% 95% at 0% 50%, rgba(10,22,48,.78) 0%, rgba(10,22,48,.5) 45%, rgba(10,22,48,0) 72%); }
+  .seekfx.r { right:0; background:radial-gradient(110% 95% at 100% 50%, rgba(10,22,48,.78) 0%, rgba(10,22,48,.5) 45%, rgba(10,22,48,0) 72%); }
+  .seekfx.show { opacity:1; }
+  .seekfx .chev { width:46px; height:31px; fill:none; stroke:#f8e08e; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 6px rgba(213,166,66,.55)); }
+  .seekfx .chev path { opacity:.2; }
+  .seekfx.show.r .chev path { animation:chevp .7s ease-out both; }
+  .seekfx.show.l .chev path { animation:chevp .7s ease-out both; }
+  .seekfx.r .chev path:nth-child(1), .seekfx.l .chev path:nth-child(3) { animation-delay:0s !important; }
+  .seekfx.r .chev path:nth-child(2), .seekfx.l .chev path:nth-child(2) { animation-delay:.12s !important; }
+  .seekfx.r .chev path:nth-child(3), .seekfx.l .chev path:nth-child(1) { animation-delay:.24s !important; }
+  @keyframes chevp { 0% { opacity:.2; } 35% { opacity:1; } 100% { opacity:.35; } }
   .flash { position:absolute; top:50%; transform:translateY(-50%); z-index:3; padding:10px 16px; border-radius:30px; background:rgba(0,0,0,.6); font-size:14px; opacity:0; transition:opacity .25s; pointer-events:none; }
   .flash.l { left:12%; } .flash.r { right:12%; }
   .flash.show { opacity:1; }
@@ -90,17 +105,10 @@
   .player.started .poster { opacity:0; visibility:hidden; transition:opacity .45s, visibility 0s .45s; }
   .poster .pbrand { letter-spacing:.34em; font-size:11px; font-weight:800; color:#f8e08e; }
   .poster .ptitle { font-size:14px; font-weight:600; color:rgba(255,255,255,.88); max-width:80%; line-height:1.35; }
-  /* Quality button + menu (premium gold look) */
-  .qbtn { display:flex; align-items:center; gap:6px; background:rgba(213,166,66,.14); border:1px solid rgba(213,166,66,.55); color:#f8e08e; padding:5px 10px; border-radius:16px; font-size:13px; font-weight:600; cursor:pointer; }
-  .qbtn svg { width:15px; height:15px; fill:#f8e08e; }
-  .qbtn:hover, .qbtn:active { background:rgba(213,166,66,.26); }
-  .hdtag { font-style:normal; font-size:9px; font-weight:800; letter-spacing:.06em; color:#0d1b3a; background:linear-gradient(135deg,#f8e08e,#d5a642); border-radius:4px; padding:1px 4px; }
-  .qbtn .hdtag { display:none; } .qbtn.hd .hdtag { display:inline-block; }
-  .menu.qm { min-width:156px; border:1px solid rgba(213,166,66,.4); backdrop-filter:blur(10px); }
-  .menu.qm .qh { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:rgba(248,224,142,.75); padding:6px 12px 4px; }
-  .menu.qm button { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-  .menu.qm button.on::after { content:"\2713"; color:#f8e08e; }
-  @media (max-width:520px) { .qbtn .qlab { display:none; } .qbtn { padding:5px 8px; } }
+  /* HD button */
+  .hdbtn { display:flex; align-items:center; gap:5px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.28); color:rgba(255,255,255,.85); padding:5px 11px; border-radius:16px; font-size:12px; font-weight:800; letter-spacing:.08em; cursor:pointer; }
+  .hdbtn small { font-size:10px; font-weight:700; letter-spacing:0; opacity:.9; }
+  .hdbtn.on { background:linear-gradient(135deg,#f8e08e,#d5a642); border-color:#f8e08e; color:#0d1b3a; box-shadow:0 0 12px rgba(213,166,66,.45); }
   .wm { position:absolute; z-index:3; pointer-events:none; color:rgba(255,255,255,.2); font-size:10px; text-shadow:0 0 2px rgba(0,0,0,.5); opacity:0; transition:opacity .8s ease-in-out; white-space:nowrap; }
   .wm.on { opacity:1; } /* Reason: email sirf kuch der halka sa fade-in/out hota hai, hamesha nahi dikhta */
 </style>
@@ -121,8 +129,8 @@
     <div class="bigplay" id="bigplay"><span>
       <svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
     </span></div>
-    <div class="flash l" id="flashL">⏪ 10s</div>
-    <div class="flash r" id="flashR">10s ⏩</div>
+    <div class="seekfx l" id="flashL"><svg class="chev" viewBox="0 0 36 24" aria-hidden="true"><path d="M30 4l-8 8 8 8"/><path d="M21 4l-8 8 8 8"/><path d="M12 4l-8 8 8 8"/></svg><span class="sl">10 seconds</span></div>
+    <div class="seekfx r" id="flashR"><svg class="chev" viewBox="0 0 36 24" aria-hidden="true"><path d="M6 4l8 8-8 8"/><path d="M15 4l8 8-8 8"/><path d="M24 4l8 8-8 8"/></svg><span class="sl">10 seconds</span></div>
 
     <div class="bar" id="bar">
       <input type="range" id="seek" min="0" max="100" step="0.1" value="0">
@@ -135,10 +143,7 @@
           <span class="time" id="time">0:00 / 0:00</span>
         </div>
         <div class="grp">
-          <div class="speedwrap">
-            <button class="qbtn" id="qBtn" title="Video quality"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3.3h-4L10.7 6a7.4 7.4 0 00-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.7h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12 15.5A3.5 3.5 0 1112 8.500a3.5 3.5 0 010 7z"/></svg><span class="qlab">Auto</span><i class="hdtag">HD</i></button>
-            <div class="menu qm" id="qmenu"></div>
-          </div>
+          <button class="hdbtn" id="hdBtn" title="HD mode: higher quality when your internet allows"><span>HD</span><small id="hdq"></small></button>
           <div class="speedwrap">
             <button class="speedbtn" id="speedBtn">1x</button>
             <div class="menu" id="menu"></div>
@@ -241,6 +246,7 @@ $("muteBtn").innerHTML = ICON.vol;
     events: {
       onReady: () => { noCC(); ticker = setInterval(update, 400); setInterval(() => { try { if (isPlaying()) localStorage.setItem(PK, String(Math.floor(player.getCurrentTime()))); } catch (e) {} }, 5000); },
       onApiChange: noCC,
+      onPlaybackQualityChange: (e) => { const m = { hd2160: "4K", hd1440: "1440p", hd1080: "1080p", hd720: "720p", large: "480p", medium: "360p", small: "240p", tiny: "144p" }; $("hdq").textContent = m[e.data] || ""; },
       onStateChange: (e) => { if (e.data === 1) noCC(); onStateChange(e); if (e.data === 0) { try { localStorage.removeItem(PK); } catch (x) {} } },
       onError: () => say("This video cannot be played right now. Please try again later or contact RVS Vidyapeeth.")
     }
@@ -257,8 +263,7 @@ function noCC() {
   try { player.setOption("captions", "track", {}); } catch (e) {}
 }
 function onStateChange(e) {
-  if (e.data === 1) { box.classList.add("started"); qOnPlay(); }   // pehli baar play hote hi poster hat jata hai
-  if (e.data === 1 || e.data === 3) buildQ();
+  if (e.data === 1) { box.classList.add("started"); if (!hdInit) { hdInit = true; applyHD(); } }   // pehli baar play hote hi poster hat jata hai
   box.classList.toggle("ended", e.data === 0);   // Reason: end hone par black cover
   const p = e.data === YT.PlayerState.PLAYING;
   $("playBtn").innerHTML = p ? ICON.pause : ICON.play;
@@ -306,63 +311,8 @@ $("menu").onclick = (e) => {
   [...$("menu").children].forEach(b => b.classList.toggle("on", b.dataset.v === v));
   $("menu").classList.remove("open");
 };
-document.addEventListener("click", () => { $("menu").classList.remove("open"); $("qmenu").classList.remove("open"); });
-$("speedBtn").addEventListener("click", () => $("qmenu").classList.remove("open"));
+document.addEventListener("click", () => $("menu").classList.remove("open"));
 
-/* ===== Quality menu =====
-   Reason: YouTube embedded player quality ko sirf "suggest" karne deta hai (guarantee nahi). Isliye pehle quality set karte hain,
-   aur agar na lage to wahi position se ek baar video dobara load karte hain. Video ke liye jo quality hai hi nahi, wo menu me nahi dikhti. */
-const QL = { hd2160: "2160p", hd1440: "1440p", hd1080: "1080p", hd720: "720p", large: "480p", medium: "360p", small: "240p", tiny: "144p" };
-const QHD = { hd2160: 1, hd1440: 1, hd1080: 1, hd720: 1 };
-let qPref = "auto", qTried = "", qAvail = [], qKey = "";
-try { const sv = localStorage.getItem("RVS_QPREF"); if (sv && (sv === "auto" || QL[sv])) qPref = sv; } catch (e) {}
-const curQ = () => { try { return player.getPlaybackQuality() || ""; } catch (e) { return ""; } };
-function buildQ() {
-  let av = []; try { av = (player.getAvailableQualityLevels() || []).filter((q) => QL[q]); } catch (e) {}
-  if (!av.length) av = ["hd1080", "hd720", "large", "medium", "small", "tiny"];   // jab tak YouTube list na de
-  qAvail = av;
-  const k = av.join(",");
-  if (k !== qKey) {
-    qKey = k;
-    $("qmenu").innerHTML = '<div class="qh">Video quality</div><button data-q="auto">Auto</button>' + av.map((q) => `<button data-q="${q}"><span>${QL[q]}</span>${QHD[q] ? '<i class="hdtag">HD</i>' : ""}</button>`).join("");
-  }
-  markQ();
-}
-function markQ() {
-  [...$("qmenu").querySelectorAll("button")].forEach((b) => b.classList.toggle("on", b.dataset.q === qPref));
-  const c = curQ(), shown = qPref === "auto" ? c : qPref;
-  $("qBtn").querySelector(".qlab").textContent = qPref === "auto" ? (QL[c] ? "Auto " + QL[c] : "Auto") : QL[qPref];
-  $("qBtn").classList.toggle("hd", !!QHD[shown]);
-}
-let qToastTimer;
-function qToast(m) { const t = $("qtoast"); t.textContent = m; t.classList.add("show"); clearTimeout(qToastTimer); qToastTimer = setTimeout(() => t.classList.remove("show"), 2000); }
-function applyQ(q) {
-  try {
-    if (q === "auto") { if (player.setPlaybackQualityRange) player.setPlaybackQualityRange("tiny", "highres"); player.setPlaybackQuality("default"); }
-    else { if (player.setPlaybackQualityRange) player.setPlaybackQualityRange(q, q); player.setPlaybackQuality(q); }
-  } catch (e) {}
-}
-function reloadWithQ(q) {
-  if (!player || !curId || !qAvail.includes(q)) return;
-  let t = 0; try { t = player.getCurrentTime(); } catch (e) {}
-  qTried = q; box.classList.remove("started");   // dobara load ke beech YouTube ka thumbnail na dikhe
-  try { player.loadVideoById({ videoId: curId, startSeconds: t, suggestedQuality: q }); } catch (e) {}
-}
-function qOnPlay() {
-  buildQ();
-  if (qPref === "auto" || qTried === qPref) return;
-  applyQ(qPref); qTried = qPref;
-  setTimeout(() => { if (curQ() !== qPref && isPlaying()) reloadWithQ(qPref); }, 1800);
-}
-$("qBtn").onclick = (e) => { e.stopPropagation(); $("menu").classList.remove("open"); buildQ(); $("qmenu").classList.toggle("open"); };
-$("qmenu").onclick = (e) => {
-  const b = e.target.closest("button"); if (!b || !b.dataset.q) return;
-  const q = b.dataset.q; qPref = q; qTried = "";
-  try { localStorage.setItem("RVS_QPREF", q); } catch (x) {}
-  applyQ(q); markQ(); $("qmenu").classList.remove("open");
-  qToast(q === "auto" ? "Quality: Auto" : "Quality: " + QL[q]);
-  if (q !== "auto" && isPlaying()) { qTried = q; setTimeout(() => { if (curQ() !== q) reloadWithQ(q); }, 1200); }
-};
 
 /* Fullscreen: poora box (Reason: overlay aur controls bhi saath me aayein) */
 // Reason: browser ka asli fullscreen apna "exit full screen" notification dikhata hai jo hata nahi sakte.
@@ -373,17 +323,52 @@ function setFS(on) {
   /* FIX: full screen me Android Back dabane par pehle full screen band ho, seedha page se bahar (homepage) na jaye */
   if (on && !pfsPushed) { try { history.pushState({ pfs: 1 }, "", location.href); pfsPushed = true; } catch (e) {} }
   else if (!on && pfsPushed) { pfsPushed = false; if (history.state && history.state.pfs) { try { history.back(); } catch (e) {} } }
-  box.classList.toggle("pfs", on); document.body.style.overflow = on ? "hidden" : "";
+  box.classList.toggle("pfs", on); document.body.style.overflow = on ? "hidden" : ""; setTimeout(applyHD, 80);
   const t = $("fstoast"); clearTimeout(toastTimer); t.classList.remove("show");
   if (on) { setTimeout(() => t.classList.add("show"), 250); toastTimer = setTimeout(() => t.classList.remove("show"), 3800); }  // Reason: sirf 3-4 sec dikhe, phir apne aap hat jaye
 }
 $("fsBtn").onclick = () => setFS(!box.classList.contains("pfs"));
+
+/* ===== HD mode =====
+   Reason: YouTube ne quality set karne wale functions band kar diye hain. Ab sirf ek tareeka bacha hai: YouTube player ke size ke hisaab se quality chunta hai,
+   isliye HD mode me player ka andar ka size bada kar dete hain (dikhne wala size wahi). Internet kamzor ho to YouTube khud quality ghata deta hai. */
+let hdOn = false, hdInit = false, qToastTimer;
+try { hdOn = localStorage.getItem("RVS_HD") === "1"; } catch (e) {}
+function applyHD() {
+  let k = 1;
+  if (hdOn) {
+    let vw = box.clientWidth;
+    try { const f = player && player.getIframe && player.getIframe(); if (f) vw = f.getBoundingClientRect().width || vw; } catch (e) {}
+    const dpr = window.devicePixelRatio || 1;
+    if (vw > 0) k = Math.min(4, Math.max(1, (1920 / dpr) / vw));
+  }
+  box.style.setProperty("--qk", k.toFixed(3));
+  $("hdBtn").classList.toggle("on", hdOn);
+}
+$("hdBtn").onclick = () => {
+  hdOn = !hdOn; try { localStorage.setItem("RVS_HD", hdOn ? "1" : "0"); } catch (e) {}
+  applyHD();
+  const t = $("qtoast"); t.textContent = hdOn ? "HD mode on - quality rises when your internet allows" : "Auto quality"; t.classList.add("show");
+  clearTimeout(qToastTimer); qToastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+};
+window.addEventListener("resize", applyHD); window.addEventListener("orientationchange", () => setTimeout(applyHD, 150));
+applyHD();
 window.addEventListener("popstate", () => { if (box.classList.contains("pfs")) { pfsPushed = false; setFS(false); } });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setFS(false); });
 
 /* ===== 4. Video par tap: single = play/pause, double = +/-10 sec =====
    Reason: mobile par double-tap se aage-peeche karna sabko aata hai */
-let lastTap = 0, tapTimer;
+let lastTap = 0, tapTimer, fxAcc = 0, fxSide = 0, fxLast = 0, fxTimer;
+/* lagataar double-tap par 10 -> 20 -> 30 seconds jodte hue dikhata hai */
+function seekFx(left) {
+  const side = left ? -1 : 1, now = Date.now();
+  fxAcc = (side === fxSide && now - fxLast < 1000) ? fxAcc + 10 : 10; fxSide = side; fxLast = now;
+  const f = $(left ? "flashL" : "flashR");
+  $(left ? "flashR" : "flashL").classList.remove("show");
+  f.querySelector(".sl").textContent = fxAcc + " seconds";
+  f.classList.remove("show"); void f.offsetWidth; f.classList.add("show");
+  clearTimeout(fxTimer); fxTimer = setTimeout(() => f.classList.remove("show"), 750);
+}
 $("shield").addEventListener("click", (e) => {
   showBar();
   const now = Date.now();
@@ -393,8 +378,7 @@ $("shield").addEventListener("click", (e) => {
     clearTimeout(tapTimer);
     const left = x < rect.width / 2;
     skip(left ? -10 : 10);
-    const f = $(left ? "flashL" : "flashR");
-    f.classList.add("show"); setTimeout(() => f.classList.remove("show"), 600);
+    seekFx(left);
   } else {
     tapTimer = setTimeout(togglePlay, 300);
   }
