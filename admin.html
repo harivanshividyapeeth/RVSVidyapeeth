@@ -66,12 +66,13 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2800)};
 const okUrl=u=>/^https?:\/\//i.test(u)||/^[\w\-./]+\.(html|pdf|json)$/i.test(u);
 const KIND={video:['🎬','YouTube Video'],test:['📝','Mock Test (.json / page)'],pdf:['📎','Class PDF'],notes:['📒','Notes'],link:['🔗','Other Link']};
-const TABS={free:'🎓 Free Classes',mock:'📝 Mock Tests',notice:'📢 Notice',results:'🏆 Results',top:'🥇 Top 10',testi:'💬 Reviews',prog:'📋 Student Progress',users:'👥 Users',pause:'⏸ Pause Log',rank:'⚙️ Settings',loc:'📍 Locations'};
+const TABS={appr:'✅ Approvals',free:'🎓 Free Classes',mock:'📝 Mock Tests',notice:'📢 Notice',results:'🏆 Results',top:'🥇 Top 10',testi:'💬 Reviews',prog:'📋 Student Progress',users:'👥 Users',pause:'⏸ Pause Log',rank:'⚙️ Settings',loc:'📍 Locations',myreq:'⏳ My Requests'};
 const CLASS_SECTIONS=['free'];   /* jin tabs ke har class folder me "Classwise Mock Test" folder rahega (paid class ka tab banao to yahan uska naam jod do) */
 const CW_TITLE='Classwise Mock Test';
 const cwDoc=(section,parentId)=>({section,parentId,title:CW_TITLE,desc:'Mock tests for this class',icon:'📝',kind:'cwmock',order:-1,published:true});
 const QUICK={free:[['Maths','free-maths'],['Short Trick','free-short'],['Calculation','free-calc'],['Vocabulary','free-vocab']],mock:[['Maths','maths'],['Chhattisgarh Tribes','mock-cg-tribes']]};
 let S={tab:'free',cur:'',F:[],I:[]};
+let editor=false;   /* Surendra jaise editor: sab badlav admin ki approval ke liye 'pending' me jaate hain */
 
 /* ---------- auth ---------- */
 onAuthStateChanged(auth,async u=>{
@@ -82,11 +83,12 @@ onAuthStateChanged(auth,async u=>{
   catch(first){let e=first;
     if(e&&e.code==='permission-denied'){try{await getDoc(doc(db,'uploader_check','x'));uploader=true}catch(x){e=x}}
     if(!uploader){console.error('[admin] access check:',e);await signOut(auth);const c=(e&&e.code)||'';$('lerr').textContent=c==='permission-denied'?'This account is not an admin, or Firestore rules / App Check is blocking access. (permission-denied)':'Admin check failed: '+(c||(e&&e.message)||'unknown')+'. Check your internet / App Check.';return}}
+  editor=uploader;if(!uploader){try{const pc=(await getCountFromServer(query(collection(db,'pending'),where('status','==','pending')))).data().count;TABS.appr='✅ Approvals'+(pc?' ('+pc+')':'')}catch(e){}}
   $('who').textContent=u.email;$('login').hidden=true;$('app').hidden=false;
-  $('tabs').innerHTML=Object.entries(TABS).filter(([k])=>!uploader||k==='mock').map(([k,v])=>`<button data-t="${k}">${v}</button>`).join('');
+  $('tabs').innerHTML=Object.entries(TABS).filter(([k])=>uploader?(k==='mock'||k==='free'||k==='myreq'):k!=='myreq').map(([k,v])=>`<button data-t="${k}">${v}</button>`).join('');
   $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.t;S.cur='';go()}};
   S.tab=uploader?'mock':'free';S.cur='';
-  await load();ensureBundle();go();
+  await load();if(!uploader)ensureBundle();go();
 });
 $('lbtn').onclick=async()=>{$('lerr').textContent='';try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){const c=(e&&e.code)||'';console.error('[admin] login:',c);$('lerr').textContent=/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)?'Incorrect email or password.':c==='auth/too-many-requests'?'Too many attempts. Please try again later.':c==='auth/network-request-failed'?'No internet connection.':'Login fail: '+(c||(e&&e.message)||'unknown')}};
 $('gbtn').onclick=async()=>{$('lerr').textContent='';try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){const c=e&&e.code;$('lerr').textContent=(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')?'':c==='auth/unauthorized-domain'?'Add this domain in Firebase > Authentication > Settings > Authorized domains.':c==='auth/popup-blocked'?'Popup blocked - allow popups and try again.':'Google login fail: '+(c||e.message)}};
@@ -111,15 +113,23 @@ async function publishBundle(){
   }catch(e){console.warn('[bundle]',e&&e.code);if(!bundleWarned){bundleWarned=true;toast('Bundle was not saved ('+(e.code||'error')+') - add the cms_bundle rule to Firestore rules')}}
 }
 async function ensureBundle(){await publishBundle()}   /* har login par taaza bundle */
+/* Sab content badlav yahin se: admin ke liye turant live, editor ke liye 'pending' (admin approve kare tab live) */
+const newId=col=>doc(collection(db,col)).id;
+const titleOf=id=>(S.F.concat(S.I).find(x=>x.id===id)||{}).title||id;
+async function applyOps(ops){const b=writeBatch(db);ops.forEach(o=>{const r=doc(db,o.col,o.id);o.t==='del'?b.delete(r):b.set(r,o.data,{merge:!!o.m})});await b.commit()}
+async function submit(ops,title){
+  if(editor){await addDoc(collection(db,'pending'),{by:auth.currentUser.email,uid:auth.currentUser.uid,title:String(title||'Change').slice(0,150),ops:JSON.stringify(ops),status:'pending',ts:Date.now()});toast('Sent to admin for approval ⏳');return false}
+  await applyOps(ops);await load();publishBundle();return true;
+}
 async function save(col,id,data){
-  try{if(id)await setDoc(doc(db,col,id),data,{merge:true});else await addDoc(collection(db,col),data);await load();publishBundle();toast('Saved ✔');go()}
+  try{const nid=id||newId(col);if(await submit([{t:'set',col,id:nid,data,m:!!id}],(id?'Edit ':'New ')+(col==='cms_items'?'content: ':'folder: ')+(data.title||nid)))toast('Saved ✔');go()}
   catch(e){toast('Save fail: '+(e.code||e.message))}
 }
-async function del(col,id){try{await deleteDoc(doc(db,col,id));await load();publishBundle();toast('Deleted');go()}catch(e){toast('Delete fail: '+(e.code||e.message))}}
+async function del(col,id){try{if(await submit([{t:'del',col,id}],'Delete '+(col==='cms_items'?'content: ':'folder: ')+titleOf(id)))toast('Deleted');go()}catch(e){toast('Delete fail: '+(e.code||e.message))}}
 async function move(list,col,x,dir){
   const a=[...list].sort(byOrder),i=a.findIndex(y=>y.id===x.id),j=i+dir;if(j<0||j>=a.length)return;
-  [a[i],a[j]]=[a[j],a[i]];const b=writeBatch(db);a.forEach((y,n)=>b.set(doc(db,col,y.id),{order:n},{merge:true}));
-  try{await b.commit();await load();publishBundle();go()}catch(e){toast('Order fail')}
+  [a[i],a[j]]=[a[j],a[i]];
+  try{if(await submit(a.map((y,n)=>({t:'set',col,id:y.id,data:{order:n},m:1})),'Reorder: '+x.title))go();else go()}catch(e){toast('Order fail')}
 }
 
 /* ---------- form modal ---------- */
@@ -143,7 +153,49 @@ function form(title,fields,v,onSave){
 /* ---------- views ---------- */
 function go(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
-  ({free:content,mock:content,notice:notice,results:results,top:top10,testi:reviews,prog:progress,users:usersTab,pause:pauseLog,rank:rankSettings,loc:locTab})[S.tab]();
+  ({appr:approvals,myreq:myReqs,free:content,mock:content,notice:notice,results:results,top:top10,testi:reviews,prog:progress,users:usersTab,pause:pauseLog,rank:rankSettings,loc:locTab})[S.tab]();
+}
+/* ---------- approvals (admin) / my requests (editor) ---------- */
+function opLines(ops){
+  const L=[],ro=ops.filter(o=>o.t==='set'&&o.data&&Object.keys(o.data).join()==='order');
+  if(ro.length)L.push('↕ Reorder ('+ro.length+' items)');
+  ops.filter(o=>!ro.includes(o)).forEach(o=>{const d=o.data||{};let s;
+    if(o.t==='del')s='🗑 Delete: '+esc(titleOf(o.id));
+    else if(o.col==='mockfiles'){let q='';try{const j=JSON.parse(d.j);q=(j.title||'Mock')+' — '+(j.questions||[]).length+' questions'}catch(e){q='mock file'}s='📝 Mock file: '+esc(q)}
+    else if(o.col==='cms_folders')s='📁 Folder: '+esc(d.title||titleOf(o.id))+(d.published===false?' (hidden)':'');
+    else s='📄 '+esc((KIND[d.kind]||[''])[0]||'')+' '+esc(d.title||titleOf(o.id))+(d.url?' — '+esc(d.url):'')+(d.published===false?' (hidden)':'');
+    L.push(s)});
+  return L;
+}
+async function approvals(){
+  const v=$('view');v.innerHTML='<div class="card empty">Loading…</div>';
+  try{
+    const q=await getDocs(query(collection(db,'pending'),where('status','==','pending'),limit(50)));
+    const R=q.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>x.ts-y.ts);
+    const tb=document.querySelector('#tabs button[data-t="appr"]');if(tb)tb.textContent='✅ Approvals'+(R.length?' ('+R.length+')':'');
+    if(!R.length){v.innerHTML='<div class="card empty">No pending requests ✔</div>';return}
+    v.innerHTML=R.map(r=>{let ops=[];try{ops=JSON.parse(r.ops)}catch(e){}
+      return `<div class="card"><b>${esc(r.title)}</b><div class="hint">${esc(r.by)} • ${new Date(r.ts).toLocaleString('en-IN')}</div>
+      <ul style="margin:8px 0 0;padding-left:18px;font-size:13px">${opLines(ops).map(x=>'<li>'+x+'</li>').join('')}</ul>
+      <div class="mb"><button class="btn red sm" data-r="${r.id}">Reject</button><button class="btn gold sm" data-a="${r.id}">Approve &amp; Publish</button></div></div>`}).join('');
+    v.onclick=async e=>{const b=e.target.closest('button');if(!b||!(b.dataset.a||b.dataset.r))return;
+      const id=b.dataset.a||b.dataset.r,r=R.find(x=>x.id===id);if(!r)return;
+      try{
+        if(b.dataset.a){if(!confirm('Approve and publish this change?'))return;await applyOps(JSON.parse(r.ops));await setDoc(doc(db,'pending',id),{status:'approved',doneAt:Date.now(),ops:''},{merge:true});await load();publishBundle();toast('Approved ✔ Published')}
+        else{if(!confirm('Reject this request?'))return;await setDoc(doc(db,'pending',id),{status:'rejected',doneAt:Date.now(),ops:''},{merge:true});toast('Rejected')}
+        approvals();
+      }catch(er){toast('Fail: '+(er.code||er.message))}};
+  }catch(e){v.innerHTML='<div class="card empty">Could not load: '+esc(e.code||e.message)+'</div>'}
+}
+async function myReqs(){
+  const v=$('view');v.innerHTML='<div class="card empty">Loading…</div>';
+  try{
+    const q=await getDocs(query(collection(db,'pending'),where('uid','==',auth.currentUser.uid),limit(50)));
+    const R=q.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>y.ts-x.ts);
+    if(!R.length){v.innerHTML='<div class="card empty">No requests yet.</div>';return}
+    const st={pending:['Waiting for approval',''],approved:['Approved ✔ Live',''],rejected:['Rejected','d']};
+    v.innerHTML=R.map(r=>`<div class="row"><div class="t" style="cursor:default"><strong>${esc(r.title)}</strong><small>${new Date(r.ts).toLocaleString('en-IN')}</small></div><span class="badge ${(st[r.status]||['','d'])[1]}">${esc((st[r.status]||[r.status])[0])}</span></div>`).join('');
+  }catch(e){v.innerHTML='<div class="card empty">Could not load: '+esc(e.code||e.message)+'</div>'}
 }
 function pathOf(id){const p=[];while(id){const f=S.F.find(x=>x.id===id);if(!f)break;p.unshift(f);id=f.parentId}return p}
 
@@ -168,16 +220,17 @@ function content(){
     <button class="btn sm ghost" data-m="cms_items|${i.id}|-1">▲</button><button class="btn sm ghost" data-m="cms_items|${i.id}|1">▼</button>
     <button class="btn sm ghost" data-e="cms_items|${i.id}">Edit</button><button class="btn sm red" data-d="cms_items|${i.id}">Delete</button></div></div>`).join('');
   if(!folders.length&&!items.length)h+=`<div class="card empty">Nothing here yet.<br>${!cur&&QUICK[sec]?`<button class="btn gold" id="qs" style="margin-top:12px">Connect existing website folders</button>`:'Add a folder or content using the buttons above.'}</div>`;
+  if(editor)h='<div class="card" style="background:#fff4d9;border-color:#d5a642;font-size:13px">⏳ Every change you make is sent to the admin for approval. It goes live only after approval.</div>'+h;
   v.innerHTML=h;
   v.onclick=async e=>{const t=e.target.closest('button,[data-open]');if(!t)return;
     if(t.dataset.c!==undefined&&t.tagName==='BUTTON'&&t.closest('.crumb')){S.cur=t.dataset.c;return content()}
     if(t.dataset.open){S.cur=t.dataset.open;return content()}
     if(t.id==='addCW'){await save('cms_folders',null,cwDoc(sec,cur));return}
-    if(t.id==='allCW'){const b=writeBatch(db);S.F.filter(f=>f.section===sec&&!f.parentId&&!S.F.some(z=>z.parentId===f.id&&z.kind==='cwmock')).forEach(f=>b.set(doc(collection(db,'cms_folders')),cwDoc(sec,f.id)));
-      try{await b.commit();await load();publishBundle();toast('Saved ✔');go()}catch(e){toast('Save fail: '+(e.code||e.message))}return}
+    if(t.id==='allCW'){const ops=S.F.filter(f=>f.section===sec&&!f.parentId&&!S.F.some(z=>z.parentId===f.id&&z.kind==='cwmock')).map(f=>({t:'set',col:'cms_folders',id:newId('cms_folders'),data:cwDoc(sec,f.id)}));
+      try{if(await submit(ops,'Add Classwise Mock Test folders ('+ops.length+')'))toast('Saved ✔');go()}catch(e){toast('Save fail: '+(e.code||e.message))}return}
     if(t.id==='addF')return folderForm(sec,cur);
     if(t.id==='addI')return itemForm(cur);
-    if(t.id==='qs'){const b=writeBatch(db);QUICK[sec].forEach(([title,slug],n)=>b.set(doc(collection(db,'cms_folders')),{section:sec,parentId:'',title,desc:'',icon:'📁',slug,order:n,published:true}));await b.commit();await load();publishBundle();return go()}
+    if(t.id==='qs'){try{await submit(QUICK[sec].map(([title,slug],n)=>({t:'set',col:'cms_folders',id:newId('cms_folders'),data:{section:sec,parentId:'',title,desc:'',icon:'📁',slug,order:n,published:true}})),'Connect existing website folders');return go()}catch(e){return toast('Save fail: '+(e.code||e.message))}}
     if(t.dataset.m){const[c,i,d]=t.dataset.m.split('|');const L=c==='cms_items'?items:folders;return move(L,c,L.find(x=>x.id===i),+d)}
     if(t.dataset.e){const[c,i]=t.dataset.e.split('|');return c==='cms_items'?itemForm(cur,S.I.find(x=>x.id===i)):folderForm(sec,cur,S.F.find(x=>x.id===i))}
     if(t.dataset.d){const[c,i]=t.dataset.d.split('|');
@@ -193,7 +246,7 @@ function folderForm(section,parentId,x){
   f.push({k:'published',l:'Show on website',t:'chk',d:true});
   form(x?'Edit folder':'New folder',f,x||{published:true,cw:true},o=>{if(!o.title)return'Name is required';
     const {cw,...data}=o;const doc0={...data,section,parentId:parentId||'',order:x?.order??S.F.length};
-    if(isNewClass&&cw){(async()=>{try{const r=await addDoc(collection(db,'cms_folders'),doc0);await addDoc(collection(db,'cms_folders'),cwDoc(section,r.id));await load();publishBundle();toast('Saved ✔');go()}catch(e){toast('Save fail: '+(e.code||e.message))}})();return}
+    if(isNewClass&&cw){(async()=>{try{const id1=newId('cms_folders');if(await submit([{t:'set',col:'cms_folders',id:id1,data:doc0},{t:'set',col:'cms_folders',id:newId('cms_folders'),data:cwDoc(section,id1)}],'New class folder: '+doc0.title))toast('Saved ✔');go()}catch(e){toast('Save fail: '+(e.code||e.message))}})();return}
     save('cms_folders',x?.id,doc0)});
 }
 /* Mock JSON Firestore me: mockfiles/{id}. Item ka URL "<id>.json" (id "fb-" se shuru) */
@@ -204,9 +257,9 @@ async function uploadMock(file,oldUrl){
   qs.forEach((q,n)=>{if(!(q.h||q.e)||!Array.isArray(q.o)||q.o.length<2||!(+q.a>=0&&+q.a<q.o.length))throw new Error('Check question '+(n+1))});
   const j=JSON.stringify(JSON.parse(text));
   if(new Blob([j]).size>1000000)throw new Error('File is larger than 1 MB');
+  if(editor&&new Blob([j]).size>600000)throw new Error('File is larger than 600 KB (limit for approval requests)');
   const id=/^fb-[\w-]+\.json$/.test(oldUrl||'')?oldUrl.slice(0,-5):'fb-'+Date.now();
-  await setDoc(doc(db,'mockfiles',id),{j,ts:Date.now()});
-  return id+'.json';
+  return {id,url:id+'.json',j};
 }
 function itemForm(folderId,x){
   form(x?'Edit content':'New content',[
@@ -218,7 +271,8 @@ function itemForm(folderId,x){
     const {file,...d}=o;
     if(file){
       if(!o.title)return'Title is required';
-      uploadMock(file,x?.url).then(url=>save('cms_items',x?.id,{...d,kind:'test',url,folderId,order:x?.order??S.I.length}))
+      uploadMock(file,x?.url).then(async r=>{const iid=x?.id||newId('cms_items');
+          if(await submit([{t:'set',col:'mockfiles',id:r.id,data:{j:r.j,ts:Date.now()}},{t:'set',col:'cms_items',id:iid,data:{...d,kind:'test',url:r.url,folderId,order:x?.order??S.I.length},m:!!x}],'Mock test: '+d.title))toast('Saved ✔');go()})
         .catch(e=>toast('Upload fail: '+(e.code||e.message)));
       return;
     }
