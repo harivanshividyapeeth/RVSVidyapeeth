@@ -1,0 +1,427 @@
+{
+  "title": "Economics & Indian Economy Mock 1",
+  "exam": "CGPSC Prelims",
+  "minutes": 20,
+  "questions": [
+    {
+      "h": "अर्थशास्त्र (Economics) और अर्थव्यवस्था (Economy) में मुख्य अंतर क्या है?",
+      "e": "What is the main difference between Economics and Economy?",
+      "o": [
+        "अर्थशास्त्र केवल बैंकिंग का अध्ययन है, जबकि अर्थव्यवस्था केवल कृषि का / Economics studies only banking, while Economy studies only agriculture",
+        "अर्थशास्त्र अध्ययन का विषय/सिद्धांत है, जबकि अर्थव्यवस्था किसी क्षेत्र में आर्थिक गतिविधियों का व्यावहारिक रूप है / Economics is a subject/theory of study, while Economy is the practical form of economic activities in a region",
+        "अर्थशास्त्र सरकार की नीति है, जबकि अर्थव्यवस्था केवल निजी व्यापार है / Economics is government policy, while Economy is only private business",
+        "दोनों में कोई अंतर नहीं है और दोनों शब्द पूर्णतः समानार्थी हैं / There is no difference and both terms are completely synonymous"
+      ],
+      "a": 1,
+      "topic": "Basics of Economics",
+      "sol": "अर्थशास्त्र (Economics) एक सामाजिक विज्ञान/सिद्धांत है जो सीमित संसाधनों के आवंटन और उपयोग का अध्ययन करता है, जबकि अर्थव्यवस्था (Economy) किसी देश या क्षेत्र में उत्पादन, वितरण और उपभोग की वास्तविक व्यवस्था है।",
+      "trick": "Economics = सिद्धांत (Theory), Economy = व्यावहारिक व्यवस्था (Practice)"
+    },
+    {
+      "h": "व्यष्टि अर्थशास्त्र (Microeconomics) मुख्य रूप से किसका अध्ययन करता है?",
+      "e": "What does Microeconomics primarily study?",
+      "o": [
+        "देश की राष्ट्रीय आय और सकल घरेलू उत्पाद (GDP) / National income and Gross Domestic Product (GDP) of a country",
+        "मुद्रास्फीति और केंद्रीय बैंक की मौद्रिक नीति / Inflation and monetary policy of the central bank",
+        "व्यक्तिगत उपभोक्ता, फर्म और किसी विशेष वस्तु की कीमत का निर्धारण / Individual consumer, firm, and price determination of a particular commodity",
+        "अंतरराष्ट्रीय व्यापार और भुगतान संतुलन / International trade and balance of payments"
+      ],
+      "a": 2,
+      "topic": "Basics of Economics",
+      "sol": "व्यष्टि अर्थशास्त्र छोटी इकाइयों—जैसे एक व्यक्ति, एक परिवार, एक फर्म या किसी विशेष बाज़ार की मांग, आपूर्ति और कीमत निर्धारण—का विश्लेषण करता है।",
+      "trick": "Micro = I (Individual — व्यक्तिगत इकाई व कीमत सिद्धांत)"
+    },
+    {
+      "h": "निम्नलिखित में से कौन-सा विषय समष्टि अर्थशास्त्र (Macroeconomics) के अंतर्गत आता है?",
+      "e": "Which of the following subjects falls under Macroeconomics?",
+      "o": [
+        "एक उपभोक्ता का संतुलन और उपयोगिता विश्लेषण / Consumer equilibrium and utility analysis",
+        "किसी एक कंपनी की उत्पादन लागत और लाभ / Production cost and profit of a single company",
+        "देश में कुल रोजगार और सकल घरेलू उत्पाद (GDP) / Aggregate employment and Gross Domestic Product (GDP) in the country",
+        "किसी एक स्थानीय बाज़ार में सब्ज़ी की कीमत / Price of vegetables in a local market"
+      ],
+      "a": 2,
+      "topic": "Basics of Economics",
+      "sol": "समष्टि अर्थशास्त्र पूरी अर्थव्यवस्था को एक समग्र इकाई के रूप में देखता है, जिसमें राष्ट्रीय आय, GDP, कुल रोजगार, समग्र मुद्रास्फीति और भुगतान संतुलन शामिल होते हैं।",
+      "trick": "Macro = A (Aggregate — समग्र अर्थव्यवस्था, GDP, रोजगार)"
+    },
+    {
+      "h": "'General Theory of Employment, Interest and Money' (1936) पुस्तक के लेखक कौन हैं, जिन्हें आधुनिक समष्टि अर्थशास्त्र का जनक माना जाता है?",
+      "e": "Who is the author of the book 'General Theory of Employment, Interest and Money' (1936), regarded as the father of modern Macroeconomics?",
+      "o": [
+        "एडम स्मिथ / Adam Smith",
+        "जॉन मेनार्ड कीन्स / John Maynard Keynes",
+        "अल्फ्रेड मार्शल / Alfred Marshall",
+        "कार्ल मार्क्स / Karl Marx"
+      ],
+      "a": 1,
+      "topic": "Basics of Economics",
+      "sol": "1929 की महामंदी के संदर्भ में कीन्स ने यह पुस्तक लिखी और दिखाया कि प्रभावी मांग की कमी से बेरोज़गारी आती है तथा सरकार राजकोषीय नीति से मांग बढ़ा सकती है।",
+      "trick": "1936 General Theory = J. M. Keynes (आधुनिक समष्टि अर्थशास्त्र के जनक)"
+    },
+    {
+      "h": "पूंजीवादी अर्थव्यवस्था (Capitalist Economy) की प्रमुख विशेषता क्या है?",
+      "e": "What is the main characteristic of a Capitalist Economy?",
+      "o": [
+        "उत्पादन के सभी साधनों पर सरकार का एकाधिकार / Government monopoly over all means of production",
+        "कीमत तंत्र (Price Mechanism) और निजी स्वामित्व/लाभ का उद्देश्य / Price mechanism and private ownership/profit motive",
+        "केंद्रीय नियोजन प्राधिकरण द्वारा सभी कीमतों का निर्धारण / Determination of all prices by a central planning authority",
+        "निजी संपत्ति के अधिकार का पूर्ण अभाव / Complete absence of private property rights"
+      ],
+      "a": 1,
+      "topic": "Types of Economic Systems",
+      "sol": "पूंजीवादी व्यवस्था में उत्पादन के साधनों पर निजी स्वामित्व होता है, लाभ प्रमुख प्रेरक होता है और संसाधनों का आवंटन बाज़ार की मांग-आपूर्ति व कीमत तंत्र से होता है।",
+      "trick": "पूंजीवाद = निजी स्वामित्व + लाभ उद्देश्य + बाज़ार/कीमत तंत्र"
+    },
+    {
+      "h": "समाजवादी अर्थव्यवस्था (Socialist Economy) में संसाधनों के आवंटन और उत्पादन का निर्णय मुख्यतः कौन करता है?",
+      "e": "Who primarily decides the allocation of resources and production in a Socialist Economy?",
+      "o": [
+        "निजी उद्योगपति और बहुराष्ट्रीय कंपनियाँ / Private industrialists and multinational companies",
+        "राज्य/सरकार या केंद्रीय नियोजन प्राधिकरण / State/Government or Central Planning Authority",
+        "केवल विदेशी निवेशक / Only foreign investors",
+        "मुक्त बाज़ार की मांग और आपूर्ति / Free market demand and supply"
+      ],
+      "a": 1,
+      "topic": "Types of Economic Systems",
+      "sol": "समाजवादी या केंद्रीकृत नियोजित अर्थव्यवस्था में क्या, कितना और किसके लिए उत्पादन करना है, इसका निर्णय राज्य या केंद्रीय नियोजन प्राधिकरण लेता है।",
+      "trick": "समाजवाद = राज्य/केंद्रीय नियोजन + सामाजिक कल्याण"
+    },
+    {
+      "h": "भारत की अर्थव्यवस्था को किस प्रकार की अर्थव्यवस्था कहा जाता है?",
+      "e": "What type of economy is India's economy described as?",
+      "o": [
+        "पूर्णतः पूंजीवादी अर्थव्यवस्था / Purely Capitalist Economy",
+        "पूर्णतः साम्यवादी अर्थव्यवस्था / Purely Communist Economy",
+        "मिश्रित अर्थव्यवस्था / Mixed Economy",
+        "बंद निर्वाह अर्थव्यवस्था / Closed Subsistence Economy"
+      ],
+      "a": 2,
+      "topic": "Types of Economic Systems",
+      "sol": "भारत में सार्वजनिक क्षेत्रक और निजी क्षेत्रक दोनों मिलकर काम करते हैं, जहाँ बाज़ार तंत्र के साथ-साथ सामाजिक कल्याण और नियोजन की भूमिका भी रहती है।",
+      "trick": "भारत = सार्वजनिक + निजी क्षेत्र का सह-अस्तित्व = मिश्रित अर्थव्यवस्था"
+    },
+    {
+      "h": "भारत में 'मिश्रित अर्थव्यवस्था' का विचार किस अवधि से अधिक स्पष्ट रूप से अपनाया गया?",
+      "e": "From which period was the concept of 'Mixed Economy' more clearly adopted in India?",
+      "o": [
+        "स्वतंत्रता के बाद की पंचवर्षीय योजनाओं व औद्योगिक नीतियों के माध्यम से / Through post-independence Five-Year Plans and Industrial Policies",
+        "1757 में प्लासी के युद्ध के तुरंत बाद / Immediately after the Battle of Plassey in 1757",
+        "1857 की क्रांति के पश्चात ब्रिटिश क्राउन शासन से / Under British Crown rule after the 1857 revolt",
+        "केवल वर्ष 2020 के बाद से / Only after the year 2020"
+      ],
+      "a": 0,
+      "topic": "Types of Economic Systems",
+      "sol": "स्वतंत्रता के बाद औद्योगिक नीतियों (विशेषकर 1948 और 1956 की औद्योगिक नीतियों) तथा पंचवर्षीय योजनाओं ने सार्वजनिक और निजी क्षेत्र की सह-अस्तित्व वाली व्यवस्था को संस्थागत रूप दिया।",
+      "trick": "1948 व 1956 औद्योगिक नीति + पंचवर्षीय योजनाएँ = मिश्रित अर्थव्यवस्था"
+    },
+    {
+      "h": "निम्नलिखित में से कौन-सी गतिविधि 'प्राथमिक क्षेत्र' (Primary Sector) से संबंधित है?",
+      "e": "Which of the following activities is related to the 'Primary Sector'?",
+      "o": [
+        "सॉफ्टवेयर विकास और बैंकिंग सेवाएँ / Software development and banking services",
+        "कपड़ा और इस्पात निर्माण / Textile and steel manufacturing",
+        "पशुपालन, मत्स्य पालन और खनन / Animal husbandry, fishing and mining",
+        "रेलवे परिवहन और दूरसंचार / Railway transport and telecommunications"
+      ],
+      "a": 2,
+      "topic": "Sectors of Indian Economy",
+      "sol": "प्राथमिक क्षेत्र प्रकृति से सीधे संसाधन प्राप्त करने या जैविक/खनन गतिविधियों से जुड़ा है, जैसे कृषि, पशुपालन, वानिकी, मत्स्य पालन और खनन।",
+      "trick": "सीधे प्रकृति से प्राप्त = प्राथमिक क्षेत्र"
+    },
+    {
+      "h": "भारतीय अर्थव्यवस्था के संदर्भ में 'खनन एवं उत्खनन' (Mining & Quarrying) किस क्षेत्र में आता है?",
+      "e": "In the context of the Indian economy, 'Mining & Quarrying' falls under which sector?",
+      "o": [
+        "प्राथमिक क्षेत्र / Primary Sector",
+        "द्वितीयक क्षेत्र / Secondary Sector",
+        "तृतीयक क्षेत्र / Tertiary Sector",
+        "चतुर्थक क्षेत्र / Quaternary Sector"
+      ],
+      "a": 0,
+      "topic": "Sectors of Indian Economy",
+      "sol": "खनन और उत्खनन में प्रकृति से सीधे खनिज/संसाधन निकाले जाते हैं, इसलिए यह प्राथमिक क्षेत्र का हिस्सा है।",
+      "trick": "खनिज पृथ्वी/प्रकृति से निकलते हैं ⇒ प्राथमिक क्षेत्र"
+    },
+    {
+      "h": "कपास से धागा बनाना और धागे से कपड़ा बुनना किस क्षेत्र की गतिविधि है?",
+      "e": "Making yarn from cotton and weaving cloth from yarn is an activity of which sector?",
+      "o": [
+        "प्राथमिक क्षेत्र / Primary Sector",
+        "द्वितीयक क्षेत्र (विनिर्माण) / Secondary Sector (Manufacturing)",
+        "तृतीयक क्षेत्र (सेवा) / Tertiary Sector (Service)",
+        "पंचम क्षेत्र / Quinary Sector"
+      ],
+      "a": 1,
+      "topic": "Sectors of Indian Economy",
+      "sol": "प्राथमिक उत्पाद (कपास) को कच्चे माल के रूप में लेकर कारखानों या इकाइयों में धागा व कपड़ा बनाने की प्रक्रिया विनिर्माण यानी द्वितीयक क्षेत्र में आती है।",
+      "trick": "कच्चे माल से नया उत्पाद बनाना = विनिर्माण (द्वितीयक क्षेत्र)"
+    },
+    {
+      "h": "द्वितीयक क्षेत्र (Secondary Sector) को सामान्यतः और किस नाम से जाना जाता है?",
+      "e": "By what other name is the Secondary Sector commonly known?",
+      "o": [
+        "कृषि एवं संबद्ध क्षेत्र / Agriculture and Allied Sector",
+        "सेवा क्षेत्र / Service Sector",
+        "विनिर्माण या औद्योगिक क्षेत्र / Manufacturing or Industrial Sector",
+        "ज्ञान आधारित क्षेत्र / Knowledge-based Sector"
+      ],
+      "a": 2,
+      "topic": "Sectors of Indian Economy",
+      "sol": "द्वितीयक क्षेत्र में मुख्यतः विनिर्माण, निर्माण कार्य तथा विद्युत, गैस और जलापूर्ति जैसी औद्योगिक गतिविधियाँ शामिल होती हैं।",
+      "trick": "प्राथमिक = कृषि, द्वितीयक = औद्योगिक, तृतीयक = सेवा"
+    },
+    {
+      "h": "निम्नलिखित में से कौन-सा 'द्वितीयक क्षेत्र' का हिस्सा है?",
+      "e": "Which of the following is a part of the 'Secondary Sector'?",
+      "o": [
+        "निर्माण (Construction), विनिर्माण तथा विद्युत/गैस/जलापूर्ति / Construction, Manufacturing and Electricity/Gas/Water supply",
+        "वानिकी, मत्स्य पालन और पशुपालन / Forestry, fishing and animal husbandry",
+        "परिवहन, भंडारण और संचार / Transport, storage and communication",
+        "होटल, पर्यटन और बीमा सेवाएँ / Hotels, tourism and insurance services"
+      ],
+      "a": 0,
+      "topic": "Sectors of Indian Economy",
+      "sol": "राष्ट्रीय लेखा/क्षेत्रीय वर्गीकरण में विनिर्माण, निर्माण और बिजली/गैस/जलापूर्ति को द्वितीयक क्षेत्र में रखा जाता है, जबकि परिवहन-भंडारण, होटल-पर्यटन तृतीयक और वानिकी-मत्स्य प्राथमिक क्षेत्र में आते हैं।",
+      "trick": "Manufacturing + Construction + Utilities = द्वितीयक क्षेत्र"
+    },
+    {
+      "h": "तृतीयक क्षेत्र (Tertiary Sector) को और क्या कहा जाता है?",
+      "e": "What else is the Tertiary Sector called?",
+      "o": [
+        "कृषि क्षेत्र / Agricultural Sector",
+        "सेवा क्षेत्र / Service Sector",
+        "खनिज क्षेत्र / Mineral Sector",
+        "कुटीर उद्योग क्षेत्र / Cottage Industry Sector"
+      ],
+      "a": 1,
+      "topic": "Sectors of Indian Economy",
+      "sol": "तृतीयक क्षेत्र भौतिक वस्तुओं के उत्पादन के बजाय सेवाएँ प्रदान करता है, इसलिए इसे सेवा क्षेत्र कहते हैं।",
+      "trick": "अदृश्य सेवाएँ प्रदान करना = तृतीयक / सेवा क्षेत्र"
+    },
+    {
+      "h": "निम्नलिखित में से कौन-सी गतिविधि तृतीयक क्षेत्र (Service Sector) के अंतर्गत आती है?",
+      "e": "Which of the following activities comes under the Tertiary (Service) Sector?",
+      "o": [
+        "गेहूँ और धान की खेती / Cultivation of wheat and paddy",
+        "कोयला और लौह अयस्क खनन / Coal and iron-ore mining",
+        "बैंकिंग, आईटी (IT), परिवहन और पर्यटन / Banking, IT, transport and tourism",
+        "सीमेंट और इस्पात कारखाने में उत्पादन / Production in cement and steel plants"
+      ],
+      "a": 2,
+      "topic": "Sectors of Indian Economy",
+      "sol": "ये सभी सेवा आधारित गतिविधियाँ हैं जो प्राथमिक और द्वितीयक क्षेत्रों को सहायता देती हैं तथा सीधे उपभोक्ताओं को सेवाएँ उपलब्ध कराती हैं।",
+      "trick": "बैंकिंग, IT, परिवहन, पर्यटन = सेवा क्षेत्र"
+    },
+    {
+      "h": "कृषि उपज का कोल्ड स्टोरेज में भंडारण (Storage) और परिवहन किस क्षेत्र में आते हैं?",
+      "e": "Storage of agricultural produce in cold storage and its transportation fall under which sector?",
+      "o": [
+        "प्राथमिक क्षेत्र / Primary Sector",
+        "द्वितीयक क्षेत्र / Secondary Sector",
+        "तृतीयक क्षेत्र / Tertiary Sector",
+        "अनौपचारिक निर्वाह क्षेत्र / Informal Subsistence Sector"
+      ],
+      "a": 2,
+      "topic": "Sectors of Indian Economy",
+      "sol": "गेहूँ उगाना प्राथमिक क्षेत्र है, लेकिन फसल कटने के बाद उसका भंडारण (Storage) और परिवहन (Transport) सेवा क्षेत्र यानी तृतीयक क्षेत्र के अंतर्गत आता है।",
+      "trick": "उगाना = प्राथमिक, लेकिन भंडारण व परिवहन = तृतीयक"
+    },
+    {
+      "h": "'डेयरी फार्म' (Dairy Farm) अर्थव्यवस्था के किस क्षेत्र से जुड़ा है?",
+      "e": "'Dairy Farm' is associated with which sector of the economy?",
+      "o": [
+        "प्राथमिक क्षेत्र / Primary Sector",
+        "द्वितीयक क्षेत्र / Secondary Sector",
+        "तृतीयक क्षेत्र / Tertiary Sector",
+        "चतुर्थक क्षेत्र / Quaternary Sector"
+      ],
+      "a": 0,
+      "topic": "Sectors of Indian Economy",
+      "sol": "डेयरी फार्मिंग पशुपालन से जुड़ी गतिविधि है जो सीधे पशुओं से दूध प्राप्त करने पर आधारित है, इसलिए यह प्राथमिक क्षेत्र में आती है।",
+      "trick": "पशुपालन व दुग्ध उत्पादन = प्राथमिक क्षेत्र"
+    },
+    {
+      "h": "एडम स्मिथ को सामान्यतः किस रूप में जाना जाता है?",
+      "e": "How is Adam Smith commonly known?",
+      "o": [
+        "आधुनिक अर्थशास्त्र का जनक / Father of Modern Economics",
+        "हरित क्रांति का जनक / Father of Green Revolution",
+        "भारतीय नियोजन का जनक / Father of Indian Planning",
+        "समष्टि अर्थशास्त्र का जनक / Father of Macroeconomics"
+      ],
+      "a": 0,
+      "topic": "Basics of Economics",
+      "sol": "एडम स्मिथ की 1776 की कृति 'The Wealth of Nations' को आधुनिक अर्थशास्त्र की नींव माना जाता है।",
+      "trick": "1776 Wealth of Nations = एडम स्मिथ = अर्थशास्त्र के जनक"
+    },
+    {
+      "h": "'अदृश्य हाथ' (Invisible Hand) की अवधारणा किस अर्थशास्त्री से जुड़ी है?",
+      "e": "The concept of 'Invisible Hand' is associated with which economist?",
+      "o": [
+        "जॉन मेनार्ड कीन्स / John Maynard Keynes",
+        "एडम स्मिथ / Adam Smith",
+        "अमर्त्य सेन / Amartya Sen",
+        "डेविड रिकार्डो / David Ricardo"
+      ],
+      "a": 1,
+      "topic": "Basics of Economics",
+      "sol": "एडम स्मिथ के अनुसार, जब व्यक्ति अपने निजी स्वार्थ या लाभ के लिए काम करते हैं, तो बाज़ार की कीमत व्यवस्था और प्रतिस्पर्धा एक 'अदृश्य हाथ' की तरह समाज के लिए उपयोगी परिणाम उत्पन्न करती है।",
+      "trick": "Invisible Hand (स्व-नियमित बाज़ार) = एडम स्मिथ"
+    },
+    {
+      "h": "कल्याणकारी राज्य (Welfare State) की अवधारणा किस प्रकार की आर्थिक व्यवस्था से सबसे अधिक मेल खाती है?",
+      "e": "The concept of a Welfare State aligns most closely with which type of economic system?",
+      "o": [
+        "पूर्ण अहस्तक्षेपवादी पूंजीवादी व्यवस्था / Pure Laissez-faire Capitalist System",
+        "मिश्रित / समाजवादी झुकाव वाली व्यवस्था / Mixed / Socialist-leaning System",
+        "सामंती वस्तु-विनिमय व्यवस्था / Feudal Barter System",
+        "एकाधिकारवादी औपनिवेशिक व्यवस्था / Monopolistic Colonial System"
+      ],
+      "a": 1,
+      "topic": "Types of Economic Systems",
+      "sol": "कल्याणकारी राज्य में सरकार नागरिकों की न्यूनतम आवश्यकताओं, सामाजिक सुरक्षा और असमानता कम करने के लिए हस्तक्षेप करती है, जो मिश्रित या लोकतांत्रिक समाजवादी दृष्टिकोण के अनुकूल है।",
+      "trick": "सामाजिक सुरक्षा + सरकारी हस्तक्षेप = कल्याणकारी / मिश्रित व्यवस्था"
+    },
+    {
+      "h": "निम्नलिखित में से किसे 'द्वितीयक क्षेत्र' में शामिल नहीं किया जाता?",
+      "e": "Which of the following is NOT included in the 'Secondary Sector'?",
+      "o": [
+        "विनिर्माण उद्योग / Manufacturing Industries",
+        "भवन एवं सड़क निर्माण / Construction",
+        "खनन एवं उत्खनन / Mining & Quarrying",
+        "विद्युत, गैस एवं जलापूर्ति / Electricity, Gas & Water Supply"
+      ],
+      "a": 2,
+      "topic": "Sectors of Indian Economy",
+      "sol": "विनिर्माण, निर्माण और बिजली-गैस आपूर्ति द्वितीयक क्षेत्र में हैं, जबकि खनन एवं उत्खनन प्राथमिक क्षेत्र में आता है।",
+      "trick": "खनन (Mining) = प्राथमिक क्षेत्र (अपवाद ध्यान रखें)"
+    },
+    {
+      "h": "भारत की जीडीपी (GVA/GDP) में सर्वाधिक योगदान सामान्यतः किस क्षेत्र का रहता है?",
+      "e": "Which sector generally contributes the highest share to India's GDP/GVA?",
+      "o": [
+        "प्राथमिक क्षेत्र (कृषि) / Primary Sector (Agriculture)",
+        "द्वितीयक क्षेत्र (उद्योग) / Secondary Sector (Industry)",
+        "तृतीयक क्षेत्र (सेवा क्षेत्र) / Tertiary Sector (Service Sector)",
+        "तीनों क्षेत्रों का बिल्कुल बराबर योगदान / Exactly equal contribution from all three"
+      ],
+      "a": 2,
+      "topic": "Sectors of Indian Economy",
+      "sol": "भारतीय अर्थव्यवस्था में जीडीपी/जीवीए में सबसे बड़ा हिस्सा सेवा क्षेत्र (तृतीयक क्षेत्र) का रहा है, उसके बाद द्वितीयक और फिर प्राथमिक क्षेत्र का स्थान आता है।",
+      "trick": "GDP में योगदान: सेवा > उद्योग > कृषि"
+    },
+    {
+      "h": "आर्थिक विकास के सामान्य पैटर्न के अनुसार, यदि कोई अर्थव्यवस्था कृषि से आगे बढ़कर उद्योग और सेवाओं की ओर जाती है, तो इसे क्या कहते हैं?",
+      "e": "According to the general pattern of economic development, when an economy shifts from agriculture toward industry and services, what is it called?",
+      "o": [
+        "संरचनात्मक परिवर्तन / Structural Transformation",
+        "मुद्रा अवमूल्यन / Currency Devaluation",
+        "अति-मुद्रास्फीति / Hyperinflation",
+        "राजकोषीय समेकन / Fiscal Consolidation"
+      ],
+      "a": 0,
+      "topic": "Economic Development & Modern Concepts",
+      "sol": "आर्थिक विकास के साथ अर्थव्यवस्था के उत्पादन और रोज़गार ढांचे का प्राथमिक (कृषि) क्षेत्र से द्वितीयक (उद्योग) और तृतीयक (सेवा) क्षेत्रों की ओर स्थानांतरण संरचनात्मक परिवर्तन कहलाता है।",
+      "trick": "कृषि → उद्योग → सेवा का बदलाव = संरचनात्मक परिवर्तन"
+    },
+    {
+      "h": "छत्तीसगढ़ की अर्थव्यवस्था के संदर्भ में पर्यटन को 'उद्योग' का दर्जा कब दिया गया और यह किस क्षेत्र में आता है?",
+      "e": "In the context of Chhattisgarh's economy, when was tourism granted 'Industry' status and under which economic sector does it fall?",
+      "o": [
+        "2 दिसंबर 2024 को; सेवा क्षेत्र (तृतीयक क्षेत्र) में / On 2 December 2024; in the Service Sector (Tertiary Sector)",
+        "1 नवंबर 2000 को; प्राथमिक क्षेत्र में / On 1 November 2000; in the Primary Sector",
+        "15 अगस्त 2022 को; द्वितीयक क्षेत्र में / On 15 August 2022; in the Secondary Sector",
+        "26 जनवरी 2025 को; चतुर्थक क्षेत्र में / On 26 January 2025; in the Quaternary Sector"
+      ],
+      "a": 0,
+      "topic": "Economic Development & Modern Concepts",
+      "sol": "छत्तीसगढ़ में पर्यटन को बढ़ावा देने के लिए इसे उद्योग का दर्जा दिया गया (2 दिसंबर 2024) और आर्थिक वर्गीकरण के अनुसार पर्यटन सेवा क्षेत्र (तृतीयक क्षेत्र) के अंतर्गत आता है।",
+      "trick": "छ.ग. पर्यटन उद्योग दर्जा = 2 दिसंबर 2024 + तृतीयक (सेवा) क्षेत्र"
+    },
+    {
+      "h": "निम्नलिखित में से कौन-सा जोड़ा सही सुमेलित है?",
+      "e": "Which of the following pairs is correctly matched?",
+      "o": [
+        "पूंजीवादी व्यवस्था — कार्ल मार्क्स / Capitalist System — Karl Marx",
+        "समष्टि अर्थशास्त्र — व्यक्तिगत फर्म की कीमत / Macroeconomics — Price of an individual firm",
+        "तृतीयक क्षेत्र — आईटी, बैंकिंग और पर्यटन / Tertiary Sector — IT, Banking and Tourism",
+        "कपड़ा बुनाई — प्राथमिक क्षेत्र / Cloth Weaving — Primary Sector"
+      ],
+      "a": 2,
+      "topic": "Sectors of Indian Economy",
+      "sol": "आईटी, बैंकिंग और पर्यटन तृतीयक (सेवा) क्षेत्र के सही उदाहरण हैं। अन्य विकल्पों में पूंजीवादी व्यवस्था एडम स्मिथ से जुड़ी है (मार्क्स समाजवाद/साम्यवाद से), समष्टि अर्थशास्त्र समग्र अर्थव्यवस्था से जुड़ा है और कपड़ा बुनाई द्वितीयक क्षेत्र में आती है।",
+      "trick": "IT + बैंकिंग + पर्यटन = तृतीयक क्षेत्र"
+    },
+    {
+      "h": "नज इकोनॉमी (Nudge Economy) के संदर्भ में निम्नलिखित में से कौन-सा कथन सबसे उपयुक्त है?",
+      "e": "Which of the following statements is most appropriate regarding the 'Nudge Economy'?",
+      "o": [
+        "यह कठोर कराधान और अनिवार्य कानूनी प्रतिबंधों पर आधारित है / It is based on strict taxation and mandatory legal bans",
+        "यह व्यवहारिक अर्थशास्त्र (Behavioral Economics) से जुड़ी है और बिना जबरदस्ती के सकारात्मक व्यवहार को बढ़ावा देती है / It is linked to Behavioral Economics and encourages positive behavior without coercion",
+        "यह केवल भारी उद्योगों के राष्ट्रीयकरण से संबंधित है / It relates solely to the nationalization of heavy industries",
+        "यह विदेशी मुद्रा विनिमय दर को स्थिर रखने की मौद्रिक तकनीक है / It is a monetary technique to peg foreign exchange rates"
+      ],
+      "a": 1,
+      "topic": "Economic Development & Modern Concepts",
+      "sol": "नज इकोनॉमी व्यवहारिक अर्थशास्त्र का हिस्सा है। इसमें लोगों पर सख्त नियम, दबाव या भारी जुर्माना थोपने के बजाय वातावरण या विकल्पों को इस तरह डिज़ाइन किया जाता है कि लोग स्वेच्छा से बेहतर फैसले लें—जैसे डस्टबिन के पास आकर्षक संदेश लिखना या डिफ़ॉल्ट रूप से बचत योजना में जोड़ देना।",
+      "trick": "Nudge = रिचर्ड थेलर + व्यवहारिक अर्थशास्त्र + बिना दबाव सही चुनाव"
+    },
+    {
+      "h": "गिग इकोनॉमी (Gig Economy) की प्रमुख विशेषता क्या है?",
+      "e": "What is the key feature of the 'Gig Economy'?",
+      "o": [
+        "सरकारी क्षेत्र में आजीवन स्थायी पेंशनयुक्त नौकरी / Lifelong permanent pensionable government employment",
+        "केवल पारंपरिक कृषि मजदूरी और वस्तु विनिमय / Only traditional agricultural labor and barter exchange",
+        "इसमें डिजिटल प्लेटफॉर्म के माध्यम से अस्थायी या प्रति-कार्य आधार पर काम मिलता है और इसे करने वालों को 'गिग वर्कर्स' कहते हैं / Work is obtained via digital platforms on a temporary or per-task basis and workers are called 'Gig Workers'",
+        "इसमें श्रमिकों को बिना काम किए निश्चित मासिक वेतन मिलता है / Workers receive a fixed monthly salary without working"
+      ],
+      "a": 2,
+      "topic": "Economic Development & Modern Concepts",
+      "sol": "गिग इकोनॉमी में स्थायी रोजगार के बजाय अस्थायी, फ्रीलांस या प्रोजेक्ट-आधारित काम होता है। इसमें काम अक्सर ऐप्स या वेबसाइट्स के ज़रिए मिलता है और भुगतान प्रति काम (Per Task/Project) के आधार पर किया जाता है; जैसे—डिलीवरी पार्टनर या ऐप-आधारित ड्राइवर।",
+      "trick": "Gig Economy = ऐप/डिजिटल प्लेटफॉर्म + अस्थायी/प्रति-कार्य भुगतान"
+    },
+    {
+      "h": "अर्थव्यवस्था के क्षेत्रकों में 'चतुर्थक क्षेत्र' (Quaternary Sector) मुख्य रूप से किन गतिविधियों से संबंधित है?",
+      "e": "Which activities are primarily associated with the 'Quaternary Sector' of the economy?",
+      "o": [
+        "कृषि, पशुपालन और मत्स्य पालन / Agriculture, animal husbandry and fishing",
+        "ज्ञान आधारित सेवाएँ, अनुसंधान एवं विकास (R&D) और सूचना विश्लेषण / Knowledge-based services, Research & Development (R&D) and information analysis",
+        "कच्चे लोहे से इस्पात का निर्माण / Manufacturing steel from iron ore",
+        "खुदरा किराना दुकान और सड़क परिवहन / Retail grocery shops and road transport"
+      ],
+      "a": 1,
+      "topic": "Sectors of Indian Economy",
+      "sol": "चतुर्थक क्षेत्र (Quaternary Sector) तृतीयक क्षेत्र का उन्नत ज्ञान-आधारित विस्तार है, जिसमें अनुसंधान एवं विकास (R&D), सूचना प्रौद्योगिकी नवाचार, डेटा विश्लेषण और परामर्श सेवाएँ शामिल होती हैं।",
+      "trick": "Quaternary = Knowledge + R&D + Information"
+    },
+    {
+      "h": "अर्थशास्त्र में 'अवसर लागत' (Opportunity Cost) का क्या अर्थ है?",
+      "e": "What is meant by 'Opportunity Cost' in economics?",
+      "o": [
+        "किसी वस्तु के उत्पादन में लगा कुल नकद व्यय / Total cash expenditure incurred in producing a good",
+        "किसी एक विकल्प को चुनने पर त्यागे गए अगले सर्वश्रेष्ठ विकल्प का मूल्य / The value of the next best alternative foregone when choosing one option",
+        "सरकार द्वारा उद्योगों को दी जाने वाली सब्सिडी / Subsidy provided by the government to industries",
+        "केवल मशीनों की वार्षिक घिसावट का खर्च / Only the annual depreciation cost of machines"
+      ],
+      "a": 1,
+      "topic": "Basics of Economics",
+      "sol": "चूँकि संसाधन सीमित हैं और उनके वैकल्पिक उपयोग संभव हैं, इसलिए किसी एक विकल्प का चयन करने पर जो अगला सर्वश्रेष्ठ विकल्प छोड़ना पड़ता है, उसके मूल्य को 'अवसर लागत' कहते हैं।",
+      "trick": "Opportunity Cost = त्यागा गया अगला सर्वश्रेष्ठ विकल्प"
+    },
+    {
+      "h": "चक्रिय अर्थव्यवस्था (Circular Economy) का मुख्य उद्देश्य क्या है?",
+      "e": "What is the primary objective of a 'Circular Economy'?",
+      "o": [
+        "संसाधनों का एक बार उपयोग कर उन्हें कचरे के रूप में फेंक देना / Using resources once and discarding them as waste",
+        "पुनः उपयोग (Reuse), मरम्मत और पुनर्चक्रण (Recycling) के माध्यम से अपशिष्ट को न्यूनतम करना और संसाधनों को लंबे समय तक उपयोग में रखना / Minimizing waste and keeping resources in use longer through reuse, repair and recycling",
+        "केवल विदेशी आयात पर निर्भर रहना / Relying solely on foreign imports",
+        "सभी उद्योगों में मानव श्रम को पूरी तरह समाप्त करना / Completely eliminating human labor in all industries"
+      ],
+      "a": 1,
+      "topic": "Economic Development & Modern Concepts",
+      "sol": "पारंपरिक 'लो-बनाओ-फेंको' (Linear) मॉडल के विपरीत, चक्रिय अर्थव्यवस्था (Circular Economy) उत्पादों की मरम्मत, पुनः उपयोग और पुनर्चक्रण (3R/5R) द्वारा संसाधन दक्षता बढ़ाती है और पर्यावरण प्रदूषण घटाती है।",
+      "trick": "Circular Economy = Reduce, Reuse, Recycle (अपशिष्ट न्यूनतम करना)"
+    }
+  ]
+}
