@@ -232,9 +232,13 @@ async function notice(){
    <label>Message</label><textarea id="nt" rows="3">${esc(s.notice||'')}</textarea>
    <label>Link (optional)</label><input type="url" id="nl" value="${esc(s.link||'')}" placeholder="https://">
    <label class="chk"><input type="checkbox" id="no" ${s.noticeOn?'checked':''}> Notice ON</label>
+   <hr style="border:0;border-top:1px solid #e3e3e3;margin:14px 0">
+   <h3 style="margin:0 0 4px;color:var(--navy)">Daily wish (automatic)</h3>
+   <p class="hint">Every day the Home page automatically shows a Hindi wish for a special day (Chhattisgarh / national / festival), or "Aaj ka vichar" on normal days. It appears above the notice. Turn it OFF on any day you want only your notice to show.</p>
+   <label class="chk"><input type="checkbox" id="aw" ${s.autoWish!==false?'checked':''}> Auto wish ON</label>
    <div class="mb"><button class="btn gold" id="ns">Save</button></div></div>`;
   $('ns').onclick=async()=>{const l=$('nl').value.trim();if(l&&!okUrl(l))return toast('Link must start with https://');
-    try{await setDoc(doc(db,'cms_settings','site'),{notice:$('nt').value.trim(),link:l,noticeOn:$('no').checked});publishBundle();toast('Saved ✔')}catch(e){toast('Save fail')}};
+    try{await setDoc(doc(db,'cms_settings','site'),{notice:$('nt').value.trim(),link:l,noticeOn:$('no').checked,autoWish:$('aw').checked});publishBundle();toast('Saved ✔')}catch(e){toast('Save fail')}};
 }
 
 async function rankSettings(){
