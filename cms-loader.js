@@ -46,7 +46,7 @@ async function jsonTest(url){
 
 /* Class folder ke 4 tabs: Class | Class PDF | Notes | Mock Test */
 const TAB_NAMES=['Class','Class PDF','Notes','Mock Test'];
-const TAB_EMPTY=['Abhi koi class nahi jodi gayi.','Abhi koi Class PDF nahi hai.','Abhi koi Notes nahi hain.','Abhi koi Mock Test nahi hai.'];
+const TAB_EMPTY=['No classes have been added yet.','No class PDFs have been added yet.','No notes have been added yet.','No mock tests have been added yet.'];
 const tabSel={};
 const tabOf=k=>k==='pdf'?1:k==='notes'?2:k==='test'?3:0;
 (()=>{const st=document.createElement('style');st.textContent='.rvs-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 14px}.rvs-tabs button{min-width:0;padding:10px 2px;border-radius:10px;border:1.5px solid #d5a642;background:#fff;color:#14213d;font-weight:800;font-size:12px;line-height:1.2;cursor:pointer}.rvs-tabs button.on{background:#14213d;color:#fff}body.dark .rvs-tabs button{background:transparent;color:#f5d27a}body.dark .rvs-tabs button.on{background:#d5a642;color:#14213d}';document.head.appendChild(st)})();
@@ -171,7 +171,7 @@ function render({F,I,S}){
           const base='<base href="'+new URL(isJson(i.url)?location.pathname:i.url,location.href).href+'">';
           h=h.indexOf('<head>')>-1?h.replace('<head>','<head>'+base):base+h;
           fr.removeAttribute('src');fr.srcdoc=window.rvsFrameFx?window.rvsFrameFx(h):h;
-        }).catch(e=>{window.__rvsCfg=null;if(isJson(i.url)){console.warn('[RVS CMS] mock failed:',e&&e.message);alert('Mock load nahi hua. File ka naam aur internet check karein.');show(id);return}fr.removeAttribute('srcdoc');fr.src=i.url});   /* fetch fail: purana tareeka */
+        }).catch(e=>{window.__rvsCfg=null;if(isJson(i.url)){console.warn('[RVS CMS] mock failed:',e&&e.message);alert('Unable to load this mock test. Please check your internet connection and try again.');show(id);return}fr.removeAttribute('srcdoc');fr.src=i.url});   /* fetch fail: purana tareeka */
         show('test');
       }else if(i.kind==='video'&&/(youtu\.be|youtube(-nocookie)?\.com)\//i.test(i.url||'')){
         /* Speed: video ki jaankari pehle hi de do, taaki player Firestore ka wait na kare */
