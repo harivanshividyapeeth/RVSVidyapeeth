@@ -64,8 +64,8 @@ const auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2800)};
-const okUrl=u=>/^https?:\/\//i.test(u)||/^[\w\-./]+\.(html|pdf)$/i.test(u);
-const KIND={video:['🎬','YouTube Video'],test:['📝','Mock Test (page URL)'],pdf:['📎','PDF / Notes'],link:['🔗','Other Link']};
+const okUrl=u=>/^https?:\/\//i.test(u)||/^[\w\-./]+\.(html|pdf|json)$/i.test(u);
+const KIND={video:['🎬','YouTube Video'],test:['📝','Mock Test (.json / page)'],pdf:['📎','Class PDF'],notes:['📒','Notes'],link:['🔗','Other Link']};
 const TABS={free:'🎓 Free Classes',mock:'📝 Mock Tests',notice:'📢 Notice',results:'🏆 Results',top:'🥇 Top 10',testi:'💬 Reviews',prog:'📋 Student Progress',users:'👥 Users',pause:'⏸ Pause Log',rank:'⚙️ Settings',loc:'📍 Locations'};
 const CLASS_SECTIONS=['free'];   /* jin tabs ke har class folder me "Classwise Mock Test" folder rahega (paid class ka tab banao to yahan uska naam jod do) */
 const CW_TITLE='Classwise Mock Test';
@@ -195,7 +195,7 @@ function itemForm(folderId,x){
   form(x?'Edit content':'New content',[
     {k:'kind',l:'Type',t:'sel',o:Object.entries(KIND).map(([a,b])=>[a,b[1]]),d:'video'},
     {k:'title',l:'Title',r:1},{k:'desc',l:'Description'},
-    {k:'url',l:'URL',r:1,h:'YouTube/PDF link, or a test page on your site (e.g. tests/maths1.html).'},
+    {k:'url',l:'URL',r:1,h:'YouTube/PDF link, or a mock file name on your site (e.g. maths-mock-1.json).'},
     {k:'published',l:'Show on website',t:'chk',d:true}],x||{published:true},o=>{
     if(!o.title||!o.url)return'Title and URL are required';if(!okUrl(o.url))return'URL must start with https://';
     save('cms_items',x?.id,{...o,folderId,order:x?.order??S.I.length})});

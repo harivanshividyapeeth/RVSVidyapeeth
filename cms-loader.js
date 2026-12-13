@@ -44,6 +44,34 @@ async function jsonTest(url){
   return html;
 }
 
+/* Class folder ke 4 tabs: Class | Class PDF | Notes | Mock Test */
+const TAB_NAMES=['Class','Class PDF','Notes','Mock Test'];
+const TAB_EMPTY=['Abhi koi class nahi jodi gayi.','Abhi koi Class PDF nahi hai.','Abhi koi Notes nahi hain.','Abhi koi Mock Test nahi hai.'];
+const tabSel={};
+const tabOf=k=>k==='pdf'?1:k==='notes'?2:k==='test'?3:0;
+(()=>{const st=document.createElement('style');st.textContent='.rvs-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 14px}.rvs-tabs button{min-width:0;padding:10px 2px;border-radius:10px;border:1.5px solid #d5a642;background:#fff;color:#14213d;font-weight:800;font-size:12px;line-height:1.2;cursor:pointer}.rvs-tabs button.on{background:#14213d;color:#fff}body.dark .rvs-tabs button{background:transparent;color:#f5d27a}body.dark .rvs-tabs button.on{background:#d5a642;color:#14213d}';document.head.appendChild(st)})();
+function pickTab(sec,n){
+  tabSel[sec.id]=n;
+  sec.querySelectorAll(':scope > .rvs-tabs button').forEach((b,i)=>b.classList.toggle('on',i===n));
+  sec.querySelectorAll(':scope > .rvs-pane').forEach((p,i)=>p.hidden=i!==n);
+}
+function makeTabs(sec){
+  const bar=document.createElement('div');bar.className='rvs-tabs';bar.dataset.cms=1;
+  const panes=TAB_NAMES.map((name,i)=>{
+    const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=()=>pickTab(sec,i);bar.appendChild(b);
+    const p=document.createElement('div');p.className='rvs-pane';p.dataset.cms=1;return p;
+  });
+  [...sec.children].forEach(c=>{
+    if(!c.classList.contains('panel'))return;
+    if(c.dataset.cms)panes[+c.dataset.tab||0].appendChild(c);
+    else if(c.style.cursor==='default')c.style.display='none';
+  });
+  panes.forEach((p,i)=>{if(!p.children.length){const e=document.createElement('p');e.textContent=TAB_EMPTY[i];e.style.cssText='text-align:center;opacity:.7;padding:18px 8px';p.appendChild(e)}});
+  const w=sec.querySelector(':scope > .welcome');
+  if(w)w.after(bar,...panes);else sec.append(bar,...panes);
+  pickTab(sec,tabSel[sec.id]||0);
+}
+
 function render({F,I,S}){
   const ALL=F;   /* FIX: filter se pehle ki poori list (kaun se section Firestore se chalte hain, ye jaanne ke liye) */
   /* FIX: jis folder me student abhi khula hai, data refresh hone par wo gayab (blank screen) na ho */
@@ -88,6 +116,10 @@ function render({F,I,S}){
     d.onclick=fn;return d;
   };
 
+  /* Classwise Mock Test folder (bina subfolder wala) alag panel nahi; uske test class ke Mock Test tab me */
+  const merged=f=>f.kind==='cwmock'&&f.section==='free'&&!!map[f.parentId]&&!F.some(x=>x.parentId===f.id);
+  const itemCount=f=>I.filter(x=>x.folderId===f.id&&x.published!==false).length+F.filter(x=>x.parentId===f.id).reduce((n,x)=>n+(merged(x)?itemCount(x):1),0);
+
   /* 1) har folder ka section (naya ya existing static) */
   F.sort(ord).forEach(f=>{
     const id=secId(f);let sec=$(id);
@@ -102,8 +134,10 @@ function render({F,I,S}){
     /* parent mein folder ka panel (existing static folder ka panel dobara nahi banta) */
     if(id.startsWith('cms-')){
       const host=$(parentSec(f));
-      if(host){const n=F.filter(x=>x.parentId===f.id).length+I.filter(x=>x.folderId===f.id&&x.published!==false).length;
-        host.appendChild(panel(f.icon||ICON.folder,f.title,(f.desc||'')+(f.desc?' • ':'')+n+' items',()=>show(id)));}
+      if(host&&!merged(f)){const n=itemCount(f);
+        const pn=panel(f.icon||ICON.folder,f.title,(f.desc||'')+(f.desc?' • ':'')+n+' items',()=>{const s=$(id);if(s&&s.querySelector(':scope > .rvs-tabs'))pickTab(s,0);show(id)});
+        if(f.kind==='cwmock')pn.dataset.tab=3;
+        host.appendChild(pn);}
     }
     else if(!f.parentId){const p=staticPanels[id];if(p&&p.parentNode){p.parentNode.appendChild(p);   /* purana folder panel: admin ke order me */
       /* FIX: admin me naam/description edit karne par purane folder ka panel, heading aur breadcrumb bhi badlo.
@@ -122,9 +156,10 @@ function render({F,I,S}){
   /* 2) items */
   const cleared=new Set();
   I.filter(i=>i.published!==false&&map[i.folderId]&&okUrl(i.url||'')).sort(ord).forEach(i=>{
-    const f=map[i.folderId],id=secId(f),sec=$(id);if(!sec)return;
+    let f=map[i.folderId];if(merged(f))f=map[f.parentId];
+    const id=secId(f),sec=$(id);if(!sec)return;
     if(!cleared.has(id)){cleared.add(id);sec.querySelectorAll('.panel[style*="cursor:default"]').forEach(p=>p.remove())}   // "No classes added yet" hatao
-    sec.appendChild(panel(ICON[i.kind]||ICON.link,i.title,i.desc||'',()=>{
+    const ip=panel(ICON[i.kind==='notes'?'pdf':i.kind]||ICON.link,i.title,i.desc||'',()=>{
       if(i.kind==='test'){
         const fr=$('testFrame'),b=$('testBack');if(!fr)return;
         window.__rvsMockActive=false;
@@ -145,8 +180,11 @@ function render({F,I,S}){
         try{const chain=[];let x=f,t=f;while(x){chain.unshift(secId(x));t=x;x=x.parentId?map[x.parentId]:null}chain.unshift(root(t));sessionStorage.setItem('RVS_RET',JSON.stringify({t:Date.now(),c:chain}))}catch(e){}
         location.href='watch.html?i='+encodeURIComponent(i.id);}   /* YouTube video: apne custom player me */
       else window.open(i.url,'_blank','noopener');
-    }));
+    });
+    ip.dataset.tab=tabOf(i.kind);sec.appendChild(ip);
   });
+  /* 3) Free Classes ke har class folder me tabs */
+  F.filter(f=>f.section==='free'&&f.kind!=='cwmock').forEach(f=>{const sec=$(secId(f));if(sec)makeTabs(sec)});
   if(keepId){const n=$(keepId);if(n)n.hidden=false;else if(typeof renderScreen==='function')renderScreen('home')}
 }
 
