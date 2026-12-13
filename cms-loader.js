@@ -90,7 +90,7 @@ function render({F,I,S}){
     if(id.startsWith('cms-')){
       const host=$(parentSec(f));
       if(host){const n=F.filter(x=>x.parentId===f.id).length+I.filter(x=>x.folderId===f.id&&x.published!==false).length;
-        const cw=f.kind==='cwmock',dsc=f.desc||(cw?'Is class ke mock tests':'');
+        const cw=f.kind==='cwmock',dsc=f.desc||(cw?'Mock tests for this class':'');
         const p=panel(cw?'CW':(!f.icon||f.icon==='📁')?'PF':f.icon,f.title,dsc+(dsc?' • ':'')+n+' items',()=>show(id));
         const wel=cw&&host.querySelector(':scope > .welcome');
         if(wel)wel.after(p);else host.appendChild(p);}

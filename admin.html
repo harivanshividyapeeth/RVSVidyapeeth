@@ -36,7 +36,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 </style></head><body>
 
 <div id="login" hidden><div class="card" style="padding:24px">
- <h2 style="margin:0;color:var(--navy)">RVS CMS</h2><p class="hint" style="margin:4px 0 6px">Admin login — sirf authorised email.</p>
+ <h2 style="margin:0;color:var(--navy)">RVS CMS</h2><p class="hint" style="margin:4px 0 6px">Admin login — authorised emails only.</p>
  <label>Email</label><input type="email" id="em" autocomplete="username">
  <label>Password</label><input type="password" id="pw" autocomplete="current-password">
  <p id="lerr" class="hint" style="color:var(--bad)"></p>
@@ -69,23 +69,23 @@ const KIND={video:['🎬','YouTube Video'],test:['📝','Mock Test (page URL)'],
 const TABS={free:'🎓 Free Classes',mock:'📝 Mock Tests',notice:'📢 Notice',results:'🏆 Results',top:'🥇 Top 10',testi:'💬 Reviews',prog:'📋 Student Progress',users:'👥 Users',pause:'⏸ Pause Log',rank:'⚙️ Settings',loc:'📍 Locations'};
 const CLASS_SECTIONS=['free'];   /* jin tabs ke har class folder me "Classwise Mock Test" folder rahega (paid class ka tab banao to yahan uska naam jod do) */
 const CW_TITLE='Classwise Mock Test';
-const cwDoc=(section,parentId)=>({section,parentId,title:CW_TITLE,desc:'Is class ke mock tests',icon:'📝',kind:'cwmock',order:-1,published:true});
+const cwDoc=(section,parentId)=>({section,parentId,title:CW_TITLE,desc:'Mock tests for this class',icon:'📝',kind:'cwmock',order:-1,published:true});
 const QUICK={free:[['Maths','free-maths'],['Short Trick','free-short'],['Calculation','free-calc'],['Vocabulary','free-vocab']],mock:[['Maths','maths'],['Chhattisgarh Tribes','mock-cg-tribes']]};
 let S={tab:'free',cur:'',F:[],I:[]};
 
 /* ---------- auth ---------- */
 onAuthStateChanged(auth,async u=>{
   if(!u){$('app').hidden=true;$('login').hidden=false;return}
-  if((u.providerData||[]).some(p=>p&&p.providerId==='password')&&!u.emailVerified){let sent=true,code='';try{await sendEmailVerification(u)}catch(e){sent=false;code=(e&&e.code)||''}await signOut(auth);$('lerr').textContent=(sent?'Email verify nahi hai. Verification link '+(u.email||'')+' par bheja gaya hai (Spam bhi dekhein). Verify karke dobara login karein.':'Email verify nahi hai'+(code==='auth/too-many-requests'?' (verification link pehle hi bheja ja chuka hai, Inbox/Spam dekhein).':' (link bhej nahi paye: '+code+').'))+' Ya "Login with Google" use karein.';return}
+  if((u.providerData||[]).some(p=>p&&p.providerId==='password')&&!u.emailVerified){let sent=true,code='';try{await sendEmailVerification(u)}catch(e){sent=false;code=(e&&e.code)||''}await signOut(auth);$('lerr').textContent=(sent?'Your email is not verified. A verification link has been sent to '+(u.email||'')+' (check Spam too). Verify it and log in again.':'Your email is not verified'+(code==='auth/too-many-requests'?' (a verification link was already sent, check Inbox/Spam).':' (could not send the link: '+code+').'))+' Or use "Login with Google".';return}
   try{await getDocs(query(collection(db,'results'),limit(1)))}   // read allowed only for admin emails (see firestore.rules)
-  catch(e){console.error('[admin] access check:',e);await signOut(auth);const c=(e&&e.code)||'';$('lerr').textContent=c==='permission-denied'?'Yeh account admin nahi hai, ya Firestore rules / App Check block kar raha hai. (permission-denied)':'Admin check fail hua: '+(c||(e&&e.message)||'unknown')+'. Internet / App Check check karein.';return}
+  catch(e){console.error('[admin] access check:',e);await signOut(auth);const c=(e&&e.code)||'';$('lerr').textContent=c==='permission-denied'?'This account is not an admin, or Firestore rules / App Check is blocking access. (permission-denied)':'Admin check failed: '+(c||(e&&e.message)||'unknown')+'. Check your internet / App Check.';return}
   $('who').textContent=u.email;$('login').hidden=true;$('app').hidden=false;
   $('tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-t="${k}">${v}</button>`).join('');
   $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.t;S.cur='';go()}};
   await load();ensureBundle();go();
 });
-$('lbtn').onclick=async()=>{$('lerr').textContent='';try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){const c=(e&&e.code)||'';console.error('[admin] login:',c);$('lerr').textContent=/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)?'Email ya password galat hai.':c==='auth/too-many-requests'?'Bahut zyada koshish ho gayi. Thodi der baad try karein.':c==='auth/network-request-failed'?'Internet nahi hai.':'Login fail: '+(c||(e&&e.message)||'unknown')}};
-$('gbtn').onclick=async()=>{$('lerr').textContent='';try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){const c=e&&e.code;$('lerr').textContent=(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')?'':c==='auth/unauthorized-domain'?'Is domain ko Firebase > Authentication > Settings > Authorized domains me add karein.':c==='auth/popup-blocked'?'Popup block hai - allow karke dobara try karein.':'Google login fail: '+(c||e.message)}};
+$('lbtn').onclick=async()=>{$('lerr').textContent='';try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){const c=(e&&e.code)||'';console.error('[admin] login:',c);$('lerr').textContent=/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)?'Incorrect email or password.':c==='auth/too-many-requests'?'Too many attempts. Please try again later.':c==='auth/network-request-failed'?'No internet connection.':'Login fail: '+(c||(e&&e.message)||'unknown')}};
+$('gbtn').onclick=async()=>{$('lerr').textContent='';try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){const c=e&&e.code;$('lerr').textContent=(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')?'':c==='auth/unauthorized-domain'?'Add this domain in Firebase > Authentication > Settings > Authorized domains.':c==='auth/popup-blocked'?'Popup blocked - allow popups and try again.':'Google login fail: '+(c||e.message)}};
 $('pw').onkeydown=e=>{if(e.key==='Enter')$('lbtn').click()};
 $('out').onclick=()=>signOut(auth);
 
@@ -101,9 +101,9 @@ async function publishBundle(){
   try{
     const sn=await getDoc(doc(db,'cms_settings','site'));
     const j=JSON.stringify({F:S.F,I:S.I,S:sn.exists()?sn.data():null});
-    if(j.length>900000){await deleteDoc(doc(db,'cms_bundle','site')).catch(()=>{});toast('CMS bahut bada hai, purana tareeka chalega');return}
+    if(j.length>900000){await deleteDoc(doc(db,'cms_bundle','site')).catch(()=>{});toast('CMS is too large for the bundle; the standard method will be used');return}
     await setDoc(doc(db,'cms_bundle','site'),{j,ts:Date.now()});
-  }catch(e){console.warn('[bundle]',e&&e.code);if(!bundleWarned){bundleWarned=true;toast('Bundle save nahi hua ('+(e.code||'error')+') - Firestore rules me cms_bundle ka rule add karein')}}
+  }catch(e){console.warn('[bundle]',e&&e.code);if(!bundleWarned){bundleWarned=true;toast('Bundle was not saved ('+(e.code||'error')+') - add the cms_bundle rule to Firestore rules')}}
 }
 async function ensureBundle(){try{const b=await getDoc(doc(db,'cms_bundle','site'));if(!b.exists())publishBundle()}catch(e){publishBundle()}}
 async function save(col,id,data){
@@ -162,7 +162,7 @@ function content(){
     <div class="acts"><span class="badge ${i.published===false?'d':''}">${i.published===false?'Hidden':'Live'}</span>
     <button class="btn sm ghost" data-m="cms_items|${i.id}|-1">▲</button><button class="btn sm ghost" data-m="cms_items|${i.id}|1">▼</button>
     <button class="btn sm ghost" data-e="cms_items|${i.id}">Edit</button><button class="btn sm red" data-d="cms_items|${i.id}">Delete</button></div></div>`).join('');
-  if(!folders.length&&!items.length)h+=`<div class="card empty">Yahan abhi kuch nahi hai.<br>${!cur&&QUICK[sec]?`<button class="btn gold" id="qs" style="margin-top:12px">Website ke existing folders connect karein</button>`:'Upar se folder ya content add karein.'}</div>`;
+  if(!folders.length&&!items.length)h+=`<div class="card empty">Nothing here yet.<br>${!cur&&QUICK[sec]?`<button class="btn gold" id="qs" style="margin-top:12px">Connect existing website folders</button>`:'Add a folder or content using the buttons above.'}</div>`;
   v.innerHTML=h;
   v.onclick=async e=>{const t=e.target.closest('button,[data-open]');if(!t)return;
     if(t.dataset.c!==undefined&&t.tagName==='BUTTON'&&t.closest('.crumb')){S.cur=t.dataset.c;return content()}
@@ -176,17 +176,17 @@ function content(){
     if(t.dataset.m){const[c,i,d]=t.dataset.m.split('|');const L=c==='cms_items'?items:folders;return move(L,c,L.find(x=>x.id===i),+d)}
     if(t.dataset.e){const[c,i]=t.dataset.e.split('|');return c==='cms_items'?itemForm(cur,S.I.find(x=>x.id===i)):folderForm(sec,cur,S.F.find(x=>x.id===i))}
     if(t.dataset.d){const[c,i]=t.dataset.d.split('|');
-      if(c==='cms_folders'&&(S.F.some(z=>z.parentId===i)||S.I.some(z=>z.folderId===i)))return toast('Pehle folder ke andar ka content hatayein.');
-      if(confirm('Pakka delete karein?'))del(c,i)}
+      if(c==='cms_folders'&&(S.F.some(z=>z.parentId===i)||S.I.some(z=>z.folderId===i)))return toast('Remove the content inside this folder first.');
+      if(confirm('Delete permanently?'))del(c,i)}
   };
 }
 function folderForm(section,parentId,x){
   const f=[{k:'title',l:'Folder name',r:1},{k:'desc',l:'Short description'},{k:'icon',l:'Icon (emoji)',d:'📁'}];
-  if(!parentId)f.push({k:'slug',l:'Existing site section ID (optional)',h:'Sirf tab bharein jab website ke kisi purane folder (jaise free-maths) mein content dikhana ho.'});
+  if(!parentId)f.push({k:'slug',l:'Existing site section ID (optional)',h:'Fill this only to show content inside an existing website folder (e.g. free-maths).'});
   const isNewClass=!x&&!parentId&&CLASS_SECTIONS.includes(section);
-  if(isNewClass)f.push({k:'cw',l:'Is class me "Classwise Mock Test" folder bhi banayein',t:'chk',d:true});
-  f.push({k:'published',l:'Website par dikhayein',t:'chk',d:true});
-  form(x?'Edit folder':'New folder',f,x||{published:true,cw:true},o=>{if(!o.title)return'Name zaroori hai';
+  if(isNewClass)f.push({k:'cw',l:'Also create a "Classwise Mock Test" folder in this class',t:'chk',d:true});
+  f.push({k:'published',l:'Show on website',t:'chk',d:true});
+  form(x?'Edit folder':'New folder',f,x||{published:true,cw:true},o=>{if(!o.title)return'Name is required';
     const {cw,...data}=o;const doc0={...data,section,parentId:parentId||'',order:x?.order??S.F.length};
     if(isNewClass&&cw){(async()=>{try{const r=await addDoc(collection(db,'cms_folders'),doc0);await addDoc(collection(db,'cms_folders'),cwDoc(section,r.id));await load();publishBundle();toast('Saved ✔');go()}catch(e){toast('Save fail: '+(e.code||e.message))}})();return}
     save('cms_folders',x?.id,doc0)});
@@ -195,20 +195,20 @@ function itemForm(folderId,x){
   form(x?'Edit content':'New content',[
     {k:'kind',l:'Type',t:'sel',o:Object.entries(KIND).map(([a,b])=>[a,b[1]]),d:'video'},
     {k:'title',l:'Title',r:1},{k:'desc',l:'Description'},
-    {k:'url',l:'URL',r:1,h:'YouTube/PDF link, ya apni site par test page (jaise tests/maths1.html).'},
-    {k:'published',l:'Website par dikhayein',t:'chk',d:true}],x||{published:true},o=>{
-    if(!o.title||!o.url)return'Title aur URL zaroori hain';if(!okUrl(o.url))return'URL https:// se shuru hona chahiye';
+    {k:'url',l:'URL',r:1,h:'YouTube/PDF link, or a test page on your site (e.g. tests/maths1.html).'},
+    {k:'published',l:'Show on website',t:'chk',d:true}],x||{published:true},o=>{
+    if(!o.title||!o.url)return'Title and URL are required';if(!okUrl(o.url))return'URL must start with https://';
     save('cms_items',x?.id,{...o,folderId,order:x?.order??S.I.length})});
 }
 
 async function notice(){
   const s=(await getDoc(doc(db,'cms_settings','site'))).data()||{};
-  $('view').innerHTML=`<div class="card"><h3 style="margin:0 0 4px;color:var(--navy)">Home page notice</h3><p class="hint">Home ke upar ek announcement bar dikhegi (new test, result, offer…).</p>
+  $('view').innerHTML=`<div class="card"><h3 style="margin:0 0 4px;color:var(--navy)">Home page notice</h3><p class="hint">An announcement bar will appear at the top of Home (new test, result, offer…).</p>
    <label>Message</label><textarea id="nt" rows="3">${esc(s.notice||'')}</textarea>
    <label>Link (optional)</label><input type="url" id="nl" value="${esc(s.link||'')}" placeholder="https://">
    <label class="chk"><input type="checkbox" id="no" ${s.noticeOn?'checked':''}> Notice ON</label>
    <div class="mb"><button class="btn gold" id="ns">Save</button></div></div>`;
-  $('ns').onclick=async()=>{const l=$('nl').value.trim();if(l&&!okUrl(l))return toast('Link https:// se shuru karein');
+  $('ns').onclick=async()=>{const l=$('nl').value.trim();if(l&&!okUrl(l))return toast('Link must start with https://');
     try{await setDoc(doc(db,'cms_settings','site'),{notice:$('nt').value.trim(),link:l,noticeOn:$('no').checked});publishBundle();toast('Saved ✔')}catch(e){toast('Save fail')}};
 }
 
@@ -231,29 +231,29 @@ async function rankSettings(){
         <td><input class="rt" type="number" min="1" value="${esc(t)}" placeholder="${def}" style="width:90px;margin:0"></td>
         <td><select class="rm" style="margin:0"><option value="auto" ${m==='auto'?'selected':''}>Auto</option><option value="published" ${m==='published'?'selected':''}>Publish now</option><option value="hold" ${m==='hold'?'selected':''}>Hold (hide)</option></select></td><td>${st}</td></tr>`};
     $('view').innerHTML=`<div class="card"><h3 style="margin:0 0 4px;color:var(--navy)">Rank &amp; Percentile — publish settings</h3>
-      <p class="hint">Jab tak ek test ke <b>asli</b> attempts threshold tak nahi pahunchte, students ko rank ki jagah "Rank will be published after N students attempt" dikhta hai. Threshold poora hote hi rank <b>apne aap</b> dikhne lagta hai — aapko kuch karna nahi padta.<br><b>Auto</b> = threshold par apne aap publish. <b>Publish now</b> = turant dikhao. <b>Hold</b> = threshold poora hone par bhi chhupa kar rakho.</p>
-      <label>Default threshold (sabhi tests ke liye)</label><input type="number" id="rdef" min="1" value="${def}" style="max-width:160px">
-      <div class="card sc" style="margin-top:14px"><table><tr><th>Test</th><th>Real attempts</th><th>Threshold (khali = default)</th><th>Mode</th><th>Status</th></tr>${keys.map(row).join('')||'<tr><td colspan="5" class="empty">Abhi kisi test ka result nahi aaya</td></tr>'}</table></div>
-      <label>Naye test ki key jodein (optional, result aane se pehle setting karni ho to)</label><div style="display:flex;gap:8px"><input id="rnew" placeholder="e.g. NEW1 ya CMS_xxxx" style="margin:0"><button class="btn sm ghost" id="radd">Add</button></div>
+      <p class="hint">Until the <b>real</b> attempts of a test reach the threshold, students see "Rank will be published after N students attempt" instead of a rank. Once the threshold is reached, the rank appears <b>automatically</b> — you do not need to do anything.<br><b>Auto</b> = publish automatically at the threshold. <b>Publish now</b> = show immediately. <b>Hold</b> = keep hidden even after the threshold is reached.</p>
+      <label>Default threshold (for all tests)</label><input type="number" id="rdef" min="1" value="${def}" style="max-width:160px">
+      <div class="card sc" style="margin-top:14px"><table><tr><th>Test</th><th>Real attempts</th><th>Threshold (blank = default)</th><th>Mode</th><th>Status</th></tr>${keys.map(row).join('')||'<tr><td colspan="5" class="empty">No test results yet</td></tr>'}</table></div>
+      <label>Add a new test key (optional, to configure it before results arrive)</label><div style="display:flex;gap:8px"><input id="rnew" placeholder="e.g. NEW1 or CMS_xxxx" style="margin:0"><button class="btn sm ghost" id="radd">Add</button></div>
       <div class="mb"><button class="btn gold" id="rsave">Save settings</button></div></div>
-      <div class="card"><h3 style="margin:0 0 4px;color:var(--navy)">Practice button (result ke Weak Area tab me)</h3>
-      <p class="hint">Students ko Weak Area tab me ek "Practice" button dikhega jo yahan daale gaye link par le jayega (jaise Free Classes ya vocab page).</p>
+      <div class="card"><h3 style="margin:0 0 4px;color:var(--navy)">Practice button (in the Weak Area tab of the result)</h3>
+      <p class="hint">Students will see a "Practice" button in the Weak Area tab that opens the link entered here (e.g. Free Classes or a vocab page).</p>
       <label class="chk"><input type="checkbox" id="pon" ${pr.on?'checked':''}> Button ON</label>
       <label>Button ka text</label><input id="plb" value="${esc(pr.label||'Practice More')}" maxlength="30">
-      <label>Link (https:// se shuru, ya apni site ka page jaise /index.html)</label><input id="pur" value="${esc(pr.url||'')}" placeholder="https://rvsvidyapeeth.in/">
+      <label>Link (starts with https://, or a page on your site like /index.html)</label><input id="pur" value="${esc(pr.url||'')}" placeholder="https://rvsvidyapeeth.in/">
       <div class="mb"><button class="btn gold" id="psave">Save practice button</button></div></div>`;
-    $('psave').onclick=async()=>{const u=$('pur').value.trim();if($('pon').checked&&(!u||!(okUrl(u)||u.startsWith('/'))))return toast('Sahi link daalein');
+    $('psave').onclick=async()=>{const u=$('pur').value.trim();if($('pon').checked&&(!u||!(okUrl(u)||u.startsWith('/'))))return toast('Enter a valid link');
       try{await setDoc(doc(db,'cms_settings','practice'),{on:$('pon').checked,label:$('plb').value.trim()||'Practice More',url:u});toast('Saved ✔')}catch(e){toast('Save fail')}};
     $('radd').onclick=()=>{const k=$('rnew').value.trim().replace(/[^A-Za-z0-9_]/g,'');if(!k)return;
-      if(document.querySelector('#view tr[data-k="'+k+'"]'))return toast('Ye key list me pehle se hai');
+      if(document.querySelector('#view tr[data-k="'+k+'"]'))return toast('This key is already in the list');
       tests[k]=k;pools[k]=0;const tb=document.querySelector('#view table'),em=tb.querySelector('td.empty');if(em)em.parentNode.remove();
       tb.insertAdjacentHTML('beforeend',row(k));$('rnew').value=''};
     $('rsave').onclick=async()=>{
-      const d=parseInt($('rdef').value,10);if(!(d>0))return toast('Default threshold sahi daalein');
+      const d=parseInt($('rdef').value,10);if(!(d>0))return toast('Enter a valid default threshold');
       const out={};document.querySelectorAll('#view tr[data-k]').forEach(tr=>{const k=tr.dataset.k,t=parseInt(tr.querySelector('.rt').value,10),m=tr.querySelector('.rm').value;
         if((t>0)||m!=='auto')out[k]={mode:m,threshold:t>0?t:0}});
       try{await setDoc(doc(db,'cms_settings','rank'),{defaultThreshold:d,tests:out,updatedAt:Date.now()});toast('Saved ✔');rankSettings()}catch(e){toast('Save fail: '+(e.code||''))}};
-  }catch(e){$('view').innerHTML='<div class="card empty">Load nahi hua: '+esc(e.code||e.message)+(e.code==='permission-denied'?'<br><br><b>Fix:</b> Firebase Console > Firestore Database > Rules me latest <b>firestore_final.rules</b> ka poora content paste karke <b>Publish</b> karein. Phir yahan Reload karein.':'')+'</div>'}
+  }catch(e){$('view').innerHTML='<div class="card empty">Failed to load: '+esc(e.code||e.message)+(e.code==='permission-denied'?'<br><br><b>Fix:</b> In Firebase Console > Firestore Database > Rules, paste the full latest <b>firestore_final.rules</b> and click <b>Publish</b>. Then reload here.':'')+'</div>'}
 }
 /* ---------- Student Progress (planner data, card, note, Excel) ---------- */
 /* ===== RVS Planner core (student module + admin dono me same) ===== */
@@ -341,7 +341,7 @@ async function progress() {
     PDATA = []; snap.forEach((d) => { const x = d.data(), T = x.tasks || [], st = plStreaks(T);
       PDATA.push({ id: d.id, name: x.name || '', email: x.email || '', tasks: T, note: x.note || '', exam: x.exam || '', total: T.length, done: T.filter((t) => t.done).length, streak: st.cur, best: st.best, last: x.lastActive || 0, mocks: rs[d.id] || [] }); });
     PDATA.sort((a, b) => b.last - a.last); progList();
-  } catch (e) { $('view').innerHTML = '<div class="card empty">Load nahi hua: ' + esc(e.code || e.message) + (e.code === 'permission-denied' ? '<br><br><b>Fix:</b> Firebase > Firestore > Rules me latest <b>firestore_final.rules</b> paste karke Publish karein.' : '') + '</div>'; }
+  } catch (e) { $('view').innerHTML = '<div class="card empty">Failed to load: ' + esc(e.code || e.message) + (e.code === 'permission-denied' ? '<br><br><b>Fix:</b> In Firebase > Firestore > Rules, paste the latest <b>firestore_final.rules</b> and Publish.' : '') + '</div>'; }
 }
 function pRows() {
   const q = PQ.toLowerCase(), wk = Date.now() - 7 * 864e5;
@@ -351,10 +351,10 @@ function progList() {
   const rows = pRows();
   $('view').innerHTML = '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="pq" placeholder="Search name / email" value="' + esc(PQ) + '" style="flex:2 1 180px;margin:0"><select id="pf" style="flex:1 1 140px"><option value="all">All students</option><option value="act"' + (PF === 'act' ? ' selected' : '') + '>Active (7 days)</option><option value="ina"' + (PF === 'ina' ? ' selected' : '') + '>Inactive 7+ days</option></select><button class="btn sm gold" id="px">Download Excel</button></div>' +
     '<p class="hint">' + rows.length + ' of ' + PDATA.length + ' students with a planner. Tap a row to open the progress card.</p></div><div class="card sc"><table><tr><th>Name</th><th>Email</th><th>Tasks done</th><th>Streak</th><th>Mocks</th><th>Last active</th></tr>' +
-    (rows.map((p) => '<tr data-p="' + esc(p.id) + '" style="cursor:pointer"><td>' + esc(p.name || '(no name)') + '</td><td>' + esc(p.email) + '</td><td>' + p.done + '/' + p.total + ' (' + (p.total ? Math.round(p.done / p.total * 100) : 0) + '%)</td><td>🔥 ' + p.streak + '</td><td>' + p.mocks.length + '</td><td>' + esc(pFmt(p.last)) + '</td></tr>').join('') || '<tr><td colspan="6" class="empty">Koi student nahi mila</td></tr>') + '</table></div>';
+    (rows.map((p) => '<tr data-p="' + esc(p.id) + '" style="cursor:pointer"><td>' + esc(p.name || '(no name)') + '</td><td>' + esc(p.email) + '</td><td>' + p.done + '/' + p.total + ' (' + (p.total ? Math.round(p.done / p.total * 100) : 0) + '%)</td><td>🔥 ' + p.streak + '</td><td>' + p.mocks.length + '</td><td>' + esc(pFmt(p.last)) + '</td></tr>').join('') || '<tr><td colspan="6" class="empty">No students found</td></tr>') + '</table></div>';
   $('pq').oninput = (e) => { PQ = e.target.value; const pos = e.target.selectionStart; progList(); const i = $('pq'); i.focus(); i.setSelectionRange(pos, pos); };
   $('pf').onchange = (e) => { PF = e.target.value; progList(); };
-  $('px').onclick = () => { if (!rows.length) return toast('No data'); if (!window.XLSX) return toast('Excel library load nahi hui');
+  $('px').onclick = () => { if (!rows.length) return toast('No data'); if (!window.XLSX) return toast('Excel library failed to load');
     const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows.map((p) => ({ Name: p.name, Email: p.email, 'Total tasks': p.total, 'Done tasks': p.done, 'Done %': p.total ? Math.round(p.done / p.total * 100) : 0, 'Current streak': p.streak, 'Best streak': p.best, 'Mocks taken': p.mocks.length, 'Last active': pFmt(p.last) }))), 'Student Progress');
     XLSX.writeFile(wb, 'RVS_Student_Progress_' + plToday() + '.xlsx'); };
   $('view').onclick = (e) => { const r = e.target.closest('[data-p]'); if (r) progDetail(r.dataset.p); };
@@ -371,11 +371,11 @@ function progDetail(id) {
   $('view').innerHTML = '<div class="card"><button class="btn sm ghost" id="pback">← Back</button> <b style="margin-left:8px">' + esc(p.name || p.email) + '</b><div class="hint">' + esc(p.email) + ' • last active ' + esc(pFmt(p.last)) + '</div>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><select id="pper" style="flex:1 1 120px"><option value="week">This week</option><option value="month">This month</option><option value="all">All time</option></select><button class="btn sm gold" data-k="pdf">Download PDF</button><button class="btn sm ghost" data-k="img">Download Image</button></div></div>' +
     '<div class="card sc" style="padding:10px"><div id="pcard" style="min-width:720px"></div></div>' +
-    '<div class="card"><b>Mentor note</b> <span class="hint">(student ko apne planner me dikhega)</span><textarea id="pnote" rows="3" maxlength="300" style="width:100%;margin-top:6px">' + esc(p.note) + '</textarea><div class="mb"><button class="btn gold" id="psn">Save note</button></div></div>' +
+    '<div class="card"><b>Mentor note</b> <span class="hint">(visible to the student in their planner)</span><textarea id="pnote" rows="3" maxlength="300" style="width:100%;margin-top:6px">' + esc(p.note) + '</textarea><div class="mb"><button class="btn gold" id="psn">Save note</button></div></div>' +
     '<div class="card sc"><table><tr><th>Date</th><th>Time</th><th>Task</th><th>Subject</th><th>Status</th></tr>' + (tl.map((t) => '<tr><td>' + esc(t.d) + '</td><td>' + esc(plT12(t.tm)) + '</td><td>' + esc(t.t) + '</td><td>' + esc(t.s) + '</td><td>' + (t.done ? '✔ Done' : '—') + '</td></tr>').join('') || '<tr><td colspan="5" class="empty">No tasks</td></tr>') + '</table></div>';
   draw(); $('pper').onchange = draw; $('pback').onclick = progList.bind(null) && (() => progress());
   $('view').onclick = async (e) => { const b = e.target.closest('[data-k]'); if (!b) return; toast('Preparing…');
-    try { await plCapture(pModel(p, $('pper').value), b.dataset.k); toast('Done ✔'); } catch (er) { toast('Download fail - internet check karein'); } };
+    try { await plCapture(pModel(p, $('pper').value), b.dataset.k); toast('Done ✔'); } catch (er) { toast('Download failed - check your internet'); } };
   $('psn').onclick = async () => { try { const note = $('pnote').value.trim().slice(0, 300); await setDoc(doc(db, 'planner', id), { note: note, noteAt: Date.now() }, { merge: true }); p.note = note; draw(); toast('Note saved ✔'); } catch (er) { toast('Save fail: ' + (er.code || '')); } };
 }
 
@@ -390,19 +390,19 @@ async function usersTab() {
     const rs = {}; try { (await getDocs(query(collection(db, 'results'), orderBy('createdAt', 'desc'), limit(5000)))).forEach((d) => { const r = d.data(); if (!r.uid) return; const o = rs[r.uid] = rs[r.uid] || { n: 0, ph: '' }; o.n++; if (!o.ph && r.phone) o.ph = r.phone; }); } catch (e) {}
     ULIST = L.map((x) => ({ name: x.name || '', email: x.email || '', prov: uProv(x.provider), phone: (rs[x.id] || {}).ph || '', mocks: (rs[x.id] || {}).n || 0, joined: uMs(x.createdAt), last: uMs(x.lastLoginAt) }));
     ULIST.sort((a, b) => (b.last || b.joined) - (a.last || a.joined)); usersDraw();
-  } catch (e) { $('view').innerHTML = '<div class="card empty">Load nahi hua: ' + esc(e.code || e.message) + (e.code === 'permission-denied' ? '<br><br><b>Fix:</b> Firebase Rules me latest <b>firestore_final.rules</b> publish karein.' : '') + '</div>'; }
+  } catch (e) { $('view').innerHTML = '<div class="card empty">Failed to load: ' + esc(e.code || e.message) + (e.code === 'permission-denied' ? '<br><br><b>Fix:</b> Publish the latest <b>firestore_final.rules</b> in Firebase Rules.' : '') + '</div>'; }
 }
 function usersRows() { const q = UQ.toLowerCase(); return ULIST.filter((u) => (UF === 'all' || u.prov === UF) && (!q || (u.name + ' ' + u.email + ' ' + u.phone).toLowerCase().includes(q))); }
 function usersDraw() {
   const rows = usersRows(), cnt = (p) => ULIST.filter((u) => u.prov === p).length;
   $('view').innerHTML = '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="uq" placeholder="Search name / email / phone" value="' + esc(UQ) + '" style="flex:2 1 180px;margin:0"><select id="uf" style="flex:1 1 150px">' +
     [['all', 'All (' + ULIST.length + ')'], ['Google', 'Google (' + cnt('Google') + ')'], ['Email & Password', 'Email & Password (' + cnt('Email & Password') + ')']].map((o) => '<option value="' + o[0] + '"' + (UF === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') +
-    '</select><button class="btn sm gold" id="ux">Download Excel</button></div><p class="hint">' + rows.length + ' users. Jo log email/password se account banate hain wo "Email & Password" me aate hain. Phone tabhi dikhta hai jab unhone kisi mock me daala ho.</p></div>' +
+    '</select><button class="btn sm gold" id="ux">Download Excel</button></div><p class="hint">' + rows.length + ' users. People who sign up with email/password appear under "Email & Password". A phone number is shown only if they entered it in a mock.</p></div>' +
     '<div class="card sc"><table><tr><th>Name</th><th>Email</th><th>Phone</th><th>Sign-in</th><th>Joined</th><th>Last login</th><th>Mocks</th></tr>' +
-    (rows.map((u) => '<tr><td>' + esc(u.name || '(no name)') + '</td><td>' + esc(u.email) + '</td><td>' + esc(u.phone) + '</td><td>' + esc(u.prov) + '</td><td>' + esc(pFmt(u.joined)) + '</td><td>' + esc(pFmt(u.last)) + '</td><td>' + u.mocks + '</td></tr>').join('') || '<tr><td colspan="7" class="empty">Koi user nahi</td></tr>') + '</table></div>';
+    (rows.map((u) => '<tr><td>' + esc(u.name || '(no name)') + '</td><td>' + esc(u.email) + '</td><td>' + esc(u.phone) + '</td><td>' + esc(u.prov) + '</td><td>' + esc(pFmt(u.joined)) + '</td><td>' + esc(pFmt(u.last)) + '</td><td>' + u.mocks + '</td></tr>').join('') || '<tr><td colspan="7" class="empty">No users</td></tr>') + '</table></div>';
   $('uq').oninput = (e) => { UQ = e.target.value; const p = e.target.selectionStart; usersDraw(); const i = $('uq'); i.focus(); i.setSelectionRange(p, p); };
   $('uf').onchange = (e) => { UF = e.target.value; usersDraw(); };
-  $('ux').onclick = () => { if (!rows.length) return toast('No data'); if (!window.XLSX) return toast('Excel library load nahi hui');
+  $('ux').onclick = () => { if (!rows.length) return toast('No data'); if (!window.XLSX) return toast('Excel library failed to load');
     const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows.map((u) => ({ Name: u.name, Email: u.email, Phone: u.phone, 'Sign-in': u.prov, Joined: pFmt(u.joined), 'Last login': pFmt(u.last), 'Mocks taken': u.mocks }))), 'Users');
     XLSX.writeFile(wb, 'RVS_Users_' + plToday() + '.xlsx'); };
 }
@@ -417,7 +417,7 @@ async function pauseLog() {
     LG = []; (await getDocs(query(collection(db, 'attempt_logs'), orderBy('startedAt', 'desc'), limit(3000)))).forEach((d) => { const x = d.data();
       LG.push({ name: x.name || '', email: x.email || '', title: x.testTitle || x.testKey || 'Unknown', status: x.status, start: x.startedAt || 0, n: x.pauseCount || 0, ms: x.pauseMs || 0, ps: x.pauses || [] }); });
     pauseDraw();
-  } catch (e) { $('view').innerHTML = '<div class="card empty">Load nahi hua: ' + esc(e.code || e.message) + (e.code === 'permission-denied' ? '<br><br><b>Fix:</b> Firebase Rules me latest <b>firestore_final.rules</b> publish karein.' : '') + '</div>'; }
+  } catch (e) { $('view').innerHTML = '<div class="card empty">Failed to load: ' + esc(e.code || e.message) + (e.code === 'permission-denied' ? '<br><br><b>Fix:</b> Publish the latest <b>firestore_final.rules</b> in Firebase Rules.' : '') + '</div>'; }
 }
 function pauseRows() {
   const q = LQ.toLowerCase(), f = LFr ? new Date(LFr + 'T00:00:00').getTime() : null, t = LTo ? new Date(LTo + 'T00:00:00').getTime() + 864e5 - 1 : null;
@@ -430,12 +430,12 @@ function pauseDraw() {
   $('view').innerHTML = '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><select id="lt" style="flex:2 1 200px"><option value="">All mocks</option>' + titles.map((t) => '<option' + (t === LT ? ' selected' : '') + '>' + esc(t) + '</option>').join('') + '</select>' +
     '<label style="flex:1 1 130px;font-size:12px;font-weight:700">From<input id="lf" type="date" value="' + esc(LFr) + '" style="width:100%;margin:4px 0 0"></label><label style="flex:1 1 130px;font-size:12px;font-weight:700">To<input id="ltt" type="date" value="' + esc(LTo) + '" style="width:100%;margin:4px 0 0"></label>' +
     '<input id="lq" placeholder="Search student" value="' + esc(LQ) + '" style="flex:1 1 140px;margin:0"><button class="btn sm gold" id="lx">Download Excel</button></div>' +
-    '<p class="hint">' + rows.length + ' attempts. Har attempt me jitni baar student ne Pause kiya, kab kiya, kab wapas aaya aur kitna time laga. <b>*</b> = student ne Pause dabaye bina app band kiya / net gaya. Sirf email/Google login wale students ka record banta hai.</p></div>' +
+    '<p class="hint">' + rows.length + ' attempts. For each attempt: how many times the student paused, when, when they came back and for how long. <b>*</b> = the student closed the app or lost internet without pressing Pause. Only email/Google login students are recorded.</p></div>' +
     '<div class="card sc"><table><tr><th>Date</th><th>Student</th><th>Mock</th><th>Status</th><th>Pauses</th><th>Total pause</th><th>Details</th></tr>' +
-    (rows.map((r) => '<tr><td>' + esc(pFmt(r.start)) + '</td><td>' + esc(r.name || r.email) + '<div class="hint">' + esc(r.email) + '</div></td><td>' + esc(r.title) + '</td><td>' + esc(lgSt(r.status)) + '</td><td>' + r.n + '</td><td>' + (r.n ? esc(lgDur(r.ms)) : '-') + '</td><td style="white-space:pre-line;font-size:12px">' + esc(pauseDetail(r) || '-') + '</td></tr>').join('') || '<tr><td colspan="7" class="empty">Koi record nahi (pause tabhi record hota hai jab student mock me aaye)</td></tr>') + '</table></div>';
+    (rows.map((r) => '<tr><td>' + esc(pFmt(r.start)) + '</td><td>' + esc(r.name || r.email) + '<div class="hint">' + esc(r.email) + '</div></td><td>' + esc(r.title) + '</td><td>' + esc(lgSt(r.status)) + '</td><td>' + r.n + '</td><td>' + (r.n ? esc(lgDur(r.ms)) : '-') + '</td><td style="white-space:pre-line;font-size:12px">' + esc(pauseDetail(r) || '-') + '</td></tr>').join('') || '<tr><td colspan="7" class="empty">No records (a pause is recorded only when a student opens a mock)</td></tr>') + '</table></div>';
   $('lt').onchange = (e) => { LT = e.target.value; pauseDraw(); }; $('lf').onchange = (e) => { LFr = e.target.value; pauseDraw(); }; $('ltt').onchange = (e) => { LTo = e.target.value; pauseDraw(); };
   $('lq').oninput = (e) => { LQ = e.target.value; const p = e.target.selectionStart; pauseDraw(); const i = $('lq'); i.focus(); i.setSelectionRange(p, p); };
-  $('lx').onclick = () => { if (!rows.length) return toast('No data'); if (!window.XLSX) return toast('Excel library load nahi hui');
+  $('lx').onclick = () => { if (!rows.length) return toast('No data'); if (!window.XLSX) return toast('Excel library failed to load');
     const wb = XLSX.utils.book_new(), used = new Set(), g = {}; rows.forEach((r) => { (g[r.title] = g[r.title] || []).push(r); });
     Object.keys(g).sort().forEach((t) => XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(g[t].map((r) => ({ Date: pFmt(r.start), Name: r.name, Email: r.email, Mock: r.title, Status: lgSt(r.status), Pauses: r.n, 'Total pause (min)': Math.round(r.ms / 6000) / 10, 'Pause details': pauseDetail(r) }))), sheetName(t, used)));
     XLSX.writeFile(wb, 'RVS_Pause_Log_' + plToday() + '.xlsx'); };
@@ -449,12 +449,12 @@ async function top10(){
     const tests={};
     (await getDocs(query(collection(db,'results'),orderBy('createdAt','desc'),limit(5000)))).forEach(d=>{const r=d.data();if(r.testKey&&!tests[r.testKey])tests[r.testKey]=r.testTitle||r.testKey});
     const keys=Object.keys(tests).sort();
-    if(!keys.length){$('view').innerHTML='<div class="card empty">Abhi kisi test ka result nahi aaya</div>';return}
+    if(!keys.length){$('view').innerHTML='<div class="card empty">No test results yet</div>';return}
     if(!tests[TSEL])TSEL=keys[0];
     $('view').innerHTML=`<div class="card"><div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
       <select id="tsel" style="flex:2 1 220px">${keys.map(k=>`<option value="${esc(k)}" ${k===TSEL?'selected':''}>${esc(tests[k])}</option>`).join('')}</select>
       <select id="tn" style="flex:1 1 100px">${[10,20,50].map(n=>`<option ${n===TN?'selected':''}>${n}</option>`).join('')}</select></div>
-      <p class="hint">Ye list ranking ke asli pool se bani hai (har student ka pehla attempt). <b>Remove</b> dabane par student is test ki ranking aur Top list se hat jata hai aur dobara test dene par bhi ranking me nahi judega. Uska result "Results" tab me bana rehta hai.</p></div>
+      <p class="hint">This list is built from the real ranking pool (the first attempt of each student). Clicking <b>Remove</b> takes the student out of the ranking and Top list of this test, and they will not rejoin even if they retake it. Their result stays in the "Results" tab.</p></div>
       <div class="card sc"><table id="tt"></table></div><div class="card"><b>Removed students</b><div class="sc" style="margin-top:8px"><table id="tb"></table></div></div>`;
     $('tsel').onchange=()=>{TSEL=$('tsel').value;top10()};$('tn').onchange=()=>{TN=parseInt($('tn').value,10);top10()};
     const who={};   // uid -> student details (results se)
@@ -462,15 +462,15 @@ async function top10(){
     const snap=await getDocs(query(collection(db,'leaderboard',TSEL,'entries'),orderBy('score','desc'),limit(TN)));
     const fm=t=>t&&t.toDate?t.toDate().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'';
     let i=0;const rows=[];snap.forEach(d=>{const e=d.data(),w=who[d.id]||{};rows.push(`<tr><td>${++i}</td><td>${esc(w.n||'(unknown)')}</td><td>${esc(w.p)}</td><td>${esc(w.e)}</td><td><b>${esc(e.score)}</b> / ${esc(e.total)}</td><td>${esc(fm(e.createdAt))}</td><td><button class="btn sm ghost" data-rm="${esc(d.id)}" data-nm="${esc(w.n||'')}">Remove</button></td></tr>`)});
-    $('tt').innerHTML='<tr><th>#</th><th>Name</th><th>Phone</th><th>Email</th><th>Score</th><th>Date</th><th></th></tr>'+(rows.join('')||'<tr><td colspan="7" class="empty">Is test ki ranking me abhi koi nahi</td></tr>');
+    $('tt').innerHTML='<tr><th>#</th><th>Name</th><th>Phone</th><th>Email</th><th>Score</th><th>Date</th><th></th></tr>'+(rows.join('')||'<tr><td colspan="7" class="empty">No one in the ranking of this test yet</td></tr>');
     $('tt').onclick=async e=>{const b=e.target.closest('[data-rm]');if(!b)return;
-      if(!confirm('"'+(b.dataset.nm||b.dataset.rm)+'" ko is test ki ranking se hatana hai? Wo dobara ranking me nahi judega.'))return;
+      if(!confirm('"'+(b.dataset.nm||b.dataset.rm)+'" will be removed from the ranking of this test and will not rejoin. Continue?'))return;
       try{const wb=writeBatch(db);wb.delete(doc(db,'leaderboard',TSEL,'entries',b.dataset.rm));
         wb.set(doc(db,'leaderboard_blocked',TSEL+'__'+b.dataset.rm),{uid:b.dataset.rm,key:TSEL,name:b.dataset.nm,at:Date.now()});await wb.commit();toast('Removed ✔');top10()}catch(er){toast('Fail: '+(er.code||''))}};
     const bl=[];(await getDocs(query(collection(db,'leaderboard_blocked'),where('key','==',TSEL)))).forEach(d=>{const x=d.data();bl.push(`<tr><td>${esc(x.name||x.uid)}</td><td>${esc(new Date(x.at||0).toLocaleDateString('en-IN'))}</td><td><button class="btn sm ghost" data-rs="${esc(d.id)}">Restore</button></td></tr>`)});
-    $('tb').innerHTML=bl.length?'<tr><th>Student</th><th>Removed on</th><th></th></tr>'+bl.join(''):'<tr><td class="empty">Koi nahi</td></tr>';
-    $('tb').onclick=async e=>{const b=e.target.closest('[data-rs]');if(!b)return;try{await deleteDoc(doc(db,'leaderboard_blocked',b.dataset.rs));toast('Restored - student dobara test de kar ranking me aa sakta hai');top10()}catch(er){toast('Fail')}};
-  }catch(e){$('view').innerHTML='<div class="card empty">Load nahi hua: '+esc(e.code||e.message)+(e.code==='permission-denied'?'<br><br><b>Fix:</b> Firebase Console > Firestore Database > Rules me latest <b>firestore_final.rules</b> ka poora content paste karke <b>Publish</b> karein. Phir yahan Reload karein.':'')+'</div>'}
+    $('tb').innerHTML=bl.length?'<tr><th>Student</th><th>Removed on</th><th></th></tr>'+bl.join(''):'<tr><td class="empty">None</td></tr>';
+    $('tb').onclick=async e=>{const b=e.target.closest('[data-rs]');if(!b)return;try{await deleteDoc(doc(db,'leaderboard_blocked',b.dataset.rs));toast('Restored - the student can rejoin the ranking by retaking the test');top10()}catch(er){toast('Fail')}};
+  }catch(e){$('view').innerHTML='<div class="card empty">Failed to load: '+esc(e.code||e.message)+(e.code==='permission-denied'?'<br><br><b>Fix:</b> In Firebase Console > Firestore Database > Rules, paste the full latest <b>firestore_final.rules</b> and click <b>Publish</b>. Then reload here.':'')+'</div>'}
 }
 
 /* ---------- Reviews / testimonials (approve karke home page par dikhao) ---------- */
@@ -487,17 +487,17 @@ async function reviews(){
       <button class="btn sm ghost" data-a="del" data-id="${esc(x.id)}">Delete</button></div></div>`;
     const sec=(t,f)=>{const a=L.filter(f);return a.length?`<h3 style="margin:14px 0 4px;color:var(--navy)">${t} (${a.length})</h3>`+a.map(card).join(''):''};
     $('view').innerHTML=`<div class="card"><b>Approved reviews:</b> ${ap.length} &nbsp; <b>Average rating:</b> ★ ${avg}
-      <p class="hint">Students home page se review likhte hain. Wo yahan "pending" me aate hain, aur sirf <b>Approve</b> karne ke baad home page par dikhte hain.</p></div>
+      <p class="hint">Students write reviews from the home page. They arrive here as "pending" and appear on the home page only after you <b>Approve</b> them.</p></div>
       ${sec('Pending',x=>x.status==='pending')}${sec('Approved',x=>x.status==='approved')}${sec('Hidden',x=>x.status!=='pending'&&x.status!=='approved')}
-      ${L.length?'':'<div class="card empty">Abhi koi review nahi aaya</div>'}
-      <div class="card"><b>Student ka asli feedback jodein</b><p class="hint">Sirf us student ka asli feedback daalein jisne aapko diya ho aur jisne dikhane ki ijazat di ho.</p>
-      <label>Student ka naam</label><input id="an" maxlength="60"><label>Rating (1-5)</label><input id="ar" type="number" min="1" max="5" value="5"><label>Feedback</label><textarea id="at" rows="3" maxlength="300"></textarea>
+      ${L.length?'':'<div class="card empty">No reviews yet</div>'}
+      <div class="card"><b>Add genuine student feedback</b><p class="hint">Add only genuine feedback from a student who gave it to you and allowed it to be shown.</p>
+      <label>Student name</label><input id="an" maxlength="60"><label>Rating (1-5)</label><input id="ar" type="number" min="1" max="5" value="5"><label>Feedback</label><textarea id="at" rows="3" maxlength="300"></textarea>
       <div class="mb"><button class="btn gold" id="aadd">Add &amp; publish</button></div></div>`;
     $('view').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.dataset.id,a=b.dataset.a;
-      try{if(a==='del'){if(!confirm('Delete karein?'))return;await deleteDoc(doc(db,'testimonials',id))}else await setDoc(doc(db,'testimonials',id),{status:a==='ap'?'approved':'hidden'},{merge:true});toast('Done ✔');reviews()}catch(er){toast('Fail: '+(er.code||''))}};
-    $('aadd').onclick=async()=>{const n=$('an').value.trim(),t=$('at').value.trim(),r=parseInt($('ar').value,10);if(!n||t.length<5||!(r>=1&&r<=5))return toast('Naam, rating (1-5) aur feedback daalein');
+      try{if(a==='del'){if(!confirm('Delete?'))return;await deleteDoc(doc(db,'testimonials',id))}else await setDoc(doc(db,'testimonials',id),{status:a==='ap'?'approved':'hidden'},{merge:true});toast('Done ✔');reviews()}catch(er){toast('Fail: '+(er.code||''))}};
+    $('aadd').onclick=async()=>{const n=$('an').value.trim(),t=$('at').value.trim(),r=parseInt($('ar').value,10);if(!n||t.length<5||!(r>=1&&r<=5))return toast('Enter a name, rating (1-5) and feedback');
       try{await addDoc(collection(db,'testimonials'),{name:n,rating:r,text:t,status:'approved',addedByAdmin:true,createdAt:serverTimestamp()});toast('Added ✔');reviews()}catch(er){toast('Fail: '+(er.code||''))}};
-  }catch(e){$('view').innerHTML='<div class="card empty">Load nahi hua: '+esc(e.code||e.message)+(e.code==='permission-denied'?'<br><br><b>Fix:</b> Firebase Console > Firestore Database > Rules me latest <b>firestore_final.rules</b> ka poora content paste karke <b>Publish</b> karein. Phir yahan Reload karein.':'')+'</div>'}
+  }catch(e){$('view').innerHTML='<div class="card empty">Failed to load: '+esc(e.code||e.message)+(e.code==='permission-denied'?'<br><br><b>Fix:</b> In Firebase Console > Firestore Database > Rules, paste the full latest <b>firestore_final.rules</b> and click <b>Publish</b>. Then reload here.':'')+'</div>'}
 }
 
 /* ---------- Login locations (students ne allow kiya ho tabhi aati hain) ---------- */
@@ -509,14 +509,14 @@ async function locTab(){
     const rows=L.map(x=>`<tr><td>${ts(x)?esc(new Date(ts(x)).toLocaleString('en-IN')):'-'}</td><td>${esc(x.name||'-')}</td><td>${esc(x.email||'-')}</td>
       <td><a href="https://www.google.com/maps?q=${encodeURIComponent(x.lat+','+x.lng)}" target="_blank" rel="noopener">${(+x.lat).toFixed(4)}, ${(+x.lng).toFixed(4)}</a></td><td>±${esc(x.acc||'?')} m</td></tr>`).join('');
     $('view').innerHTML=`<div class="card"><b>Login locations:</b> ${L.length} (latest 300)
-      <p class="hint">Sirf wahi students dikhte hain jinhone login ke time location <b>Allow</b> ki. Location par tap karke Google Maps me dekhein. GPS na ho to andaaza kam sahi ho sakta hai (± meter).</p>
-      <div class="mb"><button class="btn sm red" id="locold">30 din se purane delete karein</button></div></div>
-      ${L.length?`<div class="card sc"><table><tr><th>Time</th><th>Name</th><th>Email</th><th>Location</th><th>Accuracy</th></tr>${rows}</table></div>`:'<div class="card empty">Abhi koi location record nahi hui</div>'}`;
-    $('locold').onclick=async()=>{if(!confirm('30 din se purane location records delete karein?'))return;
+      <p class="hint">Only students who tapped <b>Allow</b> for location at login are shown. Tap a location to open it in Google Maps. Without GPS the estimate may be less accurate (± metres).</p>
+      <div class="mb"><button class="btn sm red" id="locold">Delete records older than 30 days</button></div></div>
+      ${L.length?`<div class="card sc"><table><tr><th>Time</th><th>Name</th><th>Email</th><th>Location</th><th>Accuracy</th></tr>${rows}</table></div>`:'<div class="card empty">No location records yet</div>'}`;
+    $('locold').onclick=async()=>{if(!confirm('Delete location records older than 30 days?'))return;
       try{const q=await getDocs(query(collection(db,'login_logs'),where('at','<',new Date(Date.now()-30*864e5)),limit(400)));
-        if(q.empty)return toast('Purana kuch nahi mila');const b=writeBatch(db);q.forEach(d=>b.delete(d.ref));await b.commit();toast('Deleted '+q.size);locTab()}
+        if(q.empty)return toast('No old records found');const b=writeBatch(db);q.forEach(d=>b.delete(d.ref));await b.commit();toast('Deleted '+q.size);locTab()}
       catch(er){toast('Fail: '+(er.code||''))}};
-  }catch(e){$('view').innerHTML='<div class="card empty">Load nahi hua: '+esc(e.code||e.message)+(e.code==='permission-denied'?'<br><br><b>Fix:</b> Firestore Rules me <b>login_logs</b> ka rule add karke Publish karein.':'')+'</div>'}
+  }catch(e){$('view').innerHTML='<div class="card empty">Failed to load: '+esc(e.code||e.message)+(e.code==='permission-denied'?'<br><br><b>Fix:</b> Add the <b>login_logs</b> rule in Firestore Rules and Publish.':'')+'</div>'}
 }
 
 let RES=[],RSEL='';
@@ -542,7 +542,7 @@ async function results(){
     $('rtoday').onclick=()=>{const a=new Date();a.setHours(0,0,0,0);const b=new Date();b.setHours(23,59,0,0);$('rfrom').value=lt(a);$('rto').value=lt(b);drawRes()};
     $('rclr').onclick=()=>{$('rfrom').value='';$('rto').value='';$('rq').value='';drawRes()};
     drawRes();
-  }catch(e){$('view').innerHTML='<div class="card empty">Results load nahi hue: '+esc(e.code||e.message)+(e.code==='permission-denied'?'<br><br><b>Fix:</b> Firebase Console > Firestore Database > Rules me latest <b>firestore_final.rules</b> ka poora content paste karke <b>Publish</b> karein. Phir yahan Reload karein.':'')+'</div>'}
+  }catch(e){$('view').innerHTML='<div class="card empty">Failed to load results: '+esc(e.code||e.message)+(e.code==='permission-denied'?'<br><br><b>Fix:</b> In Firebase Console > Firestore Database > Rules, paste the full latest <b>firestore_final.rules</b> and click <b>Publish</b>. Then reload here.':'')+'</div>'}
 }
 function resBase(){   /* search + date/time range (test chip se pehle) */
   const q=($('rq')?.value||'').trim().toLowerCase();
@@ -566,7 +566,7 @@ const stamp=()=>new Date().toISOString().slice(0,10);
 function sheetName(t,used){let n=String(t||'Unknown').replace(/[\\\/\?\*\[\]:]/g,'-').trim().slice(0,28)||'Test',k=n,i=2;while(used.has(k.toLowerCase()))k=n.slice(0,26)+'_'+i++;used.add(k.toLowerCase());return k}
 function resXlsx(){
   const rows=resFiltered();if(!rows.length)return toast('No data');
-  if(!window.XLSX)return toast('Excel library load nahi hui - CSV use karein');
+  if(!window.XLSX)return toast('Excel library failed to load - use CSV');
   const wb=XLSX.utils.book_new(),used=new Set(),g={};
   rows.forEach(r=>{(g[r.Test]=g[r.Test]||[]).push(r)});
   Object.keys(g).sort().forEach(t=>{const ws=XLSX.utils.json_to_sheet(g[t].map(r=>{const o={};RCOLS.forEach(c=>o[c]=r[c]);return o}),{header:RCOLS});ws['!cols']=RCOLS.map(c=>({wch:Math.max(c.length+2,c==='Email'||c==='Test'?30:14)}));XLSX.utils.book_append_sheet(wb,ws,sheetName(t,used))});   /* har test ki alag sheet */
