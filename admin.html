@@ -66,7 +66,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2800)};
 const okUrl=u=>/^https?:\/\//i.test(u)||/^[\w\-./]+\.(html|pdf|json)$/i.test(u);
 const KIND={video:['🎬','YouTube Video'],test:['📝','Mock Test (.json / page)'],pdf:['📎','Class PDF'],notes:['📒','Notes'],link:['🔗','Other Link']};
-const TABS={appr:'✅ Approvals',dash:'📊 Dashboard',free:'🎓 Free Classes',mock:'📝 Mock Tests',notice:'📢 Notice',results:'🏆 Results',top:'🥇 Top 10',testi:'💬 Reviews',prog:'📋 Student Progress',users:'👥 Users',pause:'⏸ Pause Log',rank:'⚙️ Settings',loc:'📍 Locations',stu:'🔎 Students',bak:'💾 Backup',log:'🕘 Activity',myreq:'⏳ My Requests'};
+const TABS={appr:'✅ Approvals',dash:'📊 Dashboard',free:'🎓 Free Classes',mock:'📝 Mock Tests',notice:'📢 Notice',results:'🏆 Results',top:'🥇 Top 10',testi:'💬 Reviews',prog:'📋 Student Progress',users:'👥 Users',pause:'⏸ Pause Log',rank:'⚙️ Settings',loc:'📍 Locations',qan:'📈 Question Analysis',rep:'🚩 Reports',stu:'🔎 Students',bak:'💾 Backup',log:'🕘 Activity',myreq:'⏳ My Requests'};
 const CLASS_SECTIONS=['free'];   /* jin tabs ke har class folder me "Classwise Mock Test" folder rahega (paid class ka tab banao to yahan uska naam jod do) */
 const CW_TITLE='Classwise Mock Test';
 const cwDoc=(section,parentId)=>({section,parentId,title:CW_TITLE,desc:'Mock tests for this class',icon:'📝',kind:'cwmock',order:-1,published:true});
@@ -187,7 +187,7 @@ function form(title,fields,v,onSave){
 /* ---------- views ---------- */
 function go(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
-  ({appr:approvals,dash:dash,stu:stuTab,bak:backupTab,log:logTab,myreq:myReqs,free:content,mock:content,notice:notice,results:results,top:top10,testi:reviews,prog:progress,users:usersTab,pause:pauseLog,rank:rankSettings,loc:locTab})[S.tab]();
+  ({appr:approvals,dash:dash,stu:stuTab,bak:backupTab,log:logTab,myreq:myReqs,free:content,mock:content,notice:notice,results:results,top:top10,testi:reviews,prog:progress,users:usersTab,pause:pauseLog,rank:rankSettings,loc:locTab,qan:qanTab,rep:repTab})[S.tab]();
 }
 /* ---------- approvals (admin) / my requests (editor) ---------- */
 function opLines(ops){
@@ -367,7 +367,7 @@ function content(){
    <div class="acts">${(()=>{const isClass=CLASS_SECTIONS.includes(sec),top=S.F.filter(f=>f.section===sec&&!f.parentId),miss=top.filter(f=>!S.F.some(z=>z.parentId===f.id&&z.kind==='cwmock'));
       if(!isClass)return '';
       if(cur){const c=S.F.find(f=>f.id===cur);return c&&!c.parentId&&miss.some(f=>f.id===cur)?'<button class="btn sm gold" id="addCW">+ Classwise Mock Test</button>':''}
-      return miss.length?`<button class="btn sm gold" id="allCW">+ Classwise Mock Test (${miss.length} class)</button>`:''})()}<button class="btn sm ghost" id="addF">+ Folder</button>${cur?'<button class="btn sm ghost" id="tpl">⬇ Excel template</button><button class="btn sm gold" id="addI">+ Content</button>':''}</div></div>`;
+      return miss.length?`<button class="btn sm gold" id="allCW">+ Classwise Mock Test (${miss.length} class)</button>`:''})()}<button class="btn sm ghost" id="addF">+ Folder</button>${cur?'<button class="btn sm ghost" id="tpl">⬇ Excel template</button><button class="btn sm ghost" id="bulk">⬆ Bulk upload</button><button class="btn sm gold" id="addI">+ Content</button>':''}</div></div>`;
   const row=(kind,x,list,col,sub)=>`<div class="row ${x.published===false?'off':''}"><div class="ico">${kind}</div>
     <div class="t" data-open="${kind==='📁'||x.icon?x.id:''}"><strong>${esc(x.title)}</strong><small>${esc(sub)}</small></div>
     <div class="acts"><span class="badge ${stat(x)!=='Live'?'d':''}">${stat(x)}</span>
@@ -378,7 +378,7 @@ function content(){
     <div class="t"><strong>${esc(i.title)}</strong><small>${esc(i.url)}</small></div>
     <div class="acts"><span class="badge ${stat(i)!=='Live'?'d':''}">${stat(i)}</span>
     <button class="btn sm ghost" data-m="cms_items|${i.id}|-1">▲</button><button class="btn sm ghost" data-m="cms_items|${i.id}|1">▼</button>
-    ${i.kind==='test'&&/\.json/i.test(i.url||'')?`<button class="btn sm ghost" data-pv="${i.id}">Preview</button>`:''}<button class="btn sm ghost" data-e="cms_items|${i.id}">Edit</button><button class="btn sm red" data-d="cms_items|${i.id}">Delete</button></div></div>`).join('');
+    ${i.kind==='test'&&FBMOCK.test(i.url||'')?`<button class="btn sm ghost" data-qe="${i.id}">✏ Questions</button><button class="btn sm ghost" data-cl="${i.id}">⧉ Clone</button>`:''}${i.kind==='test'&&/\.json/i.test(i.url||'')?`<button class="btn sm ghost" data-pv="${i.id}">Preview</button>`:''}<button class="btn sm ghost" data-e="cms_items|${i.id}">Edit</button><button class="btn sm red" data-d="cms_items|${i.id}">Delete</button></div></div>`).join('');
   if(!folders.length&&!items.length)h+=`<div class="card empty">Nothing here yet.<br>${!cur&&QUICK[sec]?`<button class="btn gold" id="qs" style="margin-top:12px">Connect existing website folders</button>`:'Add a folder or content using the buttons above.'}</div>`;
   if(editor)h='<div class="card" style="background:#fff4d9;border-color:#d5a642;font-size:13px">⏳ Every change you make is sent to the admin for approval. It goes live only after approval.</div>'+h;
   v.innerHTML=h;
@@ -389,6 +389,9 @@ function content(){
     if(t.id==='allCW'){const ops=S.F.filter(f=>f.section===sec&&!f.parentId&&!S.F.some(z=>z.parentId===f.id&&z.kind==='cwmock')).map(f=>({t:'set',col:'cms_folders',id:newId('cms_folders'),data:cwDoc(sec,f.id)}));
       try{if(await submit(ops,'Add Classwise Mock Test folders ('+ops.length+')'))toast('Saved ✔');go()}catch(e){toast('Save fail: '+(e.code||e.message))}return}
     if(t.id==='tpl')return downloadTemplate();
+    if(t.id==='bulk')return bulkMocks(cur);
+    if(t.dataset.qe)return editQuestions(S.I.find(x=>x.id===t.dataset.qe));
+    if(t.dataset.cl)return cloneMock(S.I.find(x=>x.id===t.dataset.cl));
     if(t.dataset.pv){const it=S.I.find(x=>x.id===t.dataset.pv);if(!it)return;
       try{const nm=String(it.url).split(/[?#]/)[0].split('/').pop();
         if(/^fb-/.test(nm)){const d=await getDoc(doc(db,'mockfiles',nm.replace(/\.json$/i,'')));if(!d.exists())return toast('Mock file not found');return previewMock(d.data().j)}
@@ -424,11 +427,12 @@ async function excelToMock(file,meta){
   const g=(r,names)=>{for(const k of Object.keys(r)){if(names.includes(nk(k)))return String(r[k]).trim()}return''};
   const qs=[];
   /* Duration/exam name: from the 'Settings' sheet (Time_Minutes, Exam_Name) or a Time_Minutes column on the main sheet */
-  let xMin=0,xExam='';
+  let xMin=0,xExam='',xNegS='';
   const sn=wb.SheetNames.find(x=>/^(settings|setting|info)$/i.test(x.trim()));
-  if(sn)XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:'',raw:false}).forEach(r=>{const k=nk(r[0]),v=String(r[1]??'').trim();if(['timeminutes','minutes','time','mins','duration'].includes(k)&&v)xMin=parseFloat(v)||0;if(['examname','exam'].includes(k)&&v)xExam=v});
+  if(sn)XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:'',raw:false}).forEach(r=>{const k=nk(r[0]),v=String(r[1]??'').trim();if(['timeminutes','minutes','time','mins','duration'].includes(k)&&v)xMin=parseFloat(v)||0;if(['examname','exam'].includes(k)&&v)xExam=v;if(['negativemarking','negative','neg','negmarks'].includes(k)&&v!=='')xNegS=v});
   if(!xMin)for(const r of rows){const v=g(r,['timeminutes','minutes','time','mins','duration']);if(v){xMin=parseFloat(v)||0;break}}
   if(!xExam)for(const r of rows){const v=g(r,['examname','exam']);if(v){xExam=v;break}}
+  if(xNegS==='')for(const r of rows){const v=g(r,['negativemarking','negative','neg']);if(v!==''){xNegS=v;break}}
   rows.forEach((r,n)=>{
     const h=g(r,['questionhindi','hindi','questionh','qh','h']),e=g(r,['questionenglish','english','questione','qe','question','e']);
     if(!h&&!e)return;
@@ -445,14 +449,16 @@ async function excelToMock(file,meta){
   const pm=parseFloat(meta.mins)||0;
   if(!(pm||xMin))throw new Error('Mock duration not found. Enter "Mock duration" in the panel, or set Time_Minutes in the Excel Settings sheet');
   const mins=Math.min(600,Math.max(1,Math.round(pm||xMin)));
-  return {title:meta.title,exam:(meta.exam||'').trim()||xExam||'Mock Test',minutes:mins,questions:qs};
+  /* Negative marking: panel value > Excel value > 0.25 (the standard 1/4 scheme) */
+  let neg=parseNeg(meta.neg);if(neg===null)neg=parseNeg(xNegS);if(neg===null)neg=0.25;
+  return {title:meta.title,exam:(meta.exam||'').trim()||xExam||'Mock Test',minutes:mins,neg,questions:qs};
 }
 function downloadTemplate(){
   if(!window.XLSX)return toast('Excel library failed to load');
   const H=['Question_Hindi','Question_English','Option_A','Option_B','Option_C','Option_D','Answer','Topic','Solution','Trick'];
   const ws=XLSX.utils.aoa_to_sheet([H,['भारत की राजधानी क्या है?','What is the capital of India?','Mumbai','New Delhi','Kolkata','Chennai','B','Polity','New Delhi is the capital of India.','']]);
   ws['!cols']=H.map(()=>({wch:24}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Mock');
-  const st=XLSX.utils.aoa_to_sheet([['Setting','Value','Note'],['Time_Minutes',30,'Mock duration in minutes (1-600)'],['Exam_Name','SSC CGL','Exam name (optional)']]);st['!cols']=[{wch:16},{wch:14},{wch:40}];XLSX.utils.book_append_sheet(wb,st,'Settings');XLSX.writeFile(wb,'RVS_Mock_Template.xlsx');
+  const st=XLSX.utils.aoa_to_sheet([['Setting','Value','Note'],['Time_Minutes',30,'Mock duration in minutes (1-600)'],['Exam_Name','SSC CGL','Exam name (optional)'],['Negative_Marking',0.25,'Marks deducted per wrong answer as a decimal: 0, 0.25, 0.33, 0.5 or 1. Type 0.25 rather than 1/4 (Excel may turn fractions into dates). Optional: 0.25 is used if blank.']]);st['!cols']=[{wch:16},{wch:14},{wch:40}];XLSX.utils.book_append_sheet(wb,st,'Settings');XLSX.writeFile(wb,'RVS_Mock_Template.xlsx');
 }
 /* Preview: sawal, options, sahi answer, solution - publish se pehle check karne ke liye */
 function previewMock(js){
@@ -460,7 +466,7 @@ function previewMock(js){
   const qs=j.questions||[],warn=[];
   qs.forEach((q,n)=>{const o=(q.o||[]).map(String);if(new Set(o).size<o.length)warn.push('Q'+(n+1)+': duplicate options');if(!(+q.a>=0&&+q.a<o.length))warn.push('Q'+(n+1)+': answer not valid');if(!q.sol)warn.push('Q'+(n+1)+': no solution')});
   const m=document.createElement('div');m.className='modal';
-  m.innerHTML=`<form style="max-width:640px"><h3>${esc(j.title||'Mock')}</h3><p class="hint">${esc(j.exam||'')} • ${qs.length} questions • ${esc(j.minutes||20)} min${warn.length?' • ⚠ '+warn.length+' notes':''}</p>
+  m.innerHTML=`<form style="max-width:640px"><h3>${esc(j.title||'Mock')}</h3><p class="hint">${esc(j.exam||'')} • ${qs.length} questions • ${esc(j.minutes||20)} min${j.neg!=null?' • negative '+esc(j.neg):''}${warn.length?' • ⚠ '+warn.length+' notes':''}</p>
    ${warn.length?`<div class="hint" style="color:#b42318;margin-bottom:8px">${warn.slice(0,12).map(esc).join('<br>')}${warn.length>12?'<br>…':''}</div>`:''}
    ${qs.map((q,n)=>`<div class="card" style="padding:12px"><b>${n+1}. ${esc(q.h||q.e||'')}</b>${q.h&&q.e&&q.h!==q.e?`<div class="hint">${esc(q.e)}</div>`:''}
      ${(q.o||[]).map((x,i)=>`<div style="padding:5px 8px;margin-top:4px;border-radius:8px;${i===+q.a?'background:#e8f6ee;font-weight:700':'background:#f6f7fa'}">${'ABCD'[i]||i+1}. ${esc(x)}${i===+q.a?' ✔':''}</div>`).join('')}
@@ -473,6 +479,7 @@ async function uploadMock(file,oldUrl,meta){
   const obj=/\.(xlsx|xls|csv)$/i.test(file.name)?await excelToMock(file,meta):JSON.parse((await file.text()).replace(/^\uFEFF/,''));
   const pmJ=parseFloat(meta.mins)||0;if(pmJ&&!/\.(xlsx|xls|csv)$/i.test(file.name))obj.minutes=Math.min(600,Math.max(1,Math.round(pmJ)));
   if(!/\.(xlsx|xls|csv)$/i.test(file.name)&&!(+obj.minutes>0))throw new Error('Mock duration not found. Enter "Mock duration" in the panel, or include "minutes" in the JSON file');
+  if(!/\.(xlsx|xls|csv)$/i.test(file.name)){const pn=parseNeg(meta.neg);if(pn!==null)obj.neg=pn;else if(obj.neg!=null)obj.neg=parseNeg(obj.neg)}
   const qs=obj.questions;
   if(!Array.isArray(qs)||!qs.length)throw new Error('No questions in file');
   qs.forEach((q,n)=>{if(!(q.h||q.e)||!Array.isArray(q.o)||q.o.length<2||!(+q.a>=0&&+q.a<q.o.length))throw new Error('Check question '+(n+1))});
@@ -487,16 +494,19 @@ function itemForm(folderId,x){
     {k:'kind',l:'Type',t:'sel',o:Object.entries(KIND).map(([a,b])=>[a,b[1]]),d:'video'},
     {k:'title',l:'Title',r:1},{k:'desc',l:'Description'},
     {k:'file',l:'Upload mock test (.json / .xlsx / .csv)',t:'file',accept:'.json,.xlsx,.xls,.csv',h:'For a mock test, choose the file here and leave URL empty. Excel: use the "Excel template" button.'},
-    {k:'mins',l:'⏱ Mock duration (minutes)',d:'',h:'A value entered here takes priority. If left blank, the Time_Minutes value from the Excel Settings sheet is used. If neither is provided, the upload is rejected (there is no default duration).'},{k:'exam',l:'Exam name (optional)',d:'',h:'If left blank, the Exam_Name from the Excel Settings sheet is used.'},
+    {k:'mins',l:'⏱ Mock duration (minutes)',d:'',h:'A value entered here takes priority. If left blank, the Time_Minutes value from the Excel Settings sheet is used. If neither is provided, the upload is rejected (there is no default duration).'},{k:'exam',l:'Exam name (optional)',d:'',h:'If left blank, the Exam_Name from the Excel Settings sheet is used.'},{k:'neg',l:'Negative marking (marks deducted per wrong answer)',d:'',h:'Examples: 0 (none), 0.25, 0.33, 0.5, 1. If left blank, Negative_Marking from the Excel Settings sheet is used; if that is also missing, 0.25 (1/4) applies.'},
     {k:'url',l:'URL',h:'YouTube/PDF link, or a mock file name on your site (e.g. maths-mock-1.json).'},
     {k:'published',l:'Show on website',t:'chk',d:true},
     {k:'publishAt',l:'Go live at (optional)',t:'datetime-local',h:'Leave blank to show immediately. Needs "Show on website" ticked.'},
     {k:'unpublishAt',l:'Hide at (optional)',t:'datetime-local'}],x?{...x,publishAt:toLocal(x.publishAt),unpublishAt:toLocal(x.unpublishAt)}:{published:true},o=>{
-    const {file,mins,exam,publishAt,unpublishAt,...d0}=o;const d={...d0,...sched({publishAt,unpublishAt})};
+    const {file,mins,exam,neg,publishAt,unpublishAt,...d0}=o;const d={...d0,...sched({publishAt,unpublishAt})};
     if(file){
       if(!o.title)return'Title is required';
-      uploadMock(file,x?.url,{title:o.title,mins,exam}).then(async r=>{const iid=x?.id||newId('cms_items');
-          if(await submit([{t:'set',col:'mockfiles',id:r.id,data:{j:r.j,ts:Date.now()}},{t:'set',col:'cms_items',id:iid,data:{...d,kind:'test',url:r.url,folderId,order:x?.order??S.I.length},m:!!x}],'Mock test: '+d.title))toast('Saved ✔');go()})
+      uploadMock(file,x?.url,{title:o.title,mins,exam,neg}).then(async r=>{const iid=x?.id||newId('cms_items'),t=Date.now();
+          const ops=[{t:'set',col:'mockfiles',id:r.id,data:{j:r.j,ts:t}},{t:'set',col:'cms_items',id:iid,data:{...d,kind:'test',url:r.url,folderId,order:x?.order??S.I.length,mv:t},m:!!x}];
+          /* keep the previous version of the mock (for "Restore previous version") */
+          if(x&&FBMOCK.test(x.url||'')){try{const od=await readMock(r.id);if(od&&od.j){const pv={t:'set',col:'mockfiles',id:r.id+'__prev',data:{j:od.j,ts:t}};if(!editor||opsSize(ops.concat([pv]))<=OPS_LIMIT)ops.push(pv)}}catch(e){}}
+          if(await submit(ops,'Mock test: '+d.title)){toast('Saved ✔');clearMockCache()}go()})
         .catch(e=>toast('Upload fail: '+(e.code||e.message)));
       return;
     }
@@ -886,4 +896,187 @@ function resCsv(){
   const c=[RCOLS.join(','),...rows.map(r=>RCOLS.map(k=>q(r[k])).join(','))].join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+c],{type:'text/csv'}));a.download='RVS_Results_'+stamp()+'.csv';a.click();
 }
+
+/* ====================== ADVANCED TOOLS: question editor, version restore, clone, bulk upload, analytics, reports ====================== */
+const FBMOCK=/^fb-[\w-]+\.json$/;
+const clearMockCache=()=>Object.keys(MOCKC).forEach(k=>delete MOCKC[k]);
+const opsSize=ops=>{try{return JSON.stringify(ops).length}catch(e){return 0}};
+const OPS_LIMIT=850000;   /* approval requests must stay under the Firestore rule limit (900000 characters) */
+async function readMock(id){const d=await getDoc(doc(db,'mockfiles',id));return d.exists()?d.data():null}
+/* Negative marking: accepts 0, 0.25, 0.33, 0.5, 1 or fractions such as 1/4 and 1/3 */
+function parseNeg(v){
+  const t=String(v??'').trim();if(!t)return null;
+  const m=t.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);
+  const n=m?(+m[2]?+m[1]/+m[2]:NaN):parseFloat(t);
+  if(!(n>=0&&n<=1))throw new Error('Negative marking must be between 0 and 1 (for example 0, 0.25, 1/3, 0.5)');
+  return Math.round(n*10000)/10000;
+}
+
+/* ---------- In-panel question editor (1 read to open, 1-2 writes to save) ---------- */
+async function editQuestions(it){
+  if(!it||!FBMOCK.test(it.url||''))return toast('Only mocks uploaded from this panel can be edited here');
+  const id=it.url.replace(/\.json$/i,'');let cur;
+  try{cur=await readMock(id)}catch(e){return toast('Load fail: '+(e.code||e.message))}
+  if(!cur)return toast('Mock file not found');
+  let j;try{j=JSON.parse(cur.j)}catch(e){return toast('Cannot read this mock file')}
+  const oldJ=cur.j;
+  const Q=(j.questions||[]).map(q=>({h:q.h||'',e:q.e||'',o:[0,1,2,3].map(k=>(q.o||[])[k]??''),a:Math.max(0,Math.min(3,+q.a||0)),topic:q.topic||'',sol:q.sol||'',trick:q.trick||''}));
+  const blk=(q,n)=>`<details class="card" data-q style="padding:10px;margin:8px 0"><summary><b>Q<span class="qn">${n}</span></b> <span class="hint">${esc(String(q.h||q.e||'').slice(0,70))}</span></summary>
+    <label>Question (Hindi)</label><textarea class="f-h" rows="2">${esc(q.h)}</textarea>
+    <label>Question (English)</label><textarea class="f-e" rows="2">${esc(q.e)}</textarea>
+    ${[0,1,2,3].map(k=>`<label>Option ${'ABCD'[k]}</label><input class="f-o" value="${esc(q.o[k])}">`).join('')}
+    <label>Correct answer</label><select class="f-a">${[0,1,2,3].map(k=>`<option value="${k}" ${+q.a===k?'selected':''}>${'ABCD'[k]}</option>`).join('')}</select>
+    <label>Topic</label><input class="f-t" value="${esc(q.topic)}"><label>Solution</label><textarea class="f-s" rows="2">${esc(q.sol)}</textarea>
+    <label>Short trick</label><input class="f-k" value="${esc(q.trick)}">
+    <div class="mb"><button type="button" class="btn sm red" data-rm>Remove this question</button></div></details>`;
+  const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<form style="max-width:680px"><h3>Edit questions</h3><p class="hint">${editor?'Your changes are sent to the admin for approval.':'Changes go live immediately for students (they get the new version on their next visit).'} The previous version is kept so it can be restored.</p>
+    <label>Title *</label><input id="e-title" value="${esc(j.title||it.title)}"><label>Exam name</label><input id="e-exam" value="${esc(j.exam||'')}">
+    <label>Mock duration (minutes) *</label><input id="e-min" type="number" min="1" max="600" value="${esc(j.minutes||'')}">
+    <label>Negative marking per wrong answer</label><input id="e-neg" value="${j.neg==null?'':esc(j.neg)}"><div class="hint">Blank keeps the current setting (0.25 if none). Examples: 0, 0.25, 0.33, 0.5, 1.</div>
+    <div id="e-list">${Q.map((q,n)=>blk(q,n+1)).join('')}</div>
+    <div class="mb" style="justify-content:flex-start"><button type="button" class="btn sm gold" id="e-add">+ Add question</button><button type="button" class="btn sm ghost" id="e-prev">↩ Restore previous version</button></div>
+    <div class="mb"><button type="button" class="btn ghost" id="x">Cancel</button><button type="button" class="btn gold" id="e-save">Save changes</button></div></form>`;
+  document.body.appendChild(m);
+  const list=m.querySelector('#e-list'),renum=()=>list.querySelectorAll('.qn').forEach((s,i)=>s.textContent=i+1);
+  m.querySelector('#x').onclick=()=>m.remove();
+  m.onclick=e=>{const b=e.target.closest('[data-rm]');if(b&&confirm('Remove this question?')){b.closest('details').remove();renum()}};
+  m.querySelector('#e-add').onclick=()=>{list.insertAdjacentHTML('beforeend',blk({h:'',e:'',o:['','','',''],a:0,topic:'',sol:'',trick:''},list.children.length+1));list.lastElementChild.open=true;list.lastElementChild.scrollIntoView({behavior:'smooth'})};
+  m.querySelector('#e-prev').onclick=async()=>{
+    try{const pv=await readMock(id+'__prev');if(!pv||!pv.j)return toast('No previous version is available');
+      if(!confirm('Replace the current questions with the previous saved version? The current version is kept, so you can switch back.'))return;
+      const t=Date.now(),ops=[{t:'set',col:'mockfiles',id,data:{j:pv.j,ts:t}},{t:'set',col:'mockfiles',id:id+'__prev',data:{j:oldJ,ts:t}},{t:'set',col:'cms_items',id:it.id,data:{mv:t},m:1}];
+      if(editor&&opsSize(ops)>OPS_LIMIT)return toast('Too large for an approval request');
+      if(await submit(ops,'Restore previous version: '+it.title))toast('Restored ✔');clearMockCache();m.remove();go();
+    }catch(e){toast('Restore fail: '+(e.code||e.message))}};
+  m.querySelector('#e-save').onclick=async()=>{
+    try{
+      const title=m.querySelector('#e-title').value.trim(),mins=Math.round(+m.querySelector('#e-min').value);
+      if(!title)return toast('Title is required');
+      if(!(mins>=1&&mins<=600))return toast('Mock duration must be between 1 and 600 minutes');
+      let neg=parseNeg(m.querySelector('#e-neg').value);if(neg===null&&j.neg!=null)neg=j.neg;
+      const questions=[],blocks=[...list.querySelectorAll('details[data-q]')];
+      for(let n=0;n<blocks.length;n++){const b=blocks[n],g=c=>b.querySelector(c).value.trim();
+        const h=g('.f-h'),e=g('.f-e'),o=[...b.querySelectorAll('.f-o')].map(x=>x.value.trim()),a=+g('.f-a');
+        if(!h&&!e)return toast('Question '+(n+1)+': the question text is empty');
+        while(o.length>2&&!o[o.length-1])o.pop();
+        if(o.filter(Boolean).length<2)return toast('Question '+(n+1)+': at least 2 options are required');
+        if(!o[a])return toast('Question '+(n+1)+': the correct answer points to an empty option');
+        questions.push({h,e,o:o.map(x=>x||'-'),a,topic:g('.f-t')||'General',sol:g('.f-s'),trick:g('.f-k')})}
+      if(!questions.length)return toast('A mock needs at least one question');
+      const obj={title,exam:m.querySelector('#e-exam').value.trim()||'Mock Test',minutes:mins,questions};if(neg!==null)obj.neg=neg;
+      const nj=JSON.stringify(obj),sz=new Blob([nj]).size;
+      if(sz>1000000)return toast('The mock is larger than 1 MB');
+      if(editor&&sz>600000)return toast('The mock is larger than 600 KB (limit for approval requests)');
+      const t=Date.now(),ops=[{t:'set',col:'mockfiles',id,data:{j:nj,ts:t}},{t:'set',col:'cms_items',id:it.id,data:{mv:t},m:1}];
+      const withPrev=ops.concat([{t:'set',col:'mockfiles',id:id+'__prev',data:{j:oldJ,ts:t}}]);
+      const fin=(!editor||opsSize(withPrev)<=OPS_LIMIT)?withPrev:ops;
+      if(await submit(fin,'Edit questions: '+title))toast('Saved ✔');
+      clearMockCache();m.remove();go();
+    }catch(e){toast('Save fail: '+(e.code||e.message))}};
+}
+
+/* ---------- Clone a mock (1 read, 2 writes). The copy is hidden until you publish it ---------- */
+async function cloneMock(it){
+  try{
+    if(!it||!FBMOCK.test(it.url||''))return toast('Only mocks uploaded from this panel can be cloned');
+    const cur=await readMock(it.url.replace(/\.json$/i,''));if(!cur)return toast('Mock file not found');
+    const obj=JSON.parse(cur.j);obj.title=(it.title||obj.title||'Mock')+' (Copy)';
+    const nid='fb-'+Date.now(),t=Date.now(),j=JSON.stringify(obj);
+    const ops=[{t:'set',col:'mockfiles',id:nid,data:{j,ts:t}},{t:'set',col:'cms_items',id:newId('cms_items'),data:{title:obj.title,desc:it.desc||'',kind:'test',url:nid+'.json',folderId:it.folderId,order:S.I.length,published:false,mv:t}}];
+    if(editor&&opsSize(ops)>OPS_LIMIT)return toast('Too large for an approval request');
+    if(await submit(ops,'Clone mock: '+it.title))toast('Cloned ✔ (hidden until you publish it)');go();
+  }catch(e){toast('Clone fail: '+(e.code||e.message))}
+}
+
+/* ---------- Bulk upload: several Excel/CSV/JSON files, one mock per file ---------- */
+function bulkMocks(folderId){
+  const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<form style="max-width:560px"><h3>Bulk upload mock tests</h3>
+    <label>Files (.xlsx, .xls, .csv, .json) - up to 8 at a time</label><input type="file" id="bf" multiple accept=".json,.xlsx,.xls,.csv">
+    <div class="hint">Each file becomes one mock. The title is taken from the file name. The duration must be in each Excel file (Settings sheet), or you can enter one duration below for all files.</div>
+    <label>Mock duration for all files (minutes, optional)</label><input id="bm" type="number" min="1" max="600">
+    <label>Negative marking for all files (optional)</label><input id="bn" placeholder="e.g. 0.25">
+    <label class="chk"><input type="checkbox" id="bp" checked> Show on website</label><div id="bres" class="hint" style="color:#b42318"></div>
+    <div class="mb"><button type="button" class="btn ghost" id="x">Cancel</button><button class="btn gold" id="bgo">Upload</button></div></form>`;
+  document.body.appendChild(m);m.querySelector('#x').onclick=()=>m.remove();
+  m.querySelector('form').onsubmit=async e=>{e.preventDefault();
+    const files=[...m.querySelector('#bf').files],res=m.querySelector('#bres'),btn=m.querySelector('#bgo');
+    if(!files.length)return toast('Choose at least one file');if(files.length>8)return toast('Please choose at most 8 files at a time');
+    btn.disabled=true;res.textContent='Checking files…';
+    try{
+      const mins=m.querySelector('#bm').value.trim(),neg=m.querySelector('#bn').value.trim();if(neg)parseNeg(neg);
+      const ops=[],errs=[],t=Date.now();
+      for(let k=0;k<files.length;k++){const f=files[k],title=f.name.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ').trim()||('Mock '+(k+1));
+        try{const r=await uploadMock(f,null,{title,mins,exam:'',neg});const id='fb-'+t+'-'+k;
+          ops.push({t:'set',col:'mockfiles',id,data:{j:r.j,ts:t}},{t:'set',col:'cms_items',id:newId('cms_items'),data:{title,desc:'',kind:'test',url:id+'.json',folderId,order:S.I.length+k,published:m.querySelector('#bp').checked,mv:t}})}
+        catch(er){errs.push(f.name+': '+(er.message||er))}}
+      if(errs.length){res.innerHTML=esc('Nothing was uploaded. Please fix these files and try again:').concat('<br>',errs.map(esc).join('<br>'));btn.disabled=false;return}
+      if(editor&&opsSize(ops)>OPS_LIMIT){res.textContent='These files are too large for a single approval request. Please upload fewer files.';btn.disabled=false;return}
+      if(await submit(ops,'Bulk upload: '+files.length+' mock test(s)'))toast('Uploaded '+files.length+' mock(s) ✔');
+      m.remove();go();
+    }catch(er){res.textContent=er.message||String(er);btn.disabled=false}};
+}
+
+/* ---------- Question analysis (admin): per-question accuracy, skips, suspicious answer keys ---------- */
+async function aggQ(docs,key,title){
+  let m=null;const it=S.I.find(i=>'CMS_'+i.id===key&&i.kind==='test');
+  if(it&&FBMOCK.test(it.url||'')){try{const d=await readMock(it.url.replace(/\.json$/i,''));if(d)m=JSON.parse(d.j)}catch(e){}}
+  if(!m)m=await findMock(key,title);
+  if(!m||!Array.isArray(m.questions))return{ok:false,why:'The mock file could not be found. This works for mocks uploaded from this panel.'};
+  const qs=m.questions,offs=[0,0];
+  docs.forEach(r=>[0,1].forEach(off=>{let c=0;qs.forEach((q,i)=>{if(pickAns(r.answers,i,off)===+q.a)c++});if(c===r.correct)offs[off]++}));
+  if(!docs.length||Math.max(offs[0],offs[1])<docs.length*0.7)return{ok:false,why:'The saved answers do not match the current mock key (the mock may have been edited after these attempts, or the answers were saved in a different format).'};
+  const off=offs[1]>offs[0]?1:0,A=qs.map(()=>({n:0,c:0,w:0,s:0,o:[0,0,0,0]}));
+  docs.forEach(r=>qs.forEach((q,i)=>{const v=pickAns(r.answers,i,off),x=A[i];x.n++;if(v<0||v>3)x.s++;else{x.o[v]++;v===+q.a?x.c++:x.w++}}));
+  return{ok:true,qs,A,tested:docs.length,it};
+}
+function qHtml(res,sort){
+  const rows=res.qs.map((q,i)=>{const x=res.A[i],n=x.n||1;let mw=-1;x.o.forEach((c,k)=>{if(k!==+q.a&&(mw<0||c>x.o[mw]))mw=k});
+    const cp=Math.round(x.c/n*100),wp=Math.round(x.w/n*100),sp=Math.round(x.s/n*100),mwp=mw>=0?Math.round(x.o[mw]/n*100):0;
+    const flags=[];if(res.tested>=10&&mw>=0&&x.o[mw]>x.c&&mwp>=40)flags.push('⚠ Check answer key');else if(res.tested>=10&&cp<20)flags.push('Very hard');if(sp>50)flags.push('Often skipped');
+    return{i,t:String(q.e||q.h||'').slice(0,70),cp,wp,sp,mw,mwp,flags}});
+  if(sort==='hard')rows.sort((a,b)=>a.cp-b.cp);else if(sort==='flag')rows.sort((a,b)=>b.flags.length-a.flags.length||a.cp-b.cp);
+  return `<div class="card sc"><div class="hint" style="margin-bottom:6px">Based on ${res.tested} attempts. "Check answer key" appears when more students chose one wrong option than the marked correct answer.</div>
+   <div class="mb" style="justify-content:flex-start"><button class="btn sm ghost" data-sort="order">Question order</button><button class="btn sm ghost" data-sort="hard">Hardest first</button><button class="btn sm ghost" data-sort="flag">Flagged first</button>${res.it&&FBMOCK.test(res.it.url||'')?'<button class="btn sm gold" id="qedit">✏ Edit questions</button>':''}</div>
+   <table><tr><th>Q</th><th>Question</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Top wrong option</th><th>Note</th></tr>${rows.map(r=>`<tr><td>${r.i+1}</td><td>${esc(r.t)}</td><td><b style="color:${r.cp<40?'#c83c3c':r.cp<65?'#8a5a00':'#16834a'}">${r.cp}%</b></td><td>${r.wp}%</td><td>${r.sp}%</td><td>${r.mw>=0?'ABCD'[r.mw]+' ('+r.mwp+'%)':'-'}</td><td>${r.flags.map(esc).join('<br>')}</td></tr>`).join('')}</table></div>`;
+}
+async function qanTab(){
+  const v=$('view');v.innerHTML='<div class="card empty">Loading…</div>';
+  let R=[];try{R=await getResults()}catch(e){v.innerHTML='<div class="card empty">Failed to load: '+esc(e.code||e.message)+'</div>';return}
+  const by={};R.forEach(r=>{const k=r.testKey||r.testTitle;if(!k)return;const x=by[k]=by[k]||{k,t:r.testTitle||k,n:0};x.n++});
+  const L=Object.values(by).sort((a,b)=>b.n-a.n).slice(0,60);
+  if(!L.length){v.innerHTML='<div class="card empty">No results yet.</div>';return}
+  v.innerHTML=`<div class="card"><h3 style="margin:0 0 4px;color:var(--navy)">Question Analysis</h3><p class="hint">Choose a test. Reads up to 300 saved results of that test once.</p>
+    <select id="qsel" style="width:100%">${L.map((x,i)=>`<option value="${i}">${esc(x.t)} (${x.n} attempts)</option>`).join('')}</select>
+    <div class="mb" style="justify-content:flex-start"><button class="btn gold" id="qgo">Analyze</button></div></div><div id="qout"></div>`;
+  let cur=null;
+  $('qgo').onclick=async()=>{const x=L[+$('qsel').value],out=$('qout');out.innerHTML='<div class="card empty">Analyzing…</div>';
+    try{const snap=await getDocs(query(collection(db,'results'),where('testKey','==',x.k),limit(300)));
+      const res=await aggQ(snap.docs.map(d=>d.data()),x.k,x.t);
+      if(!res.ok){out.innerHTML='<div class="card empty">'+esc(res.why)+'</div>';return}
+      cur=res;out.innerHTML=qHtml(res,'order')}
+    catch(er){out.innerHTML='<div class="card empty">Failed: '+esc(er.code||er.message)+'</div>'}};
+  $('qout').onclick=e=>{const s=e.target.closest('[data-sort]');if(s&&cur){$('qout').innerHTML=qHtml(cur,s.dataset.sort);return}
+    if(e.target.closest('#qedit')&&cur&&cur.it)editQuestions(cur.it)};
+}
+
+/* ---------- Question reports from students (admin) ---------- */
+async function repTab(){
+  const v=$('view');
+  v.innerHTML=`<div class="card"><h3 style="margin:0 0 4px;color:var(--navy)">Question Reports</h3><p class="hint">Reports sent by students from the result screen. Opening the list reads up to 100 recent reports.</p><div class="mb" style="justify-content:flex-start"><button class="btn gold" id="rgo">Load reports</button></div></div><div id="rout"></div>`;
+  $('rgo').onclick=async()=>{const out=$('rout');out.innerHTML='<div class="card empty">Loading…</div>';
+    try{const snap=await getDocs(query(collection(db,'qreports'),orderBy('ts','desc'),limit(100)));
+      const G={};snap.docs.forEach(d=>{const x=d.data(),k=x.testKey+'|'+x.q,g=G[k]=G[k]||{k,testKey:x.testKey,title:x.testTitle||x.testKey,q:+x.q||0,qt:x.qt||'',ids:[],reasons:{},last:0};g.ids.push(d.id);g.reasons[x.reason||'Other']=(g.reasons[x.reason||'Other']||0)+1;g.last=Math.max(g.last,x.ts||0)});
+      const L=Object.values(G).sort((a,b)=>b.ids.length-a.ids.length||b.last-a.last);
+      out.innerHTML=L.length?L.map((g,i)=>{const it=S.I.find(z=>'CMS_'+z.id===g.testKey&&FBMOCK.test(z.url||''));
+        return `<div class="card"><b>${esc(g.title)} - Q${g.q+1}</b> <span class="badge d">${g.ids.length} report${g.ids.length>1?'s':''}</span><div class="hint">${esc(g.qt)}</div><div class="hint">${Object.entries(g.reasons).map(([r,c])=>esc(r)+' ×'+c).join(' · ')}</div>
+        <div class="mb" style="justify-content:flex-start">${it?`<button class="btn sm gold" data-fix="${i}">✏ Open question editor</button>`:''}<button class="btn sm red" data-res="${i}">Resolve (delete reports)</button></div></div>`}).join(''):'<div class="card empty">No reports.</div>';
+      out.onclick=async e=>{const f=e.target.closest('[data-fix]'),r=e.target.closest('[data-res]');
+        if(f){const g=L[+f.dataset.fix],it=S.I.find(z=>'CMS_'+z.id===g.testKey);if(it)editQuestions(it);return}
+        if(r){const g=L[+r.dataset.res];if(!confirm('Delete the '+g.ids.length+' report(s) for this question?'))return;
+          try{const b=writeBatch(db);g.ids.forEach(id=>b.delete(doc(db,'qreports',id)));await b.commit();logAct('Resolved question report: '+g.title+' Q'+(g.q+1));toast('Resolved ✔');$('rgo').click()}catch(er){toast('Fail: '+(er.code||er.message))}}};
+    }catch(e){out.innerHTML='<div class="card empty">Failed: '+esc(e.code||e.message)+(e.code==='permission-denied'?'<br>Publish the latest Firestore rules (qreports).':'')+'</div>'}};
+}
+
 </script></body></html>
