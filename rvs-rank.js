@@ -44,12 +44,13 @@ async function fb() {
 }
 function readFrame(w) {          // test page ke andar se sawalon ke sahi jawab, topics aur student ke jawab
   try {
-    return JSON.parse(w.eval('JSON.stringify({a:questions.map(function(q){return q.a}),t:(typeof topicNames!=="undefined"?topicNames:[]),s:state.map(function(x){return x.answer})})'));
+    return JSON.parse(w.eval('JSON.stringify({a:questions.map(function(q){return q.a}),t:(typeof topicNames!=="undefined"?topicNames:[]),s:state.map(function(x){return x.answer}),n:(typeof NEG!==\"undefined\"?NEG:0.25)})'));
   } catch (e) { return null; }
 }
 function subjects(info) {        // topic/subject wise score (+1 sahi, -1/4 galat)
   if (!info || !info.t || !info.t.length) return [];
   const names = [...new Set(info.t)].slice(0, MAXS);
+  const ng = (typeof info.n === 'number' && info.n >= 0 && info.n <= 1) ? info.n : 0.25;   // negative marking of this mock (default 1/4)
   return names.map((n) => {
     let r = 0, wr = 0, c = 0;
     info.a.forEach((ans, i) => {
@@ -57,7 +58,7 @@ function subjects(info) {        // topic/subject wise score (+1 sahi, -1/4 gala
       const s = info.s[i]; if (s === null || s === undefined) return;
       if (s === ans) r++; else wr++;
     });
-    return { n: n, s: r2(r - wr / 4), c: c };
+    return { n: n, s: r2(r - wr * ng), c: c };
   });
 }
 const recKey = (uid, key) => 'RVS_RANKREC::' + uid + '::' + key;
