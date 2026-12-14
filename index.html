@@ -449,14 +449,41 @@ html body.rvs-locked>#rvsSplash,body>#rvsSplash{display:flex!important}
 #rvsLogin .lg-google:active{transform:scale(.98)} #rvsLogin .lg-extra{display:none} #rvsLogin.signup .lg-extra{display:block} #rvsLogin .lg-switch{margin-top:14px;font-size:13.5px;color:#475467} #rvsLogin .lg-switch button{border:0;background:none;color:#244b87;font-weight:800;font-size:13.5px;padding:2px 4px;text-decoration:underline}
 </style>
 <style id="rvs-no-pull-refresh">html{overscroll-behavior-y:contain}</style>
+<style id="rvs-icons-early">
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+#rvsDrawer .dr-x{display:grid;place-items:center}#rvsDrawer .dr-x .ic{width:18px;height:18px}
+#rvsDrawer .dr-i>.ic{color:#244b87}body.dark #rvsDrawer .dr-i>.ic{color:#f5d27a}
+#rvsDrawer .dr-out,#rvsDrawer .dr-out>.ic{color:#b92f37!important}
+.tile .ico .ic{width:24px;height:24px;color:#8a5a00}body.dark .tile .ico .ic{color:#f5d27a}
+.hp-test .ico .ic{width:22px;height:22px;color:#8a5a00}body.dark .hp-test .ico .ic{color:#f5d27a}
+.hp-s-ico{display:flex;color:var(--muted)}.hp-s-ico .ic{width:19px;height:19px}
+.hp-art .ic{width:96px;height:96px;stroke-width:1.3;color:#ffffffd9}
+.mode .ic{width:19px;height:19px}
+.rm-ico .ic{width:30px;height:30px;color:#8a5a00}
+.vocab-quiz-tile .ico .ic,body.dark .vocab-quiz-tile .ico .ic{color:#15233d}
+.hp-nav b{display:flex;justify-content:center}.hp-nav b .ic{width:22px;height:22px}
+</style>
+<style id="rvs-tuition">
+#rvsLogin.signup #lgForgot{display:none!important}
+.tu-head{background:linear-gradient(145deg,#14213d,#244b87);color:#fff;border-radius:20px;padding:20px;border-bottom:4px solid #d5a642;margin:8px 0 14px}
+.tu-head h2{margin:0 0 4px;color:#f5d27a}.tu-head p{margin:0;font-size:14px}
+.tu-tabs{display:flex;gap:8px;margin-bottom:14px}
+.tu-tabs button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800}
+.tu-tabs button[aria-selected="true"]{background:#14213d;border-color:#d5a642;color:#f5d27a}
+.tu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tu-grid button{text-align:left;padding:18px 14px;border-radius:16px;border:1px solid var(--line);border-left:5px solid var(--c);background:var(--card);color:var(--ink);font-weight:800;font-size:15px}
+.tu-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.tu-item a{display:inline-block;margin:8px 14px 0 0;font-weight:700;color:inherit}
+</style>
 </head>
 <body class="rvs-locked"><div id="rvsSplash" aria-hidden="true"><div class="sp-glow"></div><div class="sp-wrap"><div class="sp-ring"></div><img id="rvsSplashLogo" class="sp-logo" alt=""></div><h1>RVS VIDYAPEETH</h1><div class="sp-line"></div><div class="sp-sub">Coaching &amp; Mock Test</div><div class="sp-tag">Learn &bull; Practice &bull; Succeed</div><div class="sp-bottom"><div class="sp-bar"><i></i></div><div class="sp-load">PREPARING YOUR DASHBOARD...</div></div></div>
 <script>try{var _r=sessionStorage.getItem('RVS_SESSION')||localStorage.getItem('RVS_SESSION');if(_r){var _d=JSON.parse(_r);if(!_d.exp||_d.exp>Date.now()){document.body.classList.remove('rvs-locked');var _sp=document.getElementById('rvsSplash');if(_sp&&_sp.parentNode)_sp.parentNode.removeChild(_sp)}}}catch(e){}</script>
 <div id="rvsLogin"><div class="lg-card"><img id="lgLogo" class="lg-logo" alt="RVS VIDYAPEETH"><h2>RVS VIDYAPEETH</h2><p class="lg-sub">Sign in to access your mock tests and classes</p>
 <div class="lg-extra"><label for="lgName">Full name</label><div class="lg-field"><input id="lgName" type="text" autocomplete="name" placeholder="Your full name"></div></div>
-<label for="lgId">Email or Login ID</label><div class="lg-field"><input id="lgId" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Email or Login ID"></div>
+<label for="lgId">Email</label><div class="lg-field"><input id="lgId" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Email"></div>
 <label for="lgPw">Password</label><div class="lg-field"><input id="lgPw" type="password" autocomplete="current-password" placeholder="Enter password"><button type="button" class="lg-eye" id="lgEye" aria-label="Show password">👁</button></div>
 <div class="lg-extra"><label for="lgPw2">Confirm password</label><div class="lg-field"><input id="lgPw2" type="password" autocomplete="new-password" placeholder="Re-enter password"></div></div>
+<button type="button" id="lgForgot" style="border:0;background:none;color:#244b87;font-weight:700;padding:6px 0;display:block;margin-left:auto">Forgot password?</button>
 <label class="lg-keep"><input type="checkbox" id="lgKeep" checked> Stay logged in on this device (Remember me)</label>
 <button class="lg-btn" id="lgBtn">Login</button><div class="lg-or"><span>or</span></div><button type="button" class="lg-google" id="lgGoogle"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>Continue with Google</span></button><div class="lg-switch"><span id="lgSwTxt">New student?</span> <button type="button" id="lgSwBtn">Create Account</button></div><div class="lg-err" id="lgErr"></div></div></div>
 
@@ -469,10 +496,13 @@ html body.rvs-locked>#rvsSplash,body>#rvsSplash{display:flex!important}
 <div class="hp-top">
  <div><small id="hpGreet">Welcome</small><h2 id="hpName">Welcome</h2><p class="hp-sub">Ready to practice today?</p></div>
 </div>
-<div class="hp-search">
- <span class="hp-s-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
- <input id="hpSearch" type="search" placeholder="Search mock tests, vocabulary, classes…" autocomplete="off" aria-label="Search">
- <div id="hpResults" class="hp-results" hidden></div>
+<div class="hp-h"><h3>Explore</h3></div>
+<div class="grid hp-grid">
+ <button class="tile" onclick="show('tuition')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0 0 4h13M9 8h6"/></svg></span><strong>Class 9 &amp; 10</strong><p>Subject-wise tuition</p></button>
+  <button class="tile" onclick="show('mock')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span><strong>Mock Test</strong><p>Sectional and exam-based tests</p></button>
+ <button class="tile vocab-quiz-tile" onclick="show('vocabulary-quiz')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5c3-1 6.5-1 10 1 3.5-2 7-2 10-1v13c-3-1-6.5-1-10 1-3.5-2-7-2-10-1z"/><path d="M12 6.5v13"/></svg></span><strong>Vocabulary Quiz</strong><p>OWS, Idioms, Synonyms, Antonyms</p></button>
+ <button class="tile" onclick="show('freeclasses')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><strong>Free Classes</strong><p>Topic-wise YouTube video folders</p></button>
+ <button class="tile" onclick="show('typing-lab')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.5 14h9"/></svg></span><strong>Typing Practice</strong><p>Hindi &amp; English typing tests</p></button>
 </div>
 
 <div class="hp-slider" id="hpSlider" aria-roledescription="carousel">
@@ -487,14 +517,6 @@ html body.rvs-locked>#rvsSplash,body>#rvsSplash{display:flex!important}
 
 <div id="hpProgress"></div>
 <div id="hpResume"></div>
-
-<div class="hp-h"><h3>Explore</h3></div>
-<div class="grid hp-grid">
- <button class="tile" onclick="show('mock')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span><strong>Mock Test</strong><p>Sectional and exam-based tests</p></button>
- <button class="tile vocab-quiz-tile" onclick="show('vocabulary-quiz')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5c3-1 6.5-1 10 1 3.5-2 7-2 10-1v13c-3-1-6.5-1-10 1-3.5-2-7-2-10-1z"/><path d="M12 6.5v13"/></svg></span><strong>Vocabulary Quiz</strong><p>OWS, Idioms, Synonyms, Antonyms</p></button>
- <button class="tile" onclick="show('freeclasses')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><strong>Free Classes</strong><p>Topic-wise YouTube video folders</p></button>
- <button class="tile" onclick="show('typing-lab')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.5 14h9"/></svg></span><strong>Typing Practice</strong><p>Hindi &amp; English typing tests</p></button>
-</div>
 
 <div class="hp-h"><h3>Popular Mock Tests</h3><button onclick="show('cspdcl-deo-maths-pyq')">See all ›</button></div>
 <div class="hp-tests">
@@ -559,6 +581,42 @@ html body.rvs-locked>#rvsSplash,body>#rvsSplash{display:flex!important}
 @media(max-width:600px){.tl-stats{grid-template-columns:repeat(2,1fr)}.tl-pass,#tlIn{font-size:18px}}
 </style>
 <section id="typing-lab" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › Typing Practice</div><button class="back" onclick="show('home')">← Home</button><div class="welcome"><h2>Typing Lab</h2><p>Learn Typing. Practice Daily. Crack Government Exams.</p></div><div id="tlRoot"></div></section>
+<section id="tuition" hidden><button class="back" onclick="show('home')">← Home</button>
+<div class="tu-head"><h2>Class 9 &amp; 10</h2><p>Select your class and subject.</p></div>
+<div class="tu-tabs" role="tablist"><button type="button" role="tab" data-c="9">Class 9</button><button type="button" role="tab" data-c="10">Class 10</button></div>
+<div class="tu-grid" id="tuGrid"></div></section>
+<section id="tuition-sub" hidden><button class="back" onclick="show('tuition')">← Subjects</button>
+<div class="tu-head"><h2 id="tuTitle"></h2><p id="tuSub"></p></div><div id="tuList"></div></section>
+<script id="rvs-tuition-js">
+(function(){
+ var SUBJECTS=[['Mathematics','#244b87'],['Science','#15803d'],['Social Science','#b45309'],['English','#7c3aed'],['Hindi','#b91c1c'],['Sanskrit','#0f766e']];
+ /* Add chapters as 'class|subject': [{name:'', video:'', notes:'', test:''}] using https links */
+ var CHAPTERS={};
+ var cls='9';try{cls=localStorage.getItem('RVS_CLASS')==='10'?'10':'9'}catch(e){}
+ var grid=document.getElementById('tuGrid'),tabs=document.querySelectorAll('.tu-tabs button');
+ function open(sub){
+  document.getElementById('tuTitle').textContent=sub;
+  document.getElementById('tuSub').textContent='Class '+cls;
+  var box=document.getElementById('tuList'),list=CHAPTERS[cls+'|'+sub]||[];
+  box.textContent='';
+  if(!list.length){box.innerHTML='<div class="tu-item">Chapters for this subject will be added soon.</div>'}
+  list.forEach(function(c){
+   var d=document.createElement('div');d.className='tu-item';
+   var t=document.createElement('strong');t.textContent=c.name;d.appendChild(t);d.appendChild(document.createElement('br'));
+   [['video','Video'],['notes','Notes'],['test','Test']].forEach(function(x){
+    if(!c[x[0]])return;var a=document.createElement('a');a.href=c[x[0]];a.target='_blank';a.rel='noopener';a.textContent=x[1];d.appendChild(a)});
+   box.appendChild(d)});
+  show('tuition-sub');
+ }
+ function draw(){
+  [].forEach.call(tabs,function(b){b.setAttribute('aria-selected',b.dataset.c===cls)});
+  grid.textContent='';
+  SUBJECTS.forEach(function(x){var b=document.createElement('button');b.type='button';b.style.setProperty('--c',x[1]);b.textContent=x[0];b.onclick=function(){open(x[0])};grid.appendChild(b)});
+ }
+ [].forEach.call(tabs,function(b){b.onclick=function(){cls=b.dataset.c;try{localStorage.setItem('RVS_CLASS',cls)}catch(e){}draw()}});
+ draw();
+})();
+</script>
 </main><footer>© 2026 RVS VIDYAPEETH. All Rights Reserved.</footer>
 <script id="rvs-step13-early">
 function rvsUid(){try{var x=sessionStorage.getItem('RVS_SESSION')||localStorage.getItem('RVS_SESSION');if(x)return JSON.parse(x).id||''}catch(e){}return ''}
@@ -1054,8 +1112,8 @@ document.getElementById('mode').addEventListener('click',()=>{document.body.clas
 /* To add/change users, use RVS_Credential_Maker.html and paste its output between the markers. */
 const RVS_SALT='RVS-VIDYAPEETH-2026';
 /* Set to false to disable old local ID/password login (RVS001...) and allow only Firebase login */
-const RVS_LEGACY_LOGIN=true;
-/*USERS_START*/const RVS_USERS=[["RVS001", "5e464dfc00affe62bfe70bf78e5bda84591f88b725e0b19740874efeadf7b18f"], ["RVS002", "8ef6ca659c5260e44c26c0714956e51aacbcc6c451c98725b31511b11970b7e7"], ["RVS003", "9d493923d70682ada0addf13aea5f9240e0f37021925f5a5bc283284538b6ce9"], ["RVS004", "658f46998032184a260ef31f42866165d1bba5bf54464e8a4624ec54fd433176"], ["RVS005", "ab4a0147955d4ee1e7feb320a4cc8976725ecc8681eadbefe920b144e71c259c"], ["RVS006", "55a1a7d35fc52b8e2eb99c00b74912761f33632e34879ac4e4fc8ff0f8c27007"], ["RVS007", "1d9f7a7ba977a45958b4aadb387726bff7f98311c4a32e0159123b99572396b6"], ["RVS008", "cc7bb2446172292000790a0181000dc9a28e80218d09efc0bdd938b3af829adf"], ["RVS009", "93f59df6c8f18b480788c8e44edaa017ef0c653c885c6ec1ea2928ce3087fe1c"], ["RVS010", "473ec9062333129587941ba346931f51085ec97c6366db86f7669a76270b7e6b"], ["RVS011", "a1c0fc487107f9d9b79fe4f303720b13484e18fe929c84eed6f17070a7a0a03d"], ["RVS012", "bd5259f44f8dfc51668e1cb44019c2b236e79479e1fa48190baff7ed4f4ac37c"], ["RVS013", "435b1fecef10faedb8ba38b0d63398831dd65bc156905e0636ed43b5fe803340"], ["RVS014", "6a401cdaee01a70ffe15ab171dee74b89cbdb17f7d7900570f522e17f4d146a2"], ["RVS015", "4fdc641dca175b8f393ce011528361b8b21c020589b0e869e2a0e12a23c47bd9"], ["RVS016", "2da833767d810f3cd4bb3f66e9c0c371b34ade08c39cc4a60bad4d900d205cc0"], ["RVS017", "2c5c7aeb71c85d2caf0b881425f1363e685304cc576d5ef67ede3fdc7d5eaa50"], ["RVS018", "2fd8d87763c7f0e0bf990660dfb456ab328bb1cace30f58fccd22a1dba5e2ba7"], ["RVS019", "f460ae269aa1cce2db739cdbf9758fe69a4380f5d8309830b06f65a7b65bc80a"], ["RVS020", "5e7d1c4ddcf360707ebf2ad03d743c50ad868909d1df2003373d0c09146e4b2a"]];/*USERS_END*/
+const RVS_LEGACY_LOGIN=false;
+/*USERS_START*/const RVS_USERS=[];/*USERS_END*/
 (function(){
  function sha256(str){
   var enc=unescape(encodeURIComponent(str)),b=[],i;for(i=0;i<enc.length;i++)b.push(enc.charCodeAt(i));
@@ -1091,7 +1149,7 @@ const RVS_LEGACY_LOGIN=true;
  function submit(){
   var id=$('lgId').value.trim(),pw=$('lgPw').value,err=$('lgErr');
   if(Date.now()<lockUntil){err.textContent='Too many attempts. Try again in '+Math.ceil((lockUntil-Date.now())/1000)+'s.';return}
-  if(!id||!pw){err.textContent='Please enter your ID and password.';return}
+  if(!id||!pw){err.textContent='Please enter your email and password.';return}
   /* Firebase login: any email (or every ID when legacy login is off) */
   if(id.indexOf('@')>-1||!RVS_LEGACY_LOGIN){if(window.rvsFbEmailLogin)window.rvsFbEmailLogin(id,pw);else err.textContent='Online login is still loading. Please try again in a moment.';return}
   var h=hashOf(id,pw);
@@ -1576,7 +1634,7 @@ window.__tl={stop:stop};setup();
 <script type="module" id="rvs-firebase-init">
   import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
   import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app-check.js";
-  import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence, browserSessionPersistence, sendEmailVerification, initializeAuth, indexedDBLocalPersistence, browserPopupRedirectResolver } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence, browserSessionPersistence, sendEmailVerification, sendPasswordResetEmail, initializeAuth, indexedDBLocalPersistence, browserPopupRedirectResolver } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
   import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
   /* Agar window.rvsFirebase pehle se bana hua hai to dobara initialize nahi hota */
@@ -1760,6 +1818,17 @@ if (!FB) {
       console.warn('[RVS] login error:', e && e.code);
     } finally { busy = false; setBusy(false); }
   }
+  if ($('lgForgot')) $('lgForgot').addEventListener('click', async () => {
+    const email = $('lgId').value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('Please enter your email address above, then select Forgot password.'); return; }
+    const b = $('lgForgot'); b.disabled = true;
+    try {
+      await sendPasswordResetEmail(auth, email);
+      say('If an account exists for this email, a reset link has been sent. Please check your inbox and spam folder.', true);
+    } catch (e) {
+      say(e && e.code === 'auth/too-many-requests' ? 'Too many requests. Please try again later.' : 'The reset link could not be sent. Please check your connection and try again.');
+    } finally { setTimeout(() => { b.disabled = false; }, 30000); }
+  });
   window.rvsFbEmailLogin = (email, pw) => doLogin(() => signInWithEmailAndPassword(auth, email.trim(), pw));
   const gBtn = $('lgGoogle');
   /* FIX: Google login pehle popup se; mobile/PWA/in-app browser me popup block ya unsupported ho to redirect se (pehle seedha error aata tha) */
@@ -1805,8 +1874,8 @@ if (!FB) {
     const q = (s) => document.querySelector(s);
     if ($('lgBtn')) $('lgBtn').textContent = signup ? 'Create Account' : 'Login';
     if (q('#rvsLogin .lg-sub')) q('#rvsLogin .lg-sub').textContent = signup ? 'Create your free account to start learning' : 'Sign in to access your mock tests and classes';
-    if (q('label[for="lgId"]')) q('label[for="lgId"]').textContent = signup ? 'Email' : 'Email or Login ID';
-    if ($('lgId')) $('lgId').placeholder = signup ? 'Your email address' : 'Email or Login ID';
+    if (q('label[for="lgId"]')) q('label[for="lgId"]').textContent = signup ? 'Email' : 'Email';
+    if ($('lgId')) $('lgId').placeholder = signup ? 'Your email address' : 'Email';
     if ($('lgPw')) { $('lgPw').autocomplete = signup ? 'new-password' : 'current-password'; $('lgPw').placeholder = signup ? 'Create a password (min 6 characters)' : 'Enter password'; }
     if ($('lgSwTxt')) $('lgSwTxt').textContent = signup ? 'Already have an account?' : 'New student?';
     if ($('lgSwBtn')) $('lgSwBtn').textContent = signup ? 'Login' : 'Create Account';
