@@ -193,7 +193,9 @@ function render({F,I,S}){
     w.append(a,b);home.insertBefore(w,home.firstChild);
   }catch(e){console.warn('[daily wish]',e&&e.message||e)}}
 
-  F=F.filter(f=>f.published!==false);
+  /* Schedule: publishAt / unpublishAt (admin se 'Go live at' / 'Hide at') */
+  const isLive=x=>x.published!==false&&(!x.publishAt||Date.now()>=x.publishAt)&&(!x.unpublishAt||Date.now()<x.unpublishAt);
+  F=F.filter(isLive);
   const map=Object.fromEntries(F.map(f=>[f.id,f]));
   const live=f=>!f.parentId||(map[f.parentId]&&live(map[f.parentId]));
   F=F.filter(live);
@@ -224,7 +226,7 @@ function render({F,I,S}){
 
   /* Classwise Mock Test folder (bina subfolder wala) alag panel nahi; uske test class ke Mock Test tab me */
   const merged=f=>f.kind==='cwmock'&&f.section==='free'&&!!map[f.parentId]&&!F.some(x=>x.parentId===f.id);
-  const itemCount=f=>I.filter(x=>x.folderId===f.id&&x.published!==false).length+F.filter(x=>x.parentId===f.id).reduce((n,x)=>n+(merged(x)?itemCount(x):1),0);
+  const itemCount=f=>I.filter(x=>x.folderId===f.id&&isLive(x)).length+F.filter(x=>x.parentId===f.id).reduce((n,x)=>n+(merged(x)?itemCount(x):1),0);
 
   /* 1) har folder ka section (naya ya existing static) */
   F.sort(ord).forEach(f=>{
@@ -261,7 +263,7 @@ function render({F,I,S}){
 
   /* 2) items */
   const cleared=new Set();
-  I.filter(i=>i.published!==false&&map[i.folderId]&&okUrl(i.url||'')).sort(ord).forEach(i=>{
+  I.filter(i=>isLive(i)&&map[i.folderId]&&okUrl(i.url||'')).sort(ord).forEach(i=>{
     let f=map[i.folderId];if(merged(f))f=map[f.parentId];
     const id=secId(f),sec=$(id);if(!sec)return;
     if(!cleared.has(id)){cleared.add(id);sec.querySelectorAll('.panel[style*="cursor:default"]').forEach(p=>p.remove())}   // "No classes added yet" hatao

@@ -55,7 +55,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {initializeAppCheck,ReCaptchaEnterpriseProvider} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app-check.js";
 import {getAuth,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,sendEmailVerification} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import {getFirestore,collection,getDocs,addDoc,setDoc,deleteDoc,doc,getDoc,writeBatch,query,orderBy,limit,serverTimestamp,getCountFromServer,where} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import {getFirestore,collection,getDocs,addDoc,setDoc,deleteDoc,doc,getDoc,writeBatch,query,orderBy,limit,serverTimestamp,getCountFromServer,where,Timestamp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const app=initializeApp({apiKey:"AIzaSyBHLhAhSG3anWGDSwuO9HneZNbCvvP3ddg",authDomain:"rvsvidyapeeth.firebaseapp.com",projectId:"rvsvidyapeeth",storageBucket:"rvsvidyapeeth.firebasestorage.app",messagingSenderId:"1047753716503",appId:"1:1047753716503:web:db57298127b64d1ba8fd52"},"cms");
 const APPCHECK_SITE_KEY="6LdKc0QuAAAAABAiW-ypHXUq09yalaTw30KJ5Y_f";   /* App Check */
@@ -66,17 +66,51 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2800)};
 const okUrl=u=>/^https?:\/\//i.test(u)||/^[\w\-./]+\.(html|pdf|json)$/i.test(u);
 const KIND={video:['🎬','YouTube Video'],test:['📝','Mock Test (.json / page)'],pdf:['📎','Class PDF'],notes:['📒','Notes'],link:['🔗','Other Link']};
-const TABS={appr:'✅ Approvals',free:'🎓 Free Classes',mock:'📝 Mock Tests',notice:'📢 Notice',results:'🏆 Results',top:'🥇 Top 10',testi:'💬 Reviews',prog:'📋 Student Progress',users:'👥 Users',pause:'⏸ Pause Log',rank:'⚙️ Settings',loc:'📍 Locations',myreq:'⏳ My Requests'};
+const TABS={appr:'✅ Approvals',dash:'📊 Dashboard',free:'🎓 Free Classes',mock:'📝 Mock Tests',notice:'📢 Notice',results:'🏆 Results',top:'🥇 Top 10',testi:'💬 Reviews',prog:'📋 Student Progress',users:'👥 Users',pause:'⏸ Pause Log',rank:'⚙️ Settings',loc:'📍 Locations',stu:'🔎 Students',bak:'💾 Backup',log:'🕘 Activity',myreq:'⏳ My Requests'};
 const CLASS_SECTIONS=['free'];   /* jin tabs ke har class folder me "Classwise Mock Test" folder rahega (paid class ka tab banao to yahan uska naam jod do) */
 const CW_TITLE='Classwise Mock Test';
 const cwDoc=(section,parentId)=>({section,parentId,title:CW_TITLE,desc:'Mock tests for this class',icon:'📝',kind:'cwmock',order:-1,published:true});
 const QUICK={free:[['Maths','free-maths'],['Short Trick','free-short'],['Calculation','free-calc'],['Vocabulary','free-vocab']],mock:[['Maths','maths'],['Chhattisgarh Tribes','mock-cg-tribes']]};
 let S={tab:'free',cur:'',F:[],I:[]};
-let editor=false;   /* Surendra jaise editor: sab badlav admin ki approval ke liye 'pending' me jaate hain */
+let editor=false;
+/* ---------- CACHE: results/users ek baar padho, baad me sirf NAYE (Firebase reads bachane ke liye) ---------- */
+const RC='RVS_ADM_RES_V1',UC='RVS_ADM_USR_V1';
+const ms=t=>t&&t.toMillis?t.toMillis():(typeof t==='number'?t:0);
+let RCACHE=null,UCACHE=null;
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+function clearCaches(){RCACHE=null;UCACHE=null;try{localStorage.removeItem(RC);localStorage.removeItem(UC)}catch(e){}}
+const slimRes=d=>{const r=d.data();return{id:d.id,uid:r.uid||'',name:r.name||'',phone:r.phone||'',email:r.email||'',loginId:r.loginId||'',testTitle:r.testTitle||'',testKey:r.testKey||'',source:r.source||'',attemptNo:r.attemptNo||'',score:r.score,total:r.total,correct:r.correct,wrong:r.wrong,unattempted:r.unattempted,attempted:r.attempted==null?null:r.attempted,accuracy:r.accuracy,percentage:r.percentage==null?null:r.percentage,language:r.language||'',auto:!!r.autoSubmitted,submittedAt:r.submittedAt||'',ms:ms(r.createdAt)}};
+async function getResults(force){
+  if(force){RCACHE=null;try{localStorage.removeItem(RC)}catch(e){}}
+  if(!RCACHE){const c=lsGet(RC);RCACHE=c&&c.rows&&Date.now()-(c.t||0)<3*864e5?c:{rows:[],last:0,t:Date.now()}}
+  const base=collection(db,'results');
+  const q=RCACHE.last>0?query(base,where('createdAt','>',Timestamp.fromMillis(RCACHE.last)),orderBy('createdAt','desc'),limit(5000)):query(base,orderBy('createdAt','desc'),limit(5000));
+  const snap=await getDocs(q);
+  if(snap.size){const have=new Set(RCACHE.rows.map(r=>r.id)),nw=snap.docs.map(slimRes).filter(r=>!have.has(r.id));
+    RCACHE.rows=nw.concat(RCACHE.rows).slice(0,5000);RCACHE.last=Math.max(RCACHE.last,0,...nw.map(r=>r.ms))}
+  if(!lsSet(RC,RCACHE)){RCACHE.rows=RCACHE.rows.slice(0,2000);lsSet(RC,RCACHE)}
+  return RCACHE.rows;
+}
+const slimUser=d=>{const x=d.data();return{id:d.id,name:x.name||'',email:x.email||'',provider:x.provider||'',joined:ms(x.createdAt),last:ms(x.lastLoginAt)}};
+async function getUsers(force){
+  if(force){UCACHE=null;try{localStorage.removeItem(UC)}catch(e){}}
+  if(!UCACHE){const c=lsGet(UC);UCACHE=c&&c.rows&&Date.now()-(c.t||0)<3*864e5?c:null}
+  if(!UCACHE){UCACHE={rows:(await getDocs(collection(db,'users'))).docs.map(slimUser),last:0,t:Date.now()}}
+  else{const snap=await getDocs(query(collection(db,'users'),where('lastLoginAt','>',Timestamp.fromMillis(UCACHE.last)),limit(2000)));
+    const m=new Map(UCACHE.rows.map(u=>[u.id,u]));snap.docs.forEach(d=>m.set(d.id,slimUser(d)));UCACHE.rows=[...m.values()]}
+  UCACHE.last=Math.max(0,...UCACHE.rows.map(u=>u.last));lsSet(UC,UCACHE);
+  return UCACHE.rows;
+}
+const logAct=t=>{if(editor)return;try{addDoc(collection(db,'adminlog'),{by:auth.currentUser.email,title:String(t).slice(0,200),ts:Date.now()}).catch(()=>{})}catch(e){}};
+const toLocal=m=>{if(!m)return'';const d=new Date(m);return new Date(m-d.getTimezoneOffset()*60000).toISOString().slice(0,16)};
+const sched=o=>({publishAt:o.publishAt?new Date(o.publishAt).getTime():null,unpublishAt:o.unpublishAt?new Date(o.unpublishAt).getTime():null});
+const stat=x=>x.published===false?'Hidden':(x.publishAt&&Date.now()<x.publishAt)?'Scheduled ⏱':(x.unpublishAt&&Date.now()>=x.unpublishAt)?'Expired':'Live';
+   /* Surendra jaise editor: sab badlav admin ki approval ke liye 'pending' me jaate hain */
 
 /* ---------- auth ---------- */
 onAuthStateChanged(auth,async u=>{
-  if(!u){$('app').hidden=true;$('login').hidden=false;return}
+  if(!u){clearCaches();$('app').hidden=true;$('login').hidden=false;return}
   if((u.providerData||[]).some(p=>p&&p.providerId==='password')&&!u.emailVerified){let sent=true,code='';try{await sendEmailVerification(u)}catch(e){sent=false;code=(e&&e.code)||''}await signOut(auth);$('lerr').textContent=(sent?'Your email is not verified. A verification link has been sent to '+(u.email||'')+' (check Spam too). Verify it and log in again.':'Your email is not verified'+(code==='auth/too-many-requests'?' (a verification link was already sent, check Inbox/Spam).':' (could not send the link: '+code+').'))+' Or use "Login with Google".';return}
   let uploader=false;
   try{await getDocs(query(collection(db,'results'),limit(1)))}   // read allowed only for admin emails (see firestore.rules)
@@ -93,7 +127,7 @@ onAuthStateChanged(auth,async u=>{
 $('lbtn').onclick=async()=>{$('lerr').textContent='';try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){const c=(e&&e.code)||'';console.error('[admin] login:',c);$('lerr').textContent=/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)?'Incorrect email or password.':c==='auth/too-many-requests'?'Too many attempts. Please try again later.':c==='auth/network-request-failed'?'No internet connection.':'Login fail: '+(c||(e&&e.message)||'unknown')}};
 $('gbtn').onclick=async()=>{$('lerr').textContent='';try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){const c=e&&e.code;$('lerr').textContent=(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')?'':c==='auth/unauthorized-domain'?'Add this domain in Firebase > Authentication > Settings > Authorized domains.':c==='auth/popup-blocked'?'Popup blocked - allow popups and try again.':'Google login fail: '+(c||e.message)}};
 $('pw').onkeydown=e=>{if(e.key==='Enter')$('lbtn').click()};
-$('out').onclick=()=>signOut(auth);
+$('out').onclick=()=>{clearCaches();signOut(auth)};
 
 /* ---------- data ---------- */
 const byOrder=(a,b)=>(a.order??0)-(b.order??0)||String(a.title).localeCompare(b.title);
@@ -119,7 +153,7 @@ const titleOf=id=>(S.F.concat(S.I).find(x=>x.id===id)||{}).title||id;
 async function applyOps(ops){const b=writeBatch(db);ops.forEach(o=>{const r=doc(db,o.col,o.id);o.t==='del'?b.delete(r):b.set(r,o.data,{merge:!!o.m})});await b.commit()}
 async function submit(ops,title){
   if(editor){await addDoc(collection(db,'pending'),{by:auth.currentUser.email,uid:auth.currentUser.uid,title:String(title||'Change').slice(0,150),ops:JSON.stringify(ops),status:'pending',ts:Date.now()});toast('Sent to admin for approval ⏳');return false}
-  await applyOps(ops);await load();publishBundle();return true;
+  await applyOps(ops);await load();publishBundle();logAct(title);return true;
 }
 async function save(col,id,data){
   try{const nid=id||newId(col);if(await submit([{t:'set',col,id:nid,data,m:!!id}],(id?'Edit ':'New ')+(col==='cms_items'?'content: ':'folder: ')+(data.title||nid)))toast('Saved ✔');go()}
@@ -138,7 +172,7 @@ function form(title,fields,v,onSave){
   m.innerHTML=`<form><h3>${esc(title)}</h3>${fields.map(f=>{
     const val=v[f.k]??f.d??'';
     if(f.t==='chk')return `<label class="chk"><input type="checkbox" name="${f.k}" ${val?'checked':''}> ${esc(f.l)}</label>`;
-    let inp=f.t==='file'?`<input type="file" name="${f.k}" accept=".json,application/json">`:f.t==='sel'?`<select name="${f.k}">${f.o.map(([a,b])=>`<option value="${a}" ${a===val?'selected':''}>${esc(b)}</option>`).join('')}</select>`
+    let inp=f.t==='file'?`<input type="file" name="${f.k}" accept="${f.accept||'.json,application/json'}">`:f.t==='sel'?`<select name="${f.k}">${f.o.map(([a,b])=>`<option value="${a}" ${a===val?'selected':''}>${esc(b)}</option>`).join('')}</select>`
       :f.t==='ta'?`<textarea name="${f.k}" rows="3">${esc(val)}</textarea>`
       :`<input type="${f.t||'text'}" name="${f.k}" value="${esc(val)}" ${f.r?'required':''}>`;
     return `<label>${esc(f.l)}${f.r?' *':''}</label>${inp}${f.h?`<div class="hint">${esc(f.h)}</div>`:''}`}).join('')}
@@ -153,7 +187,7 @@ function form(title,fields,v,onSave){
 /* ---------- views ---------- */
 function go(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
-  ({appr:approvals,myreq:myReqs,free:content,mock:content,notice:notice,results:results,top:top10,testi:reviews,prog:progress,users:usersTab,pause:pauseLog,rank:rankSettings,loc:locTab})[S.tab]();
+  ({appr:approvals,dash:dash,stu:stuTab,bak:backupTab,log:logTab,myreq:myReqs,free:content,mock:content,notice:notice,results:results,top:top10,testi:reviews,prog:progress,users:usersTab,pause:pauseLog,rank:rankSettings,loc:locTab})[S.tab]();
 }
 /* ---------- approvals (admin) / my requests (editor) ---------- */
 function opLines(ops){
@@ -177,12 +211,14 @@ async function approvals(){
     v.innerHTML=R.map(r=>{let ops=[];try{ops=JSON.parse(r.ops)}catch(e){}
       return `<div class="card"><b>${esc(r.title)}</b><div class="hint">${esc(r.by)} • ${new Date(r.ts).toLocaleString('en-IN')}</div>
       <ul style="margin:8px 0 0;padding-left:18px;font-size:13px">${opLines(ops).map(x=>'<li>'+x+'</li>').join('')}</ul>
+      <div style="margin-top:8px">${ops.map((o,k)=>o.col==='mockfiles'?`<button class="btn sm ghost" data-pva="${r.id}|${k}">Preview mock</button> `:'').join('')}</div>
       <div class="mb"><button class="btn red sm" data-r="${r.id}">Reject</button><button class="btn gold sm" data-a="${r.id}">Approve &amp; Publish</button></div></div>`}).join('');
-    v.onclick=async e=>{const b=e.target.closest('button');if(!b||!(b.dataset.a||b.dataset.r))return;
+    v.onclick=async e=>{const b=e.target.closest('button');if(b&&b.dataset.pva){const[pid,k]=b.dataset.pva.split('|'),pr=R.find(x=>x.id===pid);try{return previewMock(JSON.parse(pr.ops)[+k].data.j)}catch(er){return toast('Preview fail')}}
+      if(!b||!(b.dataset.a||b.dataset.r))return;
       const id=b.dataset.a||b.dataset.r,r=R.find(x=>x.id===id);if(!r)return;
       try{
-        if(b.dataset.a){if(!confirm('Approve and publish this change?'))return;await applyOps(JSON.parse(r.ops));await setDoc(doc(db,'pending',id),{status:'approved',doneAt:Date.now(),ops:''},{merge:true});await load();publishBundle();toast('Approved ✔ Published')}
-        else{if(!confirm('Reject this request?'))return;await setDoc(doc(db,'pending',id),{status:'rejected',doneAt:Date.now(),ops:''},{merge:true});toast('Rejected')}
+        if(b.dataset.a){if(!confirm('Approve and publish this change?'))return;await applyOps(JSON.parse(r.ops));await setDoc(doc(db,'pending',id),{status:'approved',doneAt:Date.now(),ops:''},{merge:true});await load();publishBundle();logAct('Approved ('+r.by+'): '+r.title);toast('Approved ✔ Published')}
+        else{if(!confirm('Reject this request?'))return;await setDoc(doc(db,'pending',id),{status:'rejected',doneAt:Date.now(),ops:''},{merge:true});logAct('Rejected ('+r.by+'): '+r.title);toast('Rejected')}
         approvals();
       }catch(er){toast('Fail: '+(er.code||er.message))}};
   }catch(e){v.innerHTML='<div class="card empty">Could not load: '+esc(e.code||e.message)+'</div>'}
@@ -197,6 +233,130 @@ async function myReqs(){
     v.innerHTML=R.map(r=>`<div class="row"><div class="t" style="cursor:default"><strong>${esc(r.title)}</strong><small>${new Date(r.ts).toLocaleString('en-IN')}</small></div><span class="badge ${(st[r.status]||['','d'])[1]}">${esc((st[r.status]||[r.status])[0])}</span></div>`).join('');
   }catch(e){v.innerHTML='<div class="card empty">Could not load: '+esc(e.code||e.message)+'</div>'}
 }
+/* ---------- Topic analysis helpers (answers vs mock key; self-checks the answers format) ---------- */
+const MOCKC={};
+async function findMock(key,title){
+  const ck=key+'|'+title;if(ck in MOCKC)return MOCKC[ck];
+  const base=u=>String(u).split(/[?#]/)[0].split('/').pop().replace(/\.json$/i,'');
+  const cand=S.I.filter(i=>i.kind==='test'&&/\.json/i.test(i.url||''));
+  const it=cand.find(i=>base(i.url)===key||(base(i.url).length>3&&String(key).includes(base(i.url))))||cand.find(i=>i.title===title);
+  let m=null;
+  if(it){try{
+    if(/^fb-/.test(base(it.url))){const d=await getDoc(doc(db,'mockfiles',base(it.url)));m=d.exists()?JSON.parse(d.data().j):null}
+    else{const r=await fetch(it.url,{cache:'no-store'});m=r.ok?await r.json():null}
+  }catch(e){m=null}}
+  return MOCKC[ck]=m;
+}
+function pickAns(ans,i,off){
+  let v=Array.isArray(ans)?ans[i]:(ans&&typeof ans==='object'?(ans[i]??ans[String(i)]):undefined);
+  if(v===undefined||v===null||v===''||v===-1)return -1;
+  if(typeof v==='string'&&/^[A-Da-d]$/.test(v))return v.toUpperCase().charCodeAt(0)-65;
+  const n=Number(v);return Number.isFinite(n)?n-off:-1;
+}
+async function aggTopics(docs){
+  const g={};docs.forEach(r=>{(g[r.testKey]=g[r.testKey]||[]).push(r)});
+  const prep=[];let skipped=0;
+  for(const key of Object.keys(g)){const m=await findMock(key,g[key][0].testTitle);if(!m||!Array.isArray(m.questions)){skipped+=g[key].length;continue}prep.push([m.questions,g[key]])}
+  const offs=[0,0];let tested=0;
+  prep.forEach(([qs,rs])=>rs.forEach(r=>{tested++;[0,1].forEach(off=>{let c=0;qs.forEach((q,i)=>{if(pickAns(r.answers,i,off)===+q.a)c++});if(c===r.correct)offs[off]++})}));
+  if(!tested||Math.max(offs[0],offs[1])<tested*0.7)return{ok:false,tested,skipped};
+  const off=offs[1]>offs[0]?1:0,T={};
+  prep.forEach(([qs,rs])=>rs.forEach(r=>{qs.forEach((q,i)=>{const t=q.topic||'General',x=T[t]=T[t]||{n:0,c:0,w:0,s:0},v=pickAns(r.answers,i,off);x.n++;if(v<0)x.s++;else if(v===+q.a)x.c++;else x.w++})}));
+  return{ok:true,T,tested,skipped};
+}
+function topicHtml(res){
+  if(!res.ok)return '<div class="card empty">Topic analysis is not available for this data ('+(res.tested?'the saved answers could not be matched with the mock key':'mock file not found - works for mocks uploaded from this panel')+').</div>';
+  const rows=Object.entries(res.T).map(([t,x])=>({t,n:x.n,acc:x.n?Math.round(x.c/x.n*100):0,wr:x.n?Math.round(x.w/x.n*100):0,sk:x.n?Math.round(x.s/x.n*100):0})).sort((p,q)=>p.acc-q.acc);
+  return `<div class="card sc"><div class="hint" style="margin-bottom:6px">Based on ${res.tested} attempts${res.skipped?' ('+res.skipped+' skipped - no mock file)':''}. Weakest topics first.</div><table><tr><th>Topic</th><th>Questions asked</th><th>Correct %</th><th>Wrong %</th><th>Skipped %</th></tr>${rows.map(r=>`<tr><td>${esc(r.t)}</td><td>${r.n}</td><td><b style="color:${r.acc<40?'#c83c3c':r.acc<65?'#8a5a00':'#16834a'}">${r.acc}%</b></td><td>${r.wr}%</td><td>${r.sk}%</td></tr>`).join('')}</table></div>`;
+}
+
+/* ---------- Dashboard ---------- */
+async function dash(){
+  $('view').innerHTML=`<div class="card"><h3 style="margin:0 0 4px;color:var(--navy)">Dashboard</h3><p class="hint">Uses saved data - only new results are read from Firebase, so it is cheap. The first load reads up to 5000 results once.</p>
+   <div class="mb" style="justify-content:flex-start"><button class="btn gold" id="dgo">Load / refresh</button><button class="btn ghost" id="drs">Reset saved data</button></div></div><div id="dout"></div>`;
+  $('dgo').onclick=drawDash;
+  $('drs').onclick=()=>{if(!confirm('Clear saved data? Next load will re-read everything (up to 5000+ reads).'))return;clearCaches();toast('Saved data cleared')};
+  if(lsGet(RC))drawDash();
+}
+async function drawDash(){
+  const o=$('dout');o.innerHTML='<div class="card empty">Loading…</div>';
+  try{
+    const R=await getResults(),U=await getUsers(),now=Date.now(),day=864e5,t0=new Date();t0.setHours(0,0,0,0);
+    const today=R.filter(r=>r.ms>=t0.getTime()).length,w7=R.filter(r=>r.ms>=now-7*day),act=new Set(w7.map(r=>r.uid).filter(Boolean)).size;
+    const newU=U.filter(u=>u.joined>=now-7*day).length;
+    const by={};R.forEach(r=>{const k=r.testKey||r.testTitle,x=by[k]=by[k]||{k,t:r.testTitle||k,n:0,s:0};x.n++;x.s+=r.total?r.score/r.total*100:0});
+    const top=Object.values(by).sort((p,q)=>q.n-p.n).slice(0,10);
+    const days=[...Array(14)].map((_,i)=>{const s=t0.getTime()-(13-i)*day;return{l:new Date(s).getDate(),n:R.filter(r=>r.ms>=s&&r.ms<s+day).length}}),mx=Math.max(1,...days.map(d=>d.n));
+    const card=(n,l)=>`<div style="flex:1 1 130px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center"><div style="font-size:24px;font-weight:800;color:var(--navy)">${n}</div><div class="hint">${l}</div></div>`;
+    o.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${card(U.length,'Students (accounts)')}${card(newU,'New in 7 days')}${card(today,'Attempts today')}${card(act,'Active students (7 days)')}${card(R.length,'Attempts (saved)')}</div>
+     <div class="card"><b>Attempts - last 14 days</b><div style="display:flex;align-items:flex-end;gap:4px;height:90px;margin-top:10px">${days.map(d=>`<div style="flex:1;text-align:center;font-size:10px"><div style="background:#244b87;border-radius:4px 4px 0 0;height:${Math.round(d.n/mx*70)}px;min-height:2px"></div>${d.l}<div style="color:#667085">${d.n}</div></div>`).join('')}</div></div>
+     <div class="card sc"><b>Most attempted tests</b><table><tr><th>Test</th><th>Attempts</th><th>Avg %</th><th></th></tr>${top.map((x,i)=>`<tr><td>${esc(x.t)}</td><td>${x.n}</td><td>${Math.round(x.s/x.n)}%</td><td><button class="btn sm ghost" data-ta="${i}">Topic analysis</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">No results yet</td></tr>'}</table></div><div id="dtopic"></div>`;
+    o.onclick=async e=>{const b=e.target.closest('[data-ta]');if(!b)return;const x=top[+b.dataset.ta],out=$('dtopic');
+      out.innerHTML='<div class="card empty">Analyzing (reads up to 300 results)…</div>';
+      try{const snap=await getDocs(query(collection(db,'results'),where('testKey','==',x.k),limit(300)));
+        out.innerHTML='<h3 style="margin:12px 0 6px;color:var(--navy)">'+esc(x.t)+'</h3>'+topicHtml(await aggTopics(snap.docs.map(d=>d.data())));out.scrollIntoView({behavior:'smooth'})}
+      catch(er){out.innerHTML='<div class="card empty">Failed: '+esc(er.code||er.message)+'</div>'}};
+  }catch(e){o.innerHTML='<div class="card empty">Failed to load: '+esc(e.code||e.message)+'</div>'}
+}
+
+/* ---------- Student search (saved data, no extra reads) ---------- */
+async function stuTab(){
+  $('view').innerHTML=`<div class="card"><input id="sq" placeholder="Search name / phone / email" style="width:100%"><p class="hint">Searches saved data (no extra reads). Tap a student for details.</p></div><div id="sout"></div>`;
+  let R=[],U=[];try{R=await getResults();U=await getUsers()}catch(e){$('sout').innerHTML='<div class="card empty">Failed to load: '+esc(e.code||e.message)+'</div>';return}
+  const P={};U.forEach(u=>{P[u.id]={uid:u.id,name:u.name,email:u.email,phone:'',joined:u.joined,last:u.last}});
+  R.forEach(r=>{if(!r.uid)return;const p=P[r.uid]=P[r.uid]||{uid:r.uid,name:r.name,email:r.email,phone:'',joined:0,last:0};if(!p.phone&&r.phone)p.phone=r.phone;if(!p.name)p.name=r.name;if(!p.email)p.email=r.email});
+  const L=Object.values(P),fm=t=>t?new Date(t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'-';
+  const list=()=>{const q=$('sq').value.trim().toLowerCase();if(q.length<2){$('sout').innerHTML='<div class="card empty">Type at least 2 letters</div>';return}
+    const m=L.filter(p=>(p.name+' '+p.email+' '+p.phone).toLowerCase().includes(q)).slice(0,20);
+    $('sout').innerHTML=m.map(p=>`<div class="row"><div class="t" data-u="${esc(p.uid)}"><strong>${esc(p.name||'(no name)')}</strong><small>${esc(p.email)} ${esc(p.phone)}</small></div><span class="arrow">›</span></div>`).join('')||'<div class="card empty">No student found</div>'};
+  $('sq').oninput=list;list();
+  $('sout').onclick=async e=>{
+    const wk=e.target.closest('[data-wk]');
+    if(wk){const out=$('swk');out.innerHTML='<div class="card empty">Analyzing (reads up to 40 results)…</div>';
+      try{const snap=await getDocs(query(collection(db,'results'),where('uid','==',wk.dataset.wk),limit(40)));out.innerHTML=topicHtml(await aggTopics(snap.docs.map(d=>d.data())))}catch(er){out.innerHTML='<div class="card empty">Failed: '+esc(er.code||er.message)+'</div>'}return}
+    const t=e.target.closest('[data-u]');if(!t)return;const p=P[t.dataset.u],A=R.filter(r=>r.uid===p.uid).sort((x,y)=>y.ms-x.ms);
+    const avg=A.length?Math.round(A.reduce((s,r)=>s+(r.total?r.score/r.total*100:0),0)/A.length):0;
+    $('sout').innerHTML=`<div class="card"><button class="btn sm ghost" id="sback">← Back</button><h3 style="margin:10px 0 2px;color:var(--navy)">${esc(p.name||'(no name)')}</h3><div class="hint">${esc(p.email)} • ${esc(p.phone||'no phone')}<br>Joined: ${fm(p.joined)} • Last login: ${fm(p.last)}</div>
+      <div style="margin-top:8px"><b>${A.length}</b> attempts • average <b>${avg}%</b></div><div class="mb" style="justify-content:flex-start"><button class="btn gold sm" data-wk="${esc(p.uid)}">Weak topics</button></div></div><div id="swk"></div>
+      <div class="card sc"><table><tr><th>Test</th><th>Score</th><th>%</th><th>Date</th></tr>${A.map(r=>`<tr><td>${esc(r.testTitle)}</td><td>${esc(r.score)} / ${esc(r.total)}</td><td>${r.total?Math.round(r.score/r.total*100):0}%</td><td>${fm(r.ms)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No attempts in saved data</td></tr>'}</table></div>`;
+    $('sback').onclick=()=>stuTab();
+  };
+}
+
+/* ---------- Backup & Restore ---------- */
+async function backupTab(){
+  $('view').innerHTML=`<div class="card"><h3 style="margin:0 0 4px;color:var(--navy)">Backup &amp; Restore</h3>
+   <p class="hint">Backup downloads all folders, content, notice settings and the mock files uploaded from this panel as one file. Keep it safely (Drive / WhatsApp). Mock files that live on GitHub are not included (they are in your repo).</p>
+   <div class="mb" style="justify-content:flex-start"><button class="btn gold" id="bk">⬇ Download backup</button></div>
+   <label>Restore from a backup file</label><input type="file" id="rf" accept=".json">
+   <div class="mb" style="justify-content:flex-start"><button class="btn red" id="rs">Restore</button></div>
+   <p class="hint">Restore puts back everything from the file (items with the same ID are overwritten, missing ones are added). It does not delete anything extra.</p></div>`;
+  $('bk').onclick=async()=>{try{await load();
+    const ids=[...new Set(S.I.filter(i=>i.kind==='test'&&/^fb-[\w-]+\.json$/.test(i.url||'')).map(i=>i.url.slice(0,-5)))],mf={};
+    await Promise.all(ids.map(async id=>{const d=await getDoc(doc(db,'mockfiles',id));if(d.exists())mf[id]=d.data()}));
+    const st=await getDoc(doc(db,'cms_settings','site'));
+    const data={app:'RVS-CMS',v:1,at:new Date().toISOString(),folders:S.F,items:S.I,site:st.exists()?st.data():null,mockfiles:mf};
+    const x=document.createElement('a');x.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));x.download='RVS_CMS_Backup_'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(x);x.click();x.remove();
+    logAct('Backup downloaded');toast('Backup downloaded ✔ ('+ids.length+' mock files)')}catch(e){toast('Backup fail: '+(e.code||e.message))}};
+  $('rs').onclick=async()=>{const f=$('rf').files[0];if(!f)return toast('Choose a backup file first');
+    let d;try{d=JSON.parse(await f.text())}catch(e){return toast('Not a valid backup file')}
+    if(d.app!=='RVS-CMS'||!Array.isArray(d.folders)||!Array.isArray(d.items))return toast('This is not an RVS backup file');
+    if(!confirm('Restore '+d.folders.length+' folders, '+d.items.length+' items and '+Object.keys(d.mockfiles||{}).length+' mock files?'))return;
+    try{const ops=[];d.folders.forEach(({id,...x})=>ops.push({col:'cms_folders',id,data:x}));d.items.forEach(({id,...x})=>ops.push({col:'cms_items',id,data:x}));
+      Object.entries(d.mockfiles||{}).forEach(([id,x])=>ops.push({col:'mockfiles',id,data:x}));if(d.site)ops.push({col:'cms_settings',id:'site',data:d.site});
+      let b=writeBatch(db),n=0,sz=0;
+      for(const o of ops){const s=JSON.stringify(o.data).length;if(n>=200||sz+s>4e6){await b.commit();b=writeBatch(db);n=0;sz=0}b.set(doc(db,o.col,o.id),o.data);n++;sz+=s}
+      if(n)await b.commit();await load();await publishBundle();logAct('Restored from backup ('+d.items.length+' items)');toast('Restored ✔')}catch(e){toast('Restore fail: '+(e.code||e.message))}};
+}
+
+/* ---------- Activity log ---------- */
+async function logTab(){
+  $('view').innerHTML='<div class="card empty">Loading…</div>';
+  try{const q=await getDocs(query(collection(db,'adminlog'),orderBy('ts','desc'),limit(60)));
+    $('view').innerHTML='<div class="card sc"><b>Recent admin activity</b><table><tr><th>When</th><th>Who</th><th>What</th></tr>'+(q.docs.map(d=>{const x=d.data();return `<tr><td>${new Date(x.ts).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</td><td>${esc(x.by)}</td><td>${esc(x.title)}</td></tr>`}).join('')||'<tr><td colspan="3" class="empty">No activity yet</td></tr>')+'</table></div>'
+  }catch(e){$('view').innerHTML='<div class="card empty">Failed: '+esc(e.code||e.message)+(e.code==='permission-denied'?'<br>Publish the latest Firestore rules (adminlog).':'')+'</div>'}
+}
+
 function pathOf(id){const p=[];while(id){const f=S.F.find(x=>x.id===id);if(!f)break;p.unshift(f);id=f.parentId}return p}
 
 function content(){
@@ -207,18 +367,18 @@ function content(){
    <div class="acts">${(()=>{const isClass=CLASS_SECTIONS.includes(sec),top=S.F.filter(f=>f.section===sec&&!f.parentId),miss=top.filter(f=>!S.F.some(z=>z.parentId===f.id&&z.kind==='cwmock'));
       if(!isClass)return '';
       if(cur){const c=S.F.find(f=>f.id===cur);return c&&!c.parentId&&miss.some(f=>f.id===cur)?'<button class="btn sm gold" id="addCW">+ Classwise Mock Test</button>':''}
-      return miss.length?`<button class="btn sm gold" id="allCW">+ Classwise Mock Test (${miss.length} class)</button>`:''})()}<button class="btn sm ghost" id="addF">+ Folder</button>${cur?'<button class="btn sm gold" id="addI">+ Content</button>':''}</div></div>`;
+      return miss.length?`<button class="btn sm gold" id="allCW">+ Classwise Mock Test (${miss.length} class)</button>`:''})()}<button class="btn sm ghost" id="addF">+ Folder</button>${cur?'<button class="btn sm ghost" id="tpl">⬇ Excel template</button><button class="btn sm gold" id="addI">+ Content</button>':''}</div></div>`;
   const row=(kind,x,list,col,sub)=>`<div class="row ${x.published===false?'off':''}"><div class="ico">${kind}</div>
     <div class="t" data-open="${kind==='📁'||x.icon?x.id:''}"><strong>${esc(x.title)}</strong><small>${esc(sub)}</small></div>
-    <div class="acts"><span class="badge ${x.published===false?'d':''}">${x.published===false?'Hidden':'Live'}</span>
+    <div class="acts"><span class="badge ${stat(x)!=='Live'?'d':''}">${stat(x)}</span>
     <button class="btn sm ghost" data-m="${col}|${x.id}|-1">▲</button><button class="btn sm ghost" data-m="${col}|${x.id}|1">▼</button>
     <button class="btn sm ghost" data-e="${col}|${x.id}">Edit</button><button class="btn sm red" data-d="${col}|${x.id}">Delete</button></div></div>`;
   h+=folders.map(f=>row(f.icon||(f.kind==='cwmock'?'📝':'📁'),f,folders,'cms_folders',`${S.F.filter(z=>z.parentId===f.id).length} folders • ${S.I.filter(z=>z.folderId===f.id).length} items${f.slug?' • site: '+f.slug:''}`)).join('');
   h+=items.map(i=>`<div class="row ${i.published===false?'off':''}"><div class="ico">${KIND[i.kind||'link'][0]}</div>
     <div class="t"><strong>${esc(i.title)}</strong><small>${esc(i.url)}</small></div>
-    <div class="acts"><span class="badge ${i.published===false?'d':''}">${i.published===false?'Hidden':'Live'}</span>
+    <div class="acts"><span class="badge ${stat(i)!=='Live'?'d':''}">${stat(i)}</span>
     <button class="btn sm ghost" data-m="cms_items|${i.id}|-1">▲</button><button class="btn sm ghost" data-m="cms_items|${i.id}|1">▼</button>
-    <button class="btn sm ghost" data-e="cms_items|${i.id}">Edit</button><button class="btn sm red" data-d="cms_items|${i.id}">Delete</button></div></div>`).join('');
+    ${i.kind==='test'&&/\.json/i.test(i.url||'')?`<button class="btn sm ghost" data-pv="${i.id}">Preview</button>`:''}<button class="btn sm ghost" data-e="cms_items|${i.id}">Edit</button><button class="btn sm red" data-d="cms_items|${i.id}">Delete</button></div></div>`).join('');
   if(!folders.length&&!items.length)h+=`<div class="card empty">Nothing here yet.<br>${!cur&&QUICK[sec]?`<button class="btn gold" id="qs" style="margin-top:12px">Connect existing website folders</button>`:'Add a folder or content using the buttons above.'}</div>`;
   if(editor)h='<div class="card" style="background:#fff4d9;border-color:#d5a642;font-size:13px">⏳ Every change you make is sent to the admin for approval. It goes live only after approval.</div>'+h;
   v.innerHTML=h;
@@ -228,6 +388,12 @@ function content(){
     if(t.id==='addCW'){await save('cms_folders',null,cwDoc(sec,cur));return}
     if(t.id==='allCW'){const ops=S.F.filter(f=>f.section===sec&&!f.parentId&&!S.F.some(z=>z.parentId===f.id&&z.kind==='cwmock')).map(f=>({t:'set',col:'cms_folders',id:newId('cms_folders'),data:cwDoc(sec,f.id)}));
       try{if(await submit(ops,'Add Classwise Mock Test folders ('+ops.length+')'))toast('Saved ✔');go()}catch(e){toast('Save fail: '+(e.code||e.message))}return}
+    if(t.id==='tpl')return downloadTemplate();
+    if(t.dataset.pv){const it=S.I.find(x=>x.id===t.dataset.pv);if(!it)return;
+      try{const nm=String(it.url).split(/[?#]/)[0].split('/').pop();
+        if(/^fb-/.test(nm)){const d=await getDoc(doc(db,'mockfiles',nm.replace(/\.json$/i,'')));if(!d.exists())return toast('Mock file not found');return previewMock(d.data().j)}
+        const r=await fetch(it.url,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return previewMock(await r.text())
+      }catch(er){return toast('Preview fail: '+(er.message||er))}}
     if(t.id==='addF')return folderForm(sec,cur);
     if(t.id==='addI')return itemForm(cur);
     if(t.id==='qs'){try{await submit(QUICK[sec].map(([title,slug],n)=>({t:'set',col:'cms_folders',id:newId('cms_folders'),data:{section:sec,parentId:'',title,desc:'',icon:'📁',slug,order:n,published:true}})),'Connect existing website folders');return go()}catch(e){return toast('Save fail: '+(e.code||e.message))}}
@@ -243,19 +409,61 @@ function folderForm(section,parentId,x){
   if(!parentId)f.push({k:'slug',l:'Existing site section ID (optional)',h:'Fill this only to show content inside an existing website folder (e.g. free-maths).'});
   const isNewClass=!x&&!parentId&&CLASS_SECTIONS.includes(section);
   if(isNewClass)f.push({k:'cw',l:'Also create a "Classwise Mock Test" folder in this class',t:'chk',d:true});
-  f.push({k:'published',l:'Show on website',t:'chk',d:true});
-  form(x?'Edit folder':'New folder',f,x||{published:true,cw:true},o=>{if(!o.title)return'Name is required';
-    const {cw,...data}=o;const doc0={...data,section,parentId:parentId||'',order:x?.order??S.F.length};
+  f.push({k:'published',l:'Show on website',t:'chk',d:true},{k:'publishAt',l:'Go live at (optional)',t:'datetime-local',h:'Leave blank to show immediately. Needs "Show on website" ticked.'},{k:'unpublishAt',l:'Hide at (optional)',t:'datetime-local'});
+  form(x?'Edit folder':'New folder',f,x?{...x,publishAt:toLocal(x.publishAt),unpublishAt:toLocal(x.unpublishAt)}:{published:true,cw:true},o=>{if(!o.title)return'Name is required';
+    const {cw,publishAt,unpublishAt,...data}=o;const doc0={...data,...sched({publishAt,unpublishAt}),section,parentId:parentId||'',order:x?.order??S.F.length};
     if(isNewClass&&cw){(async()=>{try{const id1=newId('cms_folders');if(await submit([{t:'set',col:'cms_folders',id:id1,data:doc0},{t:'set',col:'cms_folders',id:newId('cms_folders'),data:cwDoc(section,id1)}],'New class folder: '+doc0.title))toast('Saved ✔');go()}catch(e){toast('Save fail: '+(e.code||e.message))}})();return}
     save('cms_folders',x?.id,doc0)});
 }
+/* Excel/CSV -> mock JSON. Columns: Question_Hindi, Question_English, Option_A..D, Answer (A-D / 1-4), Topic, Solution, Trick */
+async function excelToMock(file,meta){
+  if(!window.XLSX)throw new Error('Excel library failed to load');
+  const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
+  const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:'',raw:false});
+  const nk=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
+  const g=(r,names)=>{for(const k of Object.keys(r)){if(names.includes(nk(k)))return String(r[k]).trim()}return''};
+  const qs=[];
+  rows.forEach((r,n)=>{
+    const h=g(r,['questionhindi','hindi','questionh','qh','h']),e=g(r,['questionenglish','english','questione','qe','question','e']);
+    if(!h&&!e)return;
+    const o=['a','b','c','d'].map(c=>g(r,['option'+c,'opt'+c,c]));
+    while(o.length>2&&!o[o.length-1])o.pop();
+    const raw=g(r,['answer','ans','correct','correctanswer']).toUpperCase();
+    const a=/^[A-D]$/.test(raw)?raw.charCodeAt(0)-65:/^[1-4]$/.test(raw)?+raw-1:-1;
+    if(a<0||a>=o.length||!o[a])throw new Error('Row '+(n+2)+': Answer must be A, B, C or D (and that option must be filled)');
+    if(o.filter(Boolean).length<2)throw new Error('Row '+(n+2)+': at least 2 options needed');
+    qs.push({h,e,o:o.map(x=>x||'-'),a,topic:g(r,['topic','subject','chapter'])||'General',sol:g(r,['solution','sol','explanation']),trick:g(r,['trick','shorttrick'])});
+  });
+  if(!qs.length)throw new Error('No questions found in the file (check column names - download the template)');
+  return {title:meta.title,exam:meta.exam||'Mock Test',minutes:Math.max(1,Math.round(+meta.mins||20)),questions:qs};
+}
+function downloadTemplate(){
+  if(!window.XLSX)return toast('Excel library failed to load');
+  const H=['Question_Hindi','Question_English','Option_A','Option_B','Option_C','Option_D','Answer','Topic','Solution','Trick'];
+  const ws=XLSX.utils.aoa_to_sheet([H,['भारत की राजधानी क्या है?','What is the capital of India?','Mumbai','New Delhi','Kolkata','Chennai','B','Polity','New Delhi is the capital of India.','']]);
+  ws['!cols']=H.map(()=>({wch:24}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Mock');XLSX.writeFile(wb,'RVS_Mock_Template.xlsx');
+}
+/* Preview: sawal, options, sahi answer, solution - publish se pehle check karne ke liye */
+function previewMock(js){
+  let j;try{j=typeof js==='string'?JSON.parse(js):js}catch(e){return toast('Cannot read the mock file')}
+  const qs=j.questions||[],warn=[];
+  qs.forEach((q,n)=>{const o=(q.o||[]).map(String);if(new Set(o).size<o.length)warn.push('Q'+(n+1)+': duplicate options');if(!(+q.a>=0&&+q.a<o.length))warn.push('Q'+(n+1)+': answer not valid');if(!q.sol)warn.push('Q'+(n+1)+': no solution')});
+  const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<form style="max-width:640px"><h3>${esc(j.title||'Mock')}</h3><p class="hint">${esc(j.exam||'')} • ${qs.length} questions • ${esc(j.minutes||20)} min${warn.length?' • ⚠ '+warn.length+' notes':''}</p>
+   ${warn.length?`<div class="hint" style="color:#b42318;margin-bottom:8px">${warn.slice(0,12).map(esc).join('<br>')}${warn.length>12?'<br>…':''}</div>`:''}
+   ${qs.map((q,n)=>`<div class="card" style="padding:12px"><b>${n+1}. ${esc(q.h||q.e||'')}</b>${q.h&&q.e&&q.h!==q.e?`<div class="hint">${esc(q.e)}</div>`:''}
+     ${(q.o||[]).map((x,i)=>`<div style="padding:5px 8px;margin-top:4px;border-radius:8px;${i===+q.a?'background:#e8f6ee;font-weight:700':'background:#f6f7fa'}">${'ABCD'[i]||i+1}. ${esc(x)}${i===+q.a?' ✔':''}</div>`).join('')}
+     ${q.topic?`<div class="hint">Topic: ${esc(q.topic)}</div>`:''}${q.sol?`<div class="hint">💡 ${esc(q.sol)}</div>`:''}${q.trick?`<div class="hint">⚡ ${esc(q.trick)}</div>`:''}</div>`).join('')}
+   <div class="mb"><button type="button" class="btn ghost" id="x">Close</button></div></form>`;
+  document.body.appendChild(m);m.querySelector('#x').onclick=()=>m.remove();
+}
 /* Mock JSON Firestore me: mockfiles/{id}. Item ka URL "<id>.json" (id "fb-" se shuru) */
-async function uploadMock(file,oldUrl){
-  const text=(await file.text()).replace(/^\uFEFF/,'');
-  const qs=JSON.parse(text).questions;
+async function uploadMock(file,oldUrl,meta){
+  const obj=/\.(xlsx|xls|csv)$/i.test(file.name)?await excelToMock(file,meta):JSON.parse((await file.text()).replace(/^\uFEFF/,''));
+  const qs=obj.questions;
   if(!Array.isArray(qs)||!qs.length)throw new Error('No questions in file');
   qs.forEach((q,n)=>{if(!(q.h||q.e)||!Array.isArray(q.o)||q.o.length<2||!(+q.a>=0&&+q.a<q.o.length))throw new Error('Check question '+(n+1))});
-  const j=JSON.stringify(JSON.parse(text));
+  const j=JSON.stringify(obj);
   if(new Blob([j]).size>1000000)throw new Error('File is larger than 1 MB');
   if(editor&&new Blob([j]).size>600000)throw new Error('File is larger than 600 KB (limit for approval requests)');
   const id=/^fb-[\w-]+\.json$/.test(oldUrl||'')?oldUrl.slice(0,-5):'fb-'+Date.now();
@@ -265,13 +473,16 @@ function itemForm(folderId,x){
   form(x?'Edit content':'New content',[
     {k:'kind',l:'Type',t:'sel',o:Object.entries(KIND).map(([a,b])=>[a,b[1]]),d:'video'},
     {k:'title',l:'Title',r:1},{k:'desc',l:'Description'},
-    {k:'file',l:'Upload mock test (.json)',t:'file',h:'For a mock test, choose the file here and leave URL empty.'},
+    {k:'file',l:'Upload mock test (.json / .xlsx / .csv)',t:'file',accept:'.json,.xlsx,.xls,.csv',h:'For a mock test, choose the file here and leave URL empty. Excel: use the "Excel template" button.'},
+    {k:'mins',l:'Time in minutes (Excel/CSV only)',d:'20'},{k:'exam',l:'Exam name (Excel/CSV only)',d:'Mock Test'},
     {k:'url',l:'URL',h:'YouTube/PDF link, or a mock file name on your site (e.g. maths-mock-1.json).'},
-    {k:'published',l:'Show on website',t:'chk',d:true}],x||{published:true},o=>{
-    const {file,...d}=o;
+    {k:'published',l:'Show on website',t:'chk',d:true},
+    {k:'publishAt',l:'Go live at (optional)',t:'datetime-local',h:'Leave blank to show immediately. Needs "Show on website" ticked.'},
+    {k:'unpublishAt',l:'Hide at (optional)',t:'datetime-local'}],x?{...x,publishAt:toLocal(x.publishAt),unpublishAt:toLocal(x.unpublishAt)}:{published:true},o=>{
+    const {file,mins,exam,publishAt,unpublishAt,...d0}=o;const d={...d0,...sched({publishAt,unpublishAt})};
     if(file){
       if(!o.title)return'Title is required';
-      uploadMock(file,x?.url).then(async r=>{const iid=x?.id||newId('cms_items');
+      uploadMock(file,x?.url,{title:o.title,mins,exam}).then(async r=>{const iid=x?.id||newId('cms_items');
           if(await submit([{t:'set',col:'mockfiles',id:r.id,data:{j:r.j,ts:Date.now()}},{t:'set',col:'cms_items',id:iid,data:{...d,kind:'test',url:r.url,folderId,order:x?.order??S.I.length},m:!!x}],'Mock test: '+d.title))toast('Saved ✔');go()})
         .catch(e=>toast('Upload fail: '+(e.code||e.message)));
       return;
@@ -292,7 +503,7 @@ async function notice(){
    <label class="chk"><input type="checkbox" id="aw" ${s.autoWish!==false?'checked':''}> Auto wish ON</label>
    <div class="mb"><button class="btn gold" id="ns">Save</button></div></div>`;
   $('ns').onclick=async()=>{const l=$('nl').value.trim();if(l&&!okUrl(l))return toast('Link must start with https://');
-    try{await setDoc(doc(db,'cms_settings','site'),{notice:$('nt').value.trim(),link:l,noticeOn:$('no').checked,autoWish:$('aw').checked});publishBundle();toast('Saved ✔')}catch(e){toast('Save fail')}};
+    try{await setDoc(doc(db,'cms_settings','site'),{notice:$('nt').value.trim(),link:l,noticeOn:$('no').checked,autoWish:$('aw').checked});publishBundle();logAct('Notice / Auto wish updated');toast('Saved ✔')}catch(e){toast('Save fail')}};
 }
 
 async function rankSettings(){
@@ -303,11 +514,12 @@ async function rankSettings(){
     const def=cfg.defaultThreshold>0?cfg.defaultThreshold:500, per=cfg.tests||{};
     /* tests: jinke results aaye hain + jinki setting save hai + admin ne jo key jodi */
     const tests={};
-    (await getDocs(query(collection(db,'results'),orderBy('createdAt','desc'),limit(5000)))).forEach(d=>{const r=d.data();if(r.testKey&&!tests[r.testKey])tests[r.testKey]=r.testTitle||r.testKey});
+    (await getResults()).forEach(r=>{if(r.testKey&&!tests[r.testKey])tests[r.testKey]=r.testTitle||r.testKey});
     Object.keys(per).forEach(k=>{if(!tests[k])tests[k]=k});
     const keys=Object.keys(tests).sort();
     const pools={};
-    await Promise.all(keys.map(async k=>{try{pools[k]=(await getCountFromServer(collection(db,'leaderboard',k,'entries'))).data().count}catch(e){pools[k]=0}}));
+    const PC=window._poolC=window._poolC||{};   /* 10 minute memory cache */
+    await Promise.all(keys.map(async k=>{const c=PC[k];if(c&&Date.now()-c.t<6e5){pools[k]=c.n;return}try{pools[k]=(await getCountFromServer(collection(db,'leaderboard',k,'entries'))).data().count}catch(e){pools[k]=0}PC[k]={n:pools[k],t:Date.now()}}));
     const row=k=>{const c=per[k]||{},m=c.mode||'auto',t=c.threshold||'',th=t||def,P=pools[k]||0;
       const st=m==='published'?'<b style="color:#0a7a3d">Published (manual)</b>':m==='hold'?'<b style="color:#b42318">Hidden (hold)</b>':P>=th?'<b style="color:#0a7a3d">Published (auto)</b>':'<b style="color:#8a5a00">Waiting '+P+' / '+th+'</b>';
       return `<tr data-k="${esc(k)}"><td>${esc(tests[k])}<div class="hint">${esc(k)}</div></td><td style="text-align:center">${P}</td>
@@ -419,8 +631,7 @@ async function progress() {
   $('view').innerHTML = '<div class="card empty">Loading…</div>';
   try {
     const snap = await getDocs(collection(db, 'planner')), rs = {};
-    try { (await getDocs(query(collection(db, 'results'), orderBy('createdAt', 'desc'), limit(5000)))).forEach((d) => { const r = d.data(); if (!r.uid) return;
-      (rs[r.uid] = rs[r.uid] || []).push({ ms: r.createdAt && r.createdAt.toMillis ? r.createdAt.toMillis() : 0, pct: r.total ? r.score / r.total * 100 : 0 }); }); } catch (e) {}
+    try { (await getResults()).forEach((r) => { if (!r.uid) return; (rs[r.uid] = rs[r.uid] || []).push({ ms: r.ms, pct: r.total ? r.score / r.total * 100 : 0 }); }); } catch (e) {}
     PDATA = []; snap.forEach((d) => { const x = d.data(), T = x.tasks || [], st = plStreaks(T);
       PDATA.push({ id: d.id, name: x.name || '', email: x.email || '', tasks: T, note: x.note || '', exam: x.exam || '', total: T.length, done: T.filter((t) => t.done).length, streak: st.cur, best: st.best, last: x.lastActive || 0, mocks: rs[d.id] || [] }); });
     PDATA.sort((a, b) => b.last - a.last); progList();
@@ -469,10 +680,10 @@ const uMs = (t) => t && t.toMillis ? t.toMillis() : 0;
 async function usersTab() {
   $('view').innerHTML = '<div class="card empty">Loading…</div>';
   try {
-    const L = []; (await getDocs(collection(db, 'users'))).forEach((d) => L.push({ id: d.id, ...d.data() }));
-    const rs = {}; try { (await getDocs(query(collection(db, 'results'), orderBy('createdAt', 'desc'), limit(5000)))).forEach((d) => { const r = d.data(); if (!r.uid) return; const o = rs[r.uid] = rs[r.uid] || { n: 0, ph: '' }; o.n++; if (!o.ph && r.phone) o.ph = r.phone; }); } catch (e) {}
-    ULIST = L.map((x) => ({ name: x.name || '', email: x.email || '', prov: uProv(x.provider), phone: (rs[x.id] || {}).ph || '', mocks: (rs[x.id] || {}).n || 0, joined: uMs(x.createdAt), last: uMs(x.lastLoginAt) }));
-    ULIST.sort((a, b) => (b.last || b.joined) - (a.last || a.joined)); usersDraw();
+    const L = await getUsers();
+    const rs = {}; try { (await getResults()).forEach((r) => { if (!r.uid) return; const o = rs[r.uid] = rs[r.uid] || { n: 0, ph: '' }; o.n++; if (!o.ph && r.phone) o.ph = r.phone; }); } catch (e) {}
+    ULIST = L.map((x) => ({ name: x.name || '', email: x.email || '', prov: uProv(x.provider), phone: (rs[x.id] || {}).ph || '', mocks: (rs[x.id] || {}).n || 0, joined: x.joined, last: x.last }));
+        ULIST.sort((a, b) => (b.last || b.joined) - (a.last || a.joined)); usersDraw();
   } catch (e) { $('view').innerHTML = '<div class="card empty">Failed to load: ' + esc(e.code || e.message) + (e.code === 'permission-denied' ? '<br><br><b>Fix:</b> Publish the latest <b>firestore_final.rules</b> in Firebase Rules.' : '') + '</div>'; }
 }
 function usersRows() { const q = UQ.toLowerCase(); return ULIST.filter((u) => (UF === 'all' || u.prov === UF) && (!q || (u.name + ' ' + u.email + ' ' + u.phone).toLowerCase().includes(q))); }
@@ -530,7 +741,7 @@ async function top10(){
   $('view').innerHTML='<div class="card empty">Loading…</div>';
   try{
     const tests={};
-    (await getDocs(query(collection(db,'results'),orderBy('createdAt','desc'),limit(5000)))).forEach(d=>{const r=d.data();if(r.testKey&&!tests[r.testKey])tests[r.testKey]=r.testTitle||r.testKey});
+    (await getResults()).forEach(r=>{if(r.testKey&&!tests[r.testKey])tests[r.testKey]=r.testTitle||r.testKey});
     const keys=Object.keys(tests).sort();
     if(!keys.length){$('view').innerHTML='<div class="card empty">No test results yet</div>';return}
     if(!tests[TSEL])TSEL=keys[0];
@@ -541,7 +752,8 @@ async function top10(){
       <div class="card sc"><table id="tt"></table></div><div class="card"><b>Removed students</b><div class="sc" style="margin-top:8px"><table id="tb"></table></div></div>`;
     $('tsel').onchange=()=>{TSEL=$('tsel').value;top10()};$('tn').onchange=()=>{TN=parseInt($('tn').value,10);top10()};
     const who={};   // uid -> student details (results se)
-    (await getDocs(query(collection(db,'results'),where('testKey','==',TSEL),limit(3000)))).forEach(d=>{const r=d.data();if(r.uid&&(!who[r.uid]||(r.createdAt&&who[r.uid].c&&r.createdAt.toMillis()<who[r.uid].c)))who[r.uid]={n:r.name||'',p:r.phone||'',e:r.email||'',c:r.createdAt&&r.createdAt.toMillis?r.createdAt.toMillis():0}});
+    (await getResults()).filter(r=>r.testKey===TSEL&&r.uid).forEach(r=>{if(!who[r.uid]||(r.ms&&who[r.uid].c&&r.ms<who[r.uid].c))who[r.uid]={n:r.name,p:r.phone,e:r.email,c:r.ms}});
+    if(!Object.keys(who).length)(await getDocs(query(collection(db,'results'),where('testKey','==',TSEL),limit(300)))).forEach(d=>{const r=d.data();if(r.uid&&!who[r.uid])who[r.uid]={n:r.name||'',p:r.phone||'',e:r.email||'',c:0}});
     const snap=await getDocs(query(collection(db,'leaderboard',TSEL,'entries'),orderBy('score','desc'),limit(TN)));
     const fm=t=>t&&t.toDate?t.toDate().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'';
     let i=0;const rows=[];snap.forEach(d=>{const e=d.data(),w=who[d.id]||{};rows.push(`<tr><td>${++i}</td><td>${esc(w.n||'(unknown)')}</td><td>${esc(w.p)}</td><td>${esc(w.e)}</td><td><b>${esc(e.score)}</b> / ${esc(e.total)}</td><td>${esc(fm(e.createdAt))}</td><td><button class="btn sm ghost" data-rm="${esc(d.id)}" data-nm="${esc(w.n||'')}">Remove</button></td></tr>`)});
@@ -607,10 +819,10 @@ const RCOLS=['Date','Name','Phone','Email','Test','Attempt No','Score','Total','
 async function results(){
   $('view').innerHTML='<div class="card empty">Loading…</div>';
   try{
-    const um={};try{(await getDocs(collection(db,'users'))).forEach(d=>{um[d.id]=d.data()})}catch(e){}
-    const snap=await getDocs(query(collection(db,'results'),orderBy('createdAt','desc'),limit(5000)));
-    const dt=t=>t&&t.toDate?t.toDate().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'';
-    RES=snap.docs.map(d=>{const r=d.data(),u=um[r.uid]||{};return{_ts:(r.createdAt&&r.createdAt.toMillis?r.createdAt.toMillis():(Date.parse(r.submittedAt)||0)),'Date':dt(r.createdAt),'Name':r.name||u.name||'','Phone':r.phone||'','Email':r.email||u.email||'','Test':r.testTitle||'Unknown','Attempt No':r.attemptNo||'','Score':r.score,'Total':r.total,'Correct':r.correct,'Wrong':r.wrong,'Unattempted':r.unattempted,'Attempted':r.attempted==null?'':r.attempted,'Accuracy %':r.accuracy,'Percentage %':r.percentage==null?'':r.percentage,'Language':r.language||'','Auto Submitted':r.autoSubmitted?'Yes':'','Source':r.source||'','Login ID':r.loginId||''}});
+    const um={};try{(await getUsers()).forEach(u=>{um[u.id]=u})}catch(e){}
+    const snap=await getResults();
+    const dt=t=>t?new Date(t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'';
+    RES=snap.map(r=>{const u=um[r.uid]||{};return{_ts:r.ms||(Date.parse(r.submittedAt)||0),'Date':dt(r.ms),'Name':r.name||u.name||'','Phone':r.phone||'','Email':r.email||u.email||'','Test':r.testTitle||'Unknown','Attempt No':r.attemptNo||'','Score':r.score,'Total':r.total,'Correct':r.correct,'Wrong':r.wrong,'Unattempted':r.unattempted,'Attempted':r.attempted==null?'':r.attempted,'Accuracy %':r.accuracy,'Percentage %':r.percentage==null?'':r.percentage,'Language':r.language||'','Auto Submitted':r.auto?'Yes':'','Source':r.source||'','Login ID':r.loginId||''}});
     RSEL='';
     $('view').innerHTML=`<div class="card"><input id="rq" placeholder="Search name / phone / email" style="width:100%;margin-bottom:10px">
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:10px">
@@ -618,9 +830,9 @@ async function results(){
         <label style="flex:1 1 170px;font-size:12px;font-weight:700">To (date &amp; time)<input id="rto" type="datetime-local" style="width:100%;margin-top:4px"></label>
         <button class="btn sm ghost" id="rtoday">Today</button><button class="btn sm ghost" id="rclr">Clear</button></div>
       <div id="rchips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
-      <div class="bar" style="margin-top:12px"><b id="rstat"></b><div class="acts"><button class="btn sm gold" id="rx">Download Excel</button><button class="btn sm ghost" id="rc">CSV</button></div></div></div>
+      <div class="bar" style="margin-top:12px"><b id="rstat"></b><div class="acts"><button class="btn sm gold" id="rx">Download Excel</button><button class="btn sm ghost" id="rc">CSV</button><button class="btn sm ghost" id="rrf">Reload all</button></div></div></div>
       <div class="card sc"><table id="rt"></table></div>`;
-    $('rq').oninput=drawRes;$('rfrom').onchange=drawRes;$('rto').onchange=drawRes;$('rx').onclick=resXlsx;$('rc').onclick=resCsv;
+    $('rq').oninput=drawRes;$('rfrom').onchange=drawRes;$('rto').onchange=drawRes;$('rx').onclick=resXlsx;$('rc').onclick=resCsv;$('rrf').onclick=async()=>{if(!confirm('Re-read ALL results from Firebase? (uses up to 5000 reads). Normally not needed - new results load automatically.'))return;await getResults(true);await getUsers(true);results()};
     const lt=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
     $('rtoday').onclick=()=>{const a=new Date();a.setHours(0,0,0,0);const b=new Date();b.setHours(23,59,0,0);$('rfrom').value=lt(a);$('rto').value=lt(b);drawRes()};
     $('rclr').onclick=()=>{$('rfrom').value='';$('rto').value='';$('rq').value='';drawRes()};
