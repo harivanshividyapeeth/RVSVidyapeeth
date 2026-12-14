@@ -231,8 +231,8 @@ function css() {
 }
 function mount() {
   css(); let box = $('rvsPlanner');
-  if (!box) { const a = $('rvsTop') || document.querySelector('#home .hp-search') || document.querySelector('#home .hp-top'); if (!a) return;
-    box = document.createElement('section'); box.id = 'rvsPlanner'; box.addEventListener('click', onClick); a.insertAdjacentElement('afterend', box); }
+  if (!box) { const home = $('home'); if (!home) return;
+    box = document.createElement('section'); box.id = 'rvsPlanner'; box.addEventListener('click', onClick); home.appendChild(box); }
   render();
 }
 function hidePopular() {     // home se "Popular Mock Tests" wala section hata do
