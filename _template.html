@@ -54,7 +54,7 @@ svg{max-width:100%;height:auto}
 <div class="wrap">
 <section class="intro" id="intro">
 <h2>{{TITLE}} Mock Test</h2>
-<div class="meta"><span>📝 {{NQ}} Questions</span><span>⏱ {{MIN}} Minutes</span><span>🎯 +1 for each correct answer</span><span>❌ −1/4 for each wrong answer</span></div>
+<div class="meta"><span>📝 {{NQ}} Questions</span><span>⏱ {{MIN}} Minutes</span><span>🎯 +1 for each correct answer</span><span>❌ {{NEGSHORT}}</span></div>
 <div class="instruction-head"><h3 style="margin:0">Test Instructions / परीक्षा के निर्देश</h3><button class="soft" id="instructionLangBtn" type="button">हिंदी में पढ़ें</button></div>
 <div class="instruction-box" id="instructionsText"></div>
 <div class="startbox"><p id="startHelp">Click Start Test to begin the {{MIN}}-minute countdown. Your selected answers are saved in this browser while you attempt the test. You can mark questions for review and switch the question language during the test.</p>
@@ -137,13 +137,14 @@ const topicNames={{TOPICS}};
 const explanations={{EXPLS}};
 
 const letters=["A","B","C","D"];
+const NEG={{NEG}},NEGF="{{NEGF}}";
 const state=questions.map(()=>({answer:null,review:false,saved:false}));
 let current=0,english=false,remaining={{SECONDS}},tick=null,finished=false,instructionHindi=false;
 let candidateName="",candidatePhone="",finalResult=null;
 const $=id=>document.getElementById(id);
 const instructionContent={
- en:`<b>Before you start:</b><ul><li>Total questions: {{NQ}} | Time: {{MIN}} minutes.</li><li>Correct answer: +1 mark; wrong answer: −1/4 mark; unattempted: 0 mark.</li><li>Choose one option for each question. Use <b>Save</b> to save your answer.</li><li>Use <b>Mark for Review</b> to flag a question and return to it later.</li><li>Use the question palette to jump directly to any question.</li><li>Use the Virtual Rough Sheet to write with your finger or stylus. No calculator is provided.</li><li><b>Clear Response</b> removes your selected option. You can switch question language between Hindi and English during the test.</li><li>Submit the test when finished. The test will also submit automatically when 20 minutes end.</li><li>After submission, answers are locked. Results are available in Score, Weak Area and Mock Analysis tabs.</li></ul>`,
- hi:`<b>टेस्ट शुरू करने से पहले:</b><ul><li>कुल प्रश्न: {{NQ}} | समय: {{MIN}} मिनट।</li><li>सही उत्तर: +1 अंक; गलत उत्तर: −1/4 अंक; बिना हल किए प्रश्न: 0 अंक।</li><li>हर प्रश्न में एक विकल्प चुनें। उत्तर सुरक्षित करने के लिए <b>Save</b> दबाएँ।</li><li>किसी प्रश्न को बाद में दोबारा देखने के लिए <b>Mark for Review</b> चुनें।</li><li>Question Palette से सीधे किसी भी प्रश्न पर जा सकते हैं।</li><li>उँगली या स्टायलस से गणना करने के लिए Virtual Rough Sheet का उपयोग करें। कैलकुलेटर उपलब्ध नहीं है।</li><li><b>Clear Response</b> दबाने पर चुना हुआ उत्तर हट जाएगा। टेस्ट के दौरान भी प्रश्नों की भाषा हिंदी/अंग्रेज़ी में बदल सकते हैं।</li><li>टेस्ट पूरा होने पर <b>Submit Test</b> दबाएँ। 20 मिनट पूरे होने पर टेस्ट अपने-आप जमा हो जाएगा।</li><li>टेस्ट जमा होने के बाद उत्तर लॉक हो जाएँगे। परिणाम Score, Weak Area और Mock Analysis टैब में देख सकते हैं।</li></ul>`
+ en:`<b>Before you start:</b><ul><li>Total questions: {{NQ}} | Time: {{MIN}} minutes.</li><li>Correct answer: +1 mark; wrong answer: {{NEGEN}}; unattempted: 0 mark.</li><li>Choose one option for each question. Use <b>Save</b> to save your answer.</li><li>Use <b>Mark for Review</b> to flag a question and return to it later.</li><li>Use the question palette to jump directly to any question.</li><li>Use the Virtual Rough Sheet to write with your finger or stylus. No calculator is provided.</li><li><b>Clear Response</b> removes your selected option. You can switch question language between Hindi and English during the test.</li><li>Submit the test when finished. The test will also submit automatically when {{MIN}} minutes end.</li><li>After submission, answers are locked. Results are available in Score, Weak Area and Mock Analysis tabs.</li></ul>`,
+ hi:`<b>टेस्ट शुरू करने से पहले:</b><ul><li>कुल प्रश्न: {{NQ}} | समय: {{MIN}} मिनट।</li><li>सही उत्तर: +1 अंक; गलत उत्तर: {{NEGHI}}; बिना हल किए प्रश्न: 0 अंक।</li><li>हर प्रश्न में एक विकल्प चुनें। उत्तर सुरक्षित करने के लिए <b>Save</b> दबाएँ।</li><li>किसी प्रश्न को बाद में दोबारा देखने के लिए <b>Mark for Review</b> चुनें।</li><li>Question Palette से सीधे किसी भी प्रश्न पर जा सकते हैं।</li><li>उँगली या स्टायलस से गणना करने के लिए Virtual Rough Sheet का उपयोग करें। कैलकुलेटर उपलब्ध नहीं है।</li><li><b>Clear Response</b> दबाने पर चुना हुआ उत्तर हट जाएगा। टेस्ट के दौरान भी प्रश्नों की भाषा हिंदी/अंग्रेज़ी में बदल सकते हैं।</li><li>टेस्ट पूरा होने पर <b>Submit Test</b> दबाएँ। 20 मिनट पूरे होने पर टेस्ट अपने-आप जमा हो जाएगा।</li><li>टेस्ट जमा होने के बाद उत्तर लॉक हो जाएँगे। परिणाम Score, Weak Area और Mock Analysis टैब में देख सकते हैं।</li></ul>`
 };
 function renderInstructions(){ $('instructionsText').innerHTML=instructionContent[instructionHindi?'hi':'en']; $('instructionLangBtn').textContent=instructionHindi?'Read in English':'हिंदी में पढ़ें'; $('startHelp').textContent=instructionHindi?'टेस्ट शुरू करते ही {{MIN}} मिनट का समय चालू हो जाएगा। आपके चुने हुए उत्तर इसी ब्राउज़र में टेस्ट के दौरान सुरक्षित रहेंगे।':'Click Start Test to begin the {{MIN}}-minute countdown. Your selected answers are saved in this browser while you attempt the test.'; }
 $('instructionLangBtn').addEventListener('click',()=>{instructionHindi=!instructionHindi;renderInstructions()});
@@ -194,12 +195,12 @@ $("nextBtn").onclick=()=>{state[current].saved=true;if(current<questions.length-
 $("submitBtn").onclick=()=>{rvsSubmitAsk()};
 function finish(auto){if(finished)return;finished=true;if(tick)clearInterval(tick);document.querySelectorAll("#test button, #test input").forEach(el=>el.disabled=true);$("lockNotice").innerHTML=auto?"<b>Time is up — test automatically submitted and locked.</b> Your answers are now read-only.":"<b>Test submitted and locked.</b> Your answers are now read-only."; $("test").classList.add("hidden");$("results").classList.remove("hidden");
 let valid=questions.map((q,i)=>({q,s:state[i],i}));
-let right=valid.filter(x=>x.s.answer===x.q.a).length,wrong=valid.filter(x=>x.s.answer!==null&&x.s.answer!==x.q.a).length,un=valid.length-right-wrong,attempted=right+wrong,accuracy=attempted?right/attempted*100:0,score=right-(wrong/4);
+let right=valid.filter(x=>x.s.answer===x.q.a).length,wrong=valid.filter(x=>x.s.answer!==null&&x.s.answer!==x.q.a).length,un=valid.length-right-wrong,attempted=right+wrong,accuracy=attempted?right/attempted*100:0,score=right-(wrong*NEG);
 $("resultSummary").textContent=(auto?"Time is over. Your test was submitted automatically. ":"Test submitted. ")+`You attempted ${attempted} of ${valid.length} scored questions.`;
 const topics=[...new Set(topicNames)];
 $("topicAnalysis").innerHTML=topics.map(topic=>{let ids=questions.map((q,i)=>({q,i})).filter(x=>topicNames[x.i]===topic);let att=ids.filter(x=>state[x.i].answer!==null),cr=att.filter(x=>state[x.i].answer===x.q.a).length;let pct=att.length?cr/att.length*100:null;let cls=pct===null?"notattempted":pct>=70?"strong":pct>=50?"developing":"weak";let label=pct===null?"Not Attempted":pct>=70?"Strong":pct>=50?"Developing":"Needs Improvement";return `<div class="topic-card"><div><strong>${topic}</strong><span class="small">${cr} correct / ${att.length} attempted · ${ids.length} scored questions in this paper</span></div><div style="text-align:right"><span class="topic-status ${cls}">${label}</span><div><b>${pct===null?"—":pct.toFixed(0)+"%"}</b></div></div></div>`}).join("");
 $("analysis").innerHTML=questions.map((q,i)=>{let st=state[i],cls=st.answer===q.a?"correct":st.answer===null?"unanswered":"wrong";let status=st.answer===null?"Not attempted":st.answer===q.a?"Correct":"Incorrect";return `<div class="analysis-item ${cls}"><h4>Q${i+1}. ${q.h}</h4><div class="small">Topic: <b>${topicNames[i]}</b></div><div><b>Status:</b> ${status}${st.review?" · Marked for review":""}</div><div>Your answer: <b>${st.answer===null?"Not answered":letters[st.answer]+". "+q.o[st.answer]}</b></div><div>Correct answer: <b class="good">${letters[q.a]}. ${q.o[q.a]}</b></div><div class="optrev">${q.o.map((o,j)=>`<div class="or ${j===q.a?"or-c":""} ${j===st.answer?(j===q.a?"or-y":"or-n"):""}"><b>${letters[j]}.</b> ${o}${j===st.answer?" <span class='or-tag'>✔ Your answer</span>":""}${j===q.a?" <span class='or-tag g'>✓ Correct</span>":""}</div>`).join("")}</div><div class="solution"><b>Explanation / व्याख्या</b><br>${explanations[i][0]}<br><br><b>Quick Tip</b><br>${explanations[i][1]}</div></div>`}).join("");
-$("scoreNote").innerHTML=`<b>Marking scheme:</b> +1 for correct, −1/4 for wrong, 0 for unattempted.<br><b>Final calculation:</b> ${right} − (${wrong}/4) = <b>${score.toFixed(2)} marks</b> out of ${valid.length}.<br><b>Accuracy:</b> Correct ÷ Attempted × 100 = ${accuracy.toFixed(2)}%.<br><b>Review:</b> ${state.filter(x=>x.review).length} question(s) marked for review. `;
+$("scoreNote").innerHTML=`<b>Marking scheme:</b> +1 for correct, ${NEG>0?"−"+NEGF+" for wrong":"no deduction for wrong answers"}, 0 for unattempted.<br><b>Final calculation:</b> ${right} − (${wrong} × ${NEG>0?NEGF:"0"}) = <b>${score.toFixed(2)} marks</b> out of ${valid.length}.<br><b>Accuracy:</b> Correct ÷ Attempted × 100 = ${accuracy.toFixed(2)}%.<br><b>Review:</b> ${state.filter(x=>x.review).length} question(s) marked for review. `;
 $("stats").innerHTML=[["Final Score",score.toFixed(2)+"/"+valid.length],["Correct",right],["Wrong",wrong],["Unattempted",un],["Accuracy",accuracy.toFixed(2)+"%"]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");
 finalResult={score:score.toFixed(2),total:valid.length,right,wrong,unattempted:un,accuracy:accuracy.toFixed(2),attempted,review:state.filter(x=>x.review).length,auto};
 $("candidateResult").innerHTML=`<b>Candidate:</b> ${escapeHTML(candidateName)} &nbsp; <b>Contact:</b> ${escapeHTML(candidatePhone)}`;
@@ -536,5 +537,79 @@ body.exam-active #test .testgrid{top:108px!important}
    onYes:function(){finish(false)},
    onNo:function(){if(was&&!finished&&!tick){tick=setInterval(function(){remaining--;updateTimer();if(remaining<=0){clearInterval(tick);tick=null;finish(true)}},1000)}}});
  };
-})();</script></body>
+})();</script><script>
+/* RVS EXTRAS: time per question, practice mode (wrong / bookmarked), bookmarks, question report */
+(function(){
+ var qt=questions.map(function(){return 0}),lastRem=remaining;
+ setInterval(function(){
+  if(finished)return;
+  if(document.body.classList.contains('exam-active')){var d=lastRem-remaining;if(d>0&&d<=3)qt[current]+=d}
+  lastRem=remaining;
+ },1000);
+ function fmtT(s){s=Math.round(s);return s>=60?Math.floor(s/60)+'m '+(s%60)+'s':s+'s'}
+ var BMK='RVS_BM_{{SLUG}}';
+ function bmGet(){try{return JSON.parse(localStorage.getItem(BMK)||'[]').filter(function(i){return Number.isInteger(i)&&i>=0&&i<questions.length})}catch(e){return[]}}
+ function bmSet(a){try{localStorage.setItem(BMK,JSON.stringify(a))}catch(e){}}
+ var st=document.createElement('style');
+ st.textContent='.rvs-act{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}.rvs-act button,.rvs-rp button,#rvsPrBar button{border:1.5px solid #d5a642;background:#fff;color:#14213d;border-radius:9px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer}.rvs-act button.on{background:#14213d;color:#fff}.rvs-rp{margin-top:8px;padding:10px;border-radius:10px;background:#f6f7fa}.rvs-rp select{width:100%;padding:8px;margin-bottom:8px;border-radius:8px}.rvs-rp .msg{display:block;margin-top:6px;font-size:13px;color:#14213d}#rvsPrBar{margin:14px 0;padding:12px;border-radius:12px;background:#fdf8e9;border:1.5px solid #d5a642}#rvsPr{position:fixed;inset:0;z-index:250;background:#eef2f8;overflow:auto;padding:14px;box-sizing:border-box}#rvsPr .pr-card{max-width:720px;margin:0 auto;background:#fff;border-radius:16px;padding:16px;box-shadow:0 6px 24px #0002}#rvsPr .pr-opt{padding:11px 12px;border-radius:10px;border:1.5px solid #d9dee8;margin-top:8px;cursor:pointer}#rvsPr .pr-opt.ok{background:#e8f6ee;border-color:#16834a;font-weight:700}#rvsPr .pr-opt.no{background:#fdecec;border-color:#c83c3c}#rvsPr .pr-nav{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}#rvsPr button{border:1.5px solid #d5a642;background:#fff;color:#14213d;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}#rvsPr .pr-sol{margin-top:12px;padding:10px;border-radius:10px;background:#f6f7fa}';
+ document.head.appendChild(st);
+
+ function practice(list,title){
+  if(!list.length){rvsAsk({icon:'\u2139\uFE0F',title:'Nothing to practise',msg:'There are no questions in this list yet.',yes:'OK',single:true});return}
+  var pos=0,picks={},eng=english,box=document.createElement('div');box.id='rvsPr';document.body.appendChild(box);
+  function done(){var c=0;list.forEach(function(i){if(picks[i]===questions[i].a)c++});
+   box.innerHTML='<div class="pr-card"><h3>'+title+' \u2013 completed</h3><p>You answered <b>'+c+'</b> of <b>'+list.length+'</b> correctly in this practice round.</p><div class="pr-nav"><button id="prAgain">Practise again</button><button id="prClose">Close</button></div></div>';
+   document.getElementById('prAgain').onclick=function(){pos=0;picks={};draw()};document.getElementById('prClose').onclick=function(){box.remove()}}
+  function draw(){
+   if(pos>=list.length)return done();
+   var i=list[pos],q=questions[i],p=picks[i],has=p!==undefined;
+   box.innerHTML='<div class="pr-card"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+title+' \u00B7 '+(pos+1)+' / '+list.length+'</b><button id="prX">Close</button></div>'
+    +'<p style="margin:12px 0"><b>Q'+(i+1)+'.</b> '+(eng?q.e:q.h)+'</p>'
+    +q.o.map(function(o,k){var cls=has?(k===q.a?' ok':(k===p?' no':'')):'';return '<div class="pr-opt'+cls+'" data-k="'+k+'"><b>'+letters[k]+'.</b> '+o+'</div>'}).join('')
+    +(has?'<div class="pr-sol"><b>'+(p===q.a?'\u2714 Correct':'\u2716 Incorrect')+'</b><br>'+explanations[i][0]+(explanations[i][1]?'<br><br><b>Quick Tip</b><br>'+explanations[i][1]:'')+'</div>':'<div class="small" style="margin-top:10px">Tap an option to check your answer.</div>')
+    +'<div class="pr-nav"><button id="prL">'+(eng?'\u0939\u093F\u0902\u0926\u0940':'English')+'</button><button id="prP"'+(pos===0?' disabled':'')+'>Previous</button><button id="prN">'+(pos===list.length-1?'Finish':'Next')+'</button></div></div>';
+   document.getElementById('prX').onclick=function(){box.remove()};
+   document.getElementById('prL').onclick=function(){eng=!eng;draw()};
+   document.getElementById('prP').onclick=function(){if(pos>0){pos--;draw()}};
+   document.getElementById('prN').onclick=function(){pos++;draw()};
+   if(!has)box.querySelectorAll('.pr-opt').forEach(function(el){el.onclick=function(){picks[i]=+el.dataset.k;draw()}});
+   box.scrollTop=0;
+  }
+  draw();
+ }
+
+ window.addEventListener('message',function(ev){
+  var d=ev.data&&ev.data.rvsReportAck;if(!d)return;
+  var el=document.querySelector('.rvs-rp[data-q="'+ev.data.q+'"] .msg');if(!el)return;
+  el.textContent=d==='ok'?'Thank you. Your report has been sent to the teacher.':d==='dup'?'You have already reported this question.':d==='login'?'Please log in to report a question.':'The report could not be sent. Please try again later.';
+ });
+
+ window.rvsExtras=function(){
+  var tot=qt.reduce(function(a,b){return a+b},0),slow=qt.map(function(t,i){return{t:t,i:i}}).sort(function(a,b){return b.t-a.t}).slice(0,3).filter(function(x){return x.t>0});
+  var an=$('analysis');
+  an.insertAdjacentHTML('afterbegin','<div class="solution" style="margin-bottom:10px"><b>\u23F1 Time analysis</b><br>Total active time: '+fmtT(tot)+' \u00B7 Average per question: '+fmtT(tot/questions.length)+(slow.length?'<br>Slowest: '+slow.map(function(x){return 'Q'+(x.i+1)+' ('+fmtT(x.t)+')'}).join(', '):'')+'</div>');
+  var bm=bmGet();
+  an.querySelectorAll('.analysis-item').forEach(function(el,i){
+   el.insertAdjacentHTML('beforeend','<div class="small">\u23F1 Time spent: '+fmtT(qt[i])+'</div><div class="rvs-act"><button type="button" data-bm="'+i+'" class="'+(bm.indexOf(i)>-1?'on':'')+'">'+(bm.indexOf(i)>-1?'\u2605 Saved for revision':'\u2606 Save for revision')+'</button><button type="button" data-rp="'+i+'">\uD83D\uDEA9 Report question</button></div>'
+    +'<div class="rvs-rp" data-q="'+i+'" hidden><select><option>Wrong answer key</option><option>Error in the question</option><option>Error in an option</option><option>Translation problem</option><option>Other</option></select><button type="button" data-send="'+i+'">Send report</button><span class="msg"></span></div>');
+  });
+  an.addEventListener('click',function(e){
+   var b=e.target.closest('button');if(!b)return;
+   if(b.dataset.bm!==undefined){var i=+b.dataset.bm,a=bmGet(),k=a.indexOf(i);if(k>-1)a.splice(k,1);else a.push(i);bmSet(a);b.classList.toggle('on',k===-1);b.textContent=k===-1?'\u2605 Saved for revision':'\u2606 Save for revision';var nb=document.getElementById('rvsPrB');if(nb)nb.textContent='\u2605 Saved questions ('+a.length+')'}
+   else if(b.dataset.rp!==undefined){var bx=an.querySelector('.rvs-rp[data-q="'+b.dataset.rp+'"]');bx.hidden=!bx.hidden}
+   else if(b.dataset.send!==undefined){var n=+b.dataset.send,bx2=an.querySelector('.rvs-rp[data-q="'+n+'"]'),msg=bx2.querySelector('.msg');
+    if(parent===window){msg.textContent='Reporting is available only inside the RVS Vidyapeeth portal.';return}
+    msg.textContent='Sending\u2026';b.disabled=true;
+    try{parent.postMessage({rvsReport:{q:n,qt:String(questions[n].e||questions[n].h||'').replace(/<[^>]*>/g,'').slice(0,200),reason:bx2.querySelector('select').value}},'*')}catch(er){msg.textContent='The report could not be sent.'}
+    setTimeout(function(){b.disabled=false;if(msg.textContent==='Sending\u2026')msg.textContent='Could not confirm the report. Please try again later.'},6000)}
+  });
+  var wrong=[];state.forEach(function(s,i){if(s.answer!==questions[i].a)wrong.push(i)});
+  $('stats').insertAdjacentHTML('afterend','<div id="rvsPrBar"><b>\uD83D\uDD01 Practice</b><div class="small" style="margin:4px 0 8px">Retry questions without a timer. These attempts are not scored or saved.</div><div class="rvs-act"><button type="button" id="rvsPrW">Wrong / unattempted ('+wrong.length+')</button><button type="button" id="rvsPrB">\u2605 Saved questions ('+bm.length+')</button></div></div>');
+  $('rvsPrW').onclick=function(){practice(wrong,'Wrong / unattempted')};
+  $('rvsPrB').onclick=function(){practice(bmGet(),'Saved questions')};
+ };
+ var f0=finish;finish=function(){var was=finished;f0.apply(this,arguments);if(!was&&finished){try{window.rvsExtras()}catch(e){console.warn('[extras]',e)}}};
+})();
+</script>
+</body>
 </html>

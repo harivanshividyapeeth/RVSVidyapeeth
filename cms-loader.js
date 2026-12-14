@@ -1,6 +1,6 @@
 /* RVS CMS loader — index.html mein add karein:  <script type="module" src="cms-loader.js"></script>
    Firestore se folders/items padhkar site ke existing design mein dikhata hai. Fail hone par site normal chalti rehti hai. */
-import {collection,getDocs,getDoc,doc} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import {collection,getDocs,getDoc,setDoc,doc} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 /* Rank/Percentile + online-only tests (rvs-rank.js). File na mile to bhi site normal chalti hai. */
 import('./rvs-nav.js').catch(e=>console.warn('[RVS nav] load failed:',e&&e.message||e));
@@ -112,7 +112,7 @@ function dailyCard(){
 /* JSON mock: admin panel me Test ka link .json ho to _template.html se test page yahin ban jata hai.
    JSON file aur _template.html dono website ke main (root) folder me honi chahiye. */
 const isJson=u=>/\.json([?#]|$)/i.test(u||'');
-async function jsonTest(url){
+async function jsonTest(url,mv){
   const name=String(url).split(/[?#]/)[0].split('/').pop();
   const get=async p=>{const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw new Error(p+' '+r.status);return r};
   let html=await (await get('_template.html')).text();
@@ -120,12 +120,13 @@ async function jsonTest(url){
   if(name.startsWith('fb-')){                       /* admin se upload hua mock: Firestore se */
     /* COST FIX: mock ki file student ke browser me 24 ghante save; dobara kholne par Firestore read nahi lagta */
     const CK='RVS_MOCK_'+name,TTL=24*3600*1000;let raw=null;
-    try{const c=JSON.parse(localStorage.getItem(CK)||'null');if(c&&c.j&&Date.now()-c.t<TTL)raw=c.j}catch(e){}
+    /* mv = version stamp set by the admin panel whenever the mock changes (it comes with the CMS bundle, so no extra read): a changed stamp refreshes the cache immediately */
+    try{const c=JSON.parse(localStorage.getItem(CK)||'null');if(c&&c.j&&Date.now()-c.t<TTL&&(c.mv||0)===(+mv||0))raw=c.j}catch(e){}
     if(!raw){
       const d=await getDoc(doc(window.rvsFirebase.db,'mockfiles',name.slice(0,-5)));
       if(!d.exists())throw new Error('mock not found');
       raw=d.data().j;
-      try{localStorage.setItem(CK,JSON.stringify({t:Date.now(),j:raw}))}catch(e){}   /* storage full ho to bhi chalega */
+      try{localStorage.setItem(CK,JSON.stringify({t:Date.now(),j:raw,mv:+mv||0}))}catch(e){}   /* storage full ho to bhi chalega */
     }
     j=JSON.parse(raw);
   }else j=await (await get(name)).json();
@@ -134,9 +135,11 @@ async function jsonTest(url){
   const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const js=v=>JSON.stringify(v).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
   const mins=Math.max(1,Math.round(+j.minutes||20)),title=String(j.title||'Mock Test').slice(0,80),exam=String(j.exam||'Mock Test').slice(0,80);
+  let neg=j.neg==null||j.neg===''?0.25:Number(j.neg);if(!(neg>=0&&neg<=1))neg=0.25;
+  const near=(a,b)=>Math.abs(a-b)<0.002,negF=neg===0?'0':near(neg,0.25)?'1/4':near(neg,1/3)?'1/3':near(neg,0.5)?'1/2':neg===1?'1':String(+neg.toFixed(3));
   const Q=qs.map(q=>{const o=(q.o||[]).slice(0,4).map(String);while(o.length<4)o.push('-');return{h:String(q.h||q.e||''),e:String(q.e||q.h||''),o,a:Math.max(0,Math.min(3,+q.a||0))}});
   const map={TITLE:esc(title),EXAM:esc(exam),TITLE_UP:title.toUpperCase().replace(/[\\"<>\r\n]/g,' '),
-    SLUG:title.replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'')||'Mock',NQ:String(Q.length),MIN:String(mins),MMSS:mins+':00',SECONDS:String(mins*60),
+    SLUG:title.replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'')||'Mock',NQ:String(Q.length),NEG:String(neg),NEGF:negF,NEGEN:neg>0?'\u2212'+negF+' mark':'0 mark (no negative marking)',NEGHI:neg>0?'\u2212'+negF+' \u0905\u0902\u0915':'0 \u0905\u0902\u0915 (\u0928\u0947\u0917\u0947\u091f\u093f\u0935 \u092e\u093e\u0930\u094d\u0915\u093f\u0902\u0917 \u0928\u0939\u0940\u0902)',NEGSHORT:neg>0?'\u2212'+negF+' for each wrong answer':'No negative marking',MIN:String(mins),MMSS:mins+':00',SECONDS:String(mins*60),
     QUESTIONS:js(Q),TOPICS:js(qs.map(q=>String(q.topic||'General'))),EXPLS:js(qs.map(q=>[String(q.sol||''),String(q.trick||'')]))};
   Object.keys(map).forEach(k=>{html=html.split('{{'+k+'}}').join(map[k])});
   return html;
@@ -275,7 +278,7 @@ function render({F,I,S}){
         /* test page ko fetch karke site ke normal test system (name/phone prefill + result save) se chalao */
         const key='CMS_'+i.id;
         window.__rvsCurKey=key;window.__rvsCurTitle=i.title;window.__rvsCfg={key:key,review:null};
-        (isJson(i.url)?jsonTest(i.url):fetch(i.url).then(r=>{if(!r.ok)throw 0;return r.text()})).then(h=>{
+        (isJson(i.url)?jsonTest(i.url,i.mv):fetch(i.url).then(r=>{if(!r.ok)throw 0;return r.text()})).then(h=>{
           const base='<base href="'+new URL(isJson(i.url)?location.pathname:i.url,location.href).href+'">';
           h=h.indexOf('<head>')>-1?h.replace('<head>','<head>'+base):base+h;
           fr.removeAttribute('src');fr.srcdoc=window.rvsFrameFx?window.rvsFrameFx(h):h;
@@ -325,3 +328,18 @@ async function boot(){
   }catch(e){console.warn('[RVS CMS] load failed:',e&&e.code||e)}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+
+/* Question report: the test page (iframe) sends a report; it is saved as qreports/{testKey}__{q}__{uid}.
+   Cost: 1 write per report; a student can report a given question only once (rules block a second write). */
+window.addEventListener('message',async ev=>{
+  const d=ev.data&&ev.data.rvsReport;if(!d)return;
+  const fr=$('testFrame');if(!fr||ev.source!==fr.contentWindow)return;
+  const reply=r=>{try{ev.source.postMessage({rvsReportAck:r,q:d.q},'*')}catch(e){}};
+  try{
+    const fb=window.rvsFirebase,u=fb&&fb.auth&&fb.auth.currentUser,key=window.__rvsCurKey;
+    if(!u||!key)return reply('login');
+    const q=Math.max(0,Math.min(499,parseInt(d.q,10)||0));
+    await setDoc(doc(fb.db,'qreports',key+'__'+q+'__'+u.uid),{uid:u.uid,testKey:String(key).slice(0,100),testTitle:String(window.__rvsCurTitle||'').slice(0,120),q,qt:String(d.qt||'').slice(0,200),reason:String(d.reason||'Other').slice(0,60),ts:Date.now()});
+    reply('ok');
+  }catch(e){reply(e&&e.code==='permission-denied'?'dup':'fail')}
+});
