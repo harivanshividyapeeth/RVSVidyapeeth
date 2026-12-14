@@ -10,6 +10,7 @@ import('./rvs-planner.js').catch(e=>console.warn('[RVS planner] load failed:',e&
 import('./rvs-pause.js').catch(e=>console.warn('[RVS pause] load failed:',e&&e.message||e));
 import('./rvs-rank.js').catch(e=>console.warn('[RVS rank] load failed:',e&&e.message||e));
 
+(()=>{const st=document.createElement('style');st.textContent='.rvs-notice{position:relative;overflow:hidden;padding-left:46px!important;animation:rvsNin .5s ease-out both}.rvs-notice::before{content:"🔔";position:absolute;left:15px;top:11px;transform-origin:50% 0;animation:rvsBell 4s ease-in-out infinite}.rvs-notice::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-120%);animation:rvsShine 4s ease-in-out infinite;pointer-events:none}@keyframes rvsNin{from{opacity:0;transform:translateY(-10px)}}@keyframes rvsBell{0%,70%,100%{transform:rotate(0)}75%,85%{transform:rotate(16deg)}80%,90%{transform:rotate(-16deg)}}@keyframes rvsShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(260%)}}@media(prefers-reduced-motion:reduce){.rvs-notice,.rvs-notice::before,.rvs-notice::after{animation:none}.rvs-notice::after{display:none}}';document.head.appendChild(st)})();
 const KEY='RVS_CMS_CACHE',$=id=>document.getElementById(id);
 const okUrl=u=>/^https?:\/\//i.test(u)||/^[\w\-./]+\.(html|pdf|json)$/i.test(u);
 const ord=(a,b)=>(a.order??0)-(b.order??0)||String(a.title).localeCompare(b.title);
@@ -185,6 +186,7 @@ function render({F,I,S}){
     const n=document.createElement(S.link&&okUrl(S.link)?'a':'div');n.dataset.cms=1;n.textContent=S.notice;
     if(n.tagName==='A'){n.href=S.link;n.target='_blank';n.rel='noopener'}
     n.style.cssText='display:block;margin:0 0 14px;padding:12px 15px;border-radius:12px;background:#fff4d9;border:1px solid #d5a642;color:#14213d;font-weight:700;font-size:14px;text-decoration:none';
+    n.className='rvs-notice';
     home.insertBefore(n,home.firstChild);
   }
   /* Roz ki shubhkamna / aaj ka vichar (admin se Auto wish OFF ho to nahi dikhta). Notice ke upar dikhta hai. */

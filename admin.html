@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>RVS CMS | Admin</title><meta name="robots" content="noindex,nofollow">
 <style>
 :root{--navy:#101b32;--blue:#244b87;--gold:#d5a642;--bg:#f3f5f9;--card:#fff;--ink:#172033;--muted:#667085;--line:#e0e5ed;--ok:#16834a;--bad:#c83c3c}
@@ -33,7 +33,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:10px;z-index:40;font-size:14px;display:none;max-width:92vw}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px}.sc{overflow-x:auto}
 [hidden]{display:none!important}
-</style></head><body>
+</style><style id="rvs-nozoom">html,body{touch-action:pan-x pan-y}@media(pointer:coarse){input,select,textarea{font-size:16px!important}}</style>
+<script id="rvs-nozoom-js">['gesturestart','gesturechange'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});</script>
+</head><body>
 
 <div id="login" hidden><div class="card" style="padding:24px">
  <h2 style="margin:0;color:var(--navy)">RVS CMS</h2><p class="hint" style="margin:4px 0 6px">Admin login — authorised emails only.</p>
