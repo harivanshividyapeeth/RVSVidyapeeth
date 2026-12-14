@@ -195,7 +195,7 @@ function opLines(ops){
   if(ro.length)L.push('↕ Reorder ('+ro.length+' items)');
   ops.filter(o=>!ro.includes(o)).forEach(o=>{const d=o.data||{};let s;
     if(o.t==='del')s='🗑 Delete: '+esc(titleOf(o.id));
-    else if(o.col==='mockfiles'){let q='';try{const j=JSON.parse(d.j);q=(j.title||'Mock')+' — '+(j.questions||[]).length+' questions'}catch(e){q='mock file'}s='📝 Mock file: '+esc(q)}
+    else if(o.col==='mockfiles'){let q='';try{const j=JSON.parse(d.j);q=(j.title||'Mock')+' — '+(j.questions||[]).length+' questions • ⏱ '+(j.minutes||20)+' min'}catch(e){q='mock file'}s='📝 Mock file: '+esc(q)}
     else if(o.col==='cms_folders')s='📁 Folder: '+esc(d.title||titleOf(o.id))+(d.published===false?' (hidden)':'');
     else s='📄 '+esc((KIND[d.kind]||[''])[0]||'')+' '+esc(d.title||titleOf(o.id))+(d.url?' — '+esc(d.url):'')+(d.published===false?' (hidden)':'');
     L.push(s)});
@@ -423,6 +423,12 @@ async function excelToMock(file,meta){
   const nk=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
   const g=(r,names)=>{for(const k of Object.keys(r)){if(names.includes(nk(k)))return String(r[k]).trim()}return''};
   const qs=[];
+  /* Time/Exam Excel se: 'Settings' sheet (Time_Minutes, Exam_Name) ya main sheet ka Time_Minutes column */
+  let xMin=0,xExam='';
+  const sn=wb.SheetNames.find(x=>/^(settings|setting|info)$/i.test(x.trim()));
+  if(sn)XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:'',raw:false}).forEach(r=>{const k=nk(r[0]),v=String(r[1]??'').trim();if(['timeminutes','minutes','time','mins','duration'].includes(k)&&v)xMin=parseFloat(v)||0;if(['examname','exam'].includes(k)&&v)xExam=v});
+  if(!xMin)for(const r of rows){const v=g(r,['timeminutes','minutes','time','mins','duration']);if(v){xMin=parseFloat(v)||0;break}}
+  if(!xExam)for(const r of rows){const v=g(r,['examname','exam']);if(v){xExam=v;break}}
   rows.forEach((r,n)=>{
     const h=g(r,['questionhindi','hindi','questionh','qh','h']),e=g(r,['questionenglish','english','questione','qe','question','e']);
     if(!h&&!e)return;
@@ -435,13 +441,18 @@ async function excelToMock(file,meta){
     qs.push({h,e,o:o.map(x=>x||'-'),a,topic:g(r,['topic','subject','chapter'])||'General',sol:g(r,['solution','sol','explanation']),trick:g(r,['trick','shorttrick'])});
   });
   if(!qs.length)throw new Error('No questions found in the file (check column names - download the template)');
-  return {title:meta.title,exam:meta.exam||'Mock Test',minutes:Math.max(1,Math.round(+meta.mins||20)),questions:qs};
+  /* Time ki priority: panel me bhara hua > Excel ka. Dono khali ho to error (chupke se 20 nahi) */
+  const pm=parseFloat(meta.mins)||0;
+  if(!(pm||xMin))throw new Error('Mock ka time nahi mila. Panel me "Mock time" bharo ya Excel ki Settings sheet me Time_Minutes likho');
+  const mins=Math.min(600,Math.max(1,Math.round(pm||xMin)));
+  return {title:meta.title,exam:(meta.exam||'').trim()||xExam||'Mock Test',minutes:mins,questions:qs};
 }
 function downloadTemplate(){
   if(!window.XLSX)return toast('Excel library failed to load');
   const H=['Question_Hindi','Question_English','Option_A','Option_B','Option_C','Option_D','Answer','Topic','Solution','Trick'];
   const ws=XLSX.utils.aoa_to_sheet([H,['भारत की राजधानी क्या है?','What is the capital of India?','Mumbai','New Delhi','Kolkata','Chennai','B','Polity','New Delhi is the capital of India.','']]);
-  ws['!cols']=H.map(()=>({wch:24}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Mock');XLSX.writeFile(wb,'RVS_Mock_Template.xlsx');
+  ws['!cols']=H.map(()=>({wch:24}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Mock');
+  const st=XLSX.utils.aoa_to_sheet([['Setting','Value','Note'],['Time_Minutes',30,'Mock kitne minute chalega (1-600)'],['Exam_Name','SSC CGL','Exam ka naam (optional)']]);st['!cols']=[{wch:16},{wch:14},{wch:40}];XLSX.utils.book_append_sheet(wb,st,'Settings');XLSX.writeFile(wb,'RVS_Mock_Template.xlsx');
 }
 /* Preview: sawal, options, sahi answer, solution - publish se pehle check karne ke liye */
 function previewMock(js){
@@ -460,6 +471,8 @@ function previewMock(js){
 /* Mock JSON Firestore me: mockfiles/{id}. Item ka URL "<id>.json" (id "fb-" se shuru) */
 async function uploadMock(file,oldUrl,meta){
   const obj=/\.(xlsx|xls|csv)$/i.test(file.name)?await excelToMock(file,meta):JSON.parse((await file.text()).replace(/^\uFEFF/,''));
+  const pmJ=parseFloat(meta.mins)||0;if(pmJ&&!/\.(xlsx|xls|csv)$/i.test(file.name))obj.minutes=Math.min(600,Math.max(1,Math.round(pmJ)));
+  if(!/\.(xlsx|xls|csv)$/i.test(file.name)&&!(+obj.minutes>0))throw new Error('Mock ka time nahi mila. Panel me "Mock time" bharo ya JSON me minutes likho');
   const qs=obj.questions;
   if(!Array.isArray(qs)||!qs.length)throw new Error('No questions in file');
   qs.forEach((q,n)=>{if(!(q.h||q.e)||!Array.isArray(q.o)||q.o.length<2||!(+q.a>=0&&+q.a<q.o.length))throw new Error('Check question '+(n+1))});
@@ -474,7 +487,7 @@ function itemForm(folderId,x){
     {k:'kind',l:'Type',t:'sel',o:Object.entries(KIND).map(([a,b])=>[a,b[1]]),d:'video'},
     {k:'title',l:'Title',r:1},{k:'desc',l:'Description'},
     {k:'file',l:'Upload mock test (.json / .xlsx / .csv)',t:'file',accept:'.json,.xlsx,.xls,.csv',h:'For a mock test, choose the file here and leave URL empty. Excel: use the "Excel template" button.'},
-    {k:'mins',l:'Time in minutes (Excel/CSV only)',d:'20'},{k:'exam',l:'Exam name (Excel/CSV only)',d:'Mock Test'},
+    {k:'mins',l:'⏱ Mock time (minutes)',d:'',h:'Yahan likhoge to wahi chalega. Khali chhodo to Excel ke Settings sheet ka Time_Minutes lega; wo bhi na ho to upload ruk jayega (koi default time nahi).'},{k:'exam',l:'Exam name (optional)',d:''},
     {k:'url',l:'URL',h:'YouTube/PDF link, or a mock file name on your site (e.g. maths-mock-1.json).'},
     {k:'published',l:'Show on website',t:'chk',d:true},
     {k:'publishAt',l:'Go live at (optional)',t:'datetime-local',h:'Leave blank to show immediately. Needs "Show on website" ticked.'},
