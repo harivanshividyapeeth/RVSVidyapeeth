@@ -2076,4 +2076,11 @@ if (!FB) {
   });
 }
 </script>
+<style id="rvs-vocab-desktop-fix">
+/* English / vocabulary quiz on desktop: the page container (main: max-width 1000px + overflow-x:clip) was cutting the quiz
+   on both sides because the quiz is drawn full-width (100vw). While the quiz is open, the container becomes full width
+   and the quiz no longer uses the 100vw offset. Other screens and the mobile layout are unchanged. */
+body:has(#vocab-live-test:not([hidden])) main{max-width:none!important;width:100%!important;margin:0!important;padding:0!important;overflow:visible!important}
+body:has(#vocab-live-test:not([hidden])) #vocab-live-test{position:static!important;left:auto!important;right:auto!important;margin-left:0!important;margin-right:0!important;width:100%!important;max-width:100%!important}
+</style>
 </body></html>
