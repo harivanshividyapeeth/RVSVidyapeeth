@@ -1825,6 +1825,8 @@ if (!FB) {
         + '<input id="fpEmail" type="email" autocomplete="email" autocapitalize="none" placeholder="Email address" aria-label="Email address" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #c9cfdb;border-radius:10px;font-size:16px;background:#fff;color:#15233d">'
         + '<p id="fpMsg" role="status" style="margin:8px 0;font-size:13px;min-height:18px"></p>'
         + '<button type="button" id="fpSend" style="width:100%;padding:12px;border:0;border-radius:10px;background:#244b87;color:#fff;font-weight:700">Send Reset Link</button>'
+        + '<p style="margin:12px 0 6px;font-size:13px;text-align:center">Signed up with Google? No password is needed.</p>'
+        + '<button type="button" id="fpGoogle" style="width:100%;padding:11px;border:1px solid #244b87;border-radius:10px;background:#fff;color:#244b87;font-weight:700">Continue with Google</button>'
         + '<button type="button" id="fpClose" style="width:100%;padding:10px;margin-top:6px;border:0;background:none;color:#244b87;font-weight:700">Close</button>';
       ($('rvsLogin') || document.body).appendChild(d);
       const note = (t, ok) => { $('fpMsg').textContent = t; $('fpMsg').style.color = ok ? '#15803d' : '#b91c1c'; };
@@ -1838,13 +1840,15 @@ if (!FB) {
           note('If an account exists for this email, a reset link has been sent. Please check your inbox and spam folder.', true);
           setTimeout(() => { b.disabled = false; }, 30000);
         } catch (e) {
-          note(e && e.code === 'auth/too-many-requests' ? 'Too many requests. Please try again later.' : 'The reset link could not be sent. Please check your connection and try again.');
+          note(e && e.code === 'auth/too-many-requests' ? 'Too many requests. Please try again later.' : 'The reset link could not be sent. Please try again, or use Continue with Google. (' + ((e && e.code) || 'unknown') + ')');
+          console.warn('[RVS] password reset:', e && e.code);
           b.disabled = false;
         }
       };
       $('fpSend').addEventListener('click', send);
       $('fpEmail').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); send(); } });
       $('fpClose').addEventListener('click', () => d.close());
+      $('fpGoogle').addEventListener('click', () => { d.close(); $('lgGoogle').click(); });
     }
     $('fpEmail').value = $('lgId').value.trim(); $('fpMsg').textContent = '';
     d.showModal();
