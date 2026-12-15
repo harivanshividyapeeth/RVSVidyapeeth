@@ -10,7 +10,7 @@ import('./rvs-planner.js').catch(e=>console.warn('[RVS planner] load failed:',e&
 import('./rvs-pause.js').catch(e=>console.warn('[RVS pause] load failed:',e&&e.message||e));
 import('./rvs-rank.js').catch(e=>console.warn('[RVS rank] load failed:',e&&e.message||e));
 
-(()=>{const st=document.createElement('style');st.textContent='.rvs-notice{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:8px;border-radius:14px;background:linear-gradient(135deg,#101b32,#1d2f55);border:1px solid #e8a317;box-shadow:0 6px 18px rgba(16,27,50,.22);color:#fff4d9;font-weight:700;font-size:14px;text-decoration:none}.rvs-nbadge{flex:none;padding:6px 10px;border-radius:9px;background:linear-gradient(135deg,#ffd45c,#f2ac1d);color:#101b32;font-size:12px;font-weight:800}.rvs-nview{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}.rvs-ntext{display:inline-block;white-space:nowrap;padding-left:100%;animation:rvsMove linear infinite}.rvs-notice:active .rvs-ntext{animation-play-state:paused}@keyframes rvsMove{to{transform:translateX(-100%)}}';document.head.appendChild(st)})();
+(()=>{const st=document.createElement('style');st.textContent='.rvs-notice{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:8px;border-radius:14px;background:linear-gradient(135deg,#4a1020,#7a1f35);border:1px solid #ffd45c;box-shadow:0 6px 18px rgba(74,16,32,.25);color:#fff4d9;font-weight:700;font-size:14px;text-decoration:none}.rvs-nbadge{flex:none;padding:6px 10px;border-radius:9px;background:linear-gradient(135deg,#ffd45c,#f2ac1d);color:#101b32;font-size:12px;font-weight:800}.rvs-nview{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}.rvs-ntext{display:inline-block;white-space:nowrap;will-change:transform}';document.head.appendChild(st)})();
 const KEY='RVS_CMS_CACHE',$=id=>document.getElementById(id);
 const okUrl=u=>/^https?:\/\//i.test(u)||/^[\w\-./]+\.(html|pdf|json)$/i.test(u);
 const ord=(a,b)=>(a.order??0)-(b.order??0)||String(a.title).localeCompare(b.title);
@@ -186,7 +186,13 @@ function render({F,I,S}){
     const n=document.createElement(S.link&&okUrl(S.link)?'a':'div');n.dataset.cms=1;
     const nb=document.createElement('span'),nv=document.createElement('span'),nt=document.createElement('span');
     nb.className='rvs-nbadge';nb.textContent='🔔 Notice';nv.className='rvs-nview';nt.className='rvs-ntext';nt.textContent=S.notice;
-    nt.style.animationDuration=Math.max(12,String(S.notice).length*0.22)+'s';nv.appendChild(nt);n.append(nb,nv);
+    nv.appendChild(nt);n.append(nb,nv);
+    let x=null,last=0,hold=false;
+    n.addEventListener('pointerdown',()=>{hold=true});['pointerup','pointercancel','pointerleave'].forEach(t=>n.addEventListener(t,()=>{hold=false}));
+    const step=t=>{if(!n.isConnected)return;const w=nv.clientWidth,dt=Math.min(t-last,50);last=t;
+      if(w){if(x===null)x=w*0.35;else if(!hold)x-=dt*0.05;if(x<-nt.offsetWidth)x=w;nt.style.transform='translate3d('+x+'px,0,0)'}
+      requestAnimationFrame(step)};
+    requestAnimationFrame(step);
     if(n.tagName==='A'){n.href=S.link;n.target='_blank';n.rel='noopener'}
     n.className='rvs-notice';
     home.insertBefore(n,home.firstChild);
