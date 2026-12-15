@@ -1816,16 +1816,38 @@ if (!FB) {
       console.warn('[RVS] login error:', e && e.code);
     } finally { busy = false; setBusy(false); }
   }
-  if ($('lgForgot')) $('lgForgot').addEventListener('click', async () => {
-    const email = $('lgId').value.trim();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('Please enter your email address above, then select Forgot password.'); return; }
-    const b = $('lgForgot'); b.disabled = true;
-    try {
-      await sendPasswordResetEmail(auth, email);
-      say('If an account exists for this email, a reset link has been sent. Please check your inbox and spam folder.', true);
-    } catch (e) {
-      say(e && e.code === 'auth/too-many-requests' ? 'Too many requests. Please try again later.' : 'The reset link could not be sent. Please check your connection and try again.');
-    } finally { setTimeout(() => { b.disabled = false; }, 30000); }
+  if ($('lgForgot')) $('lgForgot').addEventListener('click', () => {
+    let d = $('fpBox');
+    if (!d) {
+      d = document.createElement('dialog'); d.id = 'fpBox';
+      d.style.cssText = 'border:0;border-radius:18px;padding:20px;width:min(340px,88vw);background:#fff;color:#15233d';
+      d.innerHTML = '<h3 style="margin:0 0 6px;color:#15233d">Reset Password</h3><p style="margin:0 0 12px;font-size:13px">Enter your registered email address. A password reset link will be sent to it.</p>'
+        + '<input id="fpEmail" type="email" autocomplete="email" autocapitalize="none" placeholder="Email address" aria-label="Email address" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #c9cfdb;border-radius:10px;font-size:16px;background:#fff;color:#15233d">'
+        + '<p id="fpMsg" role="status" style="margin:8px 0;font-size:13px;min-height:18px"></p>'
+        + '<button type="button" id="fpSend" style="width:100%;padding:12px;border:0;border-radius:10px;background:#244b87;color:#fff;font-weight:700">Send Reset Link</button>'
+        + '<button type="button" id="fpClose" style="width:100%;padding:10px;margin-top:6px;border:0;background:none;color:#244b87;font-weight:700">Close</button>';
+      ($('rvsLogin') || document.body).appendChild(d);
+      const note = (t, ok) => { $('fpMsg').textContent = t; $('fpMsg').style.color = ok ? '#15803d' : '#b91c1c'; };
+      const send = async () => {
+        const email = $('fpEmail').value.trim(), b = $('fpSend');
+        if (b.disabled) return;
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { note('Please enter a valid email address.'); return; }
+        b.disabled = true;
+        try {
+          await sendPasswordResetEmail(auth, email);
+          note('If an account exists for this email, a reset link has been sent. Please check your inbox and spam folder.', true);
+          setTimeout(() => { b.disabled = false; }, 30000);
+        } catch (e) {
+          note(e && e.code === 'auth/too-many-requests' ? 'Too many requests. Please try again later.' : 'The reset link could not be sent. Please check your connection and try again.');
+          b.disabled = false;
+        }
+      };
+      $('fpSend').addEventListener('click', send);
+      $('fpEmail').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); send(); } });
+      $('fpClose').addEventListener('click', () => d.close());
+    }
+    $('fpEmail').value = $('lgId').value.trim(); $('fpMsg').textContent = '';
+    d.showModal();
   });
   window.rvsFbEmailLogin = (email, pw) => doLogin(() => signInWithEmailAndPassword(auth, email.trim(), pw));
   const gBtn = $('lgGoogle');
