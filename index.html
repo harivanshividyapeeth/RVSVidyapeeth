@@ -1712,7 +1712,7 @@ function setup(){
   o+='<div class="tl-card"><p class="tl-h">2 · Exam practice profile</p><input class="tl-in" id="tlQ" placeholder="Search exam (Data Entry Operator, Vyapam, CG Govt, CPCT, SSC)" value="'+esc(st.q)+'"><div class="tl-row" style="margin-top:10px">'+ex.map(function(e){return'<button class="tl-chip'+(st.exam===e?' on':'')+'" data-e="'+esc(e)+'">'+esc(e)+'</button>'}).join('')+'</div><p class="tl-note">Duration and scoring below are configurable practice defaults, not official exam rules.</p></div>'
   +'<div class="tl-card"><p class="tl-h">3 · Duration &amp; passage</p><div class="tl-row">'+DUR.map(function(d){return'<button class="tl-chip'+(st.mins===d?' on':'')+'" data-d="'+d+'">'+d+' Min</button>'}).join('')+'</div><div class="tl-row" style="margin-top:10px">'+pool(st.lang).slice(0,0).concat(PT[st.lang]).map(function(p,i){return'<button class="tl-chip'+(st.pi===i?' on':'')+'" data-p="'+i+'">Passage '+(i+1)+'</button>'}).join('')+'</div></div><button class="tl-go" id="tlGo">Start Typing Test</button>'}
  else if(st.mode==='learn'){
-  o+='<div class="tl-card"><p class="tl-h">Learning levels · finger-wise key practice</p><p class="tl-note" style="margin:0 0 8px">Each level shows the key and the finger to use. Wrong keys are blocked. Score 90%+ accuracy to clear a level.</p><div class="tl-grid">'+LV.map(function(l,i){var a=lp['L:'+eng()+':'+(i+1)];return'<button class="tl-lv'+(a>=90?' ok':'')+'" data-lv="'+(i+1)+'"><b>'+(i+1)+'</b><span>'+esc(l[0])+'</span><em>'+(a!==undefined?(a>=90?'✓ ':'')+a+'%':'—')+'</em></button>'}).join('')+'</div></div>'}
+  o+='<div class="tl-card"><p class="tl-h">Learning levels · finger-wise key practice</p><p class="tl-note" style="margin:0 0 8px">Each level shows the key and the finger to use. A wrong key is shown in red and counted as an error, and typing continues. Score 90%+ accuracy to clear a level.</p><div class="tl-grid">'+LV.map(function(l,i){var a=lp['L:'+eng()+':'+(i+1)];return'<button class="tl-lv'+(a>=90?' ok':'')+'" data-lv="'+(i+1)+'"><b>'+(i+1)+'</b><span>'+esc(l[0])+'</span><em>'+(a!==undefined?(a>=90?'✓ ':'')+a+'%':'—')+'</em></button>'}).join('')+'</div></div>'}
  else{
   o+='<div class="tl-card"><p class="tl-h">Exam-oriented practice sets</p><p class="tl-note" style="margin:0 0 8px">Timed sets with exam-style passages, Gross/Net WPM, accuracy and scorecard. Durations are practice defaults, not official rules.</p><div class="tl-grid">'+Array.apply(0,Array(20)).map(function(_,i){var a=lp['S:'+eng()+':'+(i+1)];return'<button class="tl-lv" data-set="'+(i+1)+'"><b>'+(i+1)+'</b><span>Set '+(i+1<10?'0':'')+(i+1)+' · '+esc(EXAMS[i%EXAMS.length])+'</span><em>'+SETD[i%10]+' min'+(a!==undefined?' · best '+a+' WPM':'')+'</em></button>'}).join('')+'</div></div>'}
  o+='<div class="tl-card"><p class="tl-h">Your progress</p><p class="tl-note" style="margin:0">Tests: <b>'+h.length+'</b> · Best net speed: <b>'+best+' WPM</b> · Best accuracy: <b>'+acc+'%</b></p>'+h.slice(0,5).map(function(r){return'<p class="tl-note" style="margin:6px 0 0">'+esc(r.exam)+' • '+esc(r.lay)+' • '+r.net+' WPM • '+r.acc+'% • '+new Date(r.ts).toLocaleDateString('en-IN')+'</p>'}).join('')+'</div>';
@@ -1756,7 +1756,7 @@ function start(rs){
   var mapped=st.lang==='hi'&&!st.os;
   if(cfg.keys){
    var x=cfg.keys[ki];if(!x){e.preventDefault();return}
-   if(e.code!==x.c||(!!e.shiftKey!==!!x.s&&x.c!=='Space')){e.preventDefault();er++;flash();begin();upd();return}
+   if(e.code!==x.c||(!!e.shiftKey!==!!x.s&&x.c!=='Space')){er++;flash()}
    begin();ki++;
   }
   if(mapped){var r=press(lay,ta.value,ta.selectionStart,e.code,e.shiftKey);if(r){e.preventDefault();begin();setV(r[0],r[1]);onIn()}else if(e.key.length===1)run.skip=1}
@@ -1780,7 +1780,7 @@ function start(rs){
   var v=ov.slice(0,a)+ov.slice(a+removed),p=a;
   Array.from(ins).forEach(function(ch){
    var rv=REV[ch];
-   if(cfg.keys){var xk=cfg.keys[ki];if(!xk||!rv||rv.c!==xk.c||(rv.s!==xk.s&&xk.c!=='Space')){er++;flash();return}ki++}
+   if(cfg.keys){var xk=cfg.keys[ki];if(!xk)return;if(!rv||rv.c!==xk.c||(rv.s!==xk.s&&xk.c!=='Space')){er++;flash()}ki++}
    var res=(mapped&&rv)?press(lay,v,p,rv.c,rv.s):null;
    if(res){v=res[0];p=res[1]}else{v=v.slice(0,p)+ch+v.slice(p);p+=ch.length}});
   run.comp=false;begin();setV(v,p);onIn();hint()});
@@ -1795,7 +1795,7 @@ function start(rs){
 }
 function typedUnits(){return run.leg?Array.from(run.ta.value):seg(uni(run.ta.value))}
 function calc(){var t=typedUnits(),n=t.length,c=0,i,u=run.u;for(i=0;i<n;i++)if(t[i]===u[i])c++;
- var T=n,C=c;if(cfg.keys){T=run.ki+run.er;C=run.ki}
+ var T=n,C=c;if(cfg.keys){T=run.ki;C=Math.max(0,run.ki-run.er)}
  var el=run.t0?Math.min(Math.max((Date.now()-run.t0)/60000,1/60),cfg.mins):1/60;
  return{typed:T,correct:C,wrong:T-C,gross:Math.round(T/5/el),net:Math.max(0,Math.round(C/5/el)),acc:T?Math.round(C/T*1000)/10:0,el:el,t:t}}
 function upd(full){var r=calc(),rem=run.t0?Math.max(0,run.end-Date.now()):cfg.mins*60000,m=Math.floor(rem/60000),s=Math.floor(rem/1000)%60;
