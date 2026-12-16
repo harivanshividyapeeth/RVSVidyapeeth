@@ -614,6 +614,25 @@ body.dark #rvsWho{color:#f5d27a}
 .kb.f0{background:#f8d7da55}.kb.f1{background:#ffe5b455}.kb.f2{background:#fff3b055}.kb.f3{background:#c8f0cf55}.kb.f4{background:#bfe6f655}.kb.f5{background:#d6d0f755}.kb.f6{background:#f6cbe855}.kb.f7{background:#ffd3b055}.kb.f8{background:#e0e0e055}
 .kb.nx{outline:3px solid #e8a317;background:#e8a317!important;color:#14213d;transform:translateY(-2px)}.kb.nx i{color:#14213d}
 @media(max-width:600px){.kb{min-width:25px;height:36px}.kb b{font-size:12px}.kb.sp{min-width:140px}.kb.sh{min-width:40px}}
+
+.tl-tight{padding:12px;margin:8px 0}
+.tl-seg .tl-chip{flex:1;text-align:center;padding:9px 6px}
+.tl-two{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tl-two select{flex:1;min-width:150px;width:auto;padding:9px}
+.tl-lb{display:block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:10px 0 5px}
+.tl-scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.tl-scroll .tl-chip{white-space:nowrap;flex:none}
+.tl-det summary{font-weight:700;font-size:13px;color:var(--muted);cursor:pointer;margin-top:8px}.tl-det.tl-card summary{margin:0}
+.tl-card .tl-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px;margin-top:8px}
+.tl-gs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.tl-gc{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 8px;text-align:center}
+.tl-gc .ge{display:block;font-size:30px}.tl-gc b{display:block;margin-top:2px}.tl-gc small{display:block;font-size:11px;color:var(--muted);margin-top:2px}.tl-gc em{display:block;font-size:11px;font-style:normal;color:#e8a317;font-weight:800;margin-top:4px}
+.tl-arena{position:relative;overflow:hidden;height:min(44vh,300px);border-radius:14px;background:linear-gradient(#bfe3ff,#eaf6ff);border:1px solid var(--line);touch-action:manipulation}
+.tl-arena.fall{background:linear-gradient(#10264a,#244b87)}.tl-arena.bubble{background:linear-gradient(#0b3a5a,#1b6f8f)}.tl-arena.bad{box-shadow:inset 0 0 0 3px #c83c3c}
+.gi{position:absolute;left:0;top:0;min-width:44px;padding:8px 14px;border-radius:999px;font:700 20px "Noto Sans Devanagari",Mangal,Arial,sans-serif;color:#fff;white-space:nowrap;text-align:center;will-change:transform;box-shadow:0 4px 10px #0003}
+.gi::after{content:"";position:absolute;left:12%;bottom:3px;height:3px;width:var(--p,0%);max-width:76%;background:#fff;border-radius:2px}
+.gi.c0{background:#e5484d}.gi.c1{background:#e8a317;color:#14213d}.gi.c2{background:#16834a}.gi.c3{background:#3b6fd4}.gi.c4{background:#8e44ad}.gi.c5{background:#d6336c}
+.balloon .gi{border-radius:50% 50% 46% 46%;padding:12px 16px}.bubble .gi{background:#ffffff33!important;border:2px solid #fff;border-radius:50%;padding:14px}
+.gi.lk{outline:3px solid #fff;outline-offset:2px}.gi.pop{opacity:0;transition:opacity .18s}
+.tl-gst{display:flex;gap:12px;font-size:13px;color:var(--muted)}.tl-gst b{color:var(--navy)}body.dark .tl-gst b{color:#f5d27a}
 </style>
 <section id="typing-lab" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › Typing Practice</div><button class="back" onclick="show('home')">← Home</button><div class="welcome"><h2>Typing Lab</h2><p>Learn Typing. Practice Daily. Crack Government Exams.</p></div><div id="tlRoot"></div></section>
 <section id="tuition" hidden><button class="back" onclick="show('home')">← Home</button>
@@ -1582,6 +1601,8 @@ function rem(v,p,ch,cbi){
  else if(ch==='a')L=l==='ॅ'?L.slice(0,-1)+'ँ':L+'ं';
  else if(ch==='q')L=l==='उ'?L.slice(0,-1)+'ऊ':L+'ु';
  else if(ch==='Z'){if(l==='इ')L=L.slice(0,-1)+'ई';else{var j=L.length;while(j>0&&/[ािीुूृॅॉेैोौंँः़]/.test(L[j-1]))j--;if(j>0&&/[क-ह]/.test(L[j-1])){j--;while(j>1&&L[j-1]==='्'&&/[क-ह]/.test(L[j-2]))j-=2}L=L.slice(0,j)+'र्'+L.slice(j)}}
+ else if(ch==='+'&&!cbi&&/[क-ह]ि$/.test(L)){L=L.slice(0,-1)+'्';pi=1}
+ else if(ch==='z'&&/[क-ह]ि$/.test(L))L=L.slice(0,-1)+'्र'+'ि';
  else L+=(o!==undefined?o:ch);
  if(pi&&/[क-ह]$/.test(L)){L+='ि';pi=0}
  return[L+R,L.length];
@@ -1594,8 +1615,9 @@ HALF.split(' ').forEach(function(t){var c=Array.from(t);HK[c[1]]=c[0]});
 var SPEC={'त्र':'(','द्ध':'*','द्य':'~','श्र':'J','ज्ञ':'K','द्व':'}'};
 var VW={'अ':'v','आ':'vk','इ':'b','ई':'bZ','उ':'m','ऊ':'mq','ए':',','ऐ':',s','ओ':'vks','औ':'vkS','ऑ':'vkW','ऋ':')'};
 var SG={'ा':'k','ी':'h','ु':'q','ू':'w','ृ':'=','े':'s','ै':'S','ो':'ks','ौ':'kS','ॉ':'kW','ं':'a','ॅ':'W','ः':'#'};
-var PU={'।':'!',',':']','.':'_','-':'%','/':'@','(':'\\',')':'|','\u2019':'&','\u2018':'^'};
+var PU={'्':'+','़':'`','।':'!',',':']','.':'_','-':'%','/':'@','(':'\\',')':'|','\u2019':'&','\u2018':'^'};
 function rkeys(t,cbi){
+ t=t.normalize('NFD');
  var re=/([क-ह](?:्[क-ह])*)([ािीुूृेैोौॉंॅः]*)|([\s\S])/g,m,out='';
  while((m=re.exec(t))){
   if(m[3]!==undefined){var ch=m[3];var x=VW[ch]||SG[ch]||PU[ch]||(ch==='ि'?'f':ch);out+=x;continue}
@@ -1603,7 +1625,7 @@ function rkeys(t,cbi){
   while(i<n){var two=i+1<n?P[i]+'्'+P[i+1]:'';
    if(two&&SPEC[two]){k+=SPEC[two];i+=2;if(i<n)return null;continue}
    if(two==='क्ष'){k+='{';i+=2;if(i>=n)k+='k';continue}
-   if(i<n-1){if(!HK[P[i]])return null;k+=HK[P[i]]}else if(FULL[P[i]])k+=FULL[P[i]];else if(HK[P[i]])k+=HK[P[i]]+'k';else return null;
+   if(i<n-1){if(HK[P[i]])k+=HK[P[i]];else if(FULL[P[i]])k+=FULL[P[i]]+'+';else return null}else if(FULL[P[i]])k+=FULL[P[i]];else if(HK[P[i]])k+=HK[P[i]]+'k';else return null;
    i++}
   if(rk)k+='z';
   var s=m[2],hi=s.indexOf('ि')>-1,sk='';Array.from(s).forEach(function(c){if(c!=='ि')sk+=SG[c]});
@@ -1614,7 +1636,7 @@ function rkeys(t,cbi){
 var N={KeyA:'ो',KeyS:'े',KeyD:'्',KeyF:'ि',KeyG:'ु',KeyH:'प',KeyJ:'र',KeyK:'क',KeyL:'त',Semicolon:'च',Quote:'ट',KeyQ:'ौ',KeyW:'ै',KeyE:'ा',KeyR:'ी',KeyT:'ू',KeyY:'ब',KeyU:'ह',KeyI:'ग',KeyO:'द',KeyP:'ज',BracketLeft:'ड',BracketRight:'़',KeyZ:'ॆ',KeyX:'ं',KeyC:'म',KeyV:'न',KeyB:'व',KeyN:'ल',KeyM:'स',Slash:'य',Comma:',',Period:'.',Minus:'-',Backquote:'ॊ',Digit1:'१',Digit2:'२',Digit3:'३',Digit4:'४',Digit5:'५',Digit6:'६',Digit7:'७',Digit8:'८',Digit9:'९',Digit0:'०',Equal:'ृ'};
 var S={KeyA:'ओ',KeyS:'ए',KeyD:'अ',KeyF:'इ',KeyG:'उ',KeyH:'फ',KeyJ:'ऱ',KeyK:'ख',KeyL:'थ',Semicolon:'छ',Quote:'ठ',KeyQ:'औ',KeyW:'ऐ',KeyE:'आ',KeyR:'ई',KeyT:'ऊ',KeyY:'भ',KeyU:'ङ',KeyI:'घ',KeyO:'ध',KeyP:'झ',BracketLeft:'ढ',BracketRight:'ञ',KeyZ:'ॅ',KeyX:'ँ',KeyC:'ण',KeyV:'ऩ',KeyB:'ऴ',KeyN:'ळ',KeyM:'श',Comma:'ष',Period:'।',Slash:'य़',Minus:'ः',Backquote:'ऒ',Digit1:'ऍ',Digit2:'ॅ',Digit3:'्र',Digit4:'र्',Digit5:'ज्ञ',Digit6:'त्र',Digit7:'क्ष',Digit8:'श्र',Digit9:'(',Digit0:')',Equal:'ऋ'};
 var IR=[];Object.keys(N).forEach(function(c){IR.push([N[c],c,0])});Object.keys(S).forEach(function(c){IR.push([S[c],c,1])});IR.sort(function(a,b){return b[0].length-a[0].length});
-function ikeys(t){var out=[],i=0;t=t.replace(/ /g,' ');while(i<t.length){if(t[i]===' '){out.push({c:'Space',s:0});i++;continue}var f=0;for(var k=0;k<IR.length;k++){var e=IR[k];if(t.substr(i,e[0].length)===e[0]){out.push({c:e[1],s:e[2]});i+=e[0].length;f=1;break}}if(!f)return null}return out}
+function ikeys(t){var out=[],i=0;t=t.normalize('NFD').replace(/ /g,' ');while(i<t.length){if(t[i]===' '){out.push({c:'Space',s:0});i++;continue}var f=0;for(var k=0;k<IR.length;k++){var e=IR[k];if(t.substr(i,e[0].length)===e[0]){out.push({c:e[1],s:e[2]});i+=e[0].length;f=1;break}}if(!f)return null}return out}
 /* press(): layout engine on a code+shift; returns [v,p] or null (native) */
 function press(lay,v,p,code,sh){
  if(lay==='inscript'){var m=sh?S[code]:N[code];if(!m)return null;return[v.slice(0,p)+m+v.slice(p),p+m.length]}
@@ -1660,7 +1682,7 @@ function levelKeys(lay,lang,n){if(n<=14)return drill(lay,n);var t=levelText(lang
 var $=function(i){return document.getElementById(i)},root=$('tlRoot');
 var EXAMS=['Data Entry Operator','Chhattisgarh Vyapam','CG Govt Exams','CPCT MP','SSC CHSL','SSC CGL DEST','RRB NTPC','MP High Court JJA','Rajasthan High Court','RSSB LDC','Allahabad High Court','Other State Government Typing Exams'];
 var DUR=[1,3,5,10,15,30],SETD=[5,10,10,15,10,15,5,10,15,10];
-var st={lang:'hi',layout:'kruti',mode:'test',exam:EXAMS[0],mins:5,pi:0,os:false,q:''},run=null,tick=null,cfg=null;
+var st={lang:'hi',layout:'kruti',mode:'test',exam:EXAMS[0],mins:5,pi:0,os:false,q:'',sub:'lv',gd:'let'},run=null,tick=null,cfg=null;
 var LAY={hi:[['kruti','Kruti Dev 010','Kruti Dev 010 key positions • Remington typewriter keys • Hindi shown in Unicode'],['gail','Mangal – Remington GAIL','Unicode • Mangal • छोटी इ (ि) व्यंजन से पहले टाइप होती है'],['cbi','Mangal – Remington CBI','Unicode • Mangal • छोटी इ (ि) व्यंजन के बाद टाइप होती है'],['inscript','Mangal – InScript','Unicode • Mangal • Standard InScript, Normal + Shift layers']],en:[['en','English QWERTY','Standard physical keyboard']]};
 var NOTE={kruti:'Kruti Dev 010 key positions (Remington typewriter). The keys you press are converted into Hindi, so the typing box shows Hindi text directly and no special font is required.',gail:'Remington GAIL (Microsoft Indic Input 3 behaviour): ि is typed BEFORE the consonant, reph (Z) and rakar (z) after it.',cbi:'Remington CBI: same keys as GAIL, but ि is typed AFTER the consonant/conjunct.',inscript:'Standard InScript: Normal and Shift layers, ि typed after the consonant (F key).',en:''};
 var FING=['Left Pinky','Left Ring','Left Middle','Left Index','Right Index','Right Middle','Right Ring','Right Pinky','Thumb'],FC={};
@@ -1681,6 +1703,7 @@ function getPaused(){try{return JSON.parse(localStorage.getItem(PK)||'null')}cat
 function setPaused(o){try{if(o)localStorage.setItem(PK,JSON.stringify(o));else localStorage.removeItem(PK)}catch(e){}}
 function closeDlg(){var d=document.getElementById('tlDlg');if(d)d.remove()}
 function leaveAsk(){
+ if(game){gameStop();setup();return}
  if(!run||run.done||run.dlgAt||document.getElementById('tlDlg'))return;
  run.dlgAt=Date.now();run.ta.blur();
  var d=document.createElement('div');d.id='tlDlg';d.className='tl-dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
@@ -1696,27 +1719,78 @@ window.rvsTypingExit=leaveAsk;
 function resumeSaved(){var sv=getPaused();if(!sv)return;st.lang=sv.st.lang;st.layout=sv.st.layout;st.os=sv.st.os;cfg=sv.cfg;setPaused(null);kchk();start(sv)}
 function eng(){return st.lang==='en'?'en':st.layout}
 function layName(){var a=LAY[st.lang].filter(function(x){return x[0]===st.layout})[0];return a?a[1]:''}
-function stop(){clearInterval(tick);tick=null;run=null;window.__rvsTypingActive=false;closeDlg();document.body.classList.remove('rvs-hdroff')}
+function stop(){gameStop();clearInterval(tick);tick=null;run=null;window.__rvsTypingActive=false;closeDlg();document.body.classList.remove('rvs-hdroff')}
 function lab(code,sh){var l=eng(),o;if(l==='inscript')o=(sh?S:N)[code];else if(l==='en')o=US(code,sh);else{var c=US(code,sh);o=c===undefined?'':RC[c];if(o===undefined)o=c;if(l==='kruti'&&c)return(/^[ािीुूृॅॉेैोौंँः़्]/.test(o)?'◌':'')+o+'|'+c}return o?(/^[ािीुूृॅॉेैोौंँः़्]/.test(o)?'◌':'')+o:''}
 function kbHtml(){return ROWS.map(function(r){return'<div class="kr">'+r.map(function(c){var sp=c==='Space',sh=/Shift/.test(c),f=FC[c];var n=sh||sp?(sh?'Shift':'Space'):lab(c,0),s=sh||sp?'':lab(c,1);return'<div class="kb'+(f!==undefined?' f'+f:' fs')+(sp?' sp':'')+(sh?' sh':'')+'" data-c="'+c+'"><b>'+esc(n.split('|')[0])+'</b><i>'+esc(s.split('|')[0])+'</i></div>'}).join('')+'</div>'}).join('')}
+function opts(a,sel){return a.map(function(x){return'<option value="'+esc(x[0])+'"'+(x[0]===sel?' selected':'')+'>'+esc(x[1])+'</option>'}).join('')}
+var GAMES=[['balloon','🎈','Balloon Pop','Balloons rise. Pop them first.'],['bubble','🫧','Bubble Pop','Bubbles drift up. Type to pop.'],['fall','🌧','Falling Words','Words fall. Type them in time.']];
+function gBest(t){try{return +localStorage.getItem('RVS_ATT::TYPING_GAME:'+t+':'+st.gd+':'+eng())||0}catch(e){return 0}}
 function setup(){
  stop();var h=hist(),best=0,acc=0,lp=LP();h.forEach(function(r){if(r.net>best)best=r.net;if(r.acc>acc)acc=r.acc});
- var ex=EXAMS.filter(function(e){return e.toLowerCase().indexOf(st.q.toLowerCase())>-1});
  var tab=function(m,t){return'<button class="tl-chip'+(st.mode===m?' on':'')+'" data-m="'+m+'">'+t+'</button>'};
- var pz=getPaused(),o=(pz?'<div class="tl-card"><p class="tl-h">Paused session</p><p class="tl-note" style="margin:0 0 10px"><b>'+esc(pz.cfg.label||pz.cfg.exam)+'</b> • '+(pz.st.lang==='hi'?'Hindi':'English')+' • saved '+new Date(pz.ts).toLocaleString('en-IN')+'</p><div class="tl-row"><button class="tl-chip on" id="tlRs">Resume Session</button><button class="tl-chip" id="tlDs">Discard</button></div></div>':'')+'<div class="tl-card"><div class="tl-row">'+tab('test','Typing Test')+tab('learn','Learn · 20 Levels')+tab('sets','Practice · 20 Sets')+'</div></div>'
- +'<div class="tl-card"><p class="tl-h">1 · Language &amp; keyboard layout</p><div class="tl-row">'+[['hi','Hindi'],['en','English']].map(function(l){return'<button class="tl-chip'+(st.lang===l[0]?' on':'')+'" data-l="'+l[0]+'">'+l[1]+'</button>'}).join('')+'</div>'
- +LAY[st.lang].map(function(x){return'<button class="tl-lay'+(st.layout===x[0]?' on':'')+'" data-k="'+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>'}).join('')
- +(NOTE[eng()]?'<p class="tl-note">'+NOTE[eng()]+'</p>':'')+(st.lang==='hi'&&!st.os?'<p class="tl-note">On a phone or tablet, select the English (QWERTY) keyboard. The selected layout converts each key into Hindi automatically.</p>':'')
- +(st.lang==='hi'&&st.layout!=='kruti'?'<label class="tl-note"><input type="checkbox" id="tlOs"'+(st.os?' checked':'')+'> I will type with my device\'s own Hindi keyboard (turn off built-in mapping)</label>':'')+'</div>';
+ var sub=function(m,t){return'<button class="tl-chip'+(st.sub===m?' on':'')+'" data-sub="'+m+'">'+t+'</button>'};
+ var pz=getPaused(),o=(pz?'<div class="tl-card tl-tight"><p class="tl-h">Paused session</p><p class="tl-note" style="margin:0 0 8px"><b>'+esc(pz.cfg.label||pz.cfg.exam)+'</b> • '+(pz.st.lang==='hi'?'Hindi':'English')+' • saved '+new Date(pz.ts).toLocaleString('en-IN')+'</p><div class="tl-row"><button class="tl-chip on" id="tlRs">Resume Session</button><button class="tl-chip" id="tlDs">Discard</button></div></div>':'');
+ o+='<div class="tl-card tl-tight"><div class="tl-row tl-seg">'+tab('test','Typing Test')+tab('learn','Learn')+tab('sets','Practice')+'</div></div>';
+ o+='<div class="tl-card tl-tight"><div class="tl-two"><div class="tl-row">'+[['hi','Hindi'],['en','English']].map(function(l){return'<button class="tl-chip'+(st.lang===l[0]?' on':'')+'" data-l="'+l[0]+'">'+l[1]+'</button>'}).join('')+'</div><select class="tl-in" id="tlLay" aria-label="Keyboard layout">'+opts(LAY[st.lang].map(function(x){return[x[0],x[1]]}),st.layout)+'</select></div>'
+  +'<details class="tl-det"><summary>Layout notes and phone tips</summary>'+(NOTE[eng()]?'<p class="tl-note">'+NOTE[eng()]+'</p>':'')+(st.lang==='hi'&&!st.os?'<p class="tl-note">On a phone or tablet, select the English (QWERTY) keyboard. The selected layout converts each key into Hindi automatically.</p>':'')
+  +(st.lang==='hi'&&st.layout!=='kruti'?'<label class="tl-note"><input type="checkbox" id="tlOs"'+(st.os?' checked':'')+'> I will type with my device\'s own Hindi keyboard (turn off built-in mapping)</label>':'')+'</details></div>';
  if(st.mode==='test'){
-  o+='<div class="tl-card"><p class="tl-h">2 · Exam practice profile</p><input class="tl-in" id="tlQ" placeholder="Search exam (Data Entry Operator, Vyapam, CG Govt, CPCT, SSC)" value="'+esc(st.q)+'"><div class="tl-row" style="margin-top:10px">'+ex.map(function(e){return'<button class="tl-chip'+(st.exam===e?' on':'')+'" data-e="'+esc(e)+'">'+esc(e)+'</button>'}).join('')+'</div><p class="tl-note">Duration and scoring below are configurable practice defaults, not official exam rules.</p></div>'
-  +'<div class="tl-card"><p class="tl-h">3 · Duration &amp; passage</p><div class="tl-row">'+DUR.map(function(d){return'<button class="tl-chip'+(st.mins===d?' on':'')+'" data-d="'+d+'">'+d+' Min</button>'}).join('')+'</div><div class="tl-row" style="margin-top:10px">'+pool(st.lang).slice(0,0).concat(PT[st.lang]).map(function(p,i){return'<button class="tl-chip'+(st.pi===i?' on':'')+'" data-p="'+i+'">Passage '+(i+1)+'</button>'}).join('')+'</div></div><button class="tl-go" id="tlGo">Start Typing Test</button>'}
+  o+='<div class="tl-card tl-tight"><label class="tl-lb">Exam</label><select class="tl-in" id="tlExam">'+opts(EXAMS.map(function(e){return[e,e]}),st.exam)+'</select>'
+  +'<label class="tl-lb">Duration</label><div class="tl-row tl-scroll">'+DUR.map(function(d){return'<button class="tl-chip'+(st.mins===d?' on':'')+'" data-d="'+d+'">'+d+' min</button>'}).join('')+'</div>'
+  +'<label class="tl-lb">Passage</label><div class="tl-row">'+PT[st.lang].map(function(p,i){return'<button class="tl-chip'+(st.pi===i?' on':'')+'" data-p="'+i+'">Passage '+(i+1)+'</button>'}).join('')+'</div>'
+  +'<p class="tl-note">Duration and scoring are practice defaults, not official exam rules.</p></div><button class="tl-go" id="tlGo">Start Typing Test</button>'}
  else if(st.mode==='learn'){
-  o+='<div class="tl-card"><p class="tl-h">Learning levels · finger-wise key practice</p><p class="tl-note" style="margin:0 0 8px">Each level shows the key and the finger to use. A wrong key is shown in red and counted as an error, and typing continues. Score 90%+ accuracy to clear a level.</p><div class="tl-grid">'+LV.map(function(l,i){var a=lp['L:'+eng()+':'+(i+1)];return'<button class="tl-lv'+(a>=90?' ok':'')+'" data-lv="'+(i+1)+'"><b>'+(i+1)+'</b><span>'+esc(l[0])+'</span><em>'+(a!==undefined?(a>=90?'✓ ':'')+a+'%':'—')+'</em></button>'}).join('')+'</div></div>'}
+  o+='<div class="tl-card tl-tight"><div class="tl-row">'+sub('lv','Levels · 20')+sub('gm','Games')+'</div>';
+  if(st.sub==='gm'){
+   o+='<div class="tl-row" style="margin:10px 0 8px">'+[['let','Letters'],['wor','Words']].map(function(x){return'<button class="tl-chip'+(st.gd===x[0]?' on':'')+'" data-gd="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'
+   +'<div class="tl-gs">'+GAMES.map(function(g){return'<button class="tl-gc" data-g="'+g[0]+'"><span class="ge">'+g[1]+'</span><b>'+g[2]+'</b><small>'+g[3]+'</small><em>Best '+gBest(g[0])+'</em></button>'}).join('')+'</div>'
+   +'<p class="tl-note">Type the key shown for each object before it reaches the edge. You have three lives. The next key is shown below the play area.</p>'}
+  else o+='<p class="tl-note" style="margin:8px 0 0">Each level shows the key and the finger to use. A wrong key is shown in red and counted as an error, and typing continues. Score 90%+ accuracy to clear a level.</p><div class="tl-grid">'+LV.map(function(l,i){var a=lp['L:'+eng()+':'+(i+1)];return'<button class="tl-lv'+(a>=90?' ok':'')+'" data-lv="'+(i+1)+'"><b>'+(i+1)+'</b><span>'+esc(l[0])+'</span><em>'+(a!==undefined?(a>=90?'✓ ':'')+a+'%':'—')+'</em></button>'}).join('')+'</div>';
+  o+='</div>'}
  else{
-  o+='<div class="tl-card"><p class="tl-h">Exam-oriented practice sets</p><p class="tl-note" style="margin:0 0 8px">Timed sets with exam-style passages, Gross/Net WPM, accuracy and scorecard. Durations are practice defaults, not official rules.</p><div class="tl-grid">'+Array.apply(0,Array(20)).map(function(_,i){var a=lp['S:'+eng()+':'+(i+1)];return'<button class="tl-lv" data-set="'+(i+1)+'"><b>'+(i+1)+'</b><span>Set '+(i+1<10?'0':'')+(i+1)+' · '+esc(EXAMS[i%EXAMS.length])+'</span><em>'+SETD[i%10]+' min'+(a!==undefined?' · best '+a+' WPM':'')+'</em></button>'}).join('')+'</div></div>'}
- o+='<div class="tl-card"><p class="tl-h">Your progress</p><p class="tl-note" style="margin:0">Tests: <b>'+h.length+'</b> · Best net speed: <b>'+best+' WPM</b> · Best accuracy: <b>'+acc+'%</b></p>'+h.slice(0,5).map(function(r){return'<p class="tl-note" style="margin:6px 0 0">'+esc(r.exam)+' • '+esc(r.lay)+' • '+r.net+' WPM • '+r.acc+'% • '+new Date(r.ts).toLocaleDateString('en-IN')+'</p>'}).join('')+'</div>';
+  o+='<div class="tl-card tl-tight"><p class="tl-note" style="margin:0 0 6px">Timed exam-style sets with Gross/Net WPM, accuracy and scorecard. Durations are practice defaults.</p><div class="tl-grid">'+Array.apply(0,Array(20)).map(function(_,i){var a=lp['S:'+eng()+':'+(i+1)];return'<button class="tl-lv" data-set="'+(i+1)+'"><b>'+(i+1)+'</b><span>Set '+(i+1<10?'0':'')+(i+1)+' · '+esc(EXAMS[i%EXAMS.length])+'</span><em>'+SETD[i%10]+' min'+(a!==undefined?' · best '+a+' WPM':'')+'</em></button>'}).join('')+'</div></div>'}
+ o+='<details class="tl-card tl-tight tl-det"><summary>Your progress · '+h.length+' tests · best '+best+' WPM · '+acc+'%</summary>'+h.slice(0,5).map(function(r){return'<p class="tl-note" style="margin:6px 0 0">'+esc(r.exam)+' • '+esc(r.lay)+' • '+r.net+' WPM • '+r.acc+'% • '+new Date(r.ts).toLocaleDateString('en-IN')+'</p>'}).join('')+'</details>';
  root.innerHTML=o}
+/* ===== Learning games (balloon, bubble, falling words) ===== */
+var game=null;
+function gameStop(){if(game){cancelAnimationFrame(game.raf);game=null}}
+function gamePool(){var lay=eng(),hi=st.lang==='hi',src;
+ if(st.gd==='let')src=hi?Array.from('कखगघचछजझटठडढतदनपफबभमयरलवशषसह'):Array.from('asdfghjklqwertyuiopzxcvbnm');
+ else{src=[];pool(st.lang).forEach(function(t){t.replace(/[।.,]/g,'').split(' ').forEach(function(x){if(x&&src.indexOf(x)<0&&(hi?seg2(x)<=4:x.length<=6))src.push(x)})})}
+ var out=[];src.forEach(function(t){var k=klist(lay,t);if(k&&k.length)out.push({text:t,keys:k})});return out}
+function gameStart(type){var P=gamePool();if(!P.length)return;
+ window.__rvsTypingActive=true;document.body.classList.add('rvs-hdroff');
+ game={type:type,P:P,items:[],score:0,lives:3,combo:0,hit:0,miss:0,lock:null,last:performance.now(),spawn:0.2,over:false,raf:0};
+ root.innerHTML='<div class="tl-card tl-tight" id="gBox"><div class="tl-top"><div class="tl-gst"><span>Score <b id="gS">0</b></span><span>Lives <b id="gL">❤❤❤</b></span><span>Combo <b id="gC">0</b></span></div><button class="tl-chip" id="gEx">Exit</button></div><div class="tl-arena '+type+'" id="gA"></div><div class="tl-hint" id="gH"></div><input class="tl-in" id="gIn" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Tap here and type"></div>';
+ var inp=$('gIn');inp.focus();$('gA').onclick=function(){inp.focus()};$('gEx').onclick=function(){gameStop();setup()};
+ inp.addEventListener('keydown',function(e){if(!game||game.over)return;if(/^(Shift|Control|Alt|Meta|CapsLock|Tab|Escape)/.test(e.code)||e.ctrlKey||e.metaKey||e.altKey)return;if(CODES[e.code]===undefined||e.keyCode===229)return;e.preventDefault();gFeed({c:e.code,s:e.shiftKey?1:0})});
+ inp.addEventListener('input',function(){var v=inp.value;inp.value='';if(!game||game.over)return;Array.from(v).forEach(function(ch){var r=REV[ch];if(r)gFeed(r)})});
+ gUi();game.raf=requestAnimationFrame(gTick)}
+function gFlash(){var a=$('gA');if(a){a.classList.add('bad');setTimeout(function(){a.classList.remove('bad')},150)}}
+function gUi(){var g=game;if(!g||!$('gS'))return;$('gS').textContent=g.score;$('gC').textContent=g.combo;$('gL').textContent=g.lives>0?new Array(g.lives+1).join('❤'):'—';
+ var it=g.lock,k=it&&it.keys[it.idx];$('gH').innerHTML=k?'Next key: <b>'+esc(lab(k.c,k.s).split('|')[0]||(k.c==='Space'?'Space':k.c))+'</b> with <b>'+(FING[FC[k.c]]||'Thumb')+'</b>'+(k.s?' + Shift':''):'Type the first key of any object to select it.'}
+function gFeed(k){var g=game,it=g.lock;
+ function ok(x){return x&&x.c===k.c&&(!!x.s===!!k.s||x.c==='Space')}
+ if(!it){var c=g.items.filter(function(i){return ok(i.keys[0])});c.sort(function(a,b){return b.prog-a.prog});it=c[0];if(it){g.lock=it;it.el.classList.add('lk')}}
+ if(!it||!ok(it.keys[it.idx])){g.miss++;g.combo=0;gFlash();gUi();return}
+ it.idx++;g.hit++;it.el.style.setProperty('--p',(100*it.idx/it.keys.length)+'%');
+ if(it.idx>=it.keys.length){g.combo++;g.score+=it.keys.length*10*(1+Math.floor(g.combo/5));var e=it.el;e.classList.add('pop');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},180);g.items.splice(g.items.indexOf(it),1);g.lock=null}
+ gUi()}
+function gSpawn(W){var g=game,A=$('gA'),t,tries=0;do{t=g.P[Math.floor(Math.random()*g.P.length)];tries++}while(tries<8&&g.items.some(function(i){return i.text===t.text}));
+ var el=document.createElement('div');el.className='gi c'+Math.floor(Math.random()*6);el.textContent=t.text;A.appendChild(el);
+ g.items.push({text:t.text,keys:t.keys,idx:0,d:0,prog:0,el:el,x:Math.random()*Math.max(1,W-(el.offsetWidth||60)-8)+4,ph:Math.random()*6})}
+function gTick(now){var g=game;if(!g||g.over)return;var A=$('gA');if(!A)return;
+ var H=A.clientHeight||280,W=A.clientWidth||300,dt=Math.min(.05,(now-g.last)/1000),lvl=1+Math.floor(g.score/150),sp=H/(10-Math.min(5,lvl*.6)),i;g.last=now;
+ g.spawn-=dt;if(g.spawn<=0&&g.items.length<5){gSpawn(W);g.spawn=Math.max(1.1,2.6-lvl*.2)}
+ for(i=g.items.length-1;i>=0;i--){var it=g.items[i],fall=g.type==='fall',h=it.el.offsetHeight||40;it.d+=sp*dt;it.prog=it.d/H;
+  if(it.d>=H){if(it.el.parentNode)it.el.parentNode.removeChild(it.el);g.items.splice(i,1);if(g.lock===it)g.lock=null;g.lives--;g.combo=0;gFlash();gUi();if(g.lives<=0){gOver();return}continue}
+  var x=it.x+(g.type==='bubble'?Math.sin(it.d/30+it.ph)*14:0),y=fall?it.d-h:H-it.d;it.el.style.transform='translate('+x+'px,'+y+'px)'}
+ g.raf=requestAnimationFrame(gTick)}
+function gOver(){var g=game;g.over=true;cancelAnimationFrame(g.raf);var key='RVS_ATT::TYPING_GAME:'+g.type+':'+st.gd+':'+eng(),best=gBest(g.type);
+ if(g.score>best){best=g.score;try{localStorage.setItem(key,best)}catch(e){}}
+ var acc=g.hit+g.miss?Math.round(g.hit*1000/(g.hit+g.miss))/10:0;
+ $('gBox').innerHTML='<p class="tl-h">Game over</p><div class="tl-stats">'+[[g.score,'Score'],[best,'Best'],[acc+'%','Accuracy'],[g.miss,'Wrong keys']].map(function(x){return'<div class="tl-stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div><div class="tl-row" style="margin-top:12px"><button class="tl-chip on" id="gAg">Play Again</button><button class="tl-chip" id="gBk">Back to Games</button></div>';
+ $('gAg').onclick=function(){gameStart(g.type)};$('gBk').onclick=function(){gameStop();setup()}}
 var PT={hi:[HP.slice(0,5).join(' '),HP.slice(5,10).join(' '),HP.slice(8,13).join(' ')],en:[EP.slice(0,4).join(' '),EP.slice(4,8).join(' ')]};
 function units(){return false}
 function uni(v){return v}
@@ -1727,7 +1801,7 @@ function startLevel(n){var l=eng(),lk=levelKeys(l==='en'?'en':l,st.lang,n),keys,
  if(!keys){if(window.rvsToast)rvsToast('This level text is not typable on this layout.');return}
  begin0({text:text,mins:30,exam:'Level '+n,label:'Level '+n+' · '+LV[n-1][0],keys:keys,lvl:n})}
 function start(rs){
- window.__rvsTypingActive=true;var txt=cfg.text,leg=units(),u=leg?Array.from(rkeys(txt,0)):seg(txt),lay=eng();
+ window.__rvsTypingActive=true;var txt=st.lang==='hi'?cfg.text.normalize('NFD'):cfg.text,leg=units(),u=leg?Array.from(rkeys(txt,0)):seg(txt),lay=eng();
  document.body.classList.add('rvs-hdroff');
  root.innerHTML='<div class="tl-card" id="tlBox"><div class="tl-top"><div><b>'+esc(cfg.label||cfg.exam)+'</b><div class="tl-note" style="margin:0">'+esc(cfg.label?cfg.exam+' • ':'')+(st.lang==='hi'?'Hindi':'English')+' • '+esc(layName())+(cfg.keys?'':' • '+cfg.mins+' min')+'</div></div><div class="tl-row"><button class="tl-chip" id="tlFs">Fullscreen</button><button class="tl-chip" id="tlEx">Exit</button></div></div>'
  +'<div class="tl-stats">'+[['tT','Time Left'],['tG','Gross WPM'],['tN','Net WPM'],['tA','Accuracy'],['tY','Typed'],['tC','Correct'],['tW','Incorrect'],['tB','Backspace']].map(function(x){return'<div class="tl-stat"><b id="'+x[0]+'">0</b><span>'+x[1]+'</span></div>'}).join('')+'</div>'
@@ -1802,7 +1876,7 @@ function upd(full){var r=calc(),rem=run.t0?Math.max(0,run.end-Date.now()):cfg.mi
  if(!cfg.keys)$('tT').textContent=m+':'+(s<10?'0':'')+s;else $('tT').textContent=run.t0?Math.floor((Date.now()-run.t0)/1000)+'s':'—';
  $('tG').textContent=r.gross;$('tN').textContent=r.net;$('tA').textContent=r.acc+'%';$('tY').textContent=r.typed;$('tC').textContent=r.correct;$('tW').textContent=r.wrong;$('tB').textContent=run.bs;
  var pv=$('tlPv');if(pv)pv.textContent='Unicode preview: '+uni(run.ta.value);
- if(full){var sp=run.sp,i,k=r.t.length;for(i=0;i<sp.length;i++){sp[i].className=i<k?(r.t[i]===run.u[i]?'ok':'bad'):(i===k?'cur':'')}
+ if(full){var sp=run.sp,i,k=r.t.length;for(i=0;i<sp.length;i++){sp[i].className=i<k?(r.t[i]===run.u[i]?'ok':(i===k-1&&run.u[i]&&r.t[i].indexOf(run.u[i])===0&&r.t[i].length>run.u[i].length?'cur':'bad')):(i===k?'cur':'')}
   var c=sp[Math.min(k,sp.length-1)];if(c&&c.offsetTop>$('tlP').scrollTop+120)$('tlP').scrollTop=c.offsetTop-60}}
 
 function finish(){if(!run||run.done)return;run.done=true;window.__rvsTypingActive=false;closeDlg();clearInterval(tick);var r=calc();
@@ -1829,9 +1903,10 @@ function card(r){var c=document.createElement('canvas');c.width=900;c.height=100
 
 root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
  if(d.m){st.mode=d.m;setup()}
+ else if(d.sub){st.sub=d.sub;setup()}
+ else if(d.gd){st.gd=d.gd;setup()}
+ else if(d.g)gameStart(d.g)
  else if(d.l){st.lang=d.l;st.layout=LAY[st.lang][0][0];st.pi=0;setup()}
- else if(d.k){st.layout=d.k;setup()}
- else if(d.e){st.exam=d.e;setup()}
  else if(d.d){st.mins=+d.d;setup()}
  else if(d.p){st.pi=+d.p;setup()}
  else if(d.lv)startLevel(+d.lv)
@@ -1839,9 +1914,11 @@ root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b
  else if(b.id==='tlGo')startTest()
  else if(b.id==='tlRs')resumeSaved()
  else if(b.id==='tlDs'){setPaused(null);setup()}});
-root.addEventListener('change',function(e){if(e.target.id==='tlOs')st.os=e.target.checked});
-root.addEventListener('input',function(e){if(e.target.id==='tlQ'){st.q=e.target.value;var p=e.target.selectionStart;setup();var q=$('tlQ');q.focus();q.setSelectionRange(p,p)}});
-window.__tl={stop:stop};setup();
+root.addEventListener('change',function(e){var t=e.target;
+ if(t.id==='tlOs')st.os=t.checked;
+ else if(t.id==='tlLay'){st.layout=t.value;setup()}
+ else if(t.id==='tlExam'){st.exam=t.value}});
+window.__tl={stop:stop,g:{start:gameStart,feed:function(k){gFeed(k)},get:function(){return game}}};setup();
 })();
 </script>
 <script src="pwa-init.js"></script>
