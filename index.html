@@ -1682,7 +1682,7 @@ function levelKeys(lay,lang,n){if(n<=14)return drill(lay,n);var t=levelText(lang
 var $=function(i){return document.getElementById(i)},root=$('tlRoot');
 var EXAMS=['Data Entry Operator','Chhattisgarh Vyapam','CG Govt Exams','CPCT MP','SSC CHSL','SSC CGL DEST','RRB NTPC','MP High Court JJA','Rajasthan High Court','RSSB LDC','Allahabad High Court','Other State Government Typing Exams'];
 var DUR=[1,3,5,10,15,30],SETD=[5,10,10,15,10,15,5,10,15,10];
-var st={lang:'hi',layout:'kruti',mode:'test',exam:EXAMS[0],mins:5,pi:0,os:false,q:'',sub:'lv',gd:'let'},run=null,tick=null,cfg=null;
+var st={lang:'hi',layout:'kruti',mode:'test',exam:EXAMS[0],mins:5,pi:0,os:false,q:'',sub:'lv',gd:'let',ex:0},run=null,tick=null,cfg=null;
 var LAY={hi:[['kruti','Kruti Dev 010','Kruti Dev 010 key positions • Remington typewriter keys • Hindi shown in Unicode'],['gail','Mangal – Remington GAIL','Unicode • Mangal • छोटी इ (ि) व्यंजन से पहले टाइप होती है'],['cbi','Mangal – Remington CBI','Unicode • Mangal • छोटी इ (ि) व्यंजन के बाद टाइप होती है'],['inscript','Mangal – InScript','Unicode • Mangal • Standard InScript, Normal + Shift layers']],en:[['en','English QWERTY','Standard physical keyboard']]};
 var NOTE={kruti:'Kruti Dev 010 key positions (Remington typewriter). The keys you press are converted into Hindi, so the typing box shows Hindi text directly and no special font is required.',gail:'Remington GAIL (Microsoft Indic Input 3 behaviour): ि is typed BEFORE the consonant, reph (Z) and rakar (z) after it.',cbi:'Remington CBI: same keys as GAIL, but ि is typed AFTER the consonant/conjunct.',inscript:'Standard InScript: Normal and Shift layers, ि typed after the consonant (F key).',en:''};
 var FING=['Left Pinky','Left Ring','Left Middle','Left Index','Right Index','Right Middle','Right Ring','Right Pinky','Thumb'],FC={};
@@ -1748,7 +1748,7 @@ function setup(){
   else o+='<p class="tl-note" style="margin:8px 0 0">Each level shows the key and the finger to use. A wrong key is shown in red and counted as an error, and typing continues. Score 90%+ accuracy to clear a level.</p><div class="tl-grid">'+LV.map(function(l,i){var a=lp['L:'+eng()+':'+(i+1)];return'<button class="tl-lv'+(a>=90?' ok':'')+'" data-lv="'+(i+1)+'"><b>'+(i+1)+'</b><span>'+esc(l[0])+'</span><em>'+(a!==undefined?(a>=90?'✓ ':'')+a+'%':'—')+'</em></button>'}).join('')+'</div>';
   o+='</div>'}
  else{
-  o+='<div class="tl-card tl-tight"><p class="tl-note" style="margin:0 0 6px">Timed exam-style sets with Gross/Net WPM, accuracy and scorecard. Durations are practice defaults.</p><div class="tl-grid">'+Array.apply(0,Array(20)).map(function(_,i){var a=lp['S:'+eng()+':'+(i+1)];return'<button class="tl-lv" data-set="'+(i+1)+'"><b>'+(i+1)+'</b><span>Set '+(i+1<10?'0':'')+(i+1)+' · '+esc(EXAMS[i%EXAMS.length])+'</span><em>'+SETD[i%10]+' min'+(a!==undefined?' · best '+a+' WPM':'')+'</em></button>'}).join('')+'</div></div>'}
+  o+='<div class="tl-card tl-tight"><div class="tl-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 10px">'+PX.map(function(p,i){return'<button class="tl-chip'+(st.ex===i?' on':'')+'" data-ex="'+i+'">'+p[0]+'</button>'}).join('')+'</div><p class="tl-h">'+esc(EXAMS[st.ex])+'</p><p class="tl-note" style="margin:0 0 8px">'+PX[st.ex][5]+'</p><div style="display:grid;gap:6px">'+TEN.map(function(t,i){var n=(st.ex+1)*100+i+1,a=lp['S:'+eng()+':'+n];return'<button class="tl-lv" style="width:100%;text-align:left" data-set="'+n+'"><b>Set '+(i+1)+' · '+t[0]+'</b><em>'+PX[st.ex][st.lang==='hi'?2:1]+' min'+(a!==undefined?' · best '+a+' WPM':'')+'</em></button>'}).join('')+'</div></div>'}
  o+='<details class="tl-card tl-tight tl-det"><summary>Your progress · '+h.length+' tests · best '+best+' WPM · '+acc+'%</summary>'+h.slice(0,5).map(function(r){return'<p class="tl-note" style="margin:6px 0 0">'+esc(r.exam)+' • '+esc(r.lay)+' • '+r.net+' WPM • '+r.acc+'% • '+new Date(r.ts).toLocaleDateString('en-IN')+'</p>'}).join('')+'</details>';
  root.innerHTML=o}
 /* ===== Learning games (balloon, bubble, falling words) ===== */
@@ -1796,7 +1796,32 @@ function units(){return false}
 function uni(v){return v}
 function begin0(c){cfg=c;kchk();start()}
 function startTest(){begin0({text:PT[st.lang][st.pi],mins:st.mins,exam:st.exam,label:''})}
-function startSet(n){begin0({text:setText(st.lang,n,SETD[(n-1)%10]),mins:SETD[(n-1)%10],exam:EXAMS[(n-1)%EXAMS.length],label:'Practice Set '+n,set:n})}
+/* exam-wise practice sets: [tab, en min, hi min, en chars, hi chars, pattern note] in EXAMS order */
+var PX=[['DEO',15,15,2000,2000,'Data entry style: 8,000 key depressions per hour, 15 min.'],
+['CG Vyapam',10,10,1750,1500,'10 min practice pattern. Please confirm with the latest CG Vyapam notice.'],
+['CG Govt',15,15,2000,2000,'15 min practice pattern. Please confirm with the post’s notice.'],
+['CPCT',15,15,2750,2750,'15 min each. Qualifying net speed: English 30, Hindi 20 WPM.'],
+['SSC CHSL',10,10,1750,1500,'LDC/JSA: 10 min. English 35, Hindi 30 WPM.'],
+['CGL DEST',15,15,2000,2000,'About 2,000 key depressions in 15 min. The exam is in English; Hindi is extra practice.'],
+['RRB NTPC',10,10,1750,1500,'Target English 30, Hindi 25 WPM. Check your CEN: 2026 notices may not have a typing test.'],
+['MP HC JJA',10,10,1750,1500,'10 min. English 35, Hindi 30 WPM.'],
+['Raj HC',5,5,1200,1200,'5 min per language, at least 8,000 key depressions per hour.'],
+['RSSB LDC',10,10,2500,2000,'10 min. English about 500 words, Hindi about 400 words.'],
+['Allahabad HC',20,20,2500,2500,'RO/ARO style: about 500 words, 20 min, 25 WPM (English).'],
+['Other State',10,10,1750,1500,'General 10 min pattern.']];
+var TEN=[
+['Digital India','Digital services have changed the way citizens deal with government offices. Certificates, bills and applications can now be filed online. A trained operator must enter every record with care and protect personal data.','डिजिटल सेवाओं ने सरकारी कार्यालयों में काम करने का तरीका बदल दिया है। अब प्रमाण पत्र, बिल और आवेदन ऑनलाइन जमा किए जा सकते हैं। कर्मचारी को हर अभिलेख सावधानी से दर्ज करना चाहिए।'],
+['Constitution','The Constitution of India came into force on 26 January 1950. It guarantees fundamental rights and also reminds citizens of their duties. Every public servant is expected to act within its limits.','भारत का संविधान देश का सर्वोच्च कानून है। यह नागरिकों को मौलिक अधिकार देता है और कर्तव्यों की याद भी दिलाता है। प्रत्येक लोक सेवक से इसके अनुसार कार्य करने की अपेक्षा की जाती है।'],
+['Environment','Clean air and safe water are essential for a healthy society. Trees reduce heat, hold the soil and support wildlife. Saving water at home is a small step with a large effect.','स्वस्थ समाज के लिए शुद्ध हवा और साफ पानी आवश्यक हैं। पेड़ गर्मी कम करते हैं और मिट्टी को बचाते हैं। घर में पानी की बचत एक छोटा कदम है, परंतु इसका प्रभाव बड़ा होता है।'],
+['Judiciary','The court keeps a record of every case filed before it. Notices are issued to the parties and the next date of hearing is fixed. An error in a name or number can delay justice.','न्यायालय अपने सामने आने वाले हर मामले का अभिलेख रखता है। पक्षकारों को सूचना भेजी जाती है और अगली सुनवाई की तारीख तय होती है। नाम या संख्या की गलती से न्याय में देरी हो सकती है।'],
+['Agriculture','Agriculture gives work to a large part of the rural population. Timely rain, good seed and fair prices matter to every farmer. Irrigation and storage can reduce losses after the harvest.','कृषि से गांवों की बड़ी आबादी को रोजगार मिलता है। समय पर वर्षा, अच्छे बीज और उचित मूल्य हर किसान के लिए जरूरी हैं। सिंचाई और भंडारण से फसल का नुकसान कम होता है।'],
+['Education','Education builds knowledge as well as character. A library, a patient teacher and regular practice can change the future of a student. Learning should continue even after school.','शिक्षा से ज्ञान के साथ चरित्र का भी निर्माण होता है। पुस्तकालय, धैर्यवान शिक्षक और नियमित अभ्यास विद्यार्थी का भविष्य बदल सकते हैं। सीखना विद्यालय के बाद भी जारी रहना चाहिए।'],
+['Health','Good health depends on balanced food, exercise and enough sleep. Primary health centres provide vaccines and basic treatment. Cleanliness prevents many common diseases.','अच्छा स्वास्थ्य संतुलित भोजन, व्यायाम और पूरी नींद पर निर्भर करता है। प्राथमिक स्वास्थ्य केंद्र टीके और सामान्य उपचार देते हैं। स्वच्छता से अनेक रोगों से बचाव होता है।'],
+['Office Letter','Sir, with reference to your letter on the subject cited above, the required report is enclosed herewith. You are requested to examine the details and send your comments within fifteen days.','महोदय, उपर्युक्त विषय में आपके पत्र के संदर्भ में वांछित प्रतिवेदन इसके साथ संलग्न है। आपसे अनुरोध है कि विवरण की जांच कर पंद्रह दिन के भीतर अपनी टिप्पणी भेजें।'],
+['Data Records','Record 1045: Anil Verma, Ward 12, amount Rs. 3,750, dated 08/04/2026. Record 1046: Sunita Rao, Ward 7, amount Rs. 12,480, dated 19/05/2026. Verify each entry before saving the file.','पंजी में हर आवेदक का नाम, पता, वार्ड और राशि दर्ज की जाती है। फाइल सुरक्षित करने से पहले प्रत्येक प्रविष्टि का मिलान मूल कागज से करना चाहिए।'],
+['Economy','Small industries create jobs and bring income to towns and villages. Bank credit, skill training and reliable power help them grow. Honest accounts build trust with buyers.','लघु उद्योग रोजगार पैदा करते हैं और कस्बों तथा गांवों में आय बढ़ाते हैं। बैंक ऋण, कौशल प्रशिक्षण और नियमित बिजली से इनका विकास होता है। सही हिसाब से भरोसा बनता है।']];
+function exText(lang,ex,i){var p=PX[ex],j=lang==='hi'?2:1,max=p[lang==='hi'?4:3],t=TEN.map(function(_,k){return TEN[(i+k*(ex%2?3:1))%10][j]}).join(' ')+' '+shuf(pool(lang),ex*31+i+1).join(' ');while(t.length<max)t+=' '+t;var c=t.lastIndexOf(' ',max);return t.slice(0,c)}
+function startSet(n){var ex=Math.floor(n/100)-1,i=n%100-1,p=PX[ex],m=p[st.lang==='hi'?2:1];begin0({text:exText(st.lang,ex,i),mins:m,exam:EXAMS[ex],label:p[0]+' Set '+(i+1)+' · '+TEN[i][0],set:n})}
 function startLevel(n){var l=eng(),lk=levelKeys(l==='en'?'en':l,st.lang,n),keys,text;if(!Array.isArray(lk)){keys=lk.keys;text=lk.text}else{keys=lk;text=sim(l,keys)}
  if(!keys){if(window.rvsToast)rvsToast('This level text is not typable on this layout.');return}
  begin0({text:text,mins:30,exam:'Level '+n,label:'Level '+n+' · '+LV[n-1][0],keys:keys,lvl:n})}
@@ -1910,6 +1935,7 @@ root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b
  else if(d.d){st.mins=+d.d;setup()}
  else if(d.p){st.pi=+d.p;setup()}
  else if(d.lv)startLevel(+d.lv)
+ else if(d.ex){st.ex=+d.ex;setup()}
  else if(d.set)startSet(+d.set)
  else if(b.id==='tlGo')startTest()
  else if(b.id==='tlRs')resumeSaved()
