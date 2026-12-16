@@ -1,0 +1,51 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Photo &amp; Sign Resizer</title>
+<style>:root{--bg:#f3f5f9;--c:#fff;--t:#14213d;--b:#244b87}@media(prefers-color-scheme:dark){:root{--bg:#0f1626;--c:#1a2438;--t:#eef2fa;--b:#3d6fbf}}
+body{margin:0;background:var(--bg);color:var(--t);font:16px system-ui,sans-serif}main{max-width:460px;margin:auto;padding:14px}
+.c{background:var(--c);border-radius:12px;padding:14px;margin-bottom:12px}label{display:block;margin:10px 0 4px;font-weight:600}
+input,select,button{box-sizing:border-box;width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid #8a97ad;background:var(--c);color:var(--t)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}button,.on{background:var(--b);color:#fff;border:0;font-weight:700}.off{background:var(--c);color:var(--t);border:1px solid #8a97ad}
+canvas{display:block;max-width:100%;max-height:360px;margin:10px auto;border:1px solid #8a97ad;touch-action:none}a{color:inherit}</style></head><body><main>
+<a href="index.html">← Home</a><h2>Photo &amp; Sign Resizer</h2>
+<div class="c"><label for="ex">Exam</label><select id="ex"></select>
+<div class="g" style="margin-top:10px"><button id="bp">Photo</button><button id="bs">Signature</button></div>
+<p id="note" style="font-size:14px"></p>
+<div class="g"><div><label>Width px</label><input id="w" type="number"></div><div><label>Height px</label><input id="h" type="number"></div><div><label>Min KB</label><input id="lo" type="number"></div><div><label>Max KB</label><input id="hi" type="number"></div></div></div>
+<div class="c"><label for="f">Image chuno</label><input id="f" type="file" accept="image/*"><canvas id="cv" hidden></canvas>
+<label for="z">Zoom (image ko ungli se khiskayein)</label><input id="z" type="range" min="0.5" max="4" step="0.01" value="1">
+<button id="go" style="margin-top:10px">Resize karke download karein</button><p id="msg" role="status"></p></div>
+<p style="font-size:13px">Image aapke phone mein hi rehti hai. Sizes coaching/job sites se liye gaye hain, form par likha size zaroor milayein.</p></main>
+<script>
+/* [name, photo, sign] ; each = [w,h,minKB,maxKB] or null */
+var P=[['CG Vyapam / Patwari / Warden',[413,531,50,100],[600,200,50,100]],
+['CGPSC',null,[600,200,20,50],'CGPSC photo portal par live leta hai.'],
+['CG Police',[200,240,50,200],[140,80,10,50]],
+['CG Judicial Service',[200,240,20,100],[140,80,10,100]],
+['CSPDCL / CSPTCL / CSPGCL',[413,531,100,200],[600,200,80,150]],
+['SSC',null,[709,236,10,20],'SSC photo form mein live leta hai.'],
+['Custom',[413,531,20,100],[600,200,10,50]]];
+var $=function(i){return document.getElementById(i)},cv=$('cv'),x=cv.getContext('2d'),img=null,kind=1,ox=0,oy=0,last=null;
+P.forEach(function(p,i){$('ex').add(new Option(p[0],i))});
+function preset(){var p=P[$('ex').value];if(!p[kind])kind=3-kind;var v=p[kind];['w','h','lo','hi'].forEach(function(k,i){$(k).value=v[i]});
+$('bp').disabled=!p[1];$('bp').className=kind===1?'on':'off';$('bs').className=kind===2?'on':'off';$('bp').style.opacity=p[1]?1:.4;
+$('note').textContent=(p[3]||'')+' Pixel size form se milayein.';reset()}
+function reset(){ox=oy=0;$('z').value=1;draw()}
+function draw(){$('msg').textContent='';if(!img)return;var W=+$('w').value,H=+$('h').value;if(!(W>0&&H>0&&W<=3000&&H<=3000))return;cv.hidden=false;cv.width=W;cv.height=H;
+var s=(kind===1?Math.max:Math.min)(W/img.width,H/img.height)*$('z').value,w=img.width*s,h=img.height*s;
+x.fillStyle='#fff';x.fillRect(0,0,W,H);x.imageSmoothingQuality='high';x.drawImage(img,(W-w)/2+ox,(H-h)/2+oy,w,h)}
+$('f').onchange=function(){var f=this.files[0];if(!f)return;var i=new Image();i.onload=function(){img=i;reset()};i.onerror=function(){$('msg').textContent='Ye image nahi khuli. JPG ya PNG chunein.'};i.src=URL.createObjectURL(f)};
+$('ex').onchange=preset;$('bp').onclick=function(){kind=1;preset()};$('bs').onclick=function(){kind=2;preset()};$('z').oninput=$('w').oninput=$('h').oninput=draw;
+cv.onpointerdown=function(e){last=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointerup=cv.onpointercancel=function(){last=null};
+cv.onpointermove=function(e){if(!last)return;var k=cv.width/cv.clientWidth;ox+=(e.clientX-last[0])*k;oy+=(e.clientY-last[1])*k;last=[e.clientX,e.clientY];draw()};
+function blob(q){return new Promise(function(r){cv.toBlob(r,'image/jpeg',q)})}
+/* grow a small JPEG with comment blocks; picture stays unchanged */
+function pad(b,need){var parts=[b.slice(0,2)];while(need>0){var n=Math.max(1,Math.min(need-4,65000)),s=new Uint8Array(n+4);s.set([255,254,(n+2)>>8,(n+2)&255]);parts.push(s);need-=n+4}parts.push(b.slice(2));return new Blob(parts,{type:'image/jpeg'})}
+$('go').onclick=async function(){var m=$('msg');if(!img){m.textContent='Pehle image chunein.';return}
+var lo=$('lo').value*1024,hi=$('hi').value*1024;if(!(hi>0&&lo<=hi)){m.textContent='Min aur Max KB theek karein.';return}
+var a=.3,c=1,best=await blob(1);if(best.size>hi){best=null;for(var i=0;i<9;i++){var q=(a+c)/2,b=await blob(q);if(b.size<=hi){best=b;a=q}else c=q}if(!best){var t=await blob(.3);if(t.size<=hi)best=t}}
+if(!best){m.textContent='Itne KB mein nahi aa raha. Width/Height kam karein.';return}
+if(best.size<lo)best=pad(best,Math.ceil(lo-best.size)+16);
+if(best.size>hi){m.textContent='Min-Max range bahut chhoti hai.';return}
+var l=document.createElement('a');l.href=URL.createObjectURL(best);l.download=(kind===1?'photo':'signature')+'.jpg';l.click();
+m.textContent='Ho gaya: '+(best.size/1024).toFixed(1)+' KB, '+cv.width+'×'+cv.height+' px'};
+preset();
+</script></body></html>
