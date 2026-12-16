@@ -550,11 +550,13 @@ body.dark #rvsWho{color:#f5d27a}
 
 </section>
 <section id="vocabulary-quiz" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › Vocabulary Quiz</div><button class="back" onclick="show('home')">← Home</button><div class="welcome"><h2>Vocabulary Quiz</h2><p>Take timed MCQ mock tests for each topic. Smaller letter groups are combined into balanced sets.</p></div><div class="category-grid" id="vocabCategoryGrid"></div></section>
-<section id="freeclasses" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › Free Classes</div><button class="back" onclick="show('home')">← Home</button><div class="welcome"><h2>Free Classes</h2><p>Subject-wise folders for free RVS VIDYAPEETH YouTube content.</p></div>
-<div class="panel" onclick="show('free-maths')"><span class="ico">📁</span><div><strong>Maths</strong><small>Free Maths YouTube classes</small></div><span class="arrow">›</span></div>
-<div class="panel" onclick="show('free-short')"><span class="ico">📁</span><div><strong>Short Trick</strong><small>Short tricks and faster solving methods</small></div><span class="arrow">›</span></div>
-<div class="panel" onclick="show('free-calc')"><span class="ico">📁</span><div><strong>Calculation</strong><small>Calculation speed and practice classes</small></div><span class="arrow">›</span></div>
-<div class="panel" onclick="show('free-vocab')"><span class="ico">📁</span><div><strong>Vocabulary</strong><small>Free English vocabulary classes</small></div><span class="arrow">›</span></div></section>
+<section id="freeclasses" hidden><button class="back" onclick="show('home')">← Home</button>
+<div class="grid hp-grid">
+ <button class="tile" onclick="show('free-maths')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><strong>Maths</strong><p>Free Maths classes</p></button>
+ <button class="tile" onclick="show('free-short')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><strong>Short Trick</strong><p>Faster solving methods</p></button>
+ <button class="tile" onclick="show('free-calc')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><strong>Calculation</strong><p>Speed and practice</p></button>
+ <button class="tile" onclick="show('free-vocab')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><strong>Vocabulary</strong><p>English vocabulary</p></button>
+</div></section>
 <section id="free-maths" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › <button onclick="show('freeclasses')">Free Classes</button> › Maths</div><button class="back" onclick="show('freeclasses')">← Free Classes</button><div class="welcome"><h2>Maths – Free Classes</h2><p>Maths YouTube videos and class links will be added to this folder.</p></div><div class="panel" style="cursor:default"><span class="ico">📂</span><div><strong>No classes have been added yet</strong><small>Your Maths content will be organized here.</small></div></div></section>
 <section id="free-short" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › <button onclick="show('freeclasses')">Free Classes</button> › Short Trick</div><button class="back" onclick="show('freeclasses')">← Free Classes</button><div class="welcome"><h2>Short Trick – Free Classes</h2><p>Short Trick YouTube videos and class links will be added to this folder.</p></div><div class="panel" style="cursor:default"><span class="ico">📂</span><div><strong>No classes have been added yet</strong><small>Your Short Trick content will be organized here.</small></div></div></section>
 <section id="free-calc" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › <button onclick="show('freeclasses')">Free Classes</button> › Calculation</div><button class="back" onclick="show('freeclasses')">← Free Classes</button><div class="welcome"><h2>Calculation – Free Classes</h2><p>Calculation YouTube videos and class links will be added to this folder.</p></div><div class="panel" style="cursor:default"><span class="ico">📂</span><div><strong>No classes have been added yet</strong><small>Your Calculation content will be organized here.</small></div></div></section>
@@ -594,6 +596,11 @@ body.dark #rvsWho{color:#f5d27a}
 
 @font-face{font-family:"Kruti Dev 010";src:local("Kruti Dev 010"),local("KrutiDev010"),local("Kruti Dev 010 Regular"),url("fonts/KrutiDev010.ttf") format("truetype"),url("KrutiDev010.ttf") format("truetype");font-display:swap}
 .kd{font-family:"Kruti Dev 010",Mangal,Arial,sans-serif!important;font-size:24px}
+.tl-dlg{position:fixed;inset:0;z-index:99999;background:#0b1224cc;display:flex;align-items:center;justify-content:center;padding:18px}
+.tl-dlg-box{width:100%;max-width:420px;background:var(--card);color:var(--ink);border-radius:18px;padding:20px;box-shadow:0 20px 60px #0008}
+.tl-dlg-box h3{margin:0 0 8px;font-size:19px;color:var(--navy)}body.dark .tl-dlg-box h3{color:#f5d27a}.tl-dlg-box p{margin:0 0 14px;font-size:14px;line-height:1.55;color:var(--muted)}
+.tl-dopt{display:block;width:100%;text-align:left;margin-top:9px;padding:12px 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px}
+.tl-dopt small{display:block;margin-top:3px;font-size:12px;color:var(--muted);line-height:1.4}.tl-dopt.tl-danger{border-color:#c83c3c}.tl-dopt.tl-danger b{color:#c83c3c}
 .tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
 .tl-lv{position:relative;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:13px;padding:11px 12px 11px 46px;min-height:68px}
 .tl-lv b{position:absolute;left:10px;top:10px;width:28px;height:28px;border-radius:50%;background:#244b87;color:#fff;display:grid;place-items:center;font-size:13px}
@@ -887,6 +894,7 @@ window.addEventListener('message',function(event){
 });
 window.addEventListener('popstate',function(event){
   const id=event.state && event.state.rvsScreen ? event.state.rvsScreen : 'home';
+  if(window.__rvsTypingActive && id!=='typing-lab'){history.pushState({rvsScreen:'typing-lab',guard:true},'',location.href);if(window.rvsTypingExit)window.rvsTypingExit();return;}
   if(window.__rvsVocabActive && id!=='vocab-live-test'){history.pushState({rvsScreen:'vocab-live-test',guard:true},'',location.href);if(window.rvsVocabExit)window.rvsVocabExit();return;}
   if(window.__rvsMockActive && id!=='test'){
     history.pushState({rvsScreen:'test',guard:true},'',location.href);
@@ -1610,7 +1618,7 @@ function ikeys(t){var out=[],i=0;t=t.replace(/ /g,' ');while(i<t.length){if(t[i]
 /* press(): layout engine on a code+shift; returns [v,p] or null (native) */
 function press(lay,v,p,code,sh){
  if(lay==='inscript'){var m=sh?S[code]:N[code];if(!m)return null;return[v.slice(0,p)+m+v.slice(p),p+m.length]}
- if(lay==='gail'||lay==='cbi'){var ch=US(code,sh);if(ch===undefined||code==='Space')return null;return rem(v,p,ch,lay==='cbi')}
+ if(lay==='gail'||lay==='cbi'||lay==='kruti'){var ch=US(code,sh);if(ch===undefined||code==='Space')return null;return rem(v,p,ch,lay==='cbi')}
  return null}
 /* key lists for a text: [{c,s}] */
 function klist(lay,text){
@@ -1650,11 +1658,11 @@ function levelKeys(lay,lang,n){if(n<=14)return drill(lay,n);var t=levelText(lang
 
 /* ===== UI ===== */
 var $=function(i){return document.getElementById(i)},root=$('tlRoot');
-var EXAMS=['CPCT MP','SSC CHSL','SSC CGL DEST','RRB NTPC','MP High Court JJA','Rajasthan High Court','RSSB LDC','Allahabad High Court','Other State Government Typing Exams'];
+var EXAMS=['Data Entry Operator','Chhattisgarh Vyapam','CG Govt Exams','CPCT MP','SSC CHSL','SSC CGL DEST','RRB NTPC','MP High Court JJA','Rajasthan High Court','RSSB LDC','Allahabad High Court','Other State Government Typing Exams'];
 var DUR=[1,3,5,10,15,30],SETD=[5,10,10,15,10,15,5,10,15,10];
 var st={lang:'hi',layout:'kruti',mode:'test',exam:EXAMS[0],mins:5,pi:0,os:false,q:''},run=null,tick=null,cfg=null;
-var LAY={hi:[['kruti','Kruti Dev 010','Legacy non-Unicode • Kruti Dev 010 font • Remington typewriter keys'],['gail','Mangal – Remington GAIL','Unicode • Mangal • छोटी इ (ि) व्यंजन से पहले टाइप होती है'],['cbi','Mangal – Remington CBI','Unicode • Mangal • छोटी इ (ि) व्यंजन के बाद टाइप होती है'],['inscript','Mangal – InScript','Unicode • Mangal • Standard InScript, Normal + Shift layers']],en:[['en','English QWERTY','Standard physical keyboard']]};
-var NOTE={kruti:'Typed text is stored as legacy ASCII and shown with the Kruti Dev 010 font. Put your licensed font file at fonts/KrutiDev010.ttf (or install it on the PC); until then a Unicode preview is shown.',gail:'Remington GAIL (Microsoft Indic Input 3 behaviour): ि is typed BEFORE the consonant, reph (Z) and rakar (z) after it.',cbi:'Remington CBI: same keys as GAIL, but ि is typed AFTER the consonant/conjunct.',inscript:'Standard InScript: Normal and Shift layers, ि typed after the consonant (F key).',en:''};
+var LAY={hi:[['kruti','Kruti Dev 010','Kruti Dev 010 key positions • Remington typewriter keys • Hindi shown in Unicode'],['gail','Mangal – Remington GAIL','Unicode • Mangal • छोटी इ (ि) व्यंजन से पहले टाइप होती है'],['cbi','Mangal – Remington CBI','Unicode • Mangal • छोटी इ (ि) व्यंजन के बाद टाइप होती है'],['inscript','Mangal – InScript','Unicode • Mangal • Standard InScript, Normal + Shift layers']],en:[['en','English QWERTY','Standard physical keyboard']]};
+var NOTE={kruti:'Kruti Dev 010 key positions (Remington typewriter). The keys you press are converted into Hindi, so the typing box shows Hindi text directly and no special font is required.',gail:'Remington GAIL (Microsoft Indic Input 3 behaviour): ि is typed BEFORE the consonant, reph (Z) and rakar (z) after it.',cbi:'Remington CBI: same keys as GAIL, but ि is typed AFTER the consonant/conjunct.',inscript:'Standard InScript: Normal and Shift layers, ि typed after the consonant (F key).',en:''};
 var FING=['Left Pinky','Left Ring','Left Middle','Left Index','Right Index','Right Middle','Right Ring','Right Pinky','Thumb'],FC={};
 [[0,'Backquote Digit1 KeyQ KeyA KeyZ'],[1,'Digit2 KeyW KeyS KeyX'],[2,'Digit3 KeyE KeyD KeyC'],[3,'Digit4 Digit5 KeyR KeyT KeyF KeyG KeyV KeyB'],[4,'Digit6 Digit7 KeyY KeyU KeyH KeyJ KeyN KeyM'],[5,'Digit8 KeyI KeyK Comma'],[6,'Digit9 KeyO KeyL Period'],[7,'Digit0 Minus Equal KeyP BracketLeft BracketRight Backslash Semicolon Quote Slash'],[8,'Space']].forEach(function(a){a[1].split(' ').forEach(function(c){FC[c]=a[0]})});
 var ROWS=[['Backquote','Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Digit7','Digit8','Digit9','Digit0','Minus','Equal'],['KeyQ','KeyW','KeyE','KeyR','KeyT','KeyY','KeyU','KeyI','KeyO','KeyP','BracketLeft','BracketRight','Backslash'],['KeyA','KeyS','KeyD','KeyF','KeyG','KeyH','KeyJ','KeyK','KeyL','Semicolon','Quote'],['ShiftLeft','KeyZ','KeyX','KeyC','KeyV','KeyB','KeyN','KeyM','Comma','Period','Slash','ShiftRight'],['Space']];
@@ -1666,22 +1674,42 @@ function hist(){try{return JSON.parse(localStorage.getItem('RVS_ATT::TYPING_HIST
 function saveH(r){try{localStorage.setItem('RVS_ATT::TYPING_HIST',JSON.stringify([r].concat(hist()).slice(0,30)))}catch(e){}}
 function LP(){try{return JSON.parse(localStorage.getItem('RVS_ATT::TYPING_LEARN')||'{}')}catch(e){return{}}}
 function saveLP(k,a){try{var o=LP();if(!(o[k]>=a))o[k]=a;localStorage.setItem('RVS_ATT::TYPING_LEARN',JSON.stringify(o))}catch(e){}}
+
+/* ===== Leave guard and pause/resume ===== */
+var PK='RVS_ATT::TYPING_PAUSED';
+function getPaused(){try{return JSON.parse(localStorage.getItem(PK)||'null')}catch(e){return null}}
+function setPaused(o){try{if(o)localStorage.setItem(PK,JSON.stringify(o));else localStorage.removeItem(PK)}catch(e){}}
+function closeDlg(){var d=document.getElementById('tlDlg');if(d)d.remove()}
+function leaveAsk(){
+ if(!run||run.done||run.dlgAt||document.getElementById('tlDlg'))return;
+ run.dlgAt=Date.now();run.ta.blur();
+ var d=document.createElement('div');d.id='tlDlg';d.className='tl-dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ d.innerHTML='<div class=\"tl-dlg-box\"><h3>Typing session in progress</h3><p>Leaving this screen will interrupt your current typing session. Please select one of the options below.</p>'
+  +'<button class=\"tl-go\" id=\"tdC\">Continue Typing</button>'
+  +'<button class=\"tl-dopt\" id=\"tdP\"><b>Pause and Save Progress</b><small>Your progress is stored on this device. You may resume it later from the Typing Lab.</small></button>'
+  +'<button class=\"tl-dopt tl-danger\" id=\"tdX\"><b>Exit Without Saving</b><small>Your current progress will be discarded.</small></button></div>';
+ document.body.appendChild(d);
+ $('tdC').onclick=function(){if(!run)return;var g=Date.now()-run.dlgAt;if(run.t0){run.t0+=g;run.end+=g}run.dlgAt=0;closeDlg();run.ta.focus()};
+ $('tdP').onclick=function(){if(!run)return;var started=!!run.t0;setPaused({cfg:cfg,st:{lang:st.lang,layout:st.layout,os:st.os},val:run.ta.value,ki:run.ki,er:run.er,bs:run.bs,started:started,elapsed:started?run.dlgAt-run.t0:0,ts:Date.now()});closeDlg();setup()};
+ $('tdX').onclick=function(){closeDlg();setup()}}
+window.rvsTypingExit=leaveAsk;
+function resumeSaved(){var sv=getPaused();if(!sv)return;st.lang=sv.st.lang;st.layout=sv.st.layout;st.os=sv.st.os;cfg=sv.cfg;setPaused(null);kchk();start(sv)}
 function eng(){return st.lang==='en'?'en':st.layout}
 function layName(){var a=LAY[st.lang].filter(function(x){return x[0]===st.layout})[0];return a?a[1]:''}
-function stop(){clearInterval(tick);tick=null;run=null;document.body.classList.remove('rvs-hdroff')}
+function stop(){clearInterval(tick);tick=null;run=null;window.__rvsTypingActive=false;closeDlg();document.body.classList.remove('rvs-hdroff')}
 function lab(code,sh){var l=eng(),o;if(l==='inscript')o=(sh?S:N)[code];else if(l==='en')o=US(code,sh);else{var c=US(code,sh);o=c===undefined?'':RC[c];if(o===undefined)o=c;if(l==='kruti'&&c)return(/^[ािीुूृॅॉेैोौंँः़्]/.test(o)?'◌':'')+o+'|'+c}return o?(/^[ािीुूृॅॉेैोौंँः़्]/.test(o)?'◌':'')+o:''}
 function kbHtml(){return ROWS.map(function(r){return'<div class="kr">'+r.map(function(c){var sp=c==='Space',sh=/Shift/.test(c),f=FC[c];var n=sh||sp?(sh?'Shift':'Space'):lab(c,0),s=sh||sp?'':lab(c,1);return'<div class="kb'+(f!==undefined?' f'+f:' fs')+(sp?' sp':'')+(sh?' sh':'')+'" data-c="'+c+'"><b>'+esc(n.split('|')[0])+'</b><i>'+esc(s.split('|')[0])+'</i></div>'}).join('')+'</div>'}).join('')}
 function setup(){
  stop();var h=hist(),best=0,acc=0,lp=LP();h.forEach(function(r){if(r.net>best)best=r.net;if(r.acc>acc)acc=r.acc});
  var ex=EXAMS.filter(function(e){return e.toLowerCase().indexOf(st.q.toLowerCase())>-1});
  var tab=function(m,t){return'<button class="tl-chip'+(st.mode===m?' on':'')+'" data-m="'+m+'">'+t+'</button>'};
- var o='<div class="tl-card"><div class="tl-row">'+tab('test','Typing Test')+tab('learn','Learn · 20 Levels')+tab('sets','Practice · 20 Sets')+'</div></div>'
+ var pz=getPaused(),o=(pz?'<div class="tl-card"><p class="tl-h">Paused session</p><p class="tl-note" style="margin:0 0 10px"><b>'+esc(pz.cfg.label||pz.cfg.exam)+'</b> • '+(pz.st.lang==='hi'?'Hindi':'English')+' • saved '+new Date(pz.ts).toLocaleString('en-IN')+'</p><div class="tl-row"><button class="tl-chip on" id="tlRs">Resume Session</button><button class="tl-chip" id="tlDs">Discard</button></div></div>':'')+'<div class="tl-card"><div class="tl-row">'+tab('test','Typing Test')+tab('learn','Learn · 20 Levels')+tab('sets','Practice · 20 Sets')+'</div></div>'
  +'<div class="tl-card"><p class="tl-h">1 · Language &amp; keyboard layout</p><div class="tl-row">'+[['hi','Hindi'],['en','English']].map(function(l){return'<button class="tl-chip'+(st.lang===l[0]?' on':'')+'" data-l="'+l[0]+'">'+l[1]+'</button>'}).join('')+'</div>'
  +LAY[st.lang].map(function(x){return'<button class="tl-lay'+(st.layout===x[0]?' on':'')+'" data-k="'+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>'}).join('')
- +(NOTE[eng()]?'<p class="tl-note">'+NOTE[eng()]+'</p>':'')
+ +(NOTE[eng()]?'<p class="tl-note">'+NOTE[eng()]+'</p>':'')+(st.lang==='hi'&&!st.os?'<p class="tl-note">On a phone or tablet, select the English (QWERTY) keyboard. The selected layout converts each key into Hindi automatically.</p>':'')
  +(st.lang==='hi'&&st.layout!=='kruti'?'<label class="tl-note"><input type="checkbox" id="tlOs"'+(st.os?' checked':'')+'> I will type with my device\'s own Hindi keyboard (turn off built-in mapping)</label>':'')+'</div>';
  if(st.mode==='test'){
-  o+='<div class="tl-card"><p class="tl-h">2 · Exam practice profile</p><input class="tl-in" id="tlQ" placeholder="Search exam (CPCT, SSC, RRB, High Court)" value="'+esc(st.q)+'"><div class="tl-row" style="margin-top:10px">'+ex.map(function(e){return'<button class="tl-chip'+(st.exam===e?' on':'')+'" data-e="'+esc(e)+'">'+esc(e)+'</button>'}).join('')+'</div><p class="tl-note">Duration and scoring below are configurable practice defaults, not official exam rules.</p></div>'
+  o+='<div class="tl-card"><p class="tl-h">2 · Exam practice profile</p><input class="tl-in" id="tlQ" placeholder="Search exam (Data Entry Operator, Vyapam, CG Govt, CPCT, SSC)" value="'+esc(st.q)+'"><div class="tl-row" style="margin-top:10px">'+ex.map(function(e){return'<button class="tl-chip'+(st.exam===e?' on':'')+'" data-e="'+esc(e)+'">'+esc(e)+'</button>'}).join('')+'</div><p class="tl-note">Duration and scoring below are configurable practice defaults, not official exam rules.</p></div>'
   +'<div class="tl-card"><p class="tl-h">3 · Duration &amp; passage</p><div class="tl-row">'+DUR.map(function(d){return'<button class="tl-chip'+(st.mins===d?' on':'')+'" data-d="'+d+'">'+d+' Min</button>'}).join('')+'</div><div class="tl-row" style="margin-top:10px">'+pool(st.lang).slice(0,0).concat(PT[st.lang]).map(function(p,i){return'<button class="tl-chip'+(st.pi===i?' on':'')+'" data-p="'+i+'">Passage '+(i+1)+'</button>'}).join('')+'</div></div><button class="tl-go" id="tlGo">Start Typing Test</button>'}
  else if(st.mode==='learn'){
   o+='<div class="tl-card"><p class="tl-h">Learning levels · finger-wise key practice</p><p class="tl-note" style="margin:0 0 8px">Each level shows the key and the finger to use. Wrong keys are blocked. Score 90%+ accuracy to clear a level.</p><div class="tl-grid">'+LV.map(function(l,i){var a=lp['L:'+eng()+':'+(i+1)];return'<button class="tl-lv'+(a>=90?' ok':'')+'" data-lv="'+(i+1)+'"><b>'+(i+1)+'</b><span>'+esc(l[0])+'</span><em>'+(a!==undefined?(a>=90?'✓ ':'')+a+'%':'—')+'</em></button>'}).join('')+'</div></div>'}
@@ -1690,56 +1718,80 @@ function setup(){
  o+='<div class="tl-card"><p class="tl-h">Your progress</p><p class="tl-note" style="margin:0">Tests: <b>'+h.length+'</b> · Best net speed: <b>'+best+' WPM</b> · Best accuracy: <b>'+acc+'%</b></p>'+h.slice(0,5).map(function(r){return'<p class="tl-note" style="margin:6px 0 0">'+esc(r.exam)+' • '+esc(r.lay)+' • '+r.net+' WPM • '+r.acc+'% • '+new Date(r.ts).toLocaleDateString('en-IN')+'</p>'}).join('')+'</div>';
  root.innerHTML=o}
 var PT={hi:[HP.slice(0,5).join(' '),HP.slice(5,10).join(' '),HP.slice(8,13).join(' ')],en:[EP.slice(0,4).join(' '),EP.slice(4,8).join(' ')]};
-function units(){var leg=st.layout==='kruti'&&st.lang==='hi'&&KOK;return leg}
-function uni(v){return st.lang==='hi'&&st.layout==='kruti'?replay(v,0):v}
+function units(){return false}
+function uni(v){return v}
 function begin0(c){cfg=c;kchk();start()}
 function startTest(){begin0({text:PT[st.lang][st.pi],mins:st.mins,exam:st.exam,label:''})}
 function startSet(n){begin0({text:setText(st.lang,n,SETD[(n-1)%10]),mins:SETD[(n-1)%10],exam:EXAMS[(n-1)%EXAMS.length],label:'Practice Set '+n,set:n})}
 function startLevel(n){var l=eng(),lk=levelKeys(l==='en'?'en':l,st.lang,n),keys,text;if(!Array.isArray(lk)){keys=lk.keys;text=lk.text}else{keys=lk;text=sim(l,keys)}
  if(!keys){if(window.rvsToast)rvsToast('This level text is not typable on this layout.');return}
  begin0({text:text,mins:30,exam:'Level '+n,label:'Level '+n+' · '+LV[n-1][0],keys:keys,lvl:n})}
-function start(){
- var txt=cfg.text,leg=units(),u=leg?Array.from(rkeys(txt,0)):seg(txt),lay=eng();
+function start(rs){
+ window.__rvsTypingActive=true;var txt=cfg.text,leg=units(),u=leg?Array.from(rkeys(txt,0)):seg(txt),lay=eng();
  document.body.classList.add('rvs-hdroff');
  root.innerHTML='<div class="tl-card" id="tlBox"><div class="tl-top"><div><b>'+esc(cfg.label||cfg.exam)+'</b><div class="tl-note" style="margin:0">'+esc(cfg.label?cfg.exam+' • ':'')+(st.lang==='hi'?'Hindi':'English')+' • '+esc(layName())+(cfg.keys?'':' • '+cfg.mins+' min')+'</div></div><div class="tl-row"><button class="tl-chip" id="tlFs">Fullscreen</button><button class="tl-chip" id="tlEx">Exit</button></div></div>'
  +'<div class="tl-stats">'+[['tT','Time Left'],['tG','Gross WPM'],['tN','Net WPM'],['tA','Accuracy'],['tY','Typed'],['tC','Correct'],['tW','Incorrect'],['tB','Backspace']].map(function(x){return'<div class="tl-stat"><b id="'+x[0]+'">0</b><span>'+x[1]+'</span></div>'}).join('')+'</div>'
  +(cfg.keys?'<div class="tl-hint" id="tlH"></div>':'')
  +'<div class="tl-pass'+(leg?' kd':'')+'" id="tlP" style="margin-top:10px">'+u.map(function(c,i){return'<span data-i="'+i+'">'+esc(c)+'</span>'}).join('')+'</div>'
- +'<textarea id="tlIn"'+(st.layout==='kruti'&&st.lang==='hi'?' class="kd"':'')+' autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Start typing here…"></textarea>'
- +(st.layout==='kruti'&&st.lang==='hi'&&!KOK?'<p class="tl-note" id="tlPv">Unicode preview: </p>':'')
+ +'<textarea id="tlIn" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Start typing here…"></textarea>'
+ 
  +(cfg.keys?'<div class="tl-kb" id="tlKb">'+kbHtml()+'</div>':'')
  +'<button class="tl-go" id="tlFin">Finish</button><p class="tl-note">Timer starts with your first key. Paste is disabled. Speed uses 5 characters = 1 word (practice default).</p></div>';
  var ta=$('tlIn'),sp=[].slice.call($('tlP').children),ki=0,er=0;
- run={u:u,leg:leg,t0:0,end:0,bs:0,comp:false,ta:ta,sp:sp,done:false,get ki(){return ki},get er(){return er}};
+ run={u:u,leg:leg,t0:0,end:0,bs:0,comp:false,prev:'',skip:0,dlgAt:0,ta:ta,sp:sp,done:false,get ki(){return ki},get er(){return er}};
  $('tT').textContent=cfg.keys?'—':cfg.mins+':00';
- function begin(){if(!run.t0){run.t0=Date.now();run.end=run.t0+cfg.mins*60000;tick=setInterval(function(){if(run.end-Date.now()<=0)finish();else upd()},250)}}
- function setV(v,p){ta.value=v;ta.setSelectionRange(p,p)}
+ function begin(){if(!run.t0){run.t0=Date.now();run.end=run.t0+cfg.mins*60000;tick=setInterval(function(){if(!run||run.dlgAt)return;if(run.end-Date.now()<=0)finish();else upd()},250)}}
+ function setV(v,p){ta.value=v;run.prev=v;ta.setSelectionRange(p,p)}
  function hint(){if(!cfg.keys)return;var k=cfg.keys[ki],kb=$('tlKb');if(!kb||run.done)return;[].forEach.call(kb.querySelectorAll('.nx'),function(x){x.classList.remove('nx')});if(!k)return;
   var el=kb.querySelector('[data-c="'+k.c+'"]');if(el)el.classList.add('nx');
   if(k.s){var left=FC[k.c]>=4&&FC[k.c]<=7,sh=kb.querySelector('[data-c="'+(left?'ShiftLeft':'ShiftRight')+'"]');if(sh)sh.classList.add('nx')}
   var a=lab(k.c,k.s).split('|')[0]||(k.c==='Space'?'Space':k.c);$('tlH').innerHTML='Press <b>'+esc(a)+'</b> with <b>'+FING[FC[k.c]]+'</b>'+(k.s?' + <b>'+(FC[k.c]>=4&&FC[k.c]<=7?'Left':'Right')+' Shift</b>':'')+' &nbsp;<small>('+(ki+1)+'/'+cfg.keys.length+')</small>'}
  function flash(){ta.classList.add('bad');setTimeout(function(){ta.classList.remove('bad')},150)}
  ta.addEventListener('keydown',function(e){
+  if(run.dlgAt){e.preventDefault();return}
   if(/^(Shift|Control|Alt|Meta|CapsLock|Tab|Escape)/.test(e.code)||e.key==='Dead')return;
   if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
   if(e.key==='Enter'){e.preventDefault();return}
+  if(CODES[e.code]===undefined||e.keyCode===229)return; /* virtual keyboard: the input handler below converts the character */
+  var mapped=st.lang==='hi'&&!st.os;
   if(cfg.keys){
-   if(e.key==='Backspace'){e.preventDefault();return}
    var x=cfg.keys[ki];if(!x){e.preventDefault();return}
    if(e.code!==x.c||(!!e.shiftKey!==!!x.s&&x.c!=='Space')){e.preventDefault();er++;flash();begin();upd();return}
    begin();ki++;
-  }else{if(e.key==='Backspace'){run.bs++;begin();return}}
-  if(st.lang==='hi'&&!st.os&&(lay==='inscript'||lay==='gail'||lay==='cbi')){var r=press(lay,ta.value,ta.selectionStart,e.code,e.shiftKey);if(r){e.preventDefault();begin();setV(r[0],r[1]);onIn()}else if(cfg.keys)setTimeout(onIn,0)}
-  else if(cfg.keys)setTimeout(onIn,0);
+  }
+  if(mapped){var r=press(lay,ta.value,ta.selectionStart,e.code,e.shiftKey);if(r){e.preventDefault();begin();setV(r[0],r[1]);onIn()}else if(e.key.length===1)run.skip=1}
+  else if(e.key.length===1)run.skip=1;
   hint()});
  function onIn(){if(!run||run.comp||run.done)return;begin();upd(true);if(cfg.keys){if(ki>=cfg.keys.length)finish()}else if((run.leg?Array.from(ta.value).length:seg(uni(ta.value)).length)>=u.length)finish()}
- ta.addEventListener('input',function(){if(!cfg.keys||1)onIn()});
- ta.addEventListener('compositionstart',function(){run.comp=true});
- ta.addEventListener('compositionend',function(){run.comp=false;onIn()});
+ /* Works for every keyboard: compares the new text with the last accepted text, then converts newly typed characters through the selected layout. */
+ ta.addEventListener('input',function(){
+  if(!run||run.done)return;
+  var nv=ta.value,ov=run.prev;
+  if(run.skip){run.skip=0;run.prev=nv;run.comp=false;onIn();return}
+  if(nv===ov)return;
+  var mapped=st.lang==='hi'&&!st.os,a=0,b=0;
+  while(a<ov.length&&a<nv.length&&ov[a]===nv[a])a++;
+  while(b<ov.length-a&&b<nv.length-a&&ov[ov.length-1-b]===nv[nv.length-1-b])b++;
+  var removed=ov.length-a-b,ins=nv.slice(a,nv.length-b);
+  if(!ins){
+   if(cfg.keys){ta.value=ov;ta.setSelectionRange(ov.length,ov.length);return}
+   run.bs++;pi=0;run.prev=nv;run.comp=false;begin();onIn();return}
+  if(!mapped&&!cfg.keys){run.prev=nv;onIn();return}
+  var v=ov.slice(0,a)+ov.slice(a+removed),p=a;
+  Array.from(ins).forEach(function(ch){
+   var rv=REV[ch];
+   if(cfg.keys){var xk=cfg.keys[ki];if(!xk||!rv||rv.c!==xk.c||(rv.s!==xk.s&&xk.c!=='Space')){er++;flash();return}ki++}
+   var res=(mapped&&rv)?press(lay,v,p,rv.c,rv.s):null;
+   if(res){v=res[0];p=res[1]}else{v=v.slice(0,p)+ch+v.slice(p);p+=ch.length}});
+  run.comp=false;begin();setV(v,p);onIn();hint()});
+ ta.addEventListener('compositionstart',function(){if(!(st.lang==='hi'&&!st.os)&&!cfg.keys)run.comp=true});
+ ta.addEventListener('compositionend',function(){run.comp=false;run.prev=ta.value;onIn()});
  ['paste','cut','drop','contextmenu'].forEach(function(n){ta.addEventListener(n,function(e){e.preventDefault()})});
- $('tlFin').onclick=finish;$('tlEx').onclick=setup;
+ $('tlFin').onclick=finish;$('tlEx').onclick=leaveAsk;
  $('tlFs').onclick=function(){try{var b=$('tlBox');(b.requestFullscreen||b.webkitRequestFullscreen).call(b)}catch(e){}};
- run.hint=hint;hint();ta.focus();
+ run.hint=hint;
+ if(rs){ki=rs.ki;er=rs.er;run.bs=rs.bs;ta.value=rs.val;run.prev=rs.val;if(rs.started){run.t0=Date.now()-rs.elapsed;run.end=run.t0+cfg.mins*60000;tick=setInterval(function(){if(!run||run.dlgAt)return;if(run.end-Date.now()<=0)finish();else upd()},250)}upd(true)}
+ hint();ta.focus();
 }
 function typedUnits(){return run.leg?Array.from(run.ta.value):seg(uni(run.ta.value))}
 function calc(){var t=typedUnits(),n=t.length,c=0,i,u=run.u;for(i=0;i<n;i++)if(t[i]===u[i])c++;
@@ -1753,7 +1805,7 @@ function upd(full){var r=calc(),rem=run.t0?Math.max(0,run.end-Date.now()):cfg.mi
  if(full){var sp=run.sp,i,k=r.t.length;for(i=0;i<sp.length;i++){sp[i].className=i<k?(r.t[i]===run.u[i]?'ok':'bad'):(i===k?'cur':'')}
   var c=sp[Math.min(k,sp.length-1)];if(c&&c.offsetTop>$('tlP').scrollTop+120)$('tlP').scrollTop=c.offsetTop-60}}
 
-function finish(){if(!run||run.done)return;run.done=true;clearInterval(tick);var r=calc();
+function finish(){if(!run||run.done)return;run.done=true;window.__rvsTypingActive=false;closeDlg();clearInterval(tick);var r=calc();
  var res={exam:cfg.label||cfg.exam,lang:st.lang,lay:layName(),mins:cfg.mins,gross:r.gross,net:r.net,acc:r.acc,typed:r.typed,correct:r.correct,wrong:r.wrong,bs:run.bs,secs:Math.round(r.el*60),ts:Date.now()};
  saveH(res);document.body.classList.remove('rvs-hdroff');
  var msg='Status: Practice completed. No official pass mark applied — exam cut-offs are not configured.',nx='';
@@ -1784,7 +1836,9 @@ root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b
  else if(d.p){st.pi=+d.p;setup()}
  else if(d.lv)startLevel(+d.lv)
  else if(d.set)startSet(+d.set)
- else if(b.id==='tlGo')startTest()});
+ else if(b.id==='tlGo')startTest()
+ else if(b.id==='tlRs')resumeSaved()
+ else if(b.id==='tlDs'){setPaused(null);setup()}});
 root.addEventListener('change',function(e){if(e.target.id==='tlOs')st.os=e.target.checked});
 root.addEventListener('input',function(e){if(e.target.id==='tlQ'){st.q=e.target.value;var p=e.target.selectionStart;setup();var q=$('tlQ');q.focus();q.setSelectionRange(p,p)}});
 window.__tl={stop:stop};setup();
