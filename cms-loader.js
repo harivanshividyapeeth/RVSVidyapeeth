@@ -270,7 +270,7 @@ function render({F,I,S}){
       const host=$(parentSec(f));
       if(host&&!merged(f)){const n=itemCount(f);
         const grid=!f.parentId&&f.section==='free'&&host.querySelector(':scope > .grid');
-        const pn=(grid?tile:panel)(f.icon||ICON.folder,f.title,(f.desc||'')+(f.desc?' • ':'')+n+' items',()=>{const s=$(id);if(s&&s.querySelector(':scope > .rvs-tabs'))pickTab(s,0);show(id)});
+        const pn=(grid?tile:panel)(grid?ICON.folder:(f.icon||ICON.folder),f.title,(f.desc||'')+(f.desc?' • ':'')+n+' items',()=>{const s=$(id);if(s&&s.querySelector(':scope > .rvs-tabs'))pickTab(s,0);show(id)});
         if(f.kind==='cwmock')pn.dataset.tab=3;
         (grid||host).appendChild(pn);}
     }

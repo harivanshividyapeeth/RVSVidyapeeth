@@ -448,7 +448,7 @@ html body.rvs-locked>#rvsSplash,body>#rvsSplash{display:flex!important}
 #rvsLogin .lg-google:disabled{opacity:.6}
 #rvsLogin .lg-google:active{transform:scale(.98)} #rvsLogin .lg-extra{display:none} #rvsLogin.signup .lg-extra{display:block} #rvsLogin .lg-switch{margin-top:14px;font-size:13.5px;color:#475467} #rvsLogin .lg-switch button{border:0;background:none;color:#244b87;font-weight:800;font-size:13.5px;padding:2px 4px;text-decoration:underline}
 </style>
-<style id="rvs-no-pull-refresh">html{overscroll-behavior-y:contain}</style>
+<style id="rvs-no-pull-refresh">html{overscroll-behavior-y:contain}html,body{overscroll-behavior-x:none}</style>
 <style id="rvs-icons-early">
 .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 #rvsDrawer .dr-x{display:grid;place-items:center}#rvsDrawer .dr-x .ic{width:18px;height:18px}
@@ -471,6 +471,14 @@ html body.rvs-locked>#rvsSplash,body>#rvsSplash{display:flex!important}
 .tu-tabs button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800}
 .tu-tabs button[aria-selected="true"]{background:#14213d;border-color:#e8a317;color:#f5d27a}
 .tu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tu-grid[hidden],.tu-tabs[hidden],#tuStates[hidden]{display:none}
+.tu-boards button{padding:12px 4px;font-size:13px}
+#tuStates{display:grid;gap:8px;margin-bottom:14px}
+.tu-state{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px}
+.tu-state small{color:var(--muted);font-size:12px;text-align:right}
+.tu-picked{justify-content:center;font-weight:800;border-color:#e8a317}
+#freeclasses .grid{grid-auto-rows:1fr}
+#freeclasses .grid .tile strong{display:block;text-transform:uppercase;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
 .tu-grid button{text-align:left;padding:18px 14px;border-radius:16px;border:1px solid var(--line);border-left:5px solid var(--c);background:var(--card);color:var(--ink);font-weight:800;font-size:15px}
 .tu-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
 .tu-item a{display:inline-block;margin:8px 14px 0 0;font-weight:700;color:inherit}
@@ -525,7 +533,6 @@ body.dark #rvsWho{color:#f5d27a}
  <button class="tile vocab-quiz-tile" onclick="show('vocabulary-quiz')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5c3-1 6.5-1 10 1 3.5-2 7-2 10-1v13c-3-1-6.5-1-10 1-3.5-2-7-2-10-1z"/><path d="M12 6.5v13"/></svg></span><strong>Vocabulary Quiz</strong><p>OWS, Idioms, Synonyms, Antonyms</p></button>
  <button class="tile" onclick="show('freeclasses')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><strong>Free Classes</strong><p>Topic-wise YouTube video folders</p></button>
  <button class="tile" onclick="show('typing-lab')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.5 14h9"/></svg></span><strong>Typing Practice</strong><p>Hindi &amp; English typing tests</p></button>
- <button class="tile" onclick="show('hindi-chart')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><strong>Hindi Keyboard Chart</strong><p>Kruti Dev, Inscript, Remington GAIL</p></button>
  <button class="tile" onclick="rzOpen()"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-4 3 3 4-5 4 5"/></svg></span><strong>Photo &amp; Sign Resizer</strong><p>Resize for exam forms</p></button>
  <button class="tile" onclick="show('tuition')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0 0 4h13M9 8h6"/></svg></span><strong>Class 9 &amp; 10</strong><p>Subject-wise tuition</p></button>
 </div>
@@ -637,7 +644,7 @@ body.dark #rvsWho{color:#f5d27a}
 .gi.lk{outline:3px solid #fff;outline-offset:2px}.gi.pop{opacity:0;transition:opacity .18s}
 .tl-gst{display:flex;gap:12px;font-size:13px;color:var(--muted)}.tl-gst b{color:var(--navy)}body.dark .tl-gst b{color:#f5d27a}
 </style>
-<section id="typing-lab" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › Typing Practice</div><button class="back" onclick="show('home')">← Home</button><div class="welcome"><h2>Typing Lab</h2><p>Learn Typing. Practice Daily. Crack Government Exams.</p></div><div id="tlRoot"></div></section>
+<section id="typing-lab" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › Typing Practice</div><button class="back" onclick="show('home')">← Home</button><div class="welcome"><h2>Typing Lab</h2><p>Learn Typing. Practice Daily. Crack Government Exams.</p></div><div id="tlRoot"></div><button type="button" class="back" style="display:block;width:100%;margin-top:12px" onclick="show('hindi-chart')">⌨ Hindi Keyboard Chart</button></section>
 <script id="rvs-keymap-data">
 /* SINGLE SOURCE for the Hindi keyboard chart, typing practice, typing test and typing game.
    Format:  "key": ["normal", "shift"]   ("" = empty) */
@@ -745,7 +752,7 @@ window.RVS_KEYMAPS={
  gail:{name:"Remington GAIL",from:"kruti",rows:["qwertyuiop[]\\","asdfghjkl;'","zxcvbnm,./"]}
 };
 </script>
-<section id="hindi-chart" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › Hindi Keyboard Chart</div><button class="back" onclick="show('home')">← Home</button><div class="welcome"><h2>Hindi Keyboard Chart</h2><p>Top: Shift output • Bottom: normal output</p></div><div id="kbcRoot"></div></section>
+<section id="hindi-chart" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › <button onclick="show('typing-lab')">Typing Practice</button> › Hindi Keyboard Chart</div><button class="back" onclick="show('typing-lab')">← Typing Practice</button><div class="welcome"><h2>Hindi Keyboard Chart</h2><p>Top: Shift output • Bottom: normal output</p></div><div id="kbcRoot"></div></section>
 <style id="rvs-kbchart-css">
 #kbcRoot{max-width:1040px;margin:0 auto}
 #kbcRoot .kbc-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}
@@ -786,21 +793,26 @@ window.RVS_KEYMAPS={
 </script>
 <section id="tuition" hidden><button class="back" onclick="show('home')">← Home</button>
 <div class="tu-head"><h2>Class 9 &amp; 10</h2><p>Select your class and subject.</p></div>
-<div class="tu-tabs" role="tablist"><button type="button" role="tab" data-c="9">Class 9</button><button type="button" role="tab" data-c="10">Class 10</button></div>
+<div class="tu-tabs tu-boards" role="tablist"><button type="button" role="tab" data-b="cg">CG Board</button><button type="button" role="tab" data-b="cbse">CBSE</button><button type="button" role="tab" data-b="other">Other State Exams</button></div>
+<div id="tuStates" hidden></div>
+<div class="tu-tabs" id="tuClasses" role="tablist"><button type="button" role="tab" data-c="9">Class 9</button><button type="button" role="tab" data-c="10">Class 10</button></div>
 <div class="tu-grid" id="tuGrid"></div></section>
 <section id="tuition-sub" hidden><button class="back" onclick="show('tuition')">← Subjects</button>
 <div class="tu-head"><h2 id="tuTitle"></h2><p id="tuSub"></p></div><div id="tuList"></div></section>
 <script id="rvs-tuition-js">
 (function(){
  var SUBJECTS=[['Mathematics','#244b87'],['Science','#15803d'],['Social Science','#b45309'],['English','#7c3aed'],['Hindi','#b91c1c'],['Sanskrit','#0f766e']];
- /* Add chapters as 'class|subject': [{name:'', video:'', notes:'', test:''}] using https links */
+ /* Add chapters as 'board|class|subject' (board = cg, cbse, or a state board code like BSEB): [{name:'', video:'', notes:'', test:''}] using https links */
  var CHAPTERS={};
  var cls='9';try{cls=localStorage.getItem('RVS_CLASS')==='10'?'10':'9'}catch(e){}
- var grid=document.getElementById('tuGrid'),tabs=document.querySelectorAll('.tu-tabs button');
+ var STATES=[['Andhra Pradesh','BSEAP'],['Assam','ASSEB'],['Bihar','BSEB'],['Goa','GBSHSE'],['Gujarat','GSEB'],['Haryana','BSEH'],['Himachal Pradesh','HPBOSE'],['Jammu & Kashmir','JKBOSE'],['Jharkhand','JAC'],['Karnataka','KSEAB'],['Kerala','KBPE'],['Madhya Pradesh','MPBSE'],['Maharashtra','MSBSHSE'],['Manipur','BOSEM'],['Meghalaya','MBOSE'],['Mizoram','MBSE'],['Nagaland','NBSE'],['Odisha','BSE Odisha'],['Punjab','PSEB'],['Rajasthan','RBSE'],['Tamil Nadu','DGE TN'],['Telangana','BSE Telangana'],['Tripura','TBSE'],['Uttar Pradesh','UPMSP'],['Uttarakhand','UBSE'],['West Bengal','WBBSE']];
+ var board='cg',state=null,states=document.getElementById('tuStates'),classes=document.getElementById('tuClasses'),btabs=document.querySelectorAll('.tu-boards button');
+ function bname(){return board==='cg'?'CG Board':board==='cbse'?'CBSE':state?state[0]+' ('+state[1]+')':''}
+ var grid=document.getElementById('tuGrid'),tabs=document.querySelectorAll('#tuClasses button');
  function open(sub){
   document.getElementById('tuTitle').textContent=sub;
-  document.getElementById('tuSub').textContent='Class '+cls;
-  var box=document.getElementById('tuList'),list=CHAPTERS[cls+'|'+sub]||[];
+  document.getElementById('tuSub').textContent=bname()+' • Class '+cls;
+  var box=document.getElementById('tuList'),list=CHAPTERS[(state&&board==='other'?state[1]:board)+'|'+cls+'|'+sub]||[];
   box.textContent='';
   if(!list.length){box.innerHTML='<div class="tu-item">Chapters for this subject will be added soon.</div>'}
   list.forEach(function(c){
@@ -813,9 +825,15 @@ window.RVS_KEYMAPS={
  }
  function draw(){
   [].forEach.call(tabs,function(b){b.setAttribute('aria-selected',b.dataset.c===cls)});
+  [].forEach.call(btabs,function(b){b.setAttribute('aria-selected',b.dataset.b===board)});
+  var pick=board==='other'&&!state;
+  classes.hidden=grid.hidden=pick;states.hidden=board!=='other';states.textContent='';
+  if(pick){STATES.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='tu-state';var n=document.createElement('strong');n.textContent=x[0];var s=document.createElement('small');s.textContent=x[1];b.append(n,s);b.onclick=function(){state=x;draw()};states.appendChild(b)})}
+  else if(board==='other'){var c=document.createElement('button');c.type='button';c.className='tu-state tu-picked';c.textContent=bname()+'  •  Change state ▾';c.onclick=function(){state=null;draw()};states.appendChild(c)}
   grid.textContent='';
   SUBJECTS.forEach(function(x){var b=document.createElement('button');b.type='button';b.style.setProperty('--c',x[1]);b.textContent=x[0];b.onclick=function(){open(x[0])};grid.appendChild(b)});
  }
+ [].forEach.call(btabs,function(b){b.onclick=function(){board=b.dataset.b;state=null;draw()}});
  [].forEach.call(tabs,function(b){b.onclick=function(){cls=b.dataset.c;try{localStorage.setItem('RVS_CLASS',cls)}catch(e){}draw()}});
  draw();
 })();
