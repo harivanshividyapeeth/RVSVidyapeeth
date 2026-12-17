@@ -585,6 +585,24 @@ body.dark #rvsWho{color:#f5d27a}
 <div class="panel" onclick="openExtraTest('TRIBE2')"><span class="ico">📄</span><div><strong>Chhattisgarh Tribe - 2</strong><small>Chhattisgarh GK • 12 Questions • Scorecard &amp; Explanations</small></div><span class="arrow">›</span></div></section>
 <section id="test" hidden><button class="back" id="testBack" onclick="show('cspdcl-deo-maths-pyq')">← CSPDCL DEO Maths PYQ</button><div class="testwrap"><iframe id="testFrame" title="CSPDCL DEO Mock Test"></iframe></div></section>
 
+<style id="rvs-levels-css">
+#tlRoot .tl-go2{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:12px;padding:13px 16px;border:1.5px solid #e8a317;border-radius:14px;background:#14213d;color:#fff;text-align:left;cursor:pointer}
+#tlRoot .tl-go2 small{display:block;font-size:12px;color:#f5d27a;margin-bottom:2px}
+#tlRoot .tl-go2 b{display:block;font-size:15px}
+#tlRoot .tl-go2 i{font-style:normal;color:#f5d27a;font-size:18px}
+#tlRoot .tl-lg{margin:18px 0 7px;font-size:13px;font-weight:800;color:var(--muted)}
+#tlRoot .tl-ll{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+#tlRoot .tl-lr{box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:9px 12px;border:0;border-radius:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer}
+#tlRoot .tl-lr+.tl-lr{border-top:1px solid var(--line)}
+#tlRoot .tl-lr.nx{background:#e8a3171f}
+#tlRoot .tl-lr i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#244b87;color:#fff;font-style:normal;font-size:13px;font-weight:800}
+#tlRoot .tl-lr.ok i{background:#16834a}
+#tlRoot .tl-lr span{flex:1;min-width:0;font-size:14.5px;font-weight:700;line-height:1.3}
+#tlRoot .tl-lr small{display:block;margin-top:2px;font:500 12px/1.3 ui-monospace,monospace;color:var(--muted)}
+#tlRoot .tl-lr em{flex:none;font-style:normal;font-size:13px;font-weight:800;color:#b45309}
+#tlRoot .tl-lr.ok em{color:#16834a}
+body.dark #tlRoot .tl-lr em{color:#f5a94a}body.dark #tlRoot .tl-lr.ok em{color:#4ade80}
+</style>
 <style id="rvs-typing-css">
 .tl-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 8px 24px #12234410}
 .tl-h{font-size:12px;font-weight:800;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase;margin:0 0 10px}
@@ -1908,6 +1926,21 @@ function kbHtml(){return ROWS.map(function(r){return'<div class="kr">'+r.map(fun
 function opts(a,sel){return a.map(function(x){return'<option value="'+esc(x[0])+'"'+(x[0]===sel?' selected':'')+'>'+esc(x[1])+'</option>'}).join('')}
 var GAMES=[['balloon','🎈','Balloon Pop','Balloons rise. Pop them first.'],['bubble','🫧','Bubble Pop','Bubbles drift up. Type to pop.'],['fall','🌧','Falling Words','Words fall. Type them in time.']];
 function gBest(t){try{return +localStorage.getItem('RVS_ATT::TYPING_GAME:'+t+':'+st.gd+':'+eng())||0}catch(e){return 0}}
+var LG=[['Home row',[['Left hand','A S D F'],['Right hand','J K L ;'],['Full home row','A S D F G H J K L ;']]],
+['Top row',[['Left hand','Q W E R T'],['Right hand','Y U I O P']]],
+['Bottom row',[['Left hand','Z X C V B'],['Right hand','N M , . /'],['Pinky extras',"[ ] ' - ="]]],
+['Numbers',[['Number row','1 2 3 4 5'],['Number row','6 7 8 9 0']]],
+['Shift',[['Left-hand keys','Shift + left side'],['Right-hand keys','Shift + right side'],['Numbers and symbols','Shift + numbers, symbols'],['Mixed drill','All rows, both layers']]],
+['Words and sentences',[['Short words',''],['Common words',''],['Simple sentences',''],['Matra and conjunct sentences',''],['Short exam paragraph',''],['Full speed test paragraph','']]]];
+function levelsHtml(lp){
+ var n=0,done=0,next=0,i,acc=function(k){return lp['L:'+eng()+':'+k]};
+ for(i=1;i<=LV.length;i++){if(acc(i)>=90)done++;else if(!next)next=i}
+ var names=[];LG.forEach(function(g){g[1].forEach(function(x){names.push(g[0]==='Words and sentences'||x[0]==='Full home row'?x[0]:g[0]+' · '+x[0])})});
+ var h=next?'<button type="button" class="tl-go2" data-lv="'+next+'"><span><small>'+(done?'Continue · '+done+' of '+LV.length+' done':'Start here')+'</small><b>Level '+next+' · '+esc(names[next-1])+'</b></span><i aria-hidden="true">▶\uFE0E</i></button>'
+  :'<div class="tl-go2"><span><small>'+done+' of '+LV.length+' done</small><b>All levels cleared ✓</b></span></div>';
+ LG.forEach(function(g){h+='<p class="tl-lg">'+g[0]+'</p><div class="tl-ll">'+g[1].map(function(x){n++;var a=acc(n),ok=a>=90;
+  return'<button type="button" class="tl-lr'+(ok?' ok':'')+(n===next?' nx':'')+'" data-lv="'+n+'"><i>'+(ok?'✓':n)+'</i><span>'+esc(x[0])+(x[1]?'<small>'+esc(x[1])+'</small>':'')+'</span><em>'+(a!==undefined?a+'%':(n===next?'→':''))+'</em></button>'}).join('')+'</div>'});
+ return h}
 function setup(){
  stop();var h=hist(),best=0,acc=0,lp=LP();h.forEach(function(r){if(r.net>best)best=r.net;if(r.acc>acc)acc=r.acc});
  var tab=function(m,t){return'<button class="tl-chip'+(st.mode===m?' on':'')+'" data-m="'+m+'">'+t+'</button>'};
@@ -1928,10 +1961,10 @@ function setup(){
    o+='<div class="tl-row" style="margin:10px 0 8px">'+[['let','Letters'],['wor','Words']].map(function(x){return'<button class="tl-chip'+(st.gd===x[0]?' on':'')+'" data-gd="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'
    +'<div class="tl-gs">'+GAMES.map(function(g){return'<button class="tl-gc" data-g="'+g[0]+'"><span class="ge">'+g[1]+'</span><b>'+g[2]+'</b><small>'+g[3]+'</small><em>Best '+gBest(g[0])+'</em></button>'}).join('')+'</div>'
    +'<p class="tl-note">Type the key shown for each object before it reaches the edge. You have three lives. The next key is shown below the play area.</p>'}
-  else o+='<p class="tl-note" style="margin:8px 0 0">Each level shows the key and the finger to use. A wrong key is shown in red and counted as an error, and typing continues. Score 90%+ accuracy to clear a level.</p><div class="tl-grid">'+LV.map(function(l,i){var a=lp['L:'+eng()+':'+(i+1)];return'<button class="tl-lv'+(a>=90?' ok':'')+'" data-lv="'+(i+1)+'"><b>'+(i+1)+'</b><span>'+esc(l[0])+'</span><em>'+(a!==undefined?(a>=90?'✓ ':'')+a+'%':'—')+'</em></button>'}).join('')+'</div>';
+  else o+='<p class="tl-note" style="margin:8px 0 0">Each level shows the key and the finger to use. A wrong key is shown in red and counted as an error, and typing continues. Score 90%+ accuracy to clear a level.</p>'+levelsHtml(lp);
   o+='</div>'}
  else{
-  o+='<div class="tl-card tl-tight"><div class="tl-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 10px">'+PX.map(function(p,i){return'<button class="tl-chip'+(st.ex===i?' on':'')+'" data-ex="'+i+'">'+p[0]+'</button>'}).join('')+'</div><p class="tl-h">'+esc(EXAMS[st.ex])+'</p><p class="tl-note" style="margin:0 0 8px">'+PX[st.ex][5]+'</p><div style="display:grid;gap:6px">'+TEN.map(function(t,i){var n=(st.ex+1)*100+i+1,a=lp['S:'+eng()+':'+n];return'<button class="tl-lv" style="width:100%;text-align:left" data-set="'+n+'"><b>Set '+(i+1)+' · '+t[0]+'</b><em>'+PX[st.ex][st.lang==='hi'?2:1]+' min'+(a!==undefined?' · best '+a+' WPM':'')+'</em></button>'}).join('')+'</div></div>'}
+  o+='<div class="tl-card tl-tight"><div class="tl-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 10px">'+PX.map(function(p,i){return'<button class="tl-chip'+(st.ex===i?' on':'')+'" data-ex="'+i+'">'+p[0]+'</button>'}).join('')+'</div><p class="tl-h">'+esc(EXAMS[st.ex])+'</p><p class="tl-note" style="margin:0 0 8px">'+PX[st.ex][5]+'</p><div style="display:grid;gap:6px">'+TEN.map(function(t,i){var n=(st.ex+1)*100+i+1,a=lp['S:'+eng()+':'+n];return'<button class="tl-lv" style="width:100%;text-align:left" data-set="'+n+'"><b>'+(i+1)+'</b><span>Set '+(i+1)+' · '+esc(t[0])+'</span><em>'+PX[st.ex][st.lang==='hi'?2:1]+' min'+(a!==undefined?' · best '+a+' WPM':'')+'</em></button>'}).join('')+'</div></div>'}
  o+='<details class="tl-card tl-tight tl-det"><summary>Your progress · '+h.length+' tests · best '+best+' WPM · '+acc+'%</summary>'+h.slice(0,5).map(function(r){return'<p class="tl-note" style="margin:6px 0 0">'+esc(r.exam)+' • '+esc(r.lay)+' • '+r.net+' WPM • '+r.acc+'% • '+new Date(r.ts).toLocaleDateString('en-IN')+'</p>'}).join('')+'</details>';
  root.innerHTML=o}
 /* ===== Learning games (balloon, bubble, falling words) ===== */
