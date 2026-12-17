@@ -56,3 +56,51 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* Chapter tabs inside any folder whose name contains "chapter wise". The chapter is the text after "Set 01" in the mock title. */
+(function () {
+  var chosen = {};
+  function chapter(p) {
+    var t = (p.querySelector('strong') || p).textContent;
+    var m = /\bset\s*[-_#]?\s*\d+[\s:|\-–]*(.*)$/i.exec(t);
+    return (m && m[1].trim()) || 'Other';
+  }
+  function build(sec) {
+    var h = sec.querySelector('.welcome h2');
+    if (!h || !/chapter\s*-?\s*wise/i.test(h.textContent)) return;
+    var panels = [].slice.call(sec.querySelectorAll(':scope > .panel'));
+    var names = panels.map(chapter).filter(function (n, i, a) { return a.indexOf(n) === i; });
+    var bar = sec.querySelector(':scope > .rvs-chapters');
+    if (!names.length) { if (bar) bar.remove(); return; }
+    var cur = names.indexOf(chosen[sec.id]) > -1 ? chosen[sec.id] : names[0];
+    var sig = names.join('|');
+    if (!bar || bar.dataset.sig !== sig) {
+      if (bar) bar.remove();
+      bar = document.createElement('div');
+      bar.className = 'rvs-cats rvs-chapters';
+      bar.dataset.sig = sig;
+      names.forEach(function (n) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = n;
+        b.onclick = function () { chosen[sec.id] = n; build(sec); };
+        bar.appendChild(b);
+      });
+      var head = sec.querySelector('.welcome');
+      head.parentNode.insertBefore(bar, head.nextSibling);
+    }
+    [].forEach.call(bar.children, function (b) { b.classList.toggle('on', b.textContent === cur); });
+    panels.forEach(function (p) { p.classList.toggle('rvs-ch-off', chapter(p) !== cur); });
+  }
+  function start() {
+    var main = document.querySelector('main');
+    if (!main) return;
+    var st = document.createElement('style');
+    st.textContent = 'main .rvs-ch-off{display:none!important}';
+    document.head.appendChild(st);
+    var wait;
+    function run() { [].forEach.call(main.querySelectorAll(':scope > section'), build); }
+    new MutationObserver(function () { clearTimeout(wait); wait = setTimeout(run, 50); }).observe(main, { childList: true, subtree: true });
+    run();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
