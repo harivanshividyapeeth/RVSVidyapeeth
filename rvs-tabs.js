@@ -1,4 +1,4 @@
-/* Mock Test page ke category tabs. Folder ke naam/description se category apne aap chunta hai. */
+/* Category tabs for the Mock Test page. The category is picked from the folder name or description. */
 (function () {
   var CATS = [
     ['cgpsc', 'CG PSC', /cg\s*-?psc|chhattisgarh psc/i],
@@ -26,7 +26,7 @@
     document.head.appendChild(st);
     var bar = document.createElement('div'), empty = document.createElement('p');
     bar.className = 'rvs-cats';
-    empty.textContent = 'Is category me abhi koi mock test nahi hai.';
+    empty.textContent = 'No mock tests in this category yet.';
     [['all', 'All']].concat(CATS).forEach(function (c) {
       var b = document.createElement('button');
       b.type = 'button'; b.textContent = c[1]; b.dataset.c = c[0];
