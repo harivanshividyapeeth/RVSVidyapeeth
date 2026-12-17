@@ -9,7 +9,7 @@
     ['def', 'Defence & Police', /defence|defense|police|army|navy|air\s*force|\bnda\b|\bcds\b|agniveer|constable/i],
     ['other', 'Other', null]
   ];
-  var cur = 'all';
+  var cur = 'cgpsc', picked = false;
   function cat(p) {
     var t = [].map.call(p.querySelectorAll('strong,small'), function (x) { return x.textContent; }).join(' ');
     for (var i = 0; i < CATS.length - 1; i++) if (CATS[i][2].test(t)) return CATS[i][0];
@@ -27,10 +27,10 @@
     var bar = document.createElement('div'), empty = document.createElement('p');
     bar.className = 'rvs-cats';
     empty.textContent = 'No mock tests in this category yet.';
-    [['all', 'All']].concat(CATS).forEach(function (c) {
+    CATS.forEach(function (c) {
       var b = document.createElement('button');
       b.type = 'button'; b.textContent = c[1]; b.dataset.c = c[0];
-      b.onclick = function () { cur = c[0]; apply(); };
+      b.onclick = function () { cur = c[0]; picked = true; apply(); };
       bar.appendChild(b);
     });
     var head = sec.querySelector('.welcome');
@@ -38,8 +38,13 @@
     sec.insertBefore(empty, bar.nextSibling);
     function apply() {
       var shown = 0;
+      if (!picked) {   /* open the first category that has a folder */
+        var have = [].filter.call(sec.querySelectorAll(':scope > .panel'), function (p) { return p.style.display !== 'none'; }).map(cat);
+        var first = CATS.filter(function (c) { return have.indexOf(c[0]) > -1; })[0];
+        if (first) cur = first[0];
+      }
       [].forEach.call(sec.querySelectorAll(':scope > .panel'), function (p) {
-        var off = cur !== 'all' && cat(p) !== cur;
+        var off = cat(p) !== cur;
         p.classList.toggle('rvs-cat-off', off);
         if (!off && p.style.display !== 'none') shown++;
       });
