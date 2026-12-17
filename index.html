@@ -506,6 +506,7 @@ body.dark #rvsWho{color:#f5d27a}
 .category-icon .vic,.vocab-set-card .ico .vic{width:28px;height:28px;padding:9px;box-sizing:content-box;border-radius:14px;background:linear-gradient(135deg,#4a1020,#7a1f35);fill:none;stroke:#ffd45c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <link rel="manifest" href="manifest.json">
+<style>#tlBox.tl-full{position:fixed;inset:0;z-index:2147483000;margin:0;max-width:none;overflow:auto;background:var(--card,#fff);color:var(--ink,#111);padding:12px;box-sizing:border-box}</style>
 </head>
 <body class="rvs-locked"><div id="rvsSplash" aria-hidden="true"><div class="sp-glow"></div><div class="sp-wrap"><div class="sp-ring"></div><img id="rvsSplashLogo" class="sp-logo" alt=""></div><h1>RVS VIDYAPEETH</h1><div class="sp-line"></div><div class="sp-sub rvs-shloka" lang="sa">तमसो मा ज्योतिर्गमय</div><div class="sp-tag">Learn &bull; Practice &bull; Succeed</div><div class="sp-bottom"><div class="sp-bar"><i></i></div><div class="sp-load">PREPARING YOUR DASHBOARD...</div></div></div>
 <script>try{var _r=sessionStorage.getItem('RVS_SESSION')||localStorage.getItem('RVS_SESSION');if(_r){var _d=JSON.parse(_r);if(!_d.exp||_d.exp>Date.now()){document.body.classList.remove('rvs-locked');var _sp=document.getElementById('rvsSplash');if(_sp&&_sp.parentNode)_sp.parentNode.removeChild(_sp)}}}catch(e){}</script>
@@ -2103,7 +2104,9 @@ function start(rs){
  ta.addEventListener('compositionend',function(){run.comp=false;run.prev=ta.value;onIn()});
  ['paste','cut','drop','contextmenu'].forEach(function(n){ta.addEventListener(n,function(e){e.preventDefault()})});
  $('tlFin').onclick=finish;$('tlEx').onclick=leaveAsk;
- $('tlFs').onclick=function(){try{var b=$('tlBox');(b.requestFullscreen||b.webkitRequestFullscreen).call(b)}catch(e){}};
+ $('tlFs').onclick=function(){var b=$('tlBox'),h=document.documentElement,on=b.classList.toggle('tl-full');this.textContent=on?'Exit Fullscreen':'Fullscreen';try{if(on&&matchMedia('(pointer:coarse)').matches)return;var f=on?(h.requestFullscreen||h.webkitRequestFullscreen):(document.fullscreenElement||document.webkitFullscreenElement)&&(document.exitFullscreen||document.webkitExitFullscreen);var p=f&&f.call(on?h:document);if(p&&p.catch)p.catch(function(){})}catch(e){}};
+$('tlFs').onmousedown=function(e){e.preventDefault()};
+$('tlEx').addEventListener('click',function(){try{if(document.fullscreenElement)document.exitFullscreen().catch(function(){})}catch(e){}});
  run.hint=hint;
  if(rs){ki=rs.ki;er=rs.er;run.bs=rs.bs;ta.value=rs.val;run.prev=rs.val;if(rs.started){run.t0=Date.now()-rs.elapsed;run.end=run.t0+cfg.mins*60000;tick=setInterval(function(){if(!run||run.dlgAt)return;if(run.end-Date.now()<=0)finish();else upd()},250)}upd(true)}
  hint();ta.focus();
