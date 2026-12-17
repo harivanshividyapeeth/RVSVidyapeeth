@@ -241,6 +241,15 @@ function render({F,I,S}){
     d.onclick=fn;return d;
   };
 
+  /* Free Classes ke main folders: Explore jaisa tile */
+  const tile=(ico,title,sub,fn)=>{
+    const b=document.createElement('button');b.type='button';b.className='tile';b.dataset.cms=1;
+    b.innerHTML='<span class="ico"></span><strong></strong><p></p>';
+    if(/^<svg/.test(ico))b.children[0].innerHTML=ico;else b.children[0].textContent=ico;
+    b.children[1].textContent=title;b.children[2].textContent=sub||'';
+    b.onclick=fn;return b;
+  };
+
   /* Classwise Mock Test folder (bina subfolder wala) alag panel nahi; uske test class ke Mock Test tab me */
   const merged=f=>f.kind==='cwmock'&&f.section==='free'&&!!map[f.parentId]&&!F.some(x=>x.parentId===f.id);
   const itemCount=f=>I.filter(x=>x.folderId===f.id&&isLive(x)).length+F.filter(x=>x.parentId===f.id).reduce((n,x)=>n+(merged(x)?itemCount(x):1),0);
@@ -260,9 +269,10 @@ function render({F,I,S}){
     if(id.startsWith('cms-')){
       const host=$(parentSec(f));
       if(host&&!merged(f)){const n=itemCount(f);
-        const pn=panel(f.icon||ICON.folder,f.title,(f.desc||'')+(f.desc?' • ':'')+n+' items',()=>{const s=$(id);if(s&&s.querySelector(':scope > .rvs-tabs'))pickTab(s,0);show(id)});
+        const grid=!f.parentId&&f.section==='free'&&host.querySelector(':scope > .grid');
+        const pn=(grid?tile:panel)(f.icon||ICON.folder,f.title,(f.desc||'')+(f.desc?' • ':'')+n+' items',()=>{const s=$(id);if(s&&s.querySelector(':scope > .rvs-tabs'))pickTab(s,0);show(id)});
         if(f.kind==='cwmock')pn.dataset.tab=3;
-        host.appendChild(pn);}
+        (grid||host).appendChild(pn);}
     }
     else if(!f.parentId){const p=staticPanels[id];if(p&&p.parentNode){p.parentNode.appendChild(p);   /* purana folder panel: admin ke order me */
       /* FIX: admin me naam/description edit karne par purane folder ka panel, heading aur breadcrumb bhi badlo.
