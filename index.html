@@ -1783,8 +1783,8 @@ Object.keys(KM.kruti.keys).forEach(function(k){var c=k2c(k),o=KM.kruti.keys[k],g
 var ALT={};KM.kruti.alt.forEach(function(a){ALT[String.fromCharCode(+a[0])]=a[1];TB.kruti[String.fromCharCode(+a[0])]=a[1]});
 var pi=0;
 function rem(v,p,ch,lay){
- var cbi=lay==='cbi',L=v.slice(0,p).replace(/\u200D$/,''),R=v.slice(p),l=L.slice(-1),o=TB[lay][ch];
- if(ch==='f'&&!cbi){pi=1;return[v,p]}
+ var cbi=lay==='cbi',L=v.slice(0,p).replace(/\u200D$/,''),R=v.slice(p),l,o=TB[lay][ch];if(/\u25CC\u093F$/.test(L)){L=L.slice(0,-2);pi=1}l=L.slice(-1);
+ if(ch==='f'&&!cbi){pi=1;L+='\u25CC\u093F';return[L+R,L.length]}
  var cK=o&&/[क-ह]$/.test(o),hK=o&&/[क-ह]्$/.test(o);
  if(pi&&!cK&&!hK&&!(ch==='k'&&/[क-ह]्$/.test(L))){L+='ि';pi=0;l=L.slice(-1)}
  if(ch==='k')L=/[क-ह]्$/.test(L)?L.slice(0,-1):l==='अ'?L.slice(0,-1)+'आ':L+'ा';
@@ -1802,7 +1802,7 @@ function rem(v,p,ch,lay){
  if(/[क-ह]्$/.test(L)&&!/^[क-ह]/.test(R))L+='\u200D';
  return[L+R,L.length];
 }
-function replay(str,lay){var sv=pi,v='',p=0;pi=0;Array.from(str).forEach(function(c){var r=rem(v,p,c,lay);v=r[0];p=r[1]});if(pi)v+='ि';pi=sv;return v.replace(/\u200D/g,'')}
+function replay(str,lay){var sv=pi,v='',p=0;pi=0;Array.from(str).forEach(function(c){var r=rem(v,p,c,lay);v=r[0];p=r[1]});if(pi)v=v.replace(/\u25CC\u093F$/,'')+'ि';pi=sv;return v.replace(/\u200D/g,'')}
 /* reverse: unicode -> US chars (Kruti/GAIL/CBI) */
 var FULL={},HK={};
 CONS.split(' ').forEach(function(t){var c=Array.from(t);if(/[क-ह]/.test(c[1]))FULL[c[1]]=c[0]});
@@ -2011,7 +2011,7 @@ function gOver(){var g=game;g.over=true;cancelAnimationFrame(g.raf);var key='RVS
  $('gAg').onclick=function(){gameStart(g.type)};$('gBk').onclick=function(){gameStop();setup()}}
 var PT={hi:[HP.slice(0,5).join(' '),HP.slice(5,10).join(' '),HP.slice(8,13).join(' ')],en:[EP.slice(0,4).join(' '),EP.slice(4,8).join(' ')]};
 function units(){return false}
-function uni(v){return st.lang==='hi'?v.normalize('NFD').replace(/\u200D/g,''):v}
+function uni(v){return st.lang==='hi'?v.normalize('NFD').replace(/\u200D/g,'').replace(/\u25CC\u093F$/,''):v}
 function begin0(c){cfg=c;kchk();start()}
 function startTest(){begin0({text:PT[st.lang][st.pi],mins:st.mins,exam:st.exam,label:''})}
 /* exam-wise practice sets: [tab, en min, hi min, en chars, hi chars, pattern note] in EXAMS order */
@@ -2092,6 +2092,7 @@ function start(rs){
   var removed=ov.length-a-b,ins=nv.slice(a,nv.length-b);
   if(!ins){
    if(cfg.keys){ta.value=ov;ta.setSelectionRange(ov.length,ov.length);return}
+   if(ov.slice(a)==='ि'&&nv.charAt(a-1)==='\u25CC'){nv=nv.slice(0,a-1)+nv.slice(a);ta.value=nv;ta.setSelectionRange(a-1,a-1)}
    if(ov.charAt(a)==='\u200D'&&nv.charAt(a-1)==='्'){nv=nv.slice(0,a-1)+nv.slice(a);ta.value=nv;ta.setSelectionRange(a-1,a-1)}
    run.bs++;pi=0;run.prev=nv;run.comp=false;begin();onIn();return}
   if(!mapped&&!cfg.keys){run.prev=nv;onIn();return}
