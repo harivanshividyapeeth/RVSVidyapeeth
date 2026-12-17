@@ -229,7 +229,7 @@ function render({F,I,S}){
   const staticPanels={};
   ['freeclasses','mock'].forEach(r=>{const s=$(r);if(!s)return;[...s.children].forEach(p=>{
     if(!p.classList||!p.classList.contains('panel')||p.dataset.cms)return;
-    const m=/show\('([\w-]+)'\)/.exec(p.getAttribute('onclick')||'');if(!m)return;
+    const m=/show\('([\w-]+)'\)/.exec(p.getAttribute('onclick')||'');if(!m||m[1].startsWith('mock-dyn-'))return;
     p.style.display='';staticPanels[m[1]]=p;
     if(managed.has(r)&&!F.some(f=>!f.parentId&&f.slug===m[1]))p.style.display='none';
   })});
@@ -239,15 +239,6 @@ function render({F,I,S}){
     d.innerHTML='<span class="ico"></span><div><strong></strong><small></small></div><span class="arrow">›</span>';
     if(/^<svg/.test(ico))d.children[0].innerHTML=ico;else d.children[0].textContent=ico;   /* apna icon = SVG, admin ka emoji = text */d.querySelector('strong').textContent=title;d.querySelector('small').textContent=sub||'';
     d.onclick=fn;return d;
-  };
-
-  /* Free Classes ke main folders: Explore jaisa tile */
-  const tile=(ico,title,sub,fn)=>{
-    const b=document.createElement('button');b.type='button';b.className='tile';b.dataset.cms=1;
-    b.innerHTML='<span class="ico"></span><strong></strong><p></p>';
-    if(/^<svg/.test(ico))b.children[0].innerHTML=ico;else b.children[0].textContent=ico;
-    b.children[1].textContent=title;b.children[2].textContent=sub||'';
-    b.onclick=fn;return b;
   };
 
   /* Classwise Mock Test folder (bina subfolder wala) alag panel nahi; uske test class ke Mock Test tab me */
@@ -269,10 +260,9 @@ function render({F,I,S}){
     if(id.startsWith('cms-')){
       const host=$(parentSec(f));
       if(host&&!merged(f)){const n=itemCount(f);
-        const grid=!f.parentId&&f.section==='free'&&host.querySelector(':scope > .grid');
-        const pn=(grid?tile:panel)(grid?ICON.folder:(f.icon||ICON.folder),f.title,(f.desc||'')+(f.desc?' • ':'')+n+' items',()=>{const s=$(id);if(s&&s.querySelector(':scope > .rvs-tabs'))pickTab(s,0);show(id)});
+        const pn=panel(f.icon||ICON.folder,f.title,(f.desc||'')+(f.desc?' • ':'')+n+' items',()=>{const s=$(id);if(s&&s.querySelector(':scope > .rvs-tabs'))pickTab(s,0);show(id)});
         if(f.kind==='cwmock')pn.dataset.tab=3;
-        (grid||host).appendChild(pn);}
+        host.appendChild(pn);}
     }
     else if(!f.parentId){const p=staticPanels[id];if(p&&p.parentNode){p.parentNode.appendChild(p);   /* purana folder panel: admin ke order me */
       /* FIX: admin me naam/description edit karne par purane folder ka panel, heading aur breadcrumb bhi badlo.

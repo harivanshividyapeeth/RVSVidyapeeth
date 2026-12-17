@@ -995,7 +995,7 @@ async function cloneMock(it){
 function bulkMocks(folderId){
   const m=document.createElement('div');m.className='modal';
   m.innerHTML=`<form style="max-width:560px"><h3>Bulk upload mock tests</h3>
-    <label>Files (.xlsx, .xls, .csv, .json) - up to 8 at a time</label><input type="file" id="bf" multiple accept=".json,.xlsx,.xls,.csv">
+    <label>Files (.xlsx, .xls, .csv, .json) - up to 60 at a time (approval uploaders: 8)</label><input type="file" id="bf" multiple accept=".json,.xlsx,.xls,.csv">
     <div class="hint">Each file becomes one mock. The title is taken from the file name. The duration must be in each Excel file (Settings sheet), or you can enter one duration below for all files.</div>
     <label>Mock duration for all files (minutes, optional)</label><input id="bm" type="number" min="1" max="600">
     <label>Negative marking for all files (optional)</label><input id="bn" placeholder="e.g. 0.25">
@@ -1003,19 +1003,23 @@ function bulkMocks(folderId){
     <div class="mb"><button type="button" class="btn ghost" id="x">Cancel</button><button class="btn gold" id="bgo">Upload</button></div></form>`;
   document.body.appendChild(m);m.querySelector('#x').onclick=()=>m.remove();
   m.querySelector('form').onsubmit=async e=>{e.preventDefault();
-    const files=[...m.querySelector('#bf').files],res=m.querySelector('#bres'),btn=m.querySelector('#bgo');
-    if(!files.length)return toast('Choose at least one file');if(files.length>8)return toast('Please choose at most 8 files at a time');
+    const files=[...m.querySelector('#bf').files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true})),res=m.querySelector('#bres'),btn=m.querySelector('#bgo');
+    if(!files.length)return toast('Choose at least one file');const max=editor?8:60;if(files.length>max)return toast('Please choose at most '+max+' files at a time');
     btn.disabled=true;res.textContent='Checking files…';
     try{
       const mins=m.querySelector('#bm').value.trim(),neg=m.querySelector('#bn').value.trim();if(neg)parseNeg(neg);
-      const ops=[],errs=[],t=Date.now();
+      const ops=[],errs=[],t=Date.now(),base=S.I.length;
       for(let k=0;k<files.length;k++){const f=files[k],title=f.name.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ').trim()||('Mock '+(k+1));
         try{const r=await uploadMock(f,null,{title,mins,exam:'',neg});const id='fb-'+t+'-'+k;
-          ops.push({t:'set',col:'mockfiles',id,data:{j:r.j,ts:t}},{t:'set',col:'cms_items',id:newId('cms_items'),data:{title,desc:'',kind:'test',url:id+'.json',folderId,order:S.I.length+k,published:m.querySelector('#bp').checked,mv:t}})}
+          ops.push({t:'set',col:'mockfiles',id,data:{j:r.j,ts:t}},{t:'set',col:'cms_items',id:newId('cms_items'),data:{title,desc:'',kind:'test',url:id+'.json',folderId,order:base+k,published:m.querySelector('#bp').checked,mv:t}})}
         catch(er){errs.push(f.name+': '+(er.message||er))}}
       if(errs.length){res.innerHTML=esc('Nothing was uploaded. Please fix these files and try again:').concat('<br>',errs.map(esc).join('<br>'));btn.disabled=false;return}
       if(editor&&opsSize(ops)>OPS_LIMIT){res.textContent='These files are too large for a single approval request. Please upload fewer files.';btn.disabled=false;return}
-      if(await submit(ops,'Bulk upload: '+files.length+' mock test(s)'))toast('Uploaded '+files.length+' mock(s) ✔');
+      let done=0,ok=true;
+      try{for(let p=0;p<ops.length;p+=16){const part=ops.slice(p,p+16);res.textContent='Uploading… '+done+' / '+files.length;
+        ok=await submit(part,'Bulk upload: '+part.length/2+' mock test(s)');done+=part.length/2}}
+      catch(er){throw new Error(done+' mock(s) saved, then upload stopped: '+(er.code||er.message)+'. Check the folder before retrying.')}
+      if(ok)toast('Uploaded '+done+' mock(s) ✔');
       m.remove();go();
     }catch(er){res.textContent=er.message||String(er);btn.disabled=false}};
 }
