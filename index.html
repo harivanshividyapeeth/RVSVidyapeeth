@@ -1783,7 +1783,7 @@ Object.keys(KM.kruti.keys).forEach(function(k){var c=k2c(k),o=KM.kruti.keys[k],g
 var ALT={};KM.kruti.alt.forEach(function(a){ALT[String.fromCharCode(+a[0])]=a[1];TB.kruti[String.fromCharCode(+a[0])]=a[1]});
 var pi=0;
 function rem(v,p,ch,lay){
- var cbi=lay==='cbi',L=v.slice(0,p),R=v.slice(p),l=L.slice(-1),o=TB[lay][ch];
+ var cbi=lay==='cbi',L=v.slice(0,p).replace(/\u200D$/,''),R=v.slice(p),l=L.slice(-1),o=TB[lay][ch];
  if(ch==='f'&&!cbi){pi=1;return[v,p]}
  var cK=o&&/[क-ह]$/.test(o),hK=o&&/[क-ह]्$/.test(o);
  if(pi&&!cK&&!hK&&!(ch==='k'&&/[क-ह]्$/.test(L))){L+='ि';pi=0;l=L.slice(-1)}
@@ -1799,9 +1799,10 @@ function rem(v,p,ch,lay){
  else if(ch==='z'&&/[क-ह]ि$/.test(L))L=L.slice(0,-1)+'्र'+'ि';
  else L+=(o!==undefined?o:ch);
  if(pi&&/[क-ह]$/.test(L)){L+='ि';pi=0}
+ if(/[क-ह]्$/.test(L)&&!/^[क-ह]/.test(R))L+='\u200D';
  return[L+R,L.length];
 }
-function replay(str,lay){var sv=pi,v='',p=0;pi=0;Array.from(str).forEach(function(c){var r=rem(v,p,c,lay);v=r[0];p=r[1]});if(pi)v+='ि';pi=sv;return v}
+function replay(str,lay){var sv=pi,v='',p=0;pi=0;Array.from(str).forEach(function(c){var r=rem(v,p,c,lay);v=r[0];p=r[1]});if(pi)v+='ि';pi=sv;return v.replace(/\u200D/g,'')}
 /* reverse: unicode -> US chars (Kruti/GAIL/CBI) */
 var FULL={},HK={};
 CONS.split(' ').forEach(function(t){var c=Array.from(t);if(/[क-ह]/.test(c[1]))FULL[c[1]]=c[0]});
@@ -1828,7 +1829,7 @@ function rkeys(t,lay){
   while(i<n){var two=i+1<n?P[i]+'्'+P[i+1]:'';
    if(two&&SPEC[two]){k+=SPEC[two];i+=2;if(i<n)return null;continue}
    if(two==='क्ष'){k+='{';i+=2;if(i>=n)k+='k';continue}
-   if(i<n-1){if(HK[P[i]])k+=HK[P[i]];else if(FULL[P[i]])k+=FULL[P[i]]+'+';else return null}else if(FULL[P[i]])k+=FULL[P[i]];else if(HK[P[i]])k+=HK[P[i]]+'k';else return null;
+   if(i<n-1){if(HK[P[i]])k+=HK[P[i]];else if(FULL[P[i]])k+=FULL[P[i]]+(PU['्']||'+');else return null}else if(FULL[P[i]])k+=FULL[P[i]];else if(HK[P[i]])k+=HK[P[i]]+'k';else return null;
    i++}
   if(rk)k+='z';
   var s=m[2],hi=s.indexOf('ि')>-1,sk='';Array.from(s).forEach(function(c){if(c!=='ि')sk+=SG[c]});
@@ -1922,7 +1923,7 @@ function resumeSaved(){var sv=getPaused();if(!sv)return;st.lang=sv.st.lang;st.la
 function eng(){return st.lang==='en'?'en':st.layout}
 function layName(){var a=LAY[st.lang].filter(function(x){return x[0]===st.layout})[0];return a?a[1]:''}
 function stop(){gameStop();clearInterval(tick);tick=null;run=null;window.__rvsTypingActive=false;closeDlg();document.body.classList.remove('rvs-hdroff')}
-function lab(code,sh){var l=eng(),o;if(l==='inscript')o=(sh?S:N)[code];else if(l==='en')o=US(code,sh);else{var c=US(code,sh);o=c===undefined?'':TB[l][c];if(o===undefined)o=c;if(l==='kruti'&&c)return(/^[ािीुूृॅॉॆॊेैोौंँः़्]/.test(o)?'◌':'')+o+'|'+c}return o?(/^[ािीुूृॅॉॆॊेैोौंँः़्]/.test(o)?'◌':'')+o:''}
+function lab(code,sh){var l=eng(),o;if(l==='inscript')o=(sh?S:N)[code];else if(l==='en')o=US(code,sh);else{var c=US(code,sh);o=c===undefined?'':TB[l][c];if(o===undefined)o=c;if(/[क-ह]्$/.test(o))o+='\u200D';if(l==='kruti'&&c)return(/^[ािीुूृॅॉॆॊेैोौंँः़्]/.test(o)?'◌':'')+o+'|'+c}return o?(/^[ािीुूृॅॉॆॊेैोौंँः़्]/.test(o)?'◌':'')+o:''}
 function kbHtml(){return ROWS.map(function(r){return'<div class="kr">'+r.map(function(c){var sp=c==='Space',sh=/Shift/.test(c),f=FC[c];var n=sh||sp?(sh?'Shift':'Space'):lab(c,0),s=sh||sp?'':lab(c,1);return'<div class="kb'+(f!==undefined?' f'+f:' fs')+(sp?' sp':'')+(sh?' sh':'')+'" data-c="'+c+'"><b>'+esc(n.split('|')[0])+'</b><i>'+esc(s.split('|')[0])+'</i></div>'}).join('')+'</div>'}).join('')}
 function opts(a,sel){return a.map(function(x){return'<option value="'+esc(x[0])+'"'+(x[0]===sel?' selected':'')+'>'+esc(x[1])+'</option>'}).join('')}
 var GAMES=[['balloon','🎈','Balloon Pop','Balloons rise. Pop them first.'],['bubble','🫧','Bubble Pop','Bubbles drift up. Type to pop.'],['fall','🌧','Falling Words','Words fall. Type them in time.']];
@@ -1972,7 +1973,7 @@ function setup(){
 var game=null;
 function gameStop(){if(game){cancelAnimationFrame(game.raf);game=null}}
 function gamePool(){var lay=eng(),hi=st.lang==='hi',src;
- if(st.gd==='let')src=hi?Array.from('कखगघचछजझटठडढतदनपफबभमयरलवशषसह'):Array.from('asdfghjklqwertyuiopzxcvbnm');
+ if(st.gd==='let')src=hi?Array.from('कखगघचछजझटठडढणतथदधनपफबभमयरलवशषसह'):Array.from('asdfghjklqwertyuiopzxcvbnm');
  else{src=[];pool(st.lang).forEach(function(t){t.replace(/[।.,]/g,'').split(' ').forEach(function(x){if(x&&src.indexOf(x)<0&&(hi?seg2(x)<=4:x.length<=6))src.push(x)})})}
  var out=[];src.forEach(function(t){var k=klist(lay,t);if(k&&k.length)out.push({text:t,keys:k})});return out}
 function gameStart(type){var P=gamePool();if(!P.length)return;
@@ -2010,7 +2011,7 @@ function gOver(){var g=game;g.over=true;cancelAnimationFrame(g.raf);var key='RVS
  $('gAg').onclick=function(){gameStart(g.type)};$('gBk').onclick=function(){gameStop();setup()}}
 var PT={hi:[HP.slice(0,5).join(' '),HP.slice(5,10).join(' '),HP.slice(8,13).join(' ')],en:[EP.slice(0,4).join(' '),EP.slice(4,8).join(' ')]};
 function units(){return false}
-function uni(v){return st.lang==='hi'?v.normalize('NFD'):v}
+function uni(v){return st.lang==='hi'?v.normalize('NFD').replace(/\u200D/g,''):v}
 function begin0(c){cfg=c;kchk();start()}
 function startTest(){begin0({text:PT[st.lang][st.pi],mins:st.mins,exam:st.exam,label:''})}
 /* exam-wise practice sets: [tab, en min, hi min, en chars, hi chars, pattern note] in EXAMS order */
@@ -2091,6 +2092,7 @@ function start(rs){
   var removed=ov.length-a-b,ins=nv.slice(a,nv.length-b);
   if(!ins){
    if(cfg.keys){ta.value=ov;ta.setSelectionRange(ov.length,ov.length);return}
+   if(ov.charAt(a)==='\u200D'&&nv.charAt(a-1)==='्'){nv=nv.slice(0,a-1)+nv.slice(a);ta.value=nv;ta.setSelectionRange(a-1,a-1)}
    run.bs++;pi=0;run.prev=nv;run.comp=false;begin();onIn();return}
   if(!mapped&&!cfg.keys){run.prev=nv;onIn();return}
   var v=ov.slice(0,a)+ov.slice(a+removed),p=a;
