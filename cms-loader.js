@@ -3,6 +3,7 @@
 import {collection,getDocs,getDoc,setDoc,doc} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 /* Rank/Percentile + online-only tests (rvs-rank.js). File na mile to bhi site normal chalti hai. */
+import('./rvs-tabs.js').catch(e=>console.warn('[RVS tabs] load failed:',e&&e.message||e));
 import('./rvs-nav.js').catch(e=>console.warn('[RVS nav] load failed:',e&&e.message||e));
 import('./rvs-sync.js').catch(e=>console.warn('[RVS sync] load failed:',e&&e.message||e));
 import('./rvs-testi.js').catch(e=>console.warn('[RVS reviews] load failed:',e&&e.message||e));
