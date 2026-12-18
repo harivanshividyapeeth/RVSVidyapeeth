@@ -47,6 +47,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 footer{text-align:center;color:#7b8494;font-size:12px;padding:25px}
 svg{max-width:100%;height:auto}
 @media(max-width:800px){.testgrid{grid-template-columns:1fr}.panel{position:static;order:-1}.stats{grid-template-columns:repeat(2,1fr)}.options{grid-template-columns:1fr}.question{padding:17px}.qtext{font-size:17px}.palette{grid-template-columns:repeat(10,1fr)}}
+.qimg{margin:10px 0 4px}.qimg img,.qoi{max-width:100%;height:auto;display:block;background:#fff;border:1px solid #d7deea;border-radius:8px}.qoi{max-height:170px;object-fit:contain;margin:4px 0}
 </style>
 </head>
 <body>
@@ -135,6 +136,8 @@ const questions = {{QUESTIONS}};
 
 const topicNames={{TOPICS}};
 const explanations={{EXPLS}};
+function IM(s){return s?'<div class="qimg"><img src="'+s+'" alt="Figure"></div>':''}
+function OH(q,i){return q.oi&&q.oi[i]?'<img class="qoi" src="'+q.oi[i]+'" alt="Option">':q.o[i]}
 
 const letters=["A","B","C","D"];
 const NEG={{NEG}},NEGF="{{NEGF}}";
@@ -175,9 +178,9 @@ function render(){
  const q=questions[current],st=state[current];
  $("qNumber").textContent=`Question ${current+1} of ${questions.length}`;
  $("qState").textContent=st.answer===null?"Not answered":st.review?"Answered · Review marked":"Answered";
- $("qText").innerHTML=(english?q.e:q.h)+(q.diagram?diagram(q.diagram):"");
+ $("qText").innerHTML=(english?q.e:q.h)+IM(q.i)+(q.diagram?diagram(q.diagram):"");
  $("options").innerHTML="";
- q.o.forEach((opt,i)=>{let lab=document.createElement("label");lab.className="option"+(st.answer===i?" selected":"");lab.innerHTML=`<input type="radio" name="option" ${st.answer===i?"checked":""}><span><b>${letters[i]}.</b> ${opt}</span>`;lab.addEventListener("click",()=>{st.answer=i;st.saved=false;render()});$("options").appendChild(lab)});
+ q.o.forEach((opt,i)=>{let lab=document.createElement("label");lab.className="option"+(st.answer===i?" selected":"");lab.innerHTML=`<input type="radio" name="option" ${st.answer===i?"checked":""}><span><b>${letters[i]}.</b> ${OH(q,i)}</span>`;lab.addEventListener("click",()=>{st.answer=i;st.saved=false;render()});$("options").appendChild(lab)});
  $("translateBtn").textContent=english?"Show Hindi":"Translate to English";
  $("reviewBtn").textContent=st.review?"Remove Review Mark":"Mark for Review";
  $("prevBtn").disabled=current===0;$("nextBtn").disabled=current===questions.length-1;
@@ -199,7 +202,7 @@ let right=valid.filter(x=>x.s.answer===x.q.a).length,wrong=valid.filter(x=>x.s.a
 $("resultSummary").textContent=(auto?"Time is over. Your test was submitted automatically. ":"Test submitted. ")+`You attempted ${attempted} of ${valid.length} scored questions.`;
 const topics=[...new Set(topicNames)];
 $("topicAnalysis").innerHTML=topics.map(topic=>{let ids=questions.map((q,i)=>({q,i})).filter(x=>topicNames[x.i]===topic);let att=ids.filter(x=>state[x.i].answer!==null),cr=att.filter(x=>state[x.i].answer===x.q.a).length;let pct=att.length?cr/att.length*100:null;let cls=pct===null?"notattempted":pct>=70?"strong":pct>=50?"developing":"weak";let label=pct===null?"Not Attempted":pct>=70?"Strong":pct>=50?"Developing":"Needs Improvement";return `<div class="topic-card"><div><strong>${topic}</strong><span class="small">${cr} correct / ${att.length} attempted · ${ids.length} scored questions in this paper</span></div><div style="text-align:right"><span class="topic-status ${cls}">${label}</span><div><b>${pct===null?"—":pct.toFixed(0)+"%"}</b></div></div></div>`}).join("");
-$("analysis").innerHTML=questions.map((q,i)=>{let st=state[i],cls=st.answer===q.a?"correct":st.answer===null?"unanswered":"wrong";let status=st.answer===null?"Not attempted":st.answer===q.a?"Correct":"Incorrect";return `<div class="analysis-item ${cls}"><h4>Q${i+1}. ${q.h}</h4><div class="small">Topic: <b>${topicNames[i]}</b></div><div><b>Status:</b> ${status}${st.review?" · Marked for review":""}</div><div>Your answer: <b>${st.answer===null?"Not answered":letters[st.answer]+". "+q.o[st.answer]}</b></div><div>Correct answer: <b class="good">${letters[q.a]}. ${q.o[q.a]}</b></div><div class="optrev">${q.o.map((o,j)=>`<div class="or ${j===q.a?"or-c":""} ${j===st.answer?(j===q.a?"or-y":"or-n"):""}"><b>${letters[j]}.</b> ${o}${j===st.answer?" <span class='or-tag'>✔ Your answer</span>":""}${j===q.a?" <span class='or-tag g'>✓ Correct</span>":""}</div>`).join("")}</div><div class="solution"><b>Explanation / व्याख्या</b><br>${explanations[i][0]}<br><br><b>Quick Tip</b><br>${explanations[i][1]}</div></div>`}).join("");
+$("analysis").innerHTML=questions.map((q,i)=>{let st=state[i],cls=st.answer===q.a?"correct":st.answer===null?"unanswered":"wrong";let status=st.answer===null?"Not attempted":st.answer===q.a?"Correct":"Incorrect";return `<div class="analysis-item ${cls}"><h4>Q${i+1}. ${q.h}</h4>${IM(q.i)}<div class="small">Topic: <b>${topicNames[i]}</b></div><div><b>Status:</b> ${status}${st.review?" · Marked for review":""}</div><div>Your answer: <b>${st.answer===null?"Not answered":letters[st.answer]+". "+q.o[st.answer]}</b></div><div>Correct answer: <b class="good">${letters[q.a]}. ${q.o[q.a]}</b></div><div class="optrev">${q.o.map((o,j)=>`<div class="or ${j===q.a?"or-c":""} ${j===st.answer?(j===q.a?"or-y":"or-n"):""}"><b>${letters[j]}.</b> ${OH(q,j)}${j===st.answer?" <span class='or-tag'>✔ Your answer</span>":""}${j===q.a?" <span class='or-tag g'>✓ Correct</span>":""}</div>`).join("")}</div><div class="solution"><b>Explanation / व्याख्या</b><br>${explanations[i][0]}${IM(explanations[i][2])}<br><br><b>Quick Tip</b><br>${explanations[i][1]}</div></div>`}).join("");
 $("scoreNote").innerHTML=`<b>Marking scheme:</b> +1 for correct, ${NEG>0?"−"+NEGF+" for wrong":"no deduction for wrong answers"}, 0 for unattempted.<br><b>Final calculation:</b> ${right} − (${wrong} × ${NEG>0?NEGF:"0"}) = <b>${score.toFixed(2)} marks</b> out of ${valid.length}.<br><b>Accuracy:</b> Correct ÷ Attempted × 100 = ${accuracy.toFixed(2)}%.<br><b>Review:</b> ${state.filter(x=>x.review).length} question(s) marked for review. `;
 $("stats").innerHTML=[["Final Score",score.toFixed(2)+"/"+valid.length],["Correct",right],["Wrong",wrong],["Unattempted",un],["Accuracy",accuracy.toFixed(2)+"%"]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");
 finalResult={score:score.toFixed(2),total:valid.length,right,wrong,unattempted:un,accuracy:accuracy.toFixed(2),attempted,review:state.filter(x=>x.review).length,auto};
@@ -564,9 +567,9 @@ body.exam-active #test .testgrid{top:108px!important}
    if(pos>=list.length)return done();
    var i=list[pos],q=questions[i],p=picks[i],has=p!==undefined;
    box.innerHTML='<div class="pr-card"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+title+' \u00B7 '+(pos+1)+' / '+list.length+'</b><button id="prX">Close</button></div>'
-    +'<p style="margin:12px 0"><b>Q'+(i+1)+'.</b> '+(eng?q.e:q.h)+'</p>'
-    +q.o.map(function(o,k){var cls=has?(k===q.a?' ok':(k===p?' no':'')):'';return '<div class="pr-opt'+cls+'" data-k="'+k+'"><b>'+letters[k]+'.</b> '+o+'</div>'}).join('')
-    +(has?'<div class="pr-sol"><b>'+(p===q.a?'\u2714 Correct':'\u2716 Incorrect')+'</b><br>'+explanations[i][0]+(explanations[i][1]?'<br><br><b>Quick Tip</b><br>'+explanations[i][1]:'')+'</div>':'<div class="small" style="margin-top:10px">Tap an option to check your answer.</div>')
+    +'<p style="margin:12px 0"><b>Q'+(i+1)+'.</b> '+(eng?q.e:q.h)+'</p>'+IM(q.i)
+    +q.o.map(function(o,k){var cls=has?(k===q.a?' ok':(k===p?' no':'')):'';return '<div class="pr-opt'+cls+'" data-k="'+k+'"><b>'+letters[k]+'.</b> '+OH(q,k)+'</div>'}).join('')
+    +(has?'<div class="pr-sol"><b>'+(p===q.a?'\u2714 Correct':'\u2716 Incorrect')+'</b><br>'+explanations[i][0]+IM(explanations[i][2])+(explanations[i][1]?'<br><br><b>Quick Tip</b><br>'+explanations[i][1]:'')+'</div>':'<div class="small" style="margin-top:10px">Tap an option to check your answer.</div>')
     +'<div class="pr-nav"><button id="prL">'+(eng?'\u0939\u093F\u0902\u0926\u0940':'English')+'</button><button id="prP"'+(pos===0?' disabled':'')+'>Previous</button><button id="prN">'+(pos===list.length-1?'Finish':'Next')+'</button></div></div>';
    document.getElementById('prX').onclick=function(){box.remove()};
    document.getElementById('prL').onclick=function(){eng=!eng;draw()};

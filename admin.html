@@ -420,11 +420,73 @@ function folderForm(section,parentId,x){
     if(isNewClass&&cw){(async()=>{try{const id1=newId('cms_folders');if(await submit([{t:'set',col:'cms_folders',id:id1,data:doc0},{t:'set',col:'cms_folders',id:newId('cms_folders'),data:cwDoc(section,id1)}],'New class folder: '+doc0.title))toast('Saved ✔');go()}catch(e){toast('Save fail: '+(e.code||e.message))}})();return}
     save('cms_folders',x?.id,doc0)});
 }
+/* ===== Excel ke andar rakhi images (Question_Image, Solution_Image, Option_A_Image...) nikalna =====
+   .xlsx asal me ek zip file hoti hai; images "xl/media" me rehti hain aur drawing xml batati hai ki kaun si image kis cell par hai.
+   Isme koi extra library nahi lagti (browser ka DecompressionStream use hota hai). */
+async function zipFiles(buf){
+  const u=new Uint8Array(buf),dv=new DataView(buf),td=new TextDecoder(),ent={};
+  let e=u.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw new Error('This is not a valid .xlsx file');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);
+  for(let i=0;i<n;i++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    const fl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true);
+    ent[td.decode(u.subarray(p+46,p+46+fl))]={m:dv.getUint16(p+10,true),cs:dv.getUint32(p+20,true),lo:dv.getUint32(p+42,true)};
+    p+=46+fl+xl+cl}
+  return{get:async name=>{const f=ent[name];if(!f)return null;
+    const s=f.lo+30+dv.getUint16(f.lo+26,true)+dv.getUint16(f.lo+28,true),raw=u.subarray(s,s+f.cs);
+    if(f.m===0)return raw;
+    if(typeof DecompressionStream!=='function')throw new Error('This browser cannot read images from Excel. Please use the latest Chrome.');
+    const ds=new DecompressionStream('deflate-raw'),w=ds.writable.getWriter();w.write(raw);w.close();
+    return new Uint8Array(await new Response(ds.readable).arrayBuffer())}}}
+async function packImg(bytes,mime){
+  /* Har image ko upload ke time chhota karte hain (chaudai max 700 px, WebP): mock ki file halki rehti hai aur Firestore ki 1 MB limit door rehti hai.
+     Agar naya roop chhota na bane ya browser WebP na bana sake, to asli image hi rakhte hain. */
+  if(typeof createImageBitmap==='function'){
+    try{const bm=await createImageBitmap(new Blob([bytes],{type:mime})),k=Math.min(1,700/bm.width),c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(bm.width*k));c.height=Math.max(1,Math.round(bm.height*k));
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);
+      const enc=(t,q)=>new Promise(r=>c.toBlob(r,t,q));
+      let b=await enc('image/webp',0.82);
+      if(!(b&&b.type==='image/webp'&&b.size<bytes.length*0.9)){b=null;if(bytes.length>200000){const jb=await enc('image/jpeg',0.85);if(jb&&jb.size<bytes.length)b=jb}}
+      if(b){bytes=new Uint8Array(await b.arrayBuffer());mime=b.type}}catch(e){}}
+  let s='';for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+  return 'data:'+mime+';base64,'+btoa(s)}
+/* return: { <sheet row index, header = 0>: {img, si, oi:[4]} } */
+async function xlsxImages(buf,heads){
+  const z=await zipFiles(buf),td=new TextDecoder(),txt=async n=>{const b=await z.get(n);return b?td.decode(b):''};
+  const out={},rels=(xml)=>{const m={},re=/<Relationship\b[^>]*>/g;let x;while((x=re.exec(xml))){const id=/\bId="([^"]+)"/.exec(x[0]),t=/\bTarget="([^"]+)"/.exec(x[0]),ty=/\bType="([^"]+)"/.exec(x[0]);if(id&&t)m[id[1]]={t:t[1],ty:ty?ty[1]:''}}return m};
+  const abs=(base,t)=>{if(t[0]==='/')return t.slice(1);const parts=base.split('/').slice(0,-1);t.split('/').forEach(s=>{if(s==='..')parts.pop();else if(s&&s!=='.')parts.push(s)});return parts.join('/')};
+  const wbx=await txt('xl/workbook.xml'),sh=/<sheet\b[^>]*>/.exec(wbx);if(!sh)return out;
+  const rid=/\br:id="([^"]+)"/.exec(sh[0]);if(!rid)return out;
+  const wr=rels(await txt('xl/_rels/workbook.xml.rels'));if(!wr[rid[1]])return out;
+  const sheet=abs('xl/workbook.xml',wr[rid[1]].t),sr=rels(await txt(sheet.replace(/([^/]+)$/,'_rels/$1.rels')));
+  const dr=Object.values(sr).find(x=>/\/drawing$/.test(x.ty));if(!dr)return out;
+  const dpath=abs(sheet,dr.t),dx=await txt(dpath);if(!dx)return out;
+  const drr=rels(await txt(dpath.replace(/([^/]+)$/,'_rels/$1.rels')));
+  const role=h=>{const k=String(h||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+    if(/^(solution|sol|explanation)(image|img|diagram|figure)$/.test(k))return'si';
+    const m=/^(?:option|opt)?([a-d])(?:image|img)$/.exec(k);if(m)return'o'+(m[1].charCodeAt(0)-97);
+    return'img'};
+  const MIME={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp'};
+  const re=/<(?:\w+:)?(oneCellAnchor|twoCellAnchor|absoluteAnchor)\b[\s\S]*?<\/(?:\w+:)?\1>/g;let a;
+  while((a=re.exec(dx))){
+    const fr=/<(?:\w+:)?from>[\s\S]*?<(?:\w+:)?col>(\d+)<\/(?:\w+:)?col>[\s\S]*?<(?:\w+:)?row>(\d+)<\/(?:\w+:)?row>/.exec(a[0]),em=/\br:embed="([^"]+)"/.exec(a[0]);
+    if(!fr||!em||!drr[em[1]])continue;
+    const col=+fr[1],row=+fr[2];if(row<1)continue;
+    const mp=abs(dpath,drr[em[1]].t),ext=(mp.split('.').pop()||'').toLowerCase();
+    if(!MIME[ext])throw new Error('Image format ".'+ext+'" is not supported. Please use PNG or JPG images.');
+    const bytes=await z.get(mp);if(!bytes)continue;
+    const r=role(heads[col]),o=out[row-1]||(out[row-1]={img:'',si:'',oi:['','','','']}),data=await packImg(bytes,MIME[ext]);
+    if(r==='img')o.img=data;else if(r==='si')o.si=data;else o.oi[+r[1]]=data}
+  return out}
 /* Excel/CSV -> mock JSON. Columns: Question_Hindi, Question_English, Option_A..D, Answer (A-D / 1-4), Topic, Solution, Trick */
 async function excelToMock(file,meta){
   if(!window.XLSX)throw new Error('Excel library failed to load');
-  const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
-  const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:'',raw:false});
+  const buf=await file.arrayBuffer(),wb=XLSX.read(buf,{type:'array'});
+  const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:'',raw:false,blankrows:true});
+  /* Images (xlsx only): row-wise Question_Image / Solution_Image / Option_A_Image... */
+  let IM={};if(/\.xlsx$/i.test(file.name)){const hd=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:false})[0]||[];IM=await xlsxImages(buf,hd)}
   const nk=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
   const g=(r,names)=>{for(const k of Object.keys(r)){if(names.includes(nk(k)))return String(r[k]).trim()}return''};
   const qs=[];
@@ -436,15 +498,16 @@ async function excelToMock(file,meta){
   if(!xExam)for(const r of rows){const v=g(r,['examname','exam']);if(v){xExam=v;break}}
   if(xNegS==='')for(const r of rows){const v=g(r,['negativemarking','negative','neg']);if(v!==''){xNegS=v;break}}
   rows.forEach((r,n)=>{
-    const h=g(r,['questionhindi','hindi','questionh','qh','h']),e=g(r,['questionenglish','english','questione','qe','question','e']);
+    let h=g(r,['questionhindi','hindi','questionh','qh','h']),e=g(r,['questionenglish','english','questione','qe','question','e']);
+    const im=IM[n]||{};if(!h&&!e&&im.img)h=e='See figure';
     if(!h&&!e)return;
-    const o=['a','b','c','d'].map(c=>g(r,['option'+c,'opt'+c,c]));
+    const o=['a','b','c','d'].map((c,k)=>g(r,['option'+c,'opt'+c,c])||(im.oi&&im.oi[k]?'ABCD'[k]:''));
     while(o.length>2&&!o[o.length-1])o.pop();
     const raw=g(r,['answer','ans','correct','correctanswer']).toUpperCase();
     const a=/^[A-D]$/.test(raw)?raw.charCodeAt(0)-65:/^[1-4]$/.test(raw)?+raw-1:-1;
     if(a<0||a>=o.length||!o[a])throw new Error('Row '+(n+2)+': Answer must be A, B, C or D (and that option must be filled)');
     if(o.filter(Boolean).length<2)throw new Error('Row '+(n+2)+': at least 2 options needed');
-    qs.push({h,e,o:o.map(x=>x||'-'),a,topic:g(r,['topic','subject','chapter'])||'General',sol:g(r,['solution','sol','explanation']),trick:g(r,['trick','shorttrick'])});
+    qs.push({h,e,o:o.map(x=>x||'-'),a,topic:g(r,['topic','subject','chapter'])||'General',sol:g(r,['solution','sol','explanation']),trick:g(r,['trick','shorttrick']),...(im.img?{img:im.img}:{}),...(im.si?{si:im.si}:{}),...(im.oi&&im.oi.some(Boolean)?{oi:im.oi}:{})});
   });
   if(!qs.length)throw new Error('No questions found in the file (check column names - download the template)');
   /* Duration priority: value entered in the panel > value in the Excel file. If both are empty, raise an error (no silent default) */
@@ -457,7 +520,7 @@ async function excelToMock(file,meta){
 }
 function downloadTemplate(){
   if(!window.XLSX)return toast('Excel library failed to load');
-  const H=['Question_Hindi','Question_English','Option_A','Option_B','Option_C','Option_D','Answer','Topic','Solution','Trick'];
+  const H=['Question_Hindi','Question_English','Option_A','Option_B','Option_C','Option_D','Answer','Topic','Solution','Trick','Question_Image'];
   const ws=XLSX.utils.aoa_to_sheet([H,['भारत की राजधानी क्या है?','What is the capital of India?','Mumbai','New Delhi','Kolkata','Chennai','B','Polity','New Delhi is the capital of India.','']]);
   ws['!cols']=H.map(()=>({wch:24}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Mock');
   const st=XLSX.utils.aoa_to_sheet([['Setting','Value','Note'],['Time_Minutes',30,'Mock duration in minutes (1-600)'],['Exam_Name','SSC CGL','Exam name (optional)'],['Negative_Marking',0.25,'Marks deducted per wrong answer as a decimal: 0, 0.25, 0.33, 0.5 or 1. Type 0.25 rather than 1/4 (Excel may turn fractions into dates). Optional: 0.25 is used if blank.']]);st['!cols']=[{wch:16},{wch:14},{wch:40}];XLSX.utils.book_append_sheet(wb,st,'Settings');XLSX.writeFile(wb,'RVS_Mock_Template.xlsx');
@@ -470,7 +533,7 @@ function previewMock(js){
   const m=document.createElement('div');m.className='modal';
   m.innerHTML=`<form style="max-width:640px"><h3>${esc(j.title||'Mock')}</h3><p class="hint">${esc(j.exam||'')} • ${qs.length} questions • ${esc(j.minutes||20)} min${j.neg!=null?' • negative '+esc(j.neg):''}${warn.length?' • ⚠ '+warn.length+' notes':''}</p>
    ${warn.length?`<div class="hint" style="color:#b42318;margin-bottom:8px">${warn.slice(0,12).map(esc).join('<br>')}${warn.length>12?'<br>…':''}</div>`:''}
-   ${qs.map((q,n)=>`<div class="card" style="padding:12px"><b>${n+1}. ${esc(q.h||q.e||'')}</b>${q.h&&q.e&&q.h!==q.e?`<div class="hint">${esc(q.e)}</div>`:''}
+   ${qs.map((q,n)=>`<div class="card" style="padding:12px"><b>${n+1}. ${esc(q.h||q.e||'')}</b>${q.h&&q.e&&q.h!==q.e?`<div class="hint">${esc(q.e)}</div>`:''}${/^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(q.img||'')?`<img src="${q.img}" style="max-width:100%;height:auto;display:block;margin:6px 0;border:1px solid #d7deea;border-radius:6px" alt="Question image">`:''}
      ${(q.o||[]).map((x,i)=>`<div style="padding:5px 8px;margin-top:4px;border-radius:8px;${i===+q.a?'background:#e8f6ee;font-weight:700':'background:#f6f7fa'}">${'ABCD'[i]||i+1}. ${esc(x)}${i===+q.a?' ✔':''}</div>`).join('')}
      ${q.topic?`<div class="hint">Topic: ${esc(q.topic)}</div>`:''}${q.sol?`<div class="hint">💡 ${esc(q.sol)}</div>`:''}${q.trick?`<div class="hint">⚡ ${esc(q.trick)}</div>`:''}</div>`).join('')}
    <div class="mb"><button type="button" class="btn ghost" id="x">Close</button></div></form>`;
@@ -485,6 +548,8 @@ async function uploadMock(file,oldUrl,meta){
   const qs=obj.questions;
   if(!Array.isArray(qs)||!qs.length)throw new Error('No questions in file');
   qs.forEach((q,n)=>{if(!(q.h||q.e)||!Array.isArray(q.o)||q.o.length<2||!(+q.a>=0&&+q.a<q.o.length))throw new Error('Check question '+(n+1))});
+  const okI=v=>/^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(v||'');
+  qs.forEach(q=>{if(q.img&&!okI(q.img))delete q.img;if(q.si&&!okI(q.si))delete q.si;if(q.oi&&!(Array.isArray(q.oi)&&q.oi.every(x=>!x||okI(x))))delete q.oi});
   const j=JSON.stringify(obj);
   if(new Blob([j]).size>1000000)throw new Error('File is larger than 1 MB');
   if(editor&&new Blob([j]).size>600000)throw new Error('File is larger than 600 KB (limit for approval requests)');
@@ -922,8 +987,9 @@ async function editQuestions(it){
   if(!cur)return toast('Mock file not found');
   let j;try{j=JSON.parse(cur.j)}catch(e){return toast('Cannot read this mock file')}
   const oldJ=cur.j;
-  const Q=(j.questions||[]).map(q=>({h:q.h||'',e:q.e||'',o:[0,1,2,3].map(k=>(q.o||[])[k]??''),a:Math.max(0,Math.min(3,+q.a||0)),topic:q.topic||'',sol:q.sol||'',trick:q.trick||''}));
-  const blk=(q,n)=>`<details class="card" data-q style="padding:10px;margin:8px 0"><summary><b>Q<span class="qn">${n}</span></b> <span class="hint">${esc(String(q.h||q.e||'').slice(0,70))}</span></summary>
+  const EX=(j.questions||[]).map(q=>({img:q.img,si:q.si,oi:q.oi}));   /* images text-editor me nahi dikhti, par save par waise hi bani rehti hain */
+  const Q=(j.questions||[]).map((q,n)=>({_i:n,h:q.h||'',e:q.e||'',o:[0,1,2,3].map(k=>(q.o||[])[k]??''),a:Math.max(0,Math.min(3,+q.a||0)),topic:q.topic||'',sol:q.sol||'',trick:q.trick||''}));
+  const blk=(q,n)=>`<details class="card" data-q data-i="${q._i==null?'':q._i}" style="padding:10px;margin:8px 0"><summary><b>Q<span class="qn">${n}</span></b> <span class="hint">${esc(String(q.h||q.e||'').slice(0,70))}</span></summary>
     <label>Question (Hindi)</label><textarea class="f-h" rows="2">${esc(q.h)}</textarea>
     <label>Question (English)</label><textarea class="f-e" rows="2">${esc(q.e)}</textarea>
     ${[0,1,2,3].map(k=>`<label>Option ${'ABCD'[k]}</label><input class="f-o" value="${esc(q.o[k])}">`).join('')}
@@ -964,7 +1030,8 @@ async function editQuestions(it){
         while(o.length>2&&!o[o.length-1])o.pop();
         if(o.filter(Boolean).length<2)return toast('Question '+(n+1)+': at least 2 options are required');
         if(!o[a])return toast('Question '+(n+1)+': the correct answer points to an empty option');
-        questions.push({h,e,o:o.map(x=>x||'-'),a,topic:g('.f-t')||'General',sol:g('.f-s'),trick:g('.f-k')})}
+        const ex=b.dataset.i?EX[+b.dataset.i]:null;
+        questions.push({h,e,o:o.map(x=>x||'-'),a,topic:g('.f-t')||'General',sol:g('.f-s'),trick:g('.f-k'),...(ex&&ex.img?{img:ex.img}:{}),...(ex&&ex.si?{si:ex.si}:{}),...(ex&&ex.oi?{oi:ex.oi}:{})})}
       if(!questions.length)return toast('A mock needs at least one question');
       const obj={title,exam:m.querySelector('#e-exam').value.trim()||'Mock Test',minutes:mins,questions};if(neg!==null)obj.neg=neg;
       const nj=JSON.stringify(obj),sz=new Blob([nj]).size;

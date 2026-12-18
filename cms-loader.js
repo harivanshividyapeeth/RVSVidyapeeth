@@ -147,10 +147,14 @@ async function jsonTest(url,mv){
   const mins=Math.max(1,Math.round(+j.minutes||20)),title=String(j.title||'Mock Test').slice(0,80),exam=String(j.exam||'Mock Test').slice(0,80);
   let neg=j.neg==null||j.neg===''?0.25:Number(j.neg);if(!(neg>=0&&neg<=1))neg=0.25;
   const near=(a,b)=>Math.abs(a-b)<0.002,negF=neg===0?'0':near(neg,0.25)?'1/4':near(neg,1/3)?'1/3':near(neg,0.5)?'1/2':neg===1?'1':String(+neg.toFixed(3));
-  const Q=qs.map(q=>{const o=(q.o||[]).slice(0,4).map(String);while(o.length<4)o.push('-');return{h:String(q.h||q.e||''),e:String(q.e||q.h||''),o,a:Math.max(0,Math.min(3,+q.a||0))}});
+  /* Images: sirf data:image (png/jpg/gif/webp) maane jate hain; baaki sab hata diya jata hai */
+  const okImg=v=>{v=String(v||'');return /^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(v)?v:''};
+  const PH=/^\s*see[\s_]*(the[\s_]*)?(question[\s_]*)?(image|img|figure|diagram)\s*\.?\s*$/i;   /* 'See Question_Image' jaisa placeholder text image ke saath na dikhe */
+  const Q=qs.map(q=>{const o=(q.o||[]).slice(0,4).map(String);while(o.length<4)o.push('-');const i=okImg(q.img),oi=[0,1,2,3].map(k=>okImg((q.oi||[])[k])),hh=String(q.h||q.e||''),ee=String(q.e||q.h||'');
+    return{h:i&&PH.test(hh)?'':hh,e:i&&PH.test(ee)?'':ee,o,a:Math.max(0,Math.min(3,+q.a||0)),i,...(oi.some(Boolean)?{oi}:{})}});
   const map={TITLE:esc(title),EXAM:esc(exam),TITLE_UP:title.toUpperCase().replace(/[\\"<>\r\n]/g,' '),
     SLUG:title.replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'')||'Mock',NQ:String(Q.length),NEG:String(neg),NEGF:negF,NEGEN:neg>0?'\u2212'+negF+' mark':'0 mark (no negative marking)',NEGHI:neg>0?'\u2212'+negF+' \u0905\u0902\u0915':'0 \u0905\u0902\u0915 (\u0928\u0947\u0917\u0947\u091f\u093f\u0935 \u092e\u093e\u0930\u094d\u0915\u093f\u0902\u0917 \u0928\u0939\u0940\u0902)',NEGSHORT:neg>0?'\u2212'+negF+' for each wrong answer':'No negative marking',MIN:String(mins),MMSS:mins+':00',SECONDS:String(mins*60),
-    QUESTIONS:js(Q),TOPICS:js(qs.map(q=>String(q.topic||'General'))),EXPLS:js(qs.map(q=>[String(q.sol||''),String(q.trick||'')]))};
+    QUESTIONS:js(Q),TOPICS:js(qs.map(q=>String(q.topic||'General'))),EXPLS:js(qs.map(q=>[String(q.sol||''),String(q.trick||''),okImg(q.si)]))};
   Object.keys(map).forEach(k=>{html=html.split('{{'+k+'}}').join(map[k])});
   return html;
 }
