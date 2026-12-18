@@ -109,10 +109,12 @@ const toLocal=m=>{if(!m)return'';const d=new Date(m);return new Date(m-d.getTime
 const sched=o=>({publishAt:o.publishAt?new Date(o.publishAt).getTime():null,unpublishAt:o.unpublishAt?new Date(o.unpublishAt).getTime():null});
 const stat=x=>x.published===false?'Hidden':(x.publishAt&&Date.now()<x.publishAt)?'Scheduled ⏱':(x.unpublishAt&&Date.now()>=x.unpublishAt)?'Expired':'Live';
    /* Surendra jaise editor: sab badlav admin ki approval ke liye 'pending' me jaate hain */
+/* Auto-check + auto-approve: galti na mile to itne minute baad request apne aap approve ho jati hai (0 = band) */
+const AUTO_APPROVE_MIN=5;let AUTO_T=null,AUTO_BUSY=false;const AUTO_SKIP=new Set();
 
 /* ---------- auth ---------- */
 onAuthStateChanged(auth,async u=>{
-  if(!u){clearCaches();$('app').hidden=true;$('login').hidden=false;return}
+  if(!u){clearInterval(AUTO_T);clearCaches();$('app').hidden=true;$('login').hidden=false;return}
   if((u.providerData||[]).some(p=>p&&p.providerId==='password')&&!u.emailVerified){let sent=true,code='';try{await sendEmailVerification(u)}catch(e){sent=false;code=(e&&e.code)||''}await signOut(auth);$('lerr').textContent=(sent?'Your email is not verified. A verification link has been sent to '+(u.email||'')+' (check Spam too). Verify it and log in again.':'Your email is not verified'+(code==='auth/too-many-requests'?' (a verification link was already sent, check Inbox/Spam).':' (could not send the link: '+code+').'))+' Or use "Login with Google".';return}
   let uploader=false;
   try{await getDocs(query(collection(db,'results'),limit(1)))}   // read allowed only for admin emails (see firestore.rules)
@@ -121,6 +123,7 @@ onAuthStateChanged(auth,async u=>{
     if(!uploader){console.error('[admin] access check:',e);await signOut(auth);const c=(e&&e.code)||'';$('lerr').textContent=c==='permission-denied'?'This account is not an admin, or Firestore rules / App Check is blocking access. (permission-denied)':'Admin check failed: '+(c||(e&&e.message)||'unknown')+'. Check your internet / App Check.';return}}
   editor=uploader;if(!uploader){try{const pc=(await getCountFromServer(query(collection(db,'pending'),where('status','==','pending')))).data().count;TABS.appr='✅ Approvals'+(pc?' ('+pc+')':'')}catch(e){}}
   $('who').textContent=u.email;$('login').hidden=true;$('app').hidden=false;
+  clearInterval(AUTO_T);if(!uploader&&AUTO_APPROVE_MIN){setTimeout(autoApproveRun,8000);AUTO_T=setInterval(autoApproveRun,30000)}
   $('tabs').innerHTML=Object.entries(TABS).filter(([k])=>uploader?(k==='mock'||k==='free'||k==='myreq'):k!=='myreq').map(([k,v])=>`<button data-t="${k}">${v}</button>`).join('');
   $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.t;S.cur='';go()}};
   S.tab=uploader?'mock':'free';S.cur='';
@@ -154,7 +157,8 @@ const newId=col=>doc(collection(db,col)).id;
 const titleOf=id=>(S.F.concat(S.I).find(x=>x.id===id)||{}).title||id;
 async function applyOps(ops){const b=writeBatch(db);ops.forEach(o=>{const r=doc(db,o.col,o.id);o.t==='del'?b.delete(r):b.set(r,o.data,{merge:!!o.m})});await b.commit()}
 async function submit(ops,title){
-  if(editor){await addDoc(collection(db,'pending'),{by:auth.currentUser.email,uid:auth.currentUser.uid,title:String(title||'Change').slice(0,150),ops:JSON.stringify(ops),status:'pending',ts:Date.now()});toast('Sent to admin for approval ⏳');return false}
+  if(editor){const c=checkOps(ops);if(c.E.length){showCheck(c,title);const er=new Error('Auto-check failed');er.code='Auto-check found mistakes (see the list)';throw er}
+    await addDoc(collection(db,'pending'),{by:auth.currentUser.email,uid:auth.currentUser.uid,title:String(title||'Change').slice(0,150),ops:JSON.stringify(ops),status:'pending',ts:Date.now()});toast(AUTO_APPROVE_MIN?'Auto-check passed ✔ Sent for approval ⏳':'Sent to admin for approval ⏳');return false}
   await applyOps(ops);await load();publishBundle();logAct(title);return true;
 }
 async function save(col,id,data){
@@ -203,6 +207,95 @@ function opLines(ops){
     L.push(s)});
   return L;
 }
+/* ---------- Auto-check: badlav me galti hai ya nahi ---------- */
+/* E = galti (bhejne/auto-approve se rokti hai) | W = chetavni (sirf dikhati hai) | M = sirf admin haath se approve kare (jaise delete) */
+const SEE_IMG=/^\s*see[\s_]*(the[\s_]*)?(question[\s_]*)?(image|img|figure|diagram)\s*\.?\s*$/i;
+const IMG_OK=v=>/^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(v||'');
+function checkMock(j,E,W,tag){
+  const P=n=>tag+'Q'+n+': ';
+  if(!String(j.title||'').trim())E.push(tag+'Mock title is empty');
+  const mins=+j.minutes;if(!(mins>=1&&mins<=600))E.push(tag+'Mock duration must be between 1 and 600 minutes');
+  if(j.neg!=null&&!(+j.neg>=0&&+j.neg<=1))E.push(tag+'Negative marking must be between 0 and 1');
+  const qs=Array.isArray(j.questions)?j.questions:[];
+  if(!qs.length){E.push(tag+'The mock has no questions');return}
+  const seen={},ans=[];let noSol=0;
+  qs.forEach((q,i)=>{const n=i+1,h=String(q.h||'').trim(),e=String(q.e||'').trim(),o=Array.isArray(q.o)?q.o.map(x=>String(x==null?'':x).trim()):[];
+    if(!h&&!e&&!q.img)E.push(P(n)+'the question is empty');
+    if((SEE_IMG.test(h)||SEE_IMG.test(e))&&!q.img)E.push(P(n)+'it says "See Question_Image" but no image came with it');
+    if(q.img&&!IMG_OK(q.img))E.push(P(n)+'the image is not a valid picture');
+    if(q.si&&!IMG_OK(q.si))E.push(P(n)+'the solution image is not a valid picture');
+    const good=o.filter(x=>x&&x!=='-');if(o.length<2||good.length<2)E.push(P(n)+'at least 2 options are required');
+    const a=+q.a;if(!Number.isInteger(a)||a<0||a>=o.length||!o[a]||o[a]==='-')E.push(P(n)+'the correct answer points to an empty or missing option');
+    else ans.push(a);
+    const lc=good.map(x=>x.toLowerCase());if(new Set(lc).size<lc.length)W.push(P(n)+'two options are the same');
+    const key=(e||h).toLowerCase();if(key&&!SEE_IMG.test(key)){if(key in seen)W.push(P(n)+'same question as Q'+seen[key]);else seen[key]=n}
+    if(!String(q.sol||'').trim()&&!q.si)noSol++});
+  if(noSol)W.push(tag+noSol+' question(s) have no solution');
+  if(qs.length>=10&&ans.length===qs.length&&new Set(ans).size===1)W.push(tag+'every correct answer is the same option, please check the Answer column')
+}
+function checkOps(ops){
+  const E=[],W=[],M=[];
+  if(!Array.isArray(ops)||!ops.length)return{E:['The request is empty'],W,M};
+  ops.forEach(o=>{
+    if(!o||(o.t!=='set'&&o.t!=='del')){E.push('Unknown kind of change');return}
+    if(!o.id||typeof o.id!=='string'||!/^[\w.\-]+$/.test(o.id)){E.push('A change has a missing or invalid id');return}
+    if(!['cms_items','cms_folders','mockfiles'].includes(o.col)){M.push('A change in "'+esc(String(o.col))+'" needs the admin');return}
+    if(o.t==='del'){M.push('Delete: '+esc(titleOf(o.id))+' (deletes always wait for the admin)');return}
+    const d=o.data;if(!d||typeof d!=='object'){E.push('A change has no data');return}
+    if(o.col==='mockfiles'){
+      if(/__prev$/.test(o.id))return;   /* purana version (backup) */
+      let j;try{j=JSON.parse(d.j)}catch(e){E.push('Mock file is broken (cannot be read)');return}
+      checkMock(j,E,W,'['+String(j.title||o.id).slice(0,40)+'] ');return}
+    const nm=String(d.title||titleOf(o.id)).slice(0,40),keys=Object.keys(d);
+    if(keys.join()==='order'){if(typeof d.order!=='number')E.push('Order of "'+nm+'" is not a number');return}
+    if(keys.join()==='mv')return;
+    if('title' in d&&!String(d.title).trim())E.push('A title is empty');
+    if(o.col==='cms_items'){
+      const kind=d.kind||(S.I.find(x=>x.id===o.id)||{}).kind;
+      if('url' in d){const u=String(d.url||'').trim();
+        if(!u&&kind)E.push('"'+nm+'": the link/URL is empty');
+        else if(u&&kind==='test'&&!/^[\w.\-\/]+\.json$/i.test(u)&&!/^https?:\/\//i.test(u))E.push('"'+nm+'": a mock link must be a .json file name');
+        else if(u&&kind&&kind!=='test'&&!/^https?:\/\//i.test(u))E.push('"'+nm+'": the link must start with https://');
+        else if(u&&kind==='video'&&!/(youtube\.com|youtu\.be)/i.test(u))W.push('"'+nm+'": this is not a YouTube link')}
+      if('folderId' in d&&d.folderId&&!S.F.some(f=>f.id===d.folderId)&&!ops.some(x=>x.col==='cms_folders'&&x.id===d.folderId))W.push('"'+nm+'": the folder was not found')}
+    if(d.publishAt&&d.unpublishAt&&+d.unpublishAt<=+d.publishAt)E.push('"'+nm+'": the hide time is before the go-live time');
+    else if(d.unpublishAt&&+d.unpublishAt<Date.now())W.push('"'+nm+'": the hide time has already passed')
+  });
+  return{E,W,M}
+}
+function showCheck(c,title){
+  const m=document.createElement('div');m.className='modal';
+  m.innerHTML='<form><h3>❌ Auto-check found mistakes</h3><p class="hint">Nothing was sent. Please fix these and save again.</p><div class="hint" style="margin-bottom:6px">'+esc(title||'')+'</div><ul style="margin:6px 0;padding-left:18px;font-size:13px">'+c.E.slice(0,12).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(c.E.length>12?'<p class="hint">…and '+(c.E.length-12)+' more</p>':'')+'<div class="mb"><button type="button" class="btn gold" id="x">OK</button></div></form>';
+  document.body.appendChild(m);m.querySelector('#x').onclick=()=>m.remove()}
+function checkBox(c,r){
+  const li=a=>'<ul style="margin:4px 0 0;padding-left:18px">'+a.slice(0,8).map(x=>'<li>'+esc(x)+'</li>').join('')+(a.length>8?'<li>…and '+(a.length-8)+' more</li>':'')+'</ul>';
+  let h='';
+  if(c.E.length)h+='<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#fde8e8;border:1px solid #e0a0a0;font-size:12.5px"><b>❌ Auto-check found mistakes — it will NOT auto-approve</b>'+li(c.E)+'</div>';
+  if(c.M.length)h+='<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#fff4d9;border:1px solid #d5a642;font-size:12.5px"><b>🖐 Needs your approval (no auto-approve)</b><ul style="margin:4px 0 0;padding-left:18px">'+c.M.slice(0,8).map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+  if(c.W.length)h+='<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#fff9e6;border:1px solid #e6d28a;font-size:12.5px"><b>⚠ Please look at these</b>'+li(c.W)+'</div>';
+  if(!c.E.length&&!c.M.length&&AUTO_APPROVE_MIN){const at=(+r.ts||Date.now())+AUTO_APPROVE_MIN*60000,left=Math.max(0,Math.ceil((at-Date.now())/60000));
+    h+='<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#e6f6ea;border:1px solid #8fcea0;font-size:12.5px"><b>✅ Auto-check passed</b> — '+(left?'auto-approves at '+new Date(at).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})+' (in about '+left+' min) unless you reject it.':'it will be approved automatically in a moment.')+'</div>'}
+  return h}
+/* Admin ka panel khula ho to har 30 second me dekhta hai: jo request AUTO_APPROVE_MIN minute purani hai aur galti-rahit hai use approve kar deta hai */
+async function autoApproveRun(){
+  if(editor||!AUTO_APPROVE_MIN||AUTO_BUSY||!auth.currentUser)return;
+  AUTO_BUSY=true;
+  try{
+    const q=await getDocs(query(collection(db,'pending'),where('status','==','pending'),limit(50)));
+    const due=q.docs.map(d=>({id:d.id,...d.data()})).filter(r=>+r.ts&&Date.now()-r.ts>=AUTO_APPROVE_MIN*60000&&!AUTO_SKIP.has(r.id)).sort((x,y)=>x.ts-y.ts);
+    let n=0;
+    for(const r of due){
+      let ops;try{ops=JSON.parse(r.ops)}catch(e){continue}
+      const c=checkOps(ops);if(c.E.length||c.M.length)continue;
+      const fresh=await getDoc(doc(db,'pending',r.id));if(!fresh.exists()||fresh.data().status!=='pending')continue;
+      AUTO_SKIP.add(r.id);   /* ek hi session me dobara na chale */
+      await applyOps(ops);
+      try{await setDoc(doc(db,'pending',r.id),{status:'approved',doneAt:Date.now(),ops:'',auto:true},{merge:true})}
+      catch(e){await setDoc(doc(db,'pending',r.id),{status:'approved',doneAt:Date.now(),ops:''},{merge:true})}
+      logAct('Auto-approved ('+r.by+'): '+r.title);n++}
+    if(n){await load();publishBundle();toast('Auto-approved '+n+' request'+(n>1?'s':'')+' ✔');if(S.tab==='appr')approvals()}
+  }catch(e){console.error('[auto-approve]',e)}
+  AUTO_BUSY=false}
 async function approvals(){
   const v=$('view');v.innerHTML='<div class="card empty">Loading…</div>';
   try{
@@ -212,7 +305,7 @@ async function approvals(){
     if(!R.length){v.innerHTML='<div class="card empty">No pending requests ✔</div>';return}
     v.innerHTML=R.map(r=>{let ops=[];try{ops=JSON.parse(r.ops)}catch(e){}
       return `<div class="card"><b>${esc(r.title)}</b><div class="hint">${esc(r.by)} • ${new Date(r.ts).toLocaleString('en-IN')}</div>
-      <ul style="margin:8px 0 0;padding-left:18px;font-size:13px">${opLines(ops).map(x=>'<li>'+x+'</li>').join('')}</ul>
+      <ul style="margin:8px 0 0;padding-left:18px;font-size:13px">${opLines(ops).map(x=>'<li>'+x+'</li>').join('')}</ul>${checkBox(checkOps(ops),r)}
       <div style="margin-top:8px">${ops.map((o,k)=>o.col==='mockfiles'?`<button class="btn sm ghost" data-pva="${r.id}|${k}">Preview mock</button> `:'').join('')}</div>
       <div class="mb"><button class="btn red sm" data-r="${r.id}">Reject</button><button class="btn gold sm" data-a="${r.id}">Approve &amp; Publish</button></div></div>`}).join('');
     v.onclick=async e=>{const b=e.target.closest('button');if(b&&b.dataset.pva){const[pid,k]=b.dataset.pva.split('|'),pr=R.find(x=>x.id===pid);try{return previewMock(JSON.parse(pr.ops)[+k].data.j)}catch(er){return toast('Preview fail')}}
@@ -232,7 +325,8 @@ async function myReqs(){
     const R=q.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>y.ts-x.ts);
     if(!R.length){v.innerHTML='<div class="card empty">No requests yet.</div>';return}
     const st={pending:['Waiting for approval',''],approved:['Approved ✔ Live',''],rejected:['Rejected','d']};
-    v.innerHTML=R.map(r=>`<div class="row"><div class="t" style="cursor:default"><strong>${esc(r.title)}</strong><small>${new Date(r.ts).toLocaleString('en-IN')}</small></div><span class="badge ${(st[r.status]||['','d'])[1]}">${esc((st[r.status]||[r.status])[0])}</span></div>`).join('');
+    const hint=AUTO_APPROVE_MIN?'<div class="hint" style="margin-bottom:8px">Your changes are auto-checked. If no mistake is found they go live about '+AUTO_APPROVE_MIN+' minutes after sending, unless the admin rejects them. Deletes always wait for the admin.</div>':'';
+    v.innerHTML=hint+R.map(r=>`<div class="row"><div class="t" style="cursor:default"><strong>${esc(r.title)}</strong><small>${new Date(r.ts).toLocaleString('en-IN')}</small></div><span class="badge ${(st[r.status]||['','d'])[1]}">${esc(r.auto&&r.status==='approved'?'Auto-approved ✔ Live':(st[r.status]||[r.status])[0])}</span></div>`).join('');
   }catch(e){v.innerHTML='<div class="card empty">Could not load: '+esc(e.code||e.message)+'</div>'}
 }
 /* ---------- Topic analysis helpers (answers vs mock key; self-checks the answers format) ---------- */
@@ -382,7 +476,7 @@ function content(){
     <button class="btn sm ghost" data-m="cms_items|${i.id}|-1">▲</button><button class="btn sm ghost" data-m="cms_items|${i.id}|1">▼</button>
     ${i.kind==='test'&&FBMOCK.test(i.url||'')?`<button class="btn sm ghost" data-qe="${i.id}">✏ Questions</button><button class="btn sm ghost" data-cl="${i.id}">⧉ Clone</button>`:''}${i.kind==='test'&&/\.json/i.test(i.url||'')?`<button class="btn sm ghost" data-pv="${i.id}">Preview</button>`:''}<button class="btn sm ghost" data-e="cms_items|${i.id}">Edit</button><button class="btn sm red" data-d="cms_items|${i.id}">Delete</button></div></div>`).join('');
   if(!folders.length&&!items.length)h+=`<div class="card empty">Nothing here yet.<br>${!cur&&QUICK[sec]?`<button class="btn gold" id="qs" style="margin-top:12px">Connect existing website folders</button>`:'Add a folder or content using the buttons above.'}</div>`;
-  if(editor)h='<div class="card" style="background:#fff4d9;border-color:#d5a642;font-size:13px">⏳ Every change you make is sent to the admin for approval. It goes live only after approval.</div>'+h;
+  if(editor)h='<div class="card" style="background:#fff4d9;border-color:#d5a642;font-size:13px">⏳ Every change you make is auto-checked and sent to the admin. If no mistake is found it goes live about 5 minutes later, unless the admin rejects it. Deletes always wait for the admin.</div>'+h;
   v.innerHTML=h;
   v.onclick=async e=>{const t=e.target.closest('button,[data-open]');if(!t)return;
     if(t.dataset.c!==undefined&&t.tagName==='BUTTON'&&t.closest('.crumb')){S.cur=t.dataset.c;return content()}
