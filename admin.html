@@ -463,7 +463,7 @@ function content(){
    <div class="acts">${(()=>{const isClass=CLASS_SECTIONS.includes(sec),top=S.F.filter(f=>f.section===sec&&!f.parentId),miss=top.filter(f=>!S.F.some(z=>z.parentId===f.id&&z.kind==='cwmock'));
       if(!isClass)return '';
       if(cur){const c=S.F.find(f=>f.id===cur);return c&&!c.parentId&&miss.some(f=>f.id===cur)?'<button class="btn sm gold" id="addCW">+ Classwise Mock Test</button>':''}
-      return miss.length?`<button class="btn sm gold" id="allCW">+ Classwise Mock Test (${miss.length} class)</button>`:''})()}<button class="btn sm ghost" id="addF">+ Folder</button>${cur?'<button class="btn sm ghost" id="tpl">⬇ Excel template</button><button class="btn sm ghost" id="bulk">⬆ Bulk upload</button><button class="btn sm gold" id="addI">+ Content</button>':''}</div></div>`;
+      return miss.length?`<button class="btn sm gold" id="allCW">+ Classwise Mock Test (${miss.length} class)</button>`:''})()}${editor?'':'<button class="btn sm gold" id="addLive">🔴 Live class</button>'}<button class="btn sm ghost" id="addF">+ Folder</button>${cur?'<button class="btn sm ghost" id="tpl">⬇ Excel template</button><button class="btn sm ghost" id="bulk">⬆ Bulk upload</button><button class="btn sm gold" id="addI">+ Content</button>':''}</div></div>`;
   const row=(kind,x,list,col,sub)=>`<div class="row ${x.published===false?'off':''}"><div class="ico">${kind}</div>
     <div class="t" data-open="${kind==='📁'||x.icon?x.id:''}"><strong>${esc(x.title)}</strong><small>${esc(sub)}</small></div>
     <div class="acts"><span class="badge ${stat(x)!=='Live'?'d':''}">${stat(x)}</span>
@@ -474,7 +474,7 @@ function content(){
     <div class="t"><strong>${esc(i.title)}</strong><small>${esc(i.url)}</small></div>
     <div class="acts"><span class="badge ${stat(i)!=='Live'?'d':''}">${stat(i)}</span>
     <button class="btn sm ghost" data-m="cms_items|${i.id}|-1">▲</button><button class="btn sm ghost" data-m="cms_items|${i.id}|1">▼</button>
-    ${i.kind==='test'&&FBMOCK.test(i.url||'')?`<button class="btn sm ghost" data-qe="${i.id}">✏ Questions</button><button class="btn sm ghost" data-cl="${i.id}">⧉ Clone</button>`:''}${i.kind==='test'&&/\.json/i.test(i.url||'')?`<button class="btn sm ghost" data-pv="${i.id}">Preview</button>`:''}<button class="btn sm ghost" data-e="cms_items|${i.id}">Edit</button><button class="btn sm red" data-d="cms_items|${i.id}">Delete</button></div></div>`).join('');
+    ${i.kind==='test'&&FBMOCK.test(i.url||'')?`<button class="btn sm ghost" data-qe="${i.id}">✏ Questions</button><button class="btn sm ghost" data-cl="${i.id}">⧉ Clone</button>`:''}${i.kind==='test'&&/\.json/i.test(i.url||'')?`<button class="btn sm ghost" data-pv="${i.id}">Preview</button>`:''}${i.live&&!editor?`<button class="btn sm gold" data-lv="${i.id}">⏹ Live khatam</button>`:''}<button class="btn sm ghost" data-e="cms_items|${i.id}">Edit</button><button class="btn sm red" data-d="cms_items|${i.id}">Delete</button></div></div>`).join('');
   if(!folders.length&&!items.length)h+=`<div class="card empty">Nothing here yet.<br>${!cur&&QUICK[sec]?`<button class="btn gold" id="qs" style="margin-top:12px">Connect existing website folders</button>`:'Add a folder or content using the buttons above.'}</div>`;
   if(editor)h='<div class="card" style="background:#fff4d9;border-color:#d5a642;font-size:13px">⏳ Every change you make is auto-checked and sent to the admin. If no mistake is found it goes live about 5 minutes later, unless the admin rejects it. Deletes always wait for the admin.</div>'+h;
   v.innerHTML=h;
@@ -493,6 +493,8 @@ function content(){
         if(/^fb-/.test(nm)){const d=await getDoc(doc(db,'mockfiles',nm.replace(/\.json$/i,'')));if(!d.exists())return toast('Mock file not found');return previewMock(d.data().j)}
         const r=await fetch(it.url,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return previewMock(await r.text())
       }catch(er){return toast('Preview fail: '+(er.message||er))}}
+    if(t.id==='addLive')return liveForm(cur);
+    if(t.dataset.lv)return endLive(S.I.find(x=>x.id===t.dataset.lv));
     if(t.id==='addF')return folderForm(sec,cur);
     if(t.id==='addI')return itemForm(cur);
     if(t.id==='qs'){try{await submit(QUICK[sec].map(([title,slug],n)=>({t:'set',col:'cms_folders',id:newId('cms_folders'),data:{section:sec,parentId:'',title,desc:'',icon:'📁',slug,order:n,published:true}})),'Connect existing website folders');return go()}catch(e){return toast('Save fail: '+(e.code||e.message))}}
@@ -673,6 +675,40 @@ function itemForm(folderId,x){
     }
     if(!o.title||!o.url)return'Title and URL (or a file) are required';if(!okUrl(o.url))return'URL must start with https://';
     save('cms_items',x?.id,{...d,folderId,order:x?.order??S.I.length})});
+}
+
+/* ===== LIVE CLASS (sirf main admin) =====
+   Live class ek normal video item banta hai (YouTube link), usi folder me jo yahan chuna jaye. Live khatam hone ke baad wahi item recording ban jata hai. */
+const LIVE_TAG='🔴 LIVE • ';
+const liveId=u=>{try{const x=new URL(u),h=x.hostname.replace(/^(www|m)\./,'');let id='';
+  if(h==='youtu.be')id=x.pathname.slice(1).split('/')[0];
+  else if(/^youtube(-nocookie)?\.com$/.test(h)){if(x.pathname==='/watch')id=x.searchParams.get('v')||'';else{const m=x.pathname.match(/^\/(embed|live|v)\/([\w-]{11})/);if(m)id=m[2]}}
+  return /^[\w-]{11}$/.test(id)?id:''}catch(e){return''}};
+function liveForm(cur){
+  if(editor)return toast('Only the main admin can create a live class');
+  const opts=S.F.filter(f=>(f.section==='free'||f.section==='mock')&&f.kind!=='cwmock')
+    .map(f=>[f.id,(TABS[f.section]||f.section)+' › '+pathOf(f.id).map(p=>p.title).join(' › ')]).sort((a,b)=>a[1].localeCompare(b[1]));
+  if(!opts.length)return toast('Create a folder first, then add the live class');
+  form('🔴 New live class',[
+    {k:'title',l:'Class title',r:1},{k:'desc',l:'Description (optional)'},
+    {k:'url',l:'YouTube live link',r:1,h:'Teacher starts the live on YouTube (Unlisted), then paste the link here. Format: youtube.com/watch?v=… or youtube.com/live/…'},
+    {k:'folder',l:'Folder (the class stays here, during the live and after it as a recording)',t:'sel',o:opts,d:opts.some(x=>x[0]===cur)?cur:opts[0][0]},
+    {k:'published',l:'Show on website',t:'chk',d:true},
+    {k:'publishAt',l:'Go live at (optional)',t:'datetime-local',h:'Leave blank to show immediately.'},
+    {k:'unpublishAt',l:'Hide at (optional)',t:'datetime-local',h:'Leave this blank if you want the recording to stay visible after the class. It hides the whole class, recording included.'}
+  ],{published:true},o=>{
+    if(!o.title)return'Title is required';
+    const id=liveId(o.url);if(!id)return'Please paste a valid YouTube link';
+    const sc=sched(o);if(sc.publishAt&&sc.unpublishAt&&sc.unpublishAt<=sc.publishAt)return'The hide time is before the go-live time';
+    const low=Math.min(0,...S.I.filter(z=>z.folderId===o.folder).map(z=>z.order??0));
+    save('cms_items',null,{kind:'video',title:LIVE_TAG+o.title,desc:o.desc||'',url:'https://www.youtube.com/watch?v='+id,folderId:o.folder,live:true,published:o.published,...sc,order:low-1});
+  });
+}
+async function endLive(i){
+  if(!i||editor)return;
+  if(!confirm('End this live? It will stay in its folder and play as a normal recording.'))return;
+  try{if(await submit([{t:'set',col:'cms_items',id:i.id,data:{live:false,title:String(i.title||'').replace(LIVE_TAG,'')},m:1}],'Live ended: '+i.title))toast('Live ended ✔');go()}
+  catch(e){toast('Fail: '+(e.code||e.message))}
 }
 
 async function notice(){
