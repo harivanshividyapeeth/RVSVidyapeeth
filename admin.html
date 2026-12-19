@@ -110,11 +110,11 @@ const sched=o=>({publishAt:o.publishAt?new Date(o.publishAt).getTime():null,unpu
 const stat=x=>x.published===false?'Hidden':(x.publishAt&&Date.now()<x.publishAt)?'Scheduled ⏱':(x.unpublishAt&&Date.now()>=x.unpublishAt)?'Expired':'Live';
    /* Surendra jaise editor: sab badlav admin ki approval ke liye 'pending' me jaate hain */
 /* Auto-check + auto-approve: galti na mile to itne minute baad request apne aap approve ho jati hai (0 = band) */
-const AUTO_APPROVE_MIN=5;let AUTO_T=null,AUTO_BUSY=false;const AUTO_SKIP=new Set();
+const AUTO_APPROVE_MIN=5;let AUTO_T=null,AUTO_BUSY=false,VC_T=null;const AUTO_SKIP=new Set();
 
 /* ---------- auth ---------- */
 onAuthStateChanged(auth,async u=>{
-  if(!u){clearInterval(AUTO_T);clearCaches();$('app').hidden=true;$('login').hidden=false;return}
+  if(!u){clearInterval(AUTO_T);clearInterval(VC_T);clearCaches();$('app').hidden=true;$('login').hidden=false;return}
   if((u.providerData||[]).some(p=>p&&p.providerId==='password')&&!u.emailVerified){let sent=true,code='';try{await sendEmailVerification(u)}catch(e){sent=false;code=(e&&e.code)||''}await signOut(auth);$('lerr').textContent=(sent?'Your email is not verified. A verification link has been sent to '+(u.email||'')+' (check Spam too). Verify it and log in again.':'Your email is not verified'+(code==='auth/too-many-requests'?' (a verification link was already sent, check Inbox/Spam).':' (could not send the link: '+code+').'))+' Or use "Login with Google".';return}
   let uploader=false;
   try{await getDocs(query(collection(db,'results'),limit(1)))}   // read allowed only for admin emails (see firestore.rules)
@@ -128,6 +128,7 @@ onAuthStateChanged(auth,async u=>{
   $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.t;S.cur='';go()}};
   S.tab=uploader?'mock':'free';S.cur='';
   await load();if(!uploader)ensureBundle();go();
+  clearInterval(VC_T);if(!uploader){VC_T=setInterval(vcPoll,60000);setTimeout(vcPoll,15000)}
 });
 $('lbtn').onclick=async()=>{$('lerr').textContent='';try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){const c=(e&&e.code)||'';console.error('[admin] login:',c);$('lerr').textContent=/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)?'Incorrect email or password.':c==='auth/too-many-requests'?'Too many attempts. Please try again later.':c==='auth/network-request-failed'?'No internet connection.':'Login fail: '+(c||(e&&e.message)||'unknown')}};
 $('gbtn').onclick=async()=>{$('lerr').textContent='';try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){const c=e&&e.code;$('lerr').textContent=(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')?'':c==='auth/unauthorized-domain'?'Add this domain in Firebase > Authentication > Settings > Authorized domains.':c==='auth/popup-blocked'?'Popup blocked - allow popups and try again.':'Google login fail: '+(c||e.message)}};
@@ -474,7 +475,7 @@ function content(){
     <div class="t"><strong>${esc(i.title)}</strong><small>${esc(i.url)}</small></div>
     <div class="acts"><span class="badge ${stat(i)!=='Live'?'d':''}">${stat(i)}</span>
     <button class="btn sm ghost" data-m="cms_items|${i.id}|-1">▲</button><button class="btn sm ghost" data-m="cms_items|${i.id}|1">▼</button>
-    ${i.kind==='test'&&FBMOCK.test(i.url||'')?`<button class="btn sm ghost" data-qe="${i.id}">✏ Questions</button><button class="btn sm ghost" data-cl="${i.id}">⧉ Clone</button>`:''}${i.kind==='test'&&/\.json/i.test(i.url||'')?`<button class="btn sm ghost" data-pv="${i.id}">Preview</button>`:''}${i.live&&!editor?`<button class="btn sm gold" data-lv="${i.id}">⏹ Live khatam</button>`:''}<button class="btn sm ghost" data-e="cms_items|${i.id}">Edit</button><button class="btn sm red" data-d="cms_items|${i.id}">Delete</button></div></div>`).join('');
+    ${i.kind==='test'&&FBMOCK.test(i.url||'')?`<button class="btn sm ghost" data-qe="${i.id}">✏ Questions</button><button class="btn sm ghost" data-cl="${i.id}">⧉ Clone</button>`:''}${i.kind==='test'&&/\.json/i.test(i.url||'')?`<button class="btn sm ghost" data-pv="${i.id}">Preview</button>`:''}${i.live&&!editor?`<button class="btn sm ghost" data-cm="${i.id}">💬 Comments${i.chat==='hidden'?' (hidden)':''}</button><button class="btn sm gold" data-lv="${i.id}">⏹ Live khatam</button>`:''}<button class="btn sm ghost" data-e="cms_items|${i.id}">Edit</button><button class="btn sm red" data-d="cms_items|${i.id}">Delete</button></div></div>`).join('');
   if(!folders.length&&!items.length)h+=`<div class="card empty">Nothing here yet.<br>${!cur&&QUICK[sec]?`<button class="btn gold" id="qs" style="margin-top:12px">Connect existing website folders</button>`:'Add a folder or content using the buttons above.'}</div>`;
   if(editor)h='<div class="card" style="background:#fff4d9;border-color:#d5a642;font-size:13px">⏳ Every change you make is auto-checked and sent to the admin. If no mistake is found it goes live about 5 minutes later, unless the admin rejects it. Deletes always wait for the admin.</div>'+h;
   v.innerHTML=h;
@@ -495,6 +496,7 @@ function content(){
       }catch(er){return toast('Preview fail: '+(er.message||er))}}
     if(t.id==='addLive')return liveForm(cur);
     if(t.dataset.lv)return endLive(S.I.find(x=>x.id===t.dataset.lv));
+    if(t.dataset.cm)return chatAdmin(S.I.find(x=>x.id===t.dataset.cm));
     if(t.id==='addF')return folderForm(sec,cur);
     if(t.id==='addI')return itemForm(cur);
     if(t.id==='qs'){try{await submit(QUICK[sec].map(([title,slug],n)=>({t:'set',col:'cms_folders',id:newId('cms_folders'),data:{section:sec,parentId:'',title,desc:'',icon:'📁',slug,order:n,published:true}})),'Connect existing website folders');return go()}catch(e){return toast('Save fail: '+(e.code||e.message))}}
@@ -694,6 +696,7 @@ function liveForm(cur){
     {k:'url',l:'YouTube live link',r:1,h:'Teacher starts the live on YouTube (Unlisted), then paste the link here. Format: youtube.com/watch?v=… or youtube.com/live/…'},
     {k:'folder',l:'Folder (the class stays here, during the live and after it as a recording)',t:'sel',o:opts,d:opts.some(x=>x[0]===cur)?cur:opts[0][0]},
     {k:'published',l:'Show on website',t:'chk',d:true},
+    {k:'chatOn',l:'Comments open for students',t:'chk',d:true},
     {k:'publishAt',l:'Go live at (optional)',t:'datetime-local',h:'Leave blank to show immediately.'},
     {k:'unpublishAt',l:'Hide at (optional)',t:'datetime-local',h:'Leave this blank if you want the recording to stay visible after the class. It hides the whole class, recording included.'}
   ],{published:true},o=>{
@@ -701,13 +704,72 @@ function liveForm(cur){
     const id=liveId(o.url);if(!id)return'Please paste a valid YouTube link';
     const sc=sched(o);if(sc.publishAt&&sc.unpublishAt&&sc.unpublishAt<=sc.publishAt)return'The hide time is before the go-live time';
     const low=Math.min(0,...S.I.filter(z=>z.folderId===o.folder).map(z=>z.order??0));
-    save('cms_items',null,{kind:'video',title:LIVE_TAG+o.title,desc:o.desc||'',url:'https://www.youtube.com/watch?v='+id,folderId:o.folder,live:true,published:o.published,...sc,order:low-1});
+    save('cms_items',null,{kind:'video',title:LIVE_TAG+o.title,desc:o.desc||'',url:'https://www.youtube.com/watch?v='+id,folderId:o.folder,live:true,chat:o.chatOn?'open':'hidden',published:o.published,...sc,order:low-1});
   });
+}
+/* ===== LIVE COMMENTS control (sirf main admin): open/hide, comment delete, student block/unblock ===== */
+/* ===== LIVE VIEWER COUNT =====
+   YouTube ka "concurrent viewers" (jisme website se dekhne wale bhi shamil hote hain) admin ke is page se har ~1 min me Firestore me jata hai,
+   aur students ko watch.html me dikhta hai. Admin page live ke dauran khula rehna chahiye. API key sirf is browser me save hoti hai. */
+const YTK='RVS_YT_KEY';let vcBusy=false;
+const ytKey=()=>{try{return localStorage.getItem(YTK)||''}catch(e){return''}};
+async function vcPoll(){
+  if(editor||vcBusy||!auth.currentUser)return;const key=ytKey();if(!key)return;
+  const L=S.I.filter(i=>i.live===true&&i.published!==false&&liveId(i.url||''));if(!L.length)return;
+  vcBusy=true;
+  try{for(const i of L){try{
+    const r=await fetch('https://www.googleapis.com/youtube/v3/videos?part=liveStreamingDetails&id='+liveId(i.url)+'&key='+encodeURIComponent(key));
+    if(!r.ok)continue;const j=await r.json(),ld=j.items&&j.items[0]&&j.items[0].liveStreamingDetails,n=parseInt(ld&&ld.concurrentViewers,10);
+    if(!(n>=0))continue;
+    if(n!==i.viewers||Date.now()-(i.viewersAt||0)>120000){await setDoc(doc(db,'cms_items',i.id),{viewers:n,viewersAt:Date.now()},{merge:true});i.viewers=n;i.viewersAt=Date.now()}
+  }catch(e){}}}finally{vcBusy=false}
+}
+async function chatAdmin(i){
+  if(!i||editor)return;
+  const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<form style="max-width:560px"><h3>💬 Live comments</h3><p class="hint">${esc(String(i.title||'').replace(LIVE_TAG,''))}</p>
+   <div class="acts" style="justify-content:flex-start;margin:8px 0"><button type="button" class="btn sm gold" id="cmTog"></button><button type="button" class="btn sm ghost" id="cmRef">↻ Refresh</button><button type="button" class="btn sm ghost" id="vcKey">👥 Viewer count key</button></div>
+   <div class="hint" id="vcSt"></div>
+   <div id="cmBody"><div class="empty">Loading…</div></div>
+   <h3 style="margin:16px 0 6px;font-size:15px">🚫 Blocked students</h3><div id="cmBl"></div>
+   <div class="mb"><button type="button" class="btn ghost" id="x">Close</button></div></form>`;
+  document.body.appendChild(m);
+  const q=s=>m.querySelector(s);let timer=null;
+  const closeM=()=>{clearInterval(timer);m.remove()};q('#x').onclick=closeM;
+  const paint=()=>{const h=i.chat==='hidden';q('#cmTog').textContent=h?'Comments: HIDDEN (tap to open)':'Comments: OPEN (tap to hide)';q('#cmTog').className='btn sm '+(h?'red':'gold')};
+  paint();
+  const paintVc=()=>{const age=i.viewersAt?Math.round((Date.now()-i.viewersAt)/1000):null;
+    q('#vcSt').textContent=!ytKey()?'Viewer count: OFF (tap "Viewer count key" and add a YouTube API key)':(i.viewers!=null&&age!=null&&age<240?'Viewer count (YouTube): '+i.viewers+' • updated '+age+'s ago':'Viewer count: waiting for the first update (keep this admin page open during the live)')};
+  q('#vcKey').onclick=()=>{const v=prompt('YouTube Data API key (saved only in this browser). Leave empty to turn the viewer count off:',ytKey());if(v===null)return;
+    try{v.trim()?localStorage.setItem(YTK,v.trim()):localStorage.removeItem(YTK)}catch(e){}toast(v.trim()?'Key saved':'Viewer count off');vcPoll().then(paintVc);paintVc()};
+  const draw=async()=>{
+    paintVc();
+    try{
+      const [ms,bl]=await Promise.all([getDocs(query(collection(db,'livechat',i.id,'msgs'),orderBy('ts','desc'),limit(60))),getDocs(collection(db,'chat_blocked'))]);
+      const blocked=new Map(bl.docs.map(d=>[d.id,d.data()]));
+      q('#cmBody').innerHTML=ms.docs.length?ms.docs.map(d=>{const x=d.data(),tm=x.ts&&x.ts.toMillis?new Date(x.ts.toMillis()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
+        return `<div class="row" style="padding:8px;align-items:flex-start"><div class="t" style="cursor:default"><strong>${esc(x.name||'Student')} <small style="display:inline">${esc(tm)}</small></strong><div style="font-size:13px;white-space:normal;word-break:break-word">${esc(x.text||'')}</div></div>
+          <div class="acts"><button type="button" class="btn sm ghost" data-del="${d.id}">🗑</button>${blocked.has(x.uid)?`<button type="button" class="btn sm gold" data-unb="${esc(x.uid)}">Unblock</button>`:`<button type="button" class="btn sm red" data-blk="${esc(x.uid)}" data-nm="${esc(x.name||'')}">Block</button>`}</div></div>`}).join(''):'<div class="empty">No comments yet</div>';
+      q('#cmBl').innerHTML=bl.docs.length?bl.docs.map(d=>`<div class="row" style="padding:8px"><div class="t" style="cursor:default"><strong>${esc(d.data().name||d.id)}</strong></div><div class="acts"><button type="button" class="btn sm gold" data-unb="${esc(d.id)}">Unblock</button></div></div>`).join(''):'<div class="hint">No blocked students</div>';
+    }catch(e){q('#cmBody').innerHTML='<div class="empty">Load failed: '+esc(e.code||e.message)+'</div>'}
+  };
+  q('#cmRef').onclick=draw;
+  q('#cmTog').onclick=async()=>{const next=i.chat==='hidden'?'open':'hidden';
+    try{await setDoc(doc(db,'cms_items',i.id),{chat:next},{merge:true});i.chat=next;paint();logAct('Comments '+next+': '+i.title);go()}catch(e){toast('Fail: '+(e.code||e.message))}};
+  m.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+    try{
+      if(b.dataset.del){await deleteDoc(doc(db,'livechat',i.id,'msgs',b.dataset.del))}
+      else if(b.dataset.blk){await setDoc(doc(db,'chat_blocked',b.dataset.blk),{uid:b.dataset.blk,name:b.dataset.nm||'',at:Date.now(),by:auth.currentUser.email});logAct('Comment block: '+(b.dataset.nm||b.dataset.blk))}
+      else if(b.dataset.unb){await deleteDoc(doc(db,'chat_blocked',b.dataset.unb));logAct('Comment unblock: '+b.dataset.unb)}
+      else return;
+      draw();
+    }catch(er){toast('Fail: '+(er.code||er.message))}};
+  await draw();timer=setInterval(()=>{if(!document.body.contains(m))clearInterval(timer);else draw()},20000);
 }
 async function endLive(i){
   if(!i||editor)return;
   if(!confirm('End this live? It will stay in its folder and play as a normal recording.'))return;
-  try{if(await submit([{t:'set',col:'cms_items',id:i.id,data:{live:false,title:String(i.title||'').replace(LIVE_TAG,'')},m:1}],'Live ended: '+i.title))toast('Live ended ✔');go()}
+  try{if(await submit([{t:'set',col:'cms_items',id:i.id,data:{live:false,viewers:null,viewersAt:null,title:String(i.title||'').replace(LIVE_TAG,'')},m:1}],'Live ended: '+i.title))toast('Live ended ✔');go()}
   catch(e){toast('Fail: '+(e.code||e.message))}
 }
 

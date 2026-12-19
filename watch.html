@@ -90,16 +90,29 @@
   @media (max-width:520px) { .time{font-size:11px;margin-left:2px;} .ib{width:32px;height:32px;} .ib svg{width:20px;height:20px;} .row{gap:4px;} }
   .top { display:flex; align-items:center; gap:10px; padding:4px 2px 10px; }
   .top button { background:rgba(255,255,255,.12); color:#fff; border:0; border-radius:20px; padding:8px 14px; font-weight:700; cursor:pointer; }
+  .vw { margin-left:auto; flex:none; background:rgba(229,57,53,.18); border:1px solid rgba(229,57,53,.6); padding:4px 10px; border-radius:14px; font-size:12px; font-weight:700; white-space:nowrap; }
   .top b { font-size:15px; line-height:1.3; word-break:break-word; }
   .msg { background:#14213d; border:1px solid rgba(213,166,66,.5); border-radius:14px; padding:22px 16px; text-align:center; line-height:1.5; }
   .msg a, .msg button { display:inline-block; margin-top:12px; background:linear-gradient(135deg,#f8e08e,#d5a642); color:#0d1b3a; border:0; border-radius:10px; padding:10px 18px; font-weight:800; text-decoration:none; cursor:pointer; }
+  /* LIVE comments: sirf live class me, naam sirf text (koi link/profile click nahi) */
+  .chat { margin-top:12px; background:#14213d; border:1px solid rgba(213,166,66,.5); border-radius:14px; padding:10px 12px; }
+  .chat b.h { font-size:14px; color:#f8e08e; }
+  .chat-l { margin:8px 0; max-height:38vh; overflow-y:auto; -webkit-overflow-scrolling:touch; font-size:13px; line-height:1.45; }
+  .chat-l div { padding:4px 0; word-break:break-word; user-select:none; -webkit-user-select:none; }
+  .chat-l .n { font-weight:700; color:#f8e08e; } .chat-l .me .n { color:#8fd3ff; } .chat-l .t { opacity:.5; font-size:11px; margin-left:6px; }
+  .chat-l .empty { opacity:.6; text-align:center; padding:14px 0; }
+  .chat-n { min-height:16px; font-size:12px; color:#ffb4a8; }
+  .chat-f { display:flex; gap:8px; }
+  .chat-f input { flex:1; min-width:0; background:#0a1630; color:#fff; border:1px solid rgba(255,255,255,.2); border-radius:10px; padding:10px 12px; font-size:16px; }
+  .chat-f button { background:linear-gradient(135deg,#f8e08e,#d5a642); color:#0d1b3a; border:0; border-radius:10px; padding:0 16px; font-weight:800; cursor:pointer; }
+  .chat-f input:disabled, .chat-f button:disabled { opacity:.5; cursor:not-allowed; }
   .wm { position:absolute; z-index:3; pointer-events:none; color:rgba(255,255,255,.2); font-size:10px; text-shadow:0 0 2px rgba(0,0,0,.5); opacity:0; transition:opacity .8s ease-in-out; white-space:nowrap; }
   .wm.on { opacity:1; } /* Reason: email sirf kuch der halka sa fade-in/out hota hai, hamesha nahi dikhta */
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><button id="back">← Back</button><b id="vt">Loading…</b></div>
+  <div class="top"><button id="back">← Back</button><b id="vt">Loading…</b><span class="vw" id="vw" hidden></span></div>
   <div class="msg" id="msg" hidden></div>
   <div class="player" id="box">
     <div id="yt"></div>
@@ -136,20 +149,26 @@
       </div>
     </div>
   </div>
+  <div class="chat" id="chat" hidden>
+    <b class="h">💬 Live comments</b>
+    <div class="chat-l" id="cmList"></div>
+    <div class="chat-n" id="cmNote"></div>
+    <form class="chat-f" id="cmForm" autocomplete="off"><input id="cmIn" maxlength="200" placeholder="Write a comment…" enterkeyhint="send"><button id="cmBtn">Send</button></form>
+  </div>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app-check.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, onSnapshot, collection, query, orderBy, limit, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 const app = initializeApp({ apiKey: "AIzaSyBHLhAhSG3anWGDSwuO9HneZNbCvvP3ddg", authDomain: "rvsvidyapeeth.firebaseapp.com", projectId: "rvsvidyapeeth",
   storageBucket: "rvsvidyapeeth.firebasestorage.app", messagingSenderId: "1047753716503", appId: "1:1047753716503:web:db57298127b64d1ba8fd52" });
 /* App Check: sirf asli website ki requests maani jayengi */
 try { initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider("6LdKc0QuAAAAABAiW-ypHXUq09yalaTw30KJ5Y_f"), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn("App Check:", e); }
 const auth = getAuth(app), db = getFirestore(app);
 const ITEM = (new URLSearchParams(location.search).get("i") || "").replace(/[^A-Za-z0-9_-]/g, "");
-let WM = "", PK = "";
+let WM = "", PK = "", ME = null;
 function say(html) { document.getElementById("msg").innerHTML = html; document.getElementById("msg").hidden = false; document.getElementById("box").hidden = true; }
 document.getElementById("back").onclick = () => { if (history.length > 1) history.back(); else location.href = "/"; };
 function ytId(u) {
@@ -164,7 +183,7 @@ async function getVideoId() {
   const user = await new Promise((res) => { const un = onAuthStateChanged(auth, (u) => { un(); res(u); }); });
   if (!user) throw { msg: 'Please log in on RVS Vidyapeeth to watch this class.<br><a href="/">Go to login</a>' };
   if ((user.providerData || []).some((p) => p && p.providerId === 'password') && !user.emailVerified) throw { msg: 'Please verify your email first, then log in again.<br><a href="/">Go to login</a>' };
-  WM = user.email || user.displayName || "RVS student"; PK = "RVS_VIDPOS::" + user.uid + "::" + ITEM;
+  WM = user.email || user.displayName || "RVS student"; PK = "RVS_VIDPOS::" + user.uid + "::" + ITEM; ME = user;
   // Speed: is session me yeh video pehle khula tha to Firestore ka wait nahi
   const CK = "RVS_VID::" + user.uid + "::" + ITEM;
   let d = null; try { d = JSON.parse(sessionStorage.getItem(CK) || "null"); } catch (e) {}
@@ -191,6 +210,73 @@ function startWM() {
   setTimeout(blink, 3000);
 }
 
+/* ===== LIVE COMMENTS =====
+   Sirf jab item "live" ho aur admin ne comments open rakhe ho. Naam: student ke apne account ka (signup wala) naam, rules me bhi check hota hai.
+   Comment text-only dikhta hai: koi link/profile click nahi hota. */
+let chatOn = false, chatUnsub = null, lastSend = 0, myName = "", cmBlocked = false;
+const cm = (id) => document.getElementById(id);
+const cmNote = (t) => { cm("cmNote").textContent = t || ""; };
+let itemD = {};
+function paintVw() {   // YouTube ka live count (admin page se aata hai); 4 min se purana ho to chhupa do
+  const el = document.getElementById("vw"), ok = itemD.live === true && typeof itemD.viewers === "number" && Date.now() - (itemD.viewersAt || 0) < 240000;
+  el.hidden = !ok; if (ok) el.textContent = "👥 " + itemD.viewers + " watching";
+}
+function startChat() {
+  if (!ME || !ITEM) return;
+  setInterval(paintVw, 30000);
+  onSnapshot(doc(db, "cms_items", ITEM), (sn) => {
+    const d = sn.exists() ? sn.data() : {};
+    itemD = d; paintVw();
+    const want = d.live === true && d.chat !== "hidden";
+    if (want && !chatOn) openChat(); else if (!want && chatOn) closeChat();
+  }, () => {});
+}
+async function openChat() {
+  chatOn = true; cm("chat").hidden = false;
+  try { myName = (ME.displayName || "").trim(); if (!myName) { const u = await getDoc(doc(db, "users", ME.uid)); myName = String((u.exists() && u.data().name) || "").trim(); } } catch (e) {}
+  myName = myName.slice(0, 60);
+  try { cmBlocked = (await getDoc(doc(db, "chat_blocked", ME.uid))).exists(); } catch (e) { cmBlocked = false; }
+  setCmState();
+  if (!chatOn) return;
+  chatUnsub = onSnapshot(query(collection(db, "livechat", ITEM, "msgs"), orderBy("ts", "desc"), limit(30)), (qs) => {
+    const box = cm("cmList"), near = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+    box.textContent = "";
+    const docs = qs.docs.slice().reverse();
+    if (!docs.length) { const e = document.createElement("div"); e.className = "empty"; e.textContent = "No comments yet"; box.appendChild(e); }
+    docs.forEach((d) => {
+      const x = d.data({ serverTimestamps: "estimate" }), row = document.createElement("div"), n = document.createElement("span"), t = document.createElement("span");
+      if (x.uid === ME.uid) row.className = "me";
+      n.className = "n"; n.textContent = String(x.name || "Student");
+      t.className = "t"; try { t.textContent = x.ts && x.ts.toDate ? x.ts.toDate().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : ""; } catch (e) {}
+      row.append(n, t, document.createElement("br"), document.createTextNode(String(x.text || "")));
+      box.appendChild(row);
+    });
+    if (near || docs.length <= 1) box.scrollTop = box.scrollHeight;
+  }, () => { cmNote("Comments could not be loaded."); });
+}
+function closeChat() {
+  chatOn = false; cm("chat").hidden = true;
+  if (chatUnsub) { try { chatUnsub(); } catch (e) {} chatUnsub = null; }
+}
+function setCmState() {
+  const off = cmBlocked || !myName;
+  cm("cmIn").disabled = off; cm("cmBtn").disabled = off;
+  cmNote(cmBlocked ? "You can't comment right now." : (!myName ? "Add your name to your profile to comment." : ""));
+}
+cm("cmForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const inp = cm("cmIn"), text = inp.value.replace(/\s+/g, " ").trim().slice(0, 200);
+  if (!text || !myName || cmBlocked) return;
+  if (Date.now() - lastSend < 8000) { cmNote("Please wait a few seconds before the next comment."); return; }
+  lastSend = Date.now(); inp.value = ""; cmNote("");
+  try { await addDoc(collection(db, "livechat", ITEM, "msgs"), { uid: ME.uid, name: myName, text, ts: serverTimestamp() }); }
+  catch (err) {
+    inp.value = text; lastSend = 0;
+    try { cmBlocked = (await getDoc(doc(db, "chat_blocked", ME.uid))).exists(); } catch (x) {}
+    if (cmBlocked) setCmState(); else cmNote("Comment could not be sent. Please try again.");
+  }
+};
+
 /* ===== 2. YouTube IFrame API ===== */
 const s = document.createElement("script");
 s.src = "https://www.youtube.com/iframe_api";
@@ -215,7 +301,7 @@ const vidP = getVideoId(); vidP.catch(() => {});
 window.onYouTubeIframeAPIReady = async function () {
   let id;
   try { id = await vidP; } catch (e) { say((e && e.msg) || "Could not load this video. Please check your internet and try again."); return; }
-  startWM();
+  startWM(); startChat();
   let start = 0; try { start = parseInt(localStorage.getItem(PK) || "0", 10) || 0; } catch (e) {}   // pichli baar jahan chhoda wahin se
   player = new YT.Player("yt", {
     videoId: id,
