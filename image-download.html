@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>RVS VIDYAPEETH | Image Download</title>
+<style>
+:root{--navy:#14213d;--blue:#244b87;--gold:#d5a642;--bg:#f3f5f9;--ink:#172033;--muted:#667085;--green:#16834a;--red:#c83c3c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(145deg,#101b32 0%,#19345f 58%,#244b87 100%);color:#fff;padding:18px 18px 14px;box-shadow:0 3px 12px #0002;border-bottom:3px solid #d5a642;text-align:center}
+.brand-logo{display:block;width:64px;height:64px;object-fit:contain;background:#fff;border:2px solid #d5a642;border-radius:12px;padding:3px;margin:0 auto 8px}
+.brand{font-size:22px;font-weight:800;letter-spacing:1px;color:#f5d27a}
+.sub{margin-top:8px;font-size:13px;opacity:.96}
+.wrap{max-width:760px;margin:18px auto;padding:0 14px}
+.card{background:#fff;border-radius:14px;box-shadow:0 3px 14px #14213d12;padding:20px;margin-bottom:15px}
+h2{margin:0 0 8px;color:var(--navy);font-size:20px}
+p.hint{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.55}
+input{width:100%;padding:13px;border:1px solid #d7deea;border-radius:9px;font-size:15px;margin-bottom:12px}
+button{border:0;border-radius:9px;padding:12px 16px;font-weight:700;cursor:pointer;font-size:15px}
+.primary{background:var(--blue);color:#fff;width:100%}.gold{background:var(--gold);color:#172033}.soft{background:#edf1f7;color:var(--navy)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.msg{margin-top:12px;font-size:14px;line-height:1.55}.msg.err{color:var(--red)}.msg.ok{color:var(--green)}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+.item{border:1px solid #e3e8f1;border-radius:12px;padding:10px;text-align:center}
+.item img{max-width:100%;max-height:340px;border-radius:8px;background:#eef1f6}
+.item button{margin-top:10px;width:100%}
+a.home{display:inline-block;margin-top:4px;color:var(--blue);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <img class="brand-logo" src="icon-192.png" alt="" onerror="this.style.display='none'">
+  <div class="brand">RVS VIDYAPEETH</div>
+  <div class="sub">Image Download</div>
+</header>
+<div class="wrap">
+  <div class="card">
+    <h2>ChatGPT image download</h2>
+    <p class="hint">ChatGPT ka share link neeche paste karo. Image mil jaye to download dabao. Roz limited downloads.</p>
+    <input id="link" type="url" inputmode="url" placeholder="https://chatgpt.com/share/..." autocomplete="off">
+    <button id="go" class="primary">Images nikalo</button>
+    <div id="msg" class="msg"></div>
+    <div id="grid" class="grid"></div>
+  </div>
+  <a class="home" href="index.html">&larr; Home par wapas</a>
+</div>
+<script>
+// Cloudflare Worker ka link yahan daalna hai (bina last "/" ke), jaise "https://rvs-image.xxxx.workers.dev"
+const WORKER = "";
+
+const $ = id => document.getElementById(id);
+const msg = (t, c) => { $("msg").className = "msg " + (c || ""); $("msg").textContent = t; };
+
+$("go").onclick = async () => {
+  $("grid").innerHTML = "";
+  if (!WORKER) return msg("Abhi ye tool chalu nahi hua hai.", "err");
+  const link = $("link").value.trim();
+  if (!/^https:\/\/(chatgpt\.com|chat\.openai\.com)\/share\//.test(link)) return msg("ChatGPT ka share link daalo (chatgpt.com/share/...).", "err");
+  $("go").disabled = true; msg("Dhoondh raha hu...");
+  try {
+    const r = await fetch(WORKER + "/extract?link=" + encodeURIComponent(link));
+    const d = await r.json();
+    if (!d.ok) return msg(d.error || "Kuch gadbad hui.", "err");
+    if (!d.images.length) return msg("Is link se image nahi mili. ChatGPT me image kholkar seedha uska download button use karo.", "err");
+    msg(d.images.length + " image mili.", "ok");
+    d.images.forEach((u, i) => {
+      const box = document.createElement("div"); box.className = "item";
+      const im = document.createElement("img"); im.src = WORKER + "/preview?u=" + encodeURIComponent(u); im.alt = "Image " + (i + 1);
+      im.style.display = "none"; im.onload = () => im.style.display = ""; im.onerror = () => im.remove();
+      const b = document.createElement("button"); b.className = "gold"; b.textContent = "Download " + (i + 1);
+      b.onclick = () => download(u, b);
+      box.append(im, b); $("grid").append(box);
+    });
+  } catch (e) { msg("Connection me dikkat. Dobara try karo.", "err"); }
+  finally { $("go").disabled = false; }
+};
+
+async function download(u, b) {
+  const old = b.textContent; b.disabled = true; b.textContent = "Download ho rahi hai...";
+  try {
+    const r = await fetch(WORKER + "/dl?u=" + encodeURIComponent(u));
+    if (!r.ok) { let e = {}; try { e = await r.json(); } catch {} msg(e.error || "Download nahi hui.", "err"); return; }
+    const blob = await r.blob();
+    const ext = (blob.type.split("/")[1] || "png").replace("jpeg", "jpg");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "rvs-image-" + Date.now() + "." + ext;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  } catch (e) { msg("Download me dikkat.", "err"); }
+  finally { b.disabled = false; b.textContent = old; }
+}
+</script>
+</body>
+</html>
