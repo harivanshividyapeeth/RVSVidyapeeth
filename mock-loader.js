@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var LIST_URL = 'mocks/mock-list.json';
-  var DYN = {};
+  var DYN = {}, LATEST = [];
   /* Files 'mocks/' folder me ho ya seedha repo ke upar (root) me - dono jagah dhundhta hai. ?rvsdebug=1 laga kar link kholo to status dikhta hai */
   var DEBUG = /[?&]rvsdebug=1/.test(location.search);
   function dbg(msg, ok) {
@@ -32,9 +32,19 @@
     for (i = 0; i < bytes.length; i += n) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + n));
     return btoa(bin);
   }
-  function panel(ico, title, sub, onclick) {
+  /* Premium look: emoji ki jagah saaf line icons (home jaise) */
+  var IC_FOLDER = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+  var IC_TEST = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>';
+  function negLabel(n) { n = n == null || n === '' ? 0.25 : Number(n); if (!(n > 0)) return 'No negative'; return Math.abs(n - 0.25) < 0.002 ? '\u22121/4' : Math.abs(n - 1 / 3) < 0.002 ? '\u22121/3' : Math.abs(n - 0.5) < 0.002 ? '\u22121/2' : '\u2212' + (+n.toFixed(2)); }
+  /* test card par chips: 100 Questions | 120 min | -1/4 (mock-list.json ke total/minutes/neg se) */
+  function chipsHtml(m) {
+    if (!(+m.total) && !(+m.minutes)) return '';
+    var c = []; if (+m.total) c.push(+m.total + ' Questions'); if (+m.minutes) c.push(+m.minutes + ' min'); c.push(negLabel(m.neg));
+    return '<small class="rvs-chips">' + c.map(function (x) { return '<i>' + esc(x) + '</i>'; }).join('') + '</small>';
+  }
+  function panel(ico, title, sub, onclick, chips) {
     return '<div class="panel" onclick="' + onclick + '"><span class="ico">' + ico + '</span><div><strong>' +
-      esc(title) + '</strong><small>' + esc(sub) + '</small></div><span class="arrow">\u203A</span></div>';
+      esc(title) + '</strong>' + (chips || '<small>' + esc(sub) + '</small>') + '</div><span class="arrow">\u203A</span></div>';
   }
   function toast(msg) { try { if (window.rvsToast) return rvsToast(msg); } catch (e) {} alert(msg); }
 
@@ -49,11 +59,26 @@
       TPL = x[0]; var j = x[1], qs = j.questions || [];
       if (!qs.length) throw new Error('no questions');
       var mins = Math.max(1, Math.round(+j.minutes || 20)), title = String(j.title || 'Mock Test').slice(0, 80), exam = String(j.exam || 'Mock Test').slice(0, 80);
-      var Q = qs.map(function (q) { var o = (q.o || []).slice(0, 4).map(String); while (o.length < 4) o.push('-'); return { h: String(q.h || q.e || ''), e: String(q.e || q.h || ''), o: o, a: Math.max(0, Math.min(3, +q.a || 0)) }; });
+      /* FIX: negative marking + images, same as cms-loader.js. Pehle {{NEG}} khali rehta tha aur test page ki script crash ho jaati thi.
+         JSON me "neg": 0 = no negative marking, 0.25 = 1/4, 0.3333 = 1/3 (default 1/4) */
+      var neg = j.neg == null || j.neg === '' ? 0.25 : Number(j.neg); if (!(neg >= 0 && neg <= 1)) neg = 0.25;
+      var near = function (a, b) { return Math.abs(a - b) < 0.002; };
+      var negF = neg === 0 ? '0' : near(neg, 0.25) ? '1/4' : near(neg, 1 / 3) ? '1/3' : near(neg, 0.5) ? '1/2' : neg === 1 ? '1' : String(+neg.toFixed(3));
+      var okImg = function (v) { v = String(v || ''); return /^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(v) ? v : ''; };
+      var PH = /^\s*see[\s_]*(the[\s_]*)?(question[\s_]*)?(image|img|figure|diagram)\s*\.?\s*$/i;
+      var Q = qs.map(function (q) {
+        var o = (q.o || []).slice(0, 4).map(String); while (o.length < 4) o.push('-');
+        var im = okImg(q.img), oi = [0, 1, 2, 3].map(function (k) { return okImg((q.oi || [])[k]); }), hh = String(q.h || q.e || ''), ee = String(q.e || q.h || '');
+        var r = { h: im && PH.test(hh) ? '' : hh, e: im && PH.test(ee) ? '' : ee, o: o, a: Math.max(0, Math.min(3, +q.a || 0)), i: im };
+        if (oi.some(Boolean)) r.oi = oi; return r;
+      });
       var Tn = qs.map(function (q) { return String(q.topic || 'General'); });
-      var Xp = qs.map(function (q) { return [String(q.sol || ''), String(q.trick || '')]; });
+      var Xp = qs.map(function (q) { return [String(q.sol || ''), String(q.trick || ''), okImg(q.si)]; });
       var up = title.toUpperCase().replace(/[\\"<>\r\n]/g, ' '), sl = slug(title).replace(/^_+|_+$/g, '') || 'Mock';
       var map = { TITLE: esc(title), EXAM: esc(exam), TITLE_UP: up, SLUG: sl, NQ: String(Q.length), MIN: String(mins), MMSS: mins + ':00', SECONDS: String(mins * 60),
+                  NEG: String(neg), NEGF: negF, NEGEN: neg > 0 ? '\u2212' + negF + ' mark' : '0 mark (no negative marking)',
+                  NEGHI: neg > 0 ? '\u2212' + negF + ' \u0905\u0902\u0915' : '0 \u0905\u0902\u0915 (\u0928\u0947\u0917\u0947\u091f\u093f\u0935 \u092e\u093e\u0930\u094d\u0915\u093f\u0902\u0917 \u0928\u0939\u0940\u0902)',
+                  NEGSHORT: neg > 0 ? '\u2212' + negF + ' for each wrong answer' : 'No negative marking',
                   QUESTIONS: jsSafe(Q), TOPICS: jsSafe(Tn), EXPLS: jsSafe(Xp) };
       var html = x[0];
       Object.keys(map).forEach(function (k) { html = html.split('{{' + k + '}}').join(map[k]); });
@@ -78,7 +103,7 @@
       if (!Array.isArray(ms)) ms = [];
       return { id: f.id, name: f.name || f.title || f.id, desc: f.desc || f.description, mocks: ms.map(function (m) {
         var q = (m && (m.data || m.json || m.file || m.path || m.url || m.html)) || '', isJson = /\.json(\?|#|$)/i.test(q);
-        return { name: m && (m.name || m.title), total: m && (m.total || m.questions), desc: m && (m.desc || m.description), data: isJson ? q : undefined, file: isJson ? undefined : q };
+        return { name: m && (m.name || m.title), total: m && (m.total || m.questions), minutes: m && m.minutes, neg: m && m.neg, desc: m && (m.desc || m.description), data: isJson ? q : undefined, file: isJson ? undefined : q };
       }) };
     }) };
   }
@@ -97,7 +122,8 @@
         var key = 'D_' + slug(m.file || m.data);
         DYN[key] = { file: m.file, data: m.data, folder: f.name, secId: secId };
         window.RVS_TESTS[key] = { name: m.name, total: +m.total || 0 };
-        inner += panel('\uD83D\uDCC4', m.name, m.desc || 'Scorecard & Explanations', "openExtraTest('" + key + "')");
+        inner += panel(IC_TEST, m.name, m.desc || 'Scorecard & Explanations', "openExtraTest('" + key + "')", chipsHtml(m));
+        if (!f.__first) { f.__first = 1; LATEST.push({ key: key, name: m.name, folder: f.name, chips: chipsHtml(m), ico: IC_TEST }); }
       });
       var sec = document.createElement('section');
       sec.id = secId; sec.hidden = true;
@@ -106,8 +132,9 @@
         esc(f.name) + '</h2><p>Select the test below to begin.</p></div>' + inner;
       testSec.parentNode.insertBefore(sec, testSec);
       mockSec.insertAdjacentHTML('beforeend',
-        panel('\uD83D\uDCC1', f.name, f.desc || (mocks.length + ' Mock Test' + (mocks.length > 1 ? 's' : '')), "show('" + secId + "')"));
+        panel(IC_FOLDER, f.name, (f.desc ? f.desc + ' \u2022 ' : '') + mocks.length + ' Mock Test' + (mocks.length > 1 ? 's' : ''), "show('" + secId + "')"));
     });
+    try { if (window.rvsHomeLatest) rvsHomeLatest(LATEST); } catch (e) {}
     try { if (window.rvsRefreshAll) rvsRefreshAll(); } catch (e) {}
   }
 
@@ -119,6 +146,12 @@
     (d.data ? buildFromData(d.data) : tryFetch(alts(d.file)).then(function (r) { return r.text(); }))
       .then(function (t) { EXTRA_TEST_DATA[k] = toB64(t); prevOpen(k); })
       .catch(function (err) { dbg('open failed - ' + (err && err.message), false); toast('Could not load this mock. Check your internet and try again.'); });
+  };
+
+  /* FIX: 'My Attempts' se purana CGPSC/JSON test dobara kholne par bhi page ban jaye (pehle kuch nahi hota tha) */
+  window.rvsDynTest = function (k) {
+    var d = DYN[k]; if (!d) return null;
+    return d.data ? buildFromData(d.data) : tryFetch(alts(d.file)).then(function (r) { return r.text(); });
   };
 
   /* back button of the test screen returns to the mock's own folder */

@@ -62,7 +62,7 @@ function blob(q){return new Promise(function(r){cv.toBlob(r,'image/jpeg',q)})}
 function pad(b,need){var parts=[b.slice(0,2)];while(need>0){var n=Math.max(1,Math.min(need-4,65000)),s=new Uint8Array(n+4);s.set([255,254,(n+2)>>8,(n+2)&255]);parts.push(s);need-=n+4}parts.push(b.slice(2));return new Blob(parts,{type:'image/jpeg'})}
 $('go').onclick=async function(){var m=$('msg');if(!img){m.textContent=t('first');return}
 var lo=$('lo').value*1024,hi=$('hi').value*1024;if(!(hi>0&&lo<=hi)){m.textContent=t('kb');return}
-var a=.3,c=1,best=await blob(1);if(best.size>hi){best=null;for(var i=0;i<9;i++){var q=(a+c)/2,b=await blob(q);if(b.size<=hi){best=b;a=q}else c=q}if(!best){var t=await blob(.3);if(t.size<=hi)best=t}}
+var a=.3,c=1,best=await blob(1);if(best.size>hi){best=null;for(var i=0;i<9;i++){var q=(a+c)/2,b=await blob(q);if(b.size<=hi){best=b;a=q}else c=q}if(!best){var low=await blob(.3);if(low.size<=hi)best=low}}
 if(!best){m.textContent=t('big');return}
 if(best.size<lo)best=pad(best,Math.ceil(lo-best.size)+16);
 if(best.size>hi){m.textContent=t('kb');return}

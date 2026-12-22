@@ -61,6 +61,7 @@ const ls={get:k=>{try{return +localStorage.getItem(k)||0}catch(e){return 0}},set
         '<li>✔ Never sold, shared with third parties or used for ads</li>'+
         '<li>✔ Completely optional, the app works fully without it</li>'+
         '<li>✔ You can turn it off anytime in your browser settings</li></ul>'+
+        '<p style="margin:0 0 12px;font-size:12px"><a href="privacy.html" target="_blank" rel="noopener" style="color:#244b87;font-weight:700">Read our Privacy Policy</a></p>'+
         '<div style="display:flex;gap:10px"><button id="rl-no" style="flex:1;padding:11px;border-radius:10px;border:1px solid #cfd6e4;background:#eef1f7;color:#14213d;font-weight:700">Not now</button>'+
         '<button id="rl-ok" style="flex:1;padding:11px;border-radius:10px;border:0;background:#d5a642;color:#14213d;font-weight:700">Allow</button></div></div>';
       const done=v=>{o.remove();res(v)};

@@ -9,37 +9,49 @@
           "name": "CGPSC Prelims 2025 Paper 1",
           "data": "cgpsc-prelims-2025-paper-1.json",
           "total": 100,
-          "desc": "Scorecard & Explanations"
+          "desc": "Scorecard & Explanations",
+          "minutes": 120,
+          "neg": 0.25
         },
         {
           "name": "CGPSC Prelims 2024 Paper 1",
           "data": "cgpsc-prelims-2024-paper-1.json",
           "total": 100,
-          "desc": "Scorecard & Explanations"
+          "desc": "Scorecard & Explanations",
+          "minutes": 120,
+          "neg": 0.25
         },
         {
           "name": "CGPSC Prelims 2023 Paper 1",
           "data": "cgpsc-prelims-2023-paper-1.json",
           "total": 100,
-          "desc": "Scorecard & Explanations"
+          "desc": "Scorecard & Explanations",
+          "minutes": 120,
+          "neg": 0.25
         },
         {
           "name": "CGPSC Prelims 2022 Paper 1",
           "data": "cgpsc-prelims-2022-paper-1.json",
           "total": 100,
-          "desc": "Scorecard & Explanations"
+          "desc": "Scorecard & Explanations",
+          "minutes": 120,
+          "neg": 0.25
         },
         {
           "name": "CGPSC Prelims 2021 Paper 1",
           "data": "cgpsc-prelims-2021-paper-1.json",
           "total": 100,
-          "desc": "Scorecard & Explanations"
+          "desc": "Scorecard & Explanations",
+          "minutes": 100,
+          "neg": 0.25
         },
         {
           "name": "CGPSC Prelims 2020 Paper 1",
           "data": "cgpsc-prelims-2020-paper-1.json",
           "total": 100,
-          "desc": "Scorecard & Explanations"
+          "desc": "Scorecard & Explanations",
+          "minutes": 120,
+          "neg": 0.25
         }
       ]
     },
@@ -52,7 +64,9 @@
           "name": "Chhattisgarh Police Constable 2025 PYQ",
           "data": "chhattisgarh-police-constable-2025.json",
           "total": 100,
-          "desc": "100 Marks | 2 Hours | No Negative Marking"
+          "desc": "100 Marks | 2 Hours | No Negative Marking",
+          "minutes": 120,
+          "neg": 0
         }
       ]
     },
@@ -62,16 +76,12 @@
       "desc": "Topic & Subject Tests",
       "mocks": [
         {
-          "name": "General Maths Mock Test 1",
-          "data": "general-maths-mock-1.json",
-          "total": 30,
-          "desc": "30 Marks | 2 Hours | -0.25 Negative Marking"
-        },
-        {
           "name": "Economics & Indian Economy Mock 1",
           "data": "economics-indian-economy-mock-1.json",
           "total": 30,
-          "desc": "30 Marks | 20 Mins | -0.25 Negative Marking"
+          "desc": "30 Marks | 20 Mins | -0.25 Negative Marking",
+          "minutes": 20,
+          "neg": 0.25
         }
       ]
     }

@@ -1,15 +1,14 @@
 /* Category tabs for the Mock Test page. The category is picked from the folder name or description. */
 (function () {
   var CATS = [
-    ['cgpsc', 'CG PSC', /cg\s*-?psc|chhattisgarh psc/i],
-    ['vyapam', 'CG Vyapam', /vyapam|व्यापम|patwari|पटवारी|hostel warden|cg\s*tet|shikshak/i],
+    ['cgstate', 'CG State Exams', /cg\s*-?psc|chhattisgarh psc|vyapam|व्यापम|patwari|पटवारी|hostel warden|cg\s*tet|shikshak/i],
     ['ssc', 'SSC', /\bssc\b|\bcgl\b|\bchsl\b|\bmts\b/i],
     ['rail', 'Railway', /railway|\brrb\b|ntpc|group\s*-?d\b|\balp\b/i],
     ['bank', 'Banking', /bank|\bibps\b|\bsbi\b|\brbi\b/i],
     ['def', 'Defence & Police', /defence|defense|police|army|navy|air\s*force|\bnda\b|\bcds\b|agniveer|constable/i],
     ['other', 'Other', null]
   ];
-  var cur = 'cgpsc', picked = false;
+  var cur = 'cgstate', picked = false;
   function cat(p) {
     var t = [].map.call(p.querySelectorAll('strong,small'), function (x) { return x.textContent; }).join(' ');
     for (var i = 0; i < CATS.length - 1; i++) if (CATS[i][2].test(t)) return CATS[i][0];
@@ -26,7 +25,7 @@
     document.head.appendChild(st);
     var bar = document.createElement('div'), empty = document.createElement('p');
     bar.className = 'rvs-cats';
-    empty.textContent = 'No mock tests in this category yet.';
+    empty.textContent = 'Tests for this exam are coming soon. Meanwhile, try the other categories.';
     CATS.forEach(function (c) {
       var b = document.createElement('button');
       b.type = 'button'; b.textContent = c[1]; b.dataset.c = c[0];

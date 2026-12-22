@@ -207,10 +207,9 @@ function render({F,I,S}){
   }
   /* Roz ki shubhkamna / aaj ka vichar (admin se Auto wish OFF ho to nahi dikhta). Notice ke upar dikhta hai. */
   if(home&&(!S||S.autoWish!==false)){try{
-    const c=dailyCard(),w=document.createElement('div');w.dataset.cms=1;
-    w.style.cssText='margin:0 0 14px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#4a1020,#7a1f35);border:1px solid #ffd45c;box-shadow:0 6px 18px rgba(74,16,32,.25);text-align:center';
-    const a=document.createElement('div');a.textContent=c.t;a.style.cssText='color:#f5d27a;font-weight:800;font-size:13px;margin-bottom:4px';
-    const b=document.createElement('div');b.style.cssText='overflow:hidden;white-space:nowrap;text-align:left;color:#fff;font-weight:700;font-size:16px;line-height:1.8';
+    const c=dailyCard(),w=document.createElement('div');w.dataset.cms=1;w.className='rvs-wish';   /* premium style: css/app.css (.rvs-wish) */
+    const a=document.createElement('div');a.className='rvs-wish-t';a.textContent=c.t;
+    const b=document.createElement('div');b.className='rvs-wish-v';
     const bt=document.createElement('span');bt.textContent=c.w;bt.style.cssText='display:inline-block;will-change:transform';b.appendChild(bt);
     w.append(a,b);home.insertBefore(w,home.firstChild);rvsScroll(w,b,bt);
   }catch(e){console.warn('[daily wish]',e&&e.message||e)}}

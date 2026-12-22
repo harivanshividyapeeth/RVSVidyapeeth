@@ -138,6 +138,7 @@ async function build(host) {
     chip('READ FAILED (' + (e && e.code || 'error') + ')' + (e && e.code === 'permission-denied' ? ' - publish firestore_final.rules in Firebase' : ''), false);
   }
   buildTop(list);
+  if (!list.length) { const old = document.getElementById('rvsTesti'); if (old) old.remove(); return; }   /* khali 'Be the first' block home par nahi; review menu se likha jata hai */
   const sec = document.getElementById('rvsTesti') || document.createElement('section');
   sec.id = 'rvsTesti';
   const avg = avgOf(list);
@@ -156,4 +157,5 @@ async function build(host) {
     await sleep(500);
   }
 })();
+window.rvsWriteReview = openForm;
 window.rvsTestiRefresh = () => { const h = document.querySelector('#home .hp-join'); if (h) build(h); };

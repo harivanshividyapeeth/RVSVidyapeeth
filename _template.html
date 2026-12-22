@@ -130,7 +130,7 @@ svg{max-width:100%;height:auto}
 <p class="small">Starting a new test resets the answers, review marks and timer to {{MMSS}}.</p>
 </section>
 </div>
-<footer>RVS VIDYAPEETH · Learn with Practice</footer>
+
 <script>
 const questions = {{QUESTIONS}};
 
@@ -165,10 +165,12 @@ roughCanvas.addEventListener("pointerdown",e=>{e.preventDefault();roughDrawing=t
 roughCanvas.addEventListener("pointermove",e=>{if(!roughDrawing)return;e.preventDefault();const p=roughPoint(e);roughCtx.save();roughCtx.globalCompositeOperation=roughMode==="erase"?"destination-out":"source-over";roughCtx.strokeStyle="#14213d";roughCtx.lineWidth=roughMode==="erase"?Math.max(12,Number($("roughSize").value)*5):Number($("roughSize").value);roughCtx.beginPath();roughCtx.moveTo(roughLast.x,roughLast.y);roughCtx.lineTo(p.x,p.y);roughCtx.stroke();roughCtx.restore();roughLast=p});
 ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>roughCanvas.addEventListener(ev,()=>{roughDrawing=false;roughLast=null}));
 window.addEventListener("resize",()=>{if(!roughModal.classList.contains("hidden"))resizeRoughCanvas()});
+window.RVS_LENIENT_START=true;
 function start(){
  candidateName=$("candidateName").value.trim();candidatePhone=$("candidatePhone").value.replace(/\D/g,"");
- if(!candidateName){$("candidateError").textContent="कृपया विद्यार्थी का पूरा नाम भरें। / Please enter candidate name.";$("candidateName").focus();return;}
- if(!/^\d{10}$/.test(candidatePhone)){$("candidateError").textContent="कृपया 10 अंकों का सही मोबाइल नंबर भरें। / Enter a valid 10-digit contact number.";$("candidatePhone").focus();return;}
+ /* RVS: naam/number ab account profile se aata hai; test shuru karne ke liye form bharna zaroori nahi */
+ if(!candidateName)candidateName="Student";
+ if(candidatePhone&&!/^\d{10}$/.test(candidatePhone))candidatePhone="";
  $("candidateError").textContent="";$("intro").classList.add("hidden");$("test").classList.remove("hidden"); render(); tick=setInterval(()=>{remaining--;updateTimer();if(remaining<=0){clearInterval(tick);finish(true)}},1000);updateTimer();
 }
 $("startBtn").addEventListener("click",start);

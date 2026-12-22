@@ -1,1 +1,35 @@
-{"name": "RVS Vidyapeeth", "short_name": "RVS", "start_url": "./index.html", "display": "standalone", "theme_color": "#244b87", "background_color": "#f3f5f9", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
+{
+  "id": "/",
+  "name": "RVS Vidyapeeth",
+  "short_name": "RVS",
+  "description": "Affordable mock tests, previous year papers, vocabulary, typing practice and free classes for Chhattisgarh state and central government exams.",
+  "lang": "en-IN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f2ac1d",
+  "background_color": "#ffffff",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

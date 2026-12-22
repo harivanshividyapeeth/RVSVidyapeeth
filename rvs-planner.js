@@ -232,7 +232,8 @@ function css() {
 function mount() {
   css(); let box = $('rvsPlanner');
   if (!box) { const home = $('home'); if (!home) return;
-    box = document.createElement('section'); box.id = 'rvsPlanner'; box.addEventListener('click', onClick); home.appendChild(box); }
+    box = document.createElement('section'); box.id = 'rvsPlanner'; box.addEventListener('click', onClick);
+    const ref = home.querySelector('.hp-grid'); if (ref) ref.insertAdjacentElement('afterend', box); else home.appendChild(box); }   /* systematic: Explore ke neeche */
   render();
 }
 function hidePopular() {     // home se "Popular Mock Tests" wala section hata do

@@ -57,3 +57,6 @@ User-agent: YouBot
 Disallow: /
 User-agent: Diffbot
 Disallow: /
+
+# Sitemap
+Sitemap: https://rvsvidyapeeth.in/sitemap.xml
