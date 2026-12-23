@@ -19,6 +19,8 @@ main{max-width:900px;margin:16px auto 60px;padding:0 14px}
 .row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--card);margin-bottom:9px}
 .row .ico{width:44px;height:44px;border-radius:12px;background:#fff4d9;display:grid;place-items:center;font-size:22px;flex:none}
 .row .t{flex:1;min-width:0;cursor:pointer}.row .t strong{display:block;color:var(--navy);overflow:hidden;text-overflow:ellipsis}.row .t small{color:var(--muted);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* FIX: naam poori line me, buttons uske neeche (phone par naam ki jagah 0 ho jati thi) */
+.row{flex-wrap:wrap}.row .ico+.t{flex:1 1 calc(100% - 60px)}.row .ico+.t strong{overflow-wrap:anywhere;line-height:1.4}.row .ico+.t+.acts{flex:1 1 100%;justify-content:flex-start;align-items:center}
 .row.off{opacity:.55}.acts{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
 .empty{text-align:center;color:var(--muted);padding:34px 10px}
 .badge{font-size:11px;padding:2px 8px;border-radius:99px;background:#e8f6ee;color:var(--ok);font-weight:700}.badge.d{background:#eef0f4;color:var(--muted)}
