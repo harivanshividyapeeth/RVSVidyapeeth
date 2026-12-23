@@ -37,13 +37,13 @@ a.home{display:inline-block;margin-top:4px;color:var(--blue);font-weight:700;tex
 <div class="wrap">
   <div class="card">
     <h2>ChatGPT image download</h2>
-    <p class="hint">ChatGPT ka share link neeche paste karo. Image mil jaye to download dabao. Roz limited downloads.</p>
+    <p class="hint">Paste a ChatGPT share link below. When the image appears, tap Download. Daily downloads are limited.</p>
     <input id="link" type="url" inputmode="url" placeholder="https://chatgpt.com/share/..." autocomplete="off">
-    <button id="go" class="primary">Images nikalo</button>
+    <button id="go" class="primary">Get images</button>
     <div id="msg" class="msg"></div>
     <div id="grid" class="grid"></div>
   </div>
-  <a class="home" href="index.html">&larr; Home par wapas</a>
+  <a class="home" href="index.html">&larr; Back to Home</a>
 </div>
 <script>
 // Cloudflare Worker ka link yahan daalna hai (bina last "/" ke), jaise "https://rvs-image.xxxx.workers.dev"
@@ -54,16 +54,16 @@ const msg = (t, c) => { $("msg").className = "msg " + (c || ""); $("msg").textCo
 
 $("go").onclick = async () => {
   $("grid").innerHTML = "";
-  if (!WORKER) return msg("Abhi ye tool chalu nahi hua hai.", "err");
+  if (!WORKER) return msg("This tool is not available yet.", "err");
   const link = $("link").value.trim();
-  if (!/^https:\/\/(chatgpt\.com|chat\.openai\.com)\/share\//.test(link)) return msg("ChatGPT ka share link daalo (chatgpt.com/share/...).", "err");
-  $("go").disabled = true; msg("Dhoondh raha hu...");
+  if (!/^https:\/\/(chatgpt\.com|chat\.openai\.com)\/share\//.test(link)) return msg("Enter a ChatGPT share link (chatgpt.com/share/...).", "err");
+  $("go").disabled = true; msg("Searching...");
   try {
     const r = await fetch(WORKER + "/extract?link=" + encodeURIComponent(link));
     const d = await r.json();
-    if (!d.ok) return msg(d.error || "Kuch gadbad hui.", "err");
-    if (!d.images.length) return msg("Is link se image nahi mili. ChatGPT me image kholkar seedha uska download button use karo.", "err");
-    msg(d.images.length + " image mili.", "ok");
+    if (!d.ok) return msg(d.error || "Something went wrong.", "err");
+    if (!d.images.length) return msg("No image found in this link. Open the image in ChatGPT and use its download button.", "err");
+    msg(d.images.length + " image(s) found.", "ok");
     d.images.forEach((u, i) => {
       const box = document.createElement("div"); box.className = "item";
       const im = document.createElement("img"); im.src = WORKER + "/preview?u=" + encodeURIComponent(u); im.alt = "Image " + (i + 1);
@@ -72,22 +72,22 @@ $("go").onclick = async () => {
       b.onclick = () => download(u, b);
       box.append(im, b); $("grid").append(box);
     });
-  } catch (e) { msg("Connection me dikkat. Dobara try karo.", "err"); }
+  } catch (e) { msg("Connection problem. Please try again.", "err"); }
   finally { $("go").disabled = false; }
 };
 
 async function download(u, b) {
-  const old = b.textContent; b.disabled = true; b.textContent = "Download ho rahi hai...";
+  const old = b.textContent; b.disabled = true; b.textContent = "Downloading...";
   try {
     const r = await fetch(WORKER + "/dl?u=" + encodeURIComponent(u));
-    if (!r.ok) { let e = {}; try { e = await r.json(); } catch {} msg(e.error || "Download nahi hui.", "err"); return; }
+    if (!r.ok) { let e = {}; try { e = await r.json(); } catch {} msg(e.error || "Download failed.", "err"); return; }
     const blob = await r.blob();
     const ext = (blob.type.split("/")[1] || "png").replace("jpeg", "jpg");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = "rvs-image-" + Date.now() + "." + ext;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  } catch (e) { msg("Download me dikkat.", "err"); }
+  } catch (e) { msg("Download failed. Please try again.", "err"); }
   finally { b.disabled = false; b.textContent = old; }
 }
 </script>

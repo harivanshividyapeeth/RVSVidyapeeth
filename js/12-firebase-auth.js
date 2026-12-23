@@ -126,9 +126,9 @@ if (!FB) {
     try { await signOut(auth); } catch (e) {}
     clearSess();
     if (justCreated) setMode(false);                       // signup ke baad Login screen par wapas
-    if (sent) say((justCreated ? 'Account ban gaya! ' : 'Email abhi verify nahi hua. ') + 'Verification link ' + email + ' par bheja gaya hai. Link kholkar verify karein (Spam folder bhi dekhein), phir Login karein.', true);
-    else if (tooMany) say('Verification link pehle hi bheja ja chuka hai. Inbox/Spam check karein ya thodi der baad dobara Login karein.', false);
-    else say('Verification email nahi bhej paye. Thodi der baad Login karke dobara koshish karein.', false);
+    if (sent) say((justCreated ? 'Account created! ' : 'Your email is not verified yet. ') + 'A verification link has been sent to ' + email + '. Open the link to verify (check your Spam folder too), then log in.', true);
+    else if (tooMany) say('A verification link has already been sent. Check your Inbox and Spam folder, or try logging in again after some time.', false);
+    else say('We could not send the verification email. Please try logging in again after some time.', false);
   }
   async function doLogin(signIn) {
     const err = $('lgErr'); if (err) { err.textContent = ''; err.style.color = ''; }

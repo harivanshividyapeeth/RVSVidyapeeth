@@ -479,7 +479,7 @@ function content(){
     <div class="t"><strong>${esc(i.title)}</strong><small>${esc(i.url)}</small></div>
     <div class="acts"><span class="badge ${stat(i)!=='Live'?'d':''}">${stat(i)}</span>
     <button class="btn sm ghost" data-m="cms_items|${i.id}|-1">▲</button><button class="btn sm ghost" data-m="cms_items|${i.id}|1">▼</button>
-    ${i.kind==='test'&&FBMOCK.test(i.url||'')?`<button class="btn sm ghost" data-qe="${i.id}">✏ Questions</button><button class="btn sm ghost" data-cl="${i.id}">⧉ Clone</button>`:''}${i.kind==='test'&&/\.json/i.test(i.url||'')?`<button class="btn sm ghost" data-pv="${i.id}">Preview</button>`:''}${isYt(i)?`<button class="btn sm ${vqN(i)?'ghost':'gold'}" data-vq="${i.id}">❓ Class questions${vqN(i)?' ('+vqN(i)+')':''}</button>`:''}${i.live&&!editor?`<button class="btn sm ghost" data-cm="${i.id}">💬 Comments${i.chat==='hidden'?' (hidden)':''}</button><button class="btn sm gold" data-lv="${i.id}">⏹ Live khatam</button>`:''}<button class="btn sm ghost" data-e="cms_items|${i.id}">Edit</button><button class="btn sm red" data-d="cms_items|${i.id}">Delete</button></div></div>`).join('');
+    ${i.kind==='test'&&FBMOCK.test(i.url||'')?`<button class="btn sm ghost" data-qe="${i.id}">✏ Questions</button><button class="btn sm ghost" data-cl="${i.id}">⧉ Clone</button>`:''}${i.kind==='test'&&/\.json/i.test(i.url||'')?`<button class="btn sm ghost" data-pv="${i.id}">Preview</button>`:''}${isYt(i)?`<button class="btn sm ${vqN(i)?'ghost':'gold'}" data-vq="${i.id}">❓ Class questions${vqN(i)?' ('+vqN(i)+')':''}</button>`:''}${i.live&&!editor?`<button class="btn sm ghost" data-cm="${i.id}">💬 Comments${i.chat==='hidden'?' (hidden)':''}</button><button class="btn sm gold" data-lv="${i.id}">⏹ End live</button>`:''}<button class="btn sm ghost" data-e="cms_items|${i.id}">Edit</button><button class="btn sm red" data-d="cms_items|${i.id}">Delete</button></div></div>`).join('');
   if(!folders.length&&!items.length)h+=`<div class="card empty">Nothing here yet.<br>${!cur&&QUICK[sec]?`<button class="btn gold" id="qs" style="margin-top:12px">Connect existing website folders</button>`:'Add a folder or content using the buttons above.'}</div>`;
   if(editor)h='<div class="card" style="background:#fff4d9;border-color:#d5a642;font-size:13px">⏳ Every change you make is auto-checked and sent to the admin. If no mistake is found it goes live about 5 minutes later, unless the admin rejects it. Deletes always wait for the admin.</div>'+h;
   v.innerHTML=h;
@@ -718,36 +718,36 @@ function classQuiz(i){
   let Q=(Array.isArray(i.quiz)?i.quiz:[]).map(q=>({q:q.q||'',o:[0,1,2,3].map(k=>(q.o||[])[k]||''),a:Number.isInteger(q.a)?q.a:-1,x:q.x||''}));
   while(Q.length<5)Q.push(blank());
   const m=document.createElement('div');m.className='modal';
-  m.innerHTML=`<form style="max-width:620px"><h3>❓ Class questions</h3><p class="hint">${esc(i.title||'')} — ye sawal is video ke neeche hamesha dikhenge.</p>
-   <details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700">📋 Saare sawal ek saath paste karein</summary>
-   <textarea id="vp" rows="8" placeholder="1. सवाल यहाँ&#10;A) पहला विकल्प&#10;B) दूसरा विकल्प&#10;C) तीसरा विकल्प&#10;D) चौथा विकल्प&#10;Answer: B&#10;Explanation: वजह (optional)&#10;&#10;2. अगला सवाल"></textarea>
-   <button type="button" class="btn sm gold" id="vpb" style="margin-top:6px">Neeche bhar dein</button></details>
+  m.innerHTML=`<form style="max-width:620px"><h3>❓ Class questions</h3><p class="hint">${esc(i.title||'')} — these questions always stay below this video.</p>
+   <details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700">📋 Paste all questions at once</summary>
+   <textarea id="vp" rows="8" placeholder="1. Question here&#10;A) First option&#10;B) Second option&#10;C) Third option&#10;D) Fourth option&#10;Answer: B&#10;Explanation: reason (optional)&#10;&#10;2. Next question"></textarea>
+   <button type="button" class="btn sm gold" id="vpb" style="margin-top:6px">Fill the form below</button></details>
    <div id="vqs"></div>
-   <button type="button" class="btn sm ghost" id="vadd" style="margin-top:10px">+ Ek aur sawal</button>
+   <button type="button" class="btn sm ghost" id="vadd" style="margin-top:10px">+ Add question</button>
    <div id="verr" role="alert" style="color:var(--bad);font-size:13px;margin-top:10px;white-space:pre-line"></div>
    <div class="mb"><button type="button" class="btn ghost" id="x">Cancel</button><button class="btn gold" id="vsv">Save</button></div></form>`;
   document.body.appendChild(m);const $m=s=>m.querySelector(s);
-  const draw=()=>{$m('#vqs').innerHTML=Q.map((q,n)=>`<fieldset data-n="${n}" style="border:1px solid #d9dfea;border-radius:12px;padding:10px 12px;margin:12px 0 0;min-width:0"><legend style="font-weight:700;padding:0 6px">Sawal ${n+1}</legend>
-     <textarea data-f="q" rows="2" aria-label="Sawal ${n+1}" placeholder="Sawal likhein">${esc(q.q)}</textarea>
-     ${q.o.map((o,k)=>`<div style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="radio" name="va${n}" value="${k}" ${q.a===k?'checked':''} aria-label="${'ABCD'[k]} sahi hai" style="width:20px;height:20px;flex:none"><b>${'ABCD'[k]}</b><input type="text" data-f="${k}" aria-label="Option ${'ABCD'[k]}" value="${esc(o)}" style="flex:1;min-width:0"></div>`).join('')}
-     <textarea data-f="x" rows="2" aria-label="Wajah" placeholder="Wajah / explanation (optional)" style="margin-top:6px">${esc(q.x)}</textarea></fieldset>`).join('')+'<div class="hint">Sahi jawab ke aage ka gola dabayein. Khali chhode gaye sawal save nahi honge.</div>';
+  const draw=()=>{$m('#vqs').innerHTML=Q.map((q,n)=>`<fieldset data-n="${n}" style="border:1px solid #d9dfea;border-radius:12px;padding:10px 12px;margin:12px 0 0;min-width:0"><legend style="font-weight:700;padding:0 6px">Question ${n+1}</legend>
+     <textarea data-f="q" rows="2" aria-label="Question ${n+1}" placeholder="Type the question">${esc(q.q)}</textarea>
+     ${q.o.map((o,k)=>`<div style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="radio" name="va${n}" value="${k}" ${q.a===k?'checked':''} aria-label="${'ABCD'[k]} is correct" style="width:20px;height:20px;flex:none"><b>${'ABCD'[k]}</b><input type="text" data-f="${k}" aria-label="Option ${'ABCD'[k]}" value="${esc(o)}" style="flex:1;min-width:0"></div>`).join('')}
+     <textarea data-f="x" rows="2" aria-label="Explanation" placeholder="Explanation (optional)" style="margin-top:6px">${esc(q.x)}</textarea></fieldset>`).join('')+'<div class="hint">Tap the circle next to the correct answer. Questions left blank are not saved.</div>';
     $m('#vadd').hidden=Q.length>=VQ_MAX};
   const read=()=>{Q=[...m.querySelectorAll('fieldset')].map(f=>{const g=k=>f.querySelector('[data-f="'+k+'"]').value.trim(),r=f.querySelector('input[type=radio]:checked');return{q:g('q'),o:[0,1,2,3].map(g),a:r?+r.value:-1,x:g('x')}})};
   draw();
   $m('#x').onclick=()=>m.remove();
   $m('#vadd').onclick=()=>{read();Q.push(blank());draw()};
-  $m('#vpb').onclick=()=>{const p=vqParse($m('#vp').value);if(!p.length)return toast('Koi sawal nahi mila. "1." se sawal aur A) B) C) D) se option likhein');
-    read();if(Q.some(q=>q.q)&&!confirm('Neeche ke purane sawal hat kar paste wale aa jayenge. Theek hai?'))return;
-    Q=p.slice(0,VQ_MAX);while(Q.length<5)Q.push(blank());draw();$m('#verr').textContent='';toast(Math.min(p.length,VQ_MAX)+' sawal bhar gaye. Ek baar check karke Save dabayein'+(p.length>VQ_MAX?' (sirf pehle '+VQ_MAX+' liye)':''))};
+  $m('#vpb').onclick=()=>{const p=vqParse($m('#vp').value);if(!p.length)return toast('No question found. Start questions with "1." and options with A) B) C) D)');
+    read();if(Q.some(q=>q.q)&&!confirm('The pasted questions will replace the ones in the form below. Continue?'))return;
+    Q=p.slice(0,VQ_MAX);while(Q.length<5)Q.push(blank());draw();$m('#verr').textContent='';toast(Math.min(p.length,VQ_MAX)+' question(s) filled in. Check them, then tap Save'+(p.length>VQ_MAX?' (only the first '+VQ_MAX+' were taken)':''))};
   $m('form').onsubmit=async e=>{e.preventDefault();read();
     const idx=[],quiz=Q.filter((q,n)=>{const u=q.q||q.o.some(Boolean)||q.x;if(u)idx.push(n+1);return u});
-    const er=vqCheck(quiz).map(t=>t.replace(/^Q(\d+)/,(z,d)=>'Sawal '+(idx[d-1]||d)));
+    const er=vqCheck(quiz).map(t=>t.replace(/^Q(\d+)/,(z,d)=>'Question '+(idx[d-1]||d)));
     if(er.length){$m('#verr').textContent=er.join('\n');return}
-    if(!quiz.length&&!vqN(i)){$m('#verr').textContent='Kam se kam 1 sawal likhein';return}
-    if(!quiz.length&&!confirm('Is video ke saare sawal hata dein?'))return;
+    if(!quiz.length&&!vqN(i)){$m('#verr').textContent='Add at least 1 question';return}
+    if(!quiz.length&&!confirm('Remove all questions from this video?'))return;
     const b=$m('#vsv');b.disabled=true;
     try{if(await submit([{t:'set',col:'cms_items',id:i.id,data:{quiz},m:1}],'Class questions ('+quiz.length+'): '+(i.title||i.id)))toast('Saved ✔');m.remove();go()}
-    catch(x){b.disabled=false;$m('#verr').textContent='Save nahi hua: '+(x.code||x.message)}};
+    catch(x){b.disabled=false;$m('#verr').textContent='Could not save: '+(x.code||x.message)}};
 }
 
 /* ===== LIVE CLASS (sirf main admin) =====
@@ -887,7 +887,7 @@ async function rankSettings(){
       <div class="card"><h3 style="margin:0 0 4px;color:var(--navy)">Practice button (in the Weak Area tab of the result)</h3>
       <p class="hint">Students will see a "Practice" button in the Weak Area tab that opens the link entered here (e.g. Free Classes or a vocab page).</p>
       <label class="chk"><input type="checkbox" id="pon" ${pr.on?'checked':''}> Button ON</label>
-      <label>Button ka text</label><input id="plb" value="${esc(pr.label||'Practice More')}" maxlength="30">
+      <label>Button text</label><input id="plb" value="${esc(pr.label||'Practice More')}" maxlength="30">
       <label>Link (starts with https://, or a page on your site like /index.html)</label><input id="pur" value="${esc(pr.url||'')}" placeholder="https://rvsvidyapeeth.in/">
       <div class="mb"><button class="btn gold" id="psave">Save practice button</button></div></div>`;
     $('psave').onclick=async()=>{const u=$('pur').value.trim();if($('pon').checked&&(!u||!(okUrl(u)||u.startsWith('/'))))return toast('Enter a valid link');

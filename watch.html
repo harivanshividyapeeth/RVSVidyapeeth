@@ -144,11 +144,11 @@
       <div class="row">
         <div class="grp">
           <button class="ib" id="playBtn" title="Play/Pause"></button>
-          <button class="ib" id="back10" title="10 sec peeche"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 11-6 6H4a8 8 0 108-8z"/></svg></button>
-          <button class="ib" id="fwd10" title="10 sec aage"><svg viewBox="0 0 24 24"><path d="M12 5V1l5 5-5 5V7a6 6 0 106 6h2a8 8 0 11-8-8z"/></svg></button>
+          <button class="ib" id="back10" title="Back 10 seconds"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 11-6 6H4a8 8 0 108-8z"/></svg></button>
+          <button class="ib" id="fwd10" title="Forward 10 seconds"><svg viewBox="0 0 24 24"><path d="M12 5V1l5 5-5 5V7a6 6 0 106 6h2a8 8 0 11-8-8z"/></svg></button>
           <button class="ib vol" id="muteBtn" title="Mute"></button>
           <span class="time" id="time">0:00 / 0:00</span>
-          <button class="livebadge" id="liveBtn" title="Live par jao">LIVE</button>
+          <button class="livebadge" id="liveBtn" title="Go to live">LIVE</button>
         </div>
         <div class="grp">
           <div class="speedwrap">
@@ -317,17 +317,17 @@ function vqKeep() { try { localStorage.setItem(vqKey(), JSON.stringify({ sig: vq
 const vqScore = () => VQ.filter((q, i) => vqA[i] === q.a).length;
 function vqDraw() {
   const n = VQ.length, dots = '<div class="vq-d">' + VQ.map((q, i) => '<i class="' + (vqA[i] == null ? (i === vqI && !vqDone ? "cur" : "") : vqA[i] === q.a ? "ok" : "no") + '"></i>').join("") + "</div>";
-  cm("vqT").textContent = n === 1 ? "इस क्लास का सवाल" : "इस क्लास के " + n + " सवाल";
+  cm("vqT").textContent = n === 1 ? "Class question" : n + " class questions";
   if (vqDone) {
     cm("vqN").textContent = "";
-    cm("vqB").innerHTML = dots + '<div class="vq-s">' + vqScore() + "/" + n + "</div>" + VQ.map((q, i) => '<div class="vq-r"><b>' + (i + 1) + ". " + vqEsc(q.q) + "</b><p>" + (vqA[i] === q.a ? "✔ सही: " : "✘ आपका जवाब: " + vqEsc(q.o[vqA[i]]) + "\nसही जवाब: ") + vqEsc(q.o[q.a]) + (q.x ? "\n" + vqEsc(q.x) : "") + "</p></div>").join("");
-    cm("vqX").textContent = ""; cm("vqF").innerHTML = '<button type="button" class="vq-go" data-v="again">दोबारा अभ्यास करें</button>'; return;
+    cm("vqB").innerHTML = dots + '<div class="vq-s">' + vqScore() + "/" + n + "</div>" + VQ.map((q, i) => '<div class="vq-r"><b>' + (i + 1) + ". " + vqEsc(q.q) + "</b><p>" + (vqA[i] === q.a ? "✔ Correct: " : "✘ Your answer: " + vqEsc(q.o[vqA[i]]) + "\nCorrect answer: ") + vqEsc(q.o[q.a]) + (q.x ? "\n" + vqEsc(q.x) : "") + "</p></div>").join("");
+    cm("vqX").textContent = ""; cm("vqF").innerHTML = '<button type="button" class="vq-go" data-v="again">Practise again</button>'; return;
   }
   const q = VQ[vqI], a = vqA[vqI], done = a != null;
   cm("vqN").textContent = "Q " + (vqI + 1) + " / " + n;
   cm("vqB").innerHTML = dots + '<div class="vq-q">' + vqEsc(q.q) + "</div>" + q.o.map((o, k) => '<button type="button" class="vq-o' + (done ? (k === q.a ? " ok" : k === a ? " no" : "") : "") + '" data-o="' + k + '"' + (done ? " disabled" : "") + "><b>" + "ABCDEF"[k] + "</b><span>" + vqEsc(o) + "</span></button>").join("");
-  cm("vqX").textContent = done ? (a === q.a ? "✔ सही जवाब" : "✘ सही जवाब: " + "ABCDEF"[q.a]) + (q.x ? "\n" + q.x : "") : "";
-  cm("vqF").innerHTML = done ? '<button type="button" class="vq-go" data-v="next">' + (vqI < n - 1 ? "अगला सवाल →" : "रिजल्ट देखें") + "</button>" : "";
+  cm("vqX").textContent = done ? (a === q.a ? "✔ Correct!" : "✘ Correct answer: " + "ABCDEF"[q.a]) + (q.x ? "\n" + q.x : "") : "";
+  cm("vqF").innerHTML = done ? '<button type="button" class="vq-go" data-v="next">' + (vqI < n - 1 ? "Next question →" : "See result") + "</button>" : "";
 }
 cm("vq").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;

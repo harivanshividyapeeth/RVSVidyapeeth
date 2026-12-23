@@ -4,7 +4,7 @@
 (function(){
  var $=function(i){return document.getElementById(i)};
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
- var V='20261221e',KEY='RVS_ATT::DAILY',META=null;
+ var V='20261223a',KEY='RVS_ATT::DAILY',META=null;
  var SUBJ=[
   {k:'maths',n:'Maths',hi:'गणित',d:'Mixed topics • Exam level',ic:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h2M14 18h2"/></svg>'},
   {k:'english',n:'English',hi:'अंग्रेज़ी',d:'Grammar rules + vocabulary',ic:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-14h2l5 14M6.5 13h7"/><path d="M17 8h4M19 6v4"/></svg>'},
