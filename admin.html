@@ -147,7 +147,8 @@ async function publishBundle(){
   try{
     await load();   /* dusre admin ke badlav bhi shamil hon */
     const sn=await getDoc(doc(db,'cms_settings','site'));
-    const j=JSON.stringify({F:S.F,I:S.I,S:sn.exists()?sn.data():null});
+    const j=JSON.stringify({F:S.F,I:S.I.map(({quiz,...r})=>r),S:   /* class ke sawal bundle me nahi: player unhe seedha video ke document se leta hai */
+      sn.exists()?sn.data():null});
     if(j.length>900000){await deleteDoc(doc(db,'cms_bundle','site')).catch(()=>{});toast('CMS is too large for the bundle; the standard method will be used');return}
     await setDoc(doc(db,'cms_bundle','site'),{j,ts:Date.now()});
   }catch(e){console.warn('[bundle]',e&&e.code);if(!bundleWarned){bundleWarned=true;toast('Bundle was not saved ('+(e.code||'error')+') - add the cms_bundle rule to Firestore rules')}}
@@ -204,7 +205,7 @@ function opLines(ops){
     if(o.t==='del')s='🗑 Delete: '+esc(titleOf(o.id));
     else if(o.col==='mockfiles'){let q='';try{const j=JSON.parse(d.j);q=(j.title||'Mock')+' — '+(j.questions||[]).length+' questions • ⏱ '+(j.minutes||20)+' min'}catch(e){q='mock file'}s='📝 Mock file: '+esc(q)}
     else if(o.col==='cms_folders')s='📁 Folder: '+esc(d.title||titleOf(o.id))+(d.published===false?' (hidden)':'');
-    else s='📄 '+esc((KIND[d.kind]||[''])[0]||'')+' '+esc(d.title||titleOf(o.id))+(d.url?' — '+esc(d.url):'')+(d.published===false?' (hidden)':'');
+    else s='📄 '+esc((KIND[d.kind]||[''])[0]||'')+' '+esc(d.title||titleOf(o.id))+(d.url?' — '+esc(d.url):'')+(Array.isArray(d.quiz)?' — ❓ '+d.quiz.length+' class question(s)':'')+(d.published===false?' (hidden)':'');
     L.push(s)});
   return L;
 }
@@ -250,6 +251,7 @@ function checkOps(ops){
     const nm=String(d.title||titleOf(o.id)).slice(0,40),keys=Object.keys(d);
     if(keys.join()==='order'){if(typeof d.order!=='number')E.push('Order of "'+nm+'" is not a number');return}
     if(keys.join()==='mv')return;
+    if('quiz' in d){vqCheck(d.quiz).forEach(x=>E.push('"'+nm+'" class questions: '+x))}
     if('title' in d&&!String(d.title).trim())E.push('A title is empty');
     if(o.col==='cms_items'){
       const kind=d.kind||(S.I.find(x=>x.id===o.id)||{}).kind;
@@ -475,7 +477,7 @@ function content(){
     <div class="t"><strong>${esc(i.title)}</strong><small>${esc(i.url)}</small></div>
     <div class="acts"><span class="badge ${stat(i)!=='Live'?'d':''}">${stat(i)}</span>
     <button class="btn sm ghost" data-m="cms_items|${i.id}|-1">▲</button><button class="btn sm ghost" data-m="cms_items|${i.id}|1">▼</button>
-    ${i.kind==='test'&&FBMOCK.test(i.url||'')?`<button class="btn sm ghost" data-qe="${i.id}">✏ Questions</button><button class="btn sm ghost" data-cl="${i.id}">⧉ Clone</button>`:''}${i.kind==='test'&&/\.json/i.test(i.url||'')?`<button class="btn sm ghost" data-pv="${i.id}">Preview</button>`:''}${i.live&&!editor?`<button class="btn sm ghost" data-cm="${i.id}">💬 Comments${i.chat==='hidden'?' (hidden)':''}</button><button class="btn sm gold" data-lv="${i.id}">⏹ Live khatam</button>`:''}<button class="btn sm ghost" data-e="cms_items|${i.id}">Edit</button><button class="btn sm red" data-d="cms_items|${i.id}">Delete</button></div></div>`).join('');
+    ${i.kind==='test'&&FBMOCK.test(i.url||'')?`<button class="btn sm ghost" data-qe="${i.id}">✏ Questions</button><button class="btn sm ghost" data-cl="${i.id}">⧉ Clone</button>`:''}${i.kind==='test'&&/\.json/i.test(i.url||'')?`<button class="btn sm ghost" data-pv="${i.id}">Preview</button>`:''}${isYt(i)?`<button class="btn sm ${vqN(i)?'ghost':'gold'}" data-vq="${i.id}">❓ Class questions${vqN(i)?' ('+vqN(i)+')':''}</button>`:''}${i.live&&!editor?`<button class="btn sm ghost" data-cm="${i.id}">💬 Comments${i.chat==='hidden'?' (hidden)':''}</button><button class="btn sm gold" data-lv="${i.id}">⏹ Live khatam</button>`:''}<button class="btn sm ghost" data-e="cms_items|${i.id}">Edit</button><button class="btn sm red" data-d="cms_items|${i.id}">Delete</button></div></div>`).join('');
   if(!folders.length&&!items.length)h+=`<div class="card empty">Nothing here yet.<br>${!cur&&QUICK[sec]?`<button class="btn gold" id="qs" style="margin-top:12px">Connect existing website folders</button>`:'Add a folder or content using the buttons above.'}</div>`;
   if(editor)h='<div class="card" style="background:#fff4d9;border-color:#d5a642;font-size:13px">⏳ Every change you make is auto-checked and sent to the admin. If no mistake is found it goes live about 5 minutes later, unless the admin rejects it. Deletes always wait for the admin.</div>'+h;
   v.innerHTML=h;
@@ -495,6 +497,7 @@ function content(){
         const r=await fetch(it.url,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return previewMock(await r.text())
       }catch(er){return toast('Preview fail: '+(er.message||er))}}
     if(t.id==='addLive')return liveForm(cur);
+    if(t.dataset.vq)return classQuiz(S.I.find(x=>x.id===t.dataset.vq));
     if(t.dataset.lv)return endLive(S.I.find(x=>x.id===t.dataset.lv));
     if(t.dataset.cm)return chatAdmin(S.I.find(x=>x.id===t.dataset.cm));
     if(t.id==='addF')return folderForm(sec,cur);
@@ -677,6 +680,72 @@ function itemForm(folderId,x){
     }
     if(!o.title||!o.url)return'Title and URL (or a file) are required';if(!okUrl(o.url))return'URL must start with https://';
     save('cms_items',x?.id,{...d,folderId,order:x?.order??S.I.length})});
+}
+
+/* ===== CLASS QUESTIONS: video ke neeche ke sawal (watch.html) =====
+   cms_items/{video}.quiz = [{q, o:[4 option], a:0-3, x:'wajah'}]. Hamesha usi video ke saath rehte hain. */
+const VQ_MAX=10;
+const isYt=i=>i.kind==='video'&&/(youtu\.be|youtube(-nocookie)?\.com)\//i.test(i.url||'');
+const vqN=i=>Array.isArray(i.quiz)?i.quiz.length:0;
+function vqCheck(qs){
+  const E=[];if(!Array.isArray(qs))return['the questions could not be read'];
+  if(qs.length>VQ_MAX)E.push('at most '+VQ_MAX+' questions');
+  qs.forEach((q,n)=>{const p='Q'+(n+1)+': ',o=q&&Array.isArray(q.o)?q.o.map(x=>String(x||'').trim()):[];
+    if(!String(q&&q.q||'').trim())E.push(p+'the question is empty');
+    if(o.length!==4||o.some(x=>!x))E.push(p+'all 4 options are needed');
+    else if(new Set(o.map(x=>x.toLowerCase())).size<4)E.push(p+'two options are the same');
+    if(!Number.isInteger(q&&q.a)||q.a<0||q.a>3)E.push(p+'choose the correct answer');
+    if(String(q&&q.q||'').length>1000||o.some(x=>x.length>400)||String(q&&q.x||'').length>1500)E.push(p+'the text is too long')});
+  return E}
+/* Paste kiya hua text -> sawal. Format: "1. sawal / A) .. B) .. C) .. D) .. / Answer: B / Explanation: .." */
+function vqParse(txt){
+  const out=[];let c=null,last='';
+  const lines=String(txt||'').replace(/\r/g,'').split('\n').flatMap(l=>/^\s*[(\[]?[Aa][).\]]\s*\S/.test(l)?l.split(/\s+(?=[(\[]?[B-Db-d][).\]]\s*\S)/):[l]);
+  for(let l of lines){l=l.replace(/\*\*/g,'').trim();if(!l)continue;let m;
+    const nq=/^(?:q(?:uestion)?|प्रश्न|प्र|सवाल)\s*[.\-]?\s*(?:\d{1,2}|[०-९]{1,2})\s*[.):\-]*\s*(.*)$/i.exec(l)||((!c||c.o.filter(Boolean).length>=2)&&/^(?:\d{1,2}|[०-९]{1,2})\s*[.):\-]\s*(.*)$/.exec(l));
+    if(nq){c={q:nq[1].trim(),o:['','','',''],a:-1,x:''};out.push(c);last='q';continue}
+    if(!c)continue;
+    if(m=/^(?:correct\s*(?:answer|option)?|ans(?:wer)?|सही\s*(?:उत्तर|जवाब)|उत्तर|जवाब)\s*[:\-–.=]*\s*(?:option\s*)?[(\[]?\s*([A-Da-d1-4])(?![\w\u0900-\u097F])/i.exec(l)){const k=m[1].toUpperCase();c.a='ABCD'.indexOf(k)>-1?'ABCD'.indexOf(k):+k-1;last='';continue}
+    if(m=/^(?:exp(?:lanation)?|sol(?:ution)?|reason|व्याख्या|हल|वजह|कारण)\s*[:\-–.]+\s*(.*)$/i.exec(l)){c.x=m[1].trim();last='x';continue}
+    if(m=/^[(\[]?([A-Da-d])[).\]:]\s*(.+)$/.exec(l)){last='ABCD'.indexOf(m[1].toUpperCase());c.o[last]=m[2].trim();continue}
+    if(last==='q')c.q+=(c.q?'\n':'')+l;else if(last==='x')c.x+=(c.x?'\n':'')+l;else if(typeof last==='number')c.o[last]+=' '+l}
+  return out}
+function classQuiz(i){
+  if(!i)return;
+  const blank=()=>({q:'',o:['','','',''],a:-1,x:''});
+  let Q=(Array.isArray(i.quiz)?i.quiz:[]).map(q=>({q:q.q||'',o:[0,1,2,3].map(k=>(q.o||[])[k]||''),a:Number.isInteger(q.a)?q.a:-1,x:q.x||''}));
+  while(Q.length<5)Q.push(blank());
+  const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<form style="max-width:620px"><h3>❓ Class questions</h3><p class="hint">${esc(i.title||'')} — ye sawal is video ke neeche hamesha dikhenge.</p>
+   <details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700">📋 Saare sawal ek saath paste karein</summary>
+   <textarea id="vp" rows="8" placeholder="1. सवाल यहाँ&#10;A) पहला विकल्प&#10;B) दूसरा विकल्प&#10;C) तीसरा विकल्प&#10;D) चौथा विकल्प&#10;Answer: B&#10;Explanation: वजह (optional)&#10;&#10;2. अगला सवाल"></textarea>
+   <button type="button" class="btn sm gold" id="vpb" style="margin-top:6px">Neeche bhar dein</button></details>
+   <div id="vqs"></div>
+   <button type="button" class="btn sm ghost" id="vadd" style="margin-top:10px">+ Ek aur sawal</button>
+   <div id="verr" role="alert" style="color:var(--bad);font-size:13px;margin-top:10px;white-space:pre-line"></div>
+   <div class="mb"><button type="button" class="btn ghost" id="x">Cancel</button><button class="btn gold" id="vsv">Save</button></div></form>`;
+  document.body.appendChild(m);const $m=s=>m.querySelector(s);
+  const draw=()=>{$m('#vqs').innerHTML=Q.map((q,n)=>`<fieldset data-n="${n}" style="border:1px solid #d9dfea;border-radius:12px;padding:10px 12px;margin:12px 0 0;min-width:0"><legend style="font-weight:700;padding:0 6px">Sawal ${n+1}</legend>
+     <textarea data-f="q" rows="2" aria-label="Sawal ${n+1}" placeholder="Sawal likhein">${esc(q.q)}</textarea>
+     ${q.o.map((o,k)=>`<div style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="radio" name="va${n}" value="${k}" ${q.a===k?'checked':''} aria-label="${'ABCD'[k]} sahi hai" style="width:20px;height:20px;flex:none"><b>${'ABCD'[k]}</b><input type="text" data-f="${k}" aria-label="Option ${'ABCD'[k]}" value="${esc(o)}" style="flex:1;min-width:0"></div>`).join('')}
+     <textarea data-f="x" rows="2" aria-label="Wajah" placeholder="Wajah / explanation (optional)" style="margin-top:6px">${esc(q.x)}</textarea></fieldset>`).join('')+'<div class="hint">Sahi jawab ke aage ka gola dabayein. Khali chhode gaye sawal save nahi honge.</div>';
+    $m('#vadd').hidden=Q.length>=VQ_MAX};
+  const read=()=>{Q=[...m.querySelectorAll('fieldset')].map(f=>{const g=k=>f.querySelector('[data-f="'+k+'"]').value.trim(),r=f.querySelector('input[type=radio]:checked');return{q:g('q'),o:[0,1,2,3].map(g),a:r?+r.value:-1,x:g('x')}})};
+  draw();
+  $m('#x').onclick=()=>m.remove();
+  $m('#vadd').onclick=()=>{read();Q.push(blank());draw()};
+  $m('#vpb').onclick=()=>{const p=vqParse($m('#vp').value);if(!p.length)return toast('Koi sawal nahi mila. "1." se sawal aur A) B) C) D) se option likhein');
+    read();if(Q.some(q=>q.q)&&!confirm('Neeche ke purane sawal hat kar paste wale aa jayenge. Theek hai?'))return;
+    Q=p.slice(0,VQ_MAX);while(Q.length<5)Q.push(blank());draw();$m('#verr').textContent='';toast(Math.min(p.length,VQ_MAX)+' sawal bhar gaye. Ek baar check karke Save dabayein'+(p.length>VQ_MAX?' (sirf pehle '+VQ_MAX+' liye)':''))};
+  $m('form').onsubmit=async e=>{e.preventDefault();read();
+    const idx=[],quiz=Q.filter((q,n)=>{const u=q.q||q.o.some(Boolean)||q.x;if(u)idx.push(n+1);return u});
+    const er=vqCheck(quiz).map(t=>t.replace(/^Q(\d+)/,(z,d)=>'Sawal '+(idx[d-1]||d)));
+    if(er.length){$m('#verr').textContent=er.join('\n');return}
+    if(!quiz.length&&!vqN(i)){$m('#verr').textContent='Kam se kam 1 sawal likhein';return}
+    if(!quiz.length&&!confirm('Is video ke saare sawal hata dein?'))return;
+    const b=$m('#vsv');b.disabled=true;
+    try{if(await submit([{t:'set',col:'cms_items',id:i.id,data:{quiz},m:1}],'Class questions ('+quiz.length+'): '+(i.title||i.id)))toast('Saved ✔');m.remove();go()}
+    catch(x){b.disabled=false;$m('#verr').textContent='Save nahi hua: '+(x.code||x.message)}};
 }
 
 /* ===== LIVE CLASS (sirf main admin) =====

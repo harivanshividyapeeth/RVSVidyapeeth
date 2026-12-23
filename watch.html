@@ -107,6 +107,16 @@
   .chat-f input { flex:1; min-width:0; background:#0a1630; color:#fff; border:1px solid rgba(255,255,255,.2); border-radius:10px; padding:10px 12px; font-size:16px; }
   .chat-f button { background:linear-gradient(135deg,#f8e08e,#d5a642); color:#0d1b3a; border:0; border-radius:10px; padding:0 16px; font-weight:800; cursor:pointer; }
   .chat-f input:disabled, .chat-f button:disabled { opacity:.5; cursor:not-allowed; }
+  /* CLASS QUESTIONS: video ke neeche usi class ke sawal */
+  .vq { margin-top:12px; background:#14213d; border:1px solid rgba(213,166,66,.5); border-radius:14px; padding:14px; }
+  .vq-h { display:flex; justify-content:space-between; align-items:baseline; gap:10px; } .vq-h b { font-size:15px; color:#f8e08e; } .vq-h span { font-size:12px; color:#b9c3d9; white-space:nowrap; }
+  .vq-d { display:flex; gap:5px; margin:12px 0; } .vq-d i { flex:1; height:5px; border-radius:5px; background:#3a4763; } .vq-d .cur { background:var(--accent); } .vq-d .ok { background:#3fbf86; } .vq-d .no { background:#e5737c; }
+  .vq-q { font-size:16px; line-height:1.5; font-weight:600; white-space:pre-line; overflow-wrap:anywhere; }
+  .vq-o { display:flex; gap:10px; align-items:flex-start; width:100%; text-align:left; background:#0a1630; color:#fff; border:1px solid #3a4763; border-radius:10px; padding:11px 12px; margin-top:8px; font:inherit; font-size:14.5px; line-height:1.45; cursor:pointer; overflow-wrap:anywhere; }
+  .vq-o b { color:#f8e08e; } .vq-o:disabled { cursor:default; color:#fff; } .vq-o.ok { background:#12402f; border-color:#3fbf86; } .vq-o.no { background:#4a1f26; border-color:#e5737c; }
+  .vq-x { margin-top:10px; font-size:14px; line-height:1.55; color:#d7deee; white-space:pre-line; overflow-wrap:anywhere; } .vq-x:empty { display:none; }
+  .vq-go { width:100%; margin-top:12px; background:linear-gradient(135deg,#f8e08e,#d5a642); color:#0d1b3a; border:0; border-radius:10px; padding:12px; font:inherit; font-weight:800; cursor:pointer; }
+  .vq-s { text-align:center; font-size:32px; font-weight:800; color:#f8e08e; padding:6px 0 2px; } .vq-r { border-top:1px solid #2b3856; padding:10px 0; font-size:14px; line-height:1.5; overflow-wrap:anywhere; } .vq-r p { margin:4px 0 0; color:#b9c3d9; white-space:pre-line; }
   .wm { position:absolute; z-index:3; pointer-events:none; color:rgba(255,255,255,.2); font-size:10px; text-shadow:0 0 2px rgba(0,0,0,.5); opacity:0; transition:opacity .8s ease-in-out; white-space:nowrap; }
   .wm.on { opacity:1; } /* Reason: email sirf kuch der halka sa fade-in/out hota hai, hamesha nahi dikhta */
 </style>
@@ -156,6 +166,7 @@
     <div class="chat-n" id="cmNote"></div>
     <form class="chat-f" id="cmForm" autocomplete="off"><input id="cmIn" maxlength="200" placeholder="Write a comment…" enterkeyhint="send"><button id="cmBtn">Send</button></form>
   </div>
+  <div class="vq" id="vq" hidden><div class="vq-h"><b id="vqT"></b><span id="vqN"></span></div><div id="vqB"></div><div class="vq-x" id="vqX" aria-live="polite" aria-atomic="true"></div><div id="vqF"></div></div>
 </div>
 
 <script type="module">
@@ -234,7 +245,7 @@ function startChat() {
   setInterval(paintVw, 30000);
   onSnapshot(doc(db, "cms_items", ITEM), (sn) => {
     const d = sn.exists() ? sn.data() : {};
-    itemD = d; paintVw();
+    itemD = d; paintVw(); vqSync(d);
     const want = d.live === true && d.chat !== "hidden";
     if (want && !chatOn) openChat(); else if (!want && chatOn) closeChat();
   }, () => {});
@@ -284,6 +295,61 @@ cm("cmForm").onsubmit = async (e) => {
     if (cmBlocked) setCmState(); else cmNote("Comment could not be sent. Please try again.");
   }
 };
+
+/* ===== CLASS QUESTIONS =====
+   Sawal cms_items/{video}.quiz se aate hain (admin panel > video > "Class questions"). Live class ke dauran chhupe rehte hain, live khatam hote hi dikhte hain.
+   Pehla attempt "results" me jata hai (source: class). Jawab phone me yaad rehte hain. */
+let VQ = [], vqSig = "", vqI = 0, vqA = [], vqDone = false, vqSaved = false, vqBusy = false;
+const vqKey = () => "RVS_VQ::" + ME.uid + "::" + ITEM;
+const vqEsc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const vqOk = (q) => q && q.q && Array.isArray(q.o) && q.o.length >= 2 && Number.isInteger(q.a) && q.a >= 0 && q.a < q.o.length;
+function vqSync(d) {
+  const qs = (Array.isArray(d.quiz) ? d.quiz : []).filter(vqOk), sig = JSON.stringify(qs.map((q) => [q.q, q.o, q.a, q.x || ""]));
+  cm("vq").hidden = !qs.length || d.live === true;
+  if (sig === vqSig) return;                     // viewer count waghera badalne par quiz dobara na bane
+  vqSig = sig; VQ = qs; vqI = 0; vqA = []; vqDone = false; vqSaved = false;
+  if (!qs.length) return;
+  try { const o = JSON.parse(localStorage.getItem(vqKey()) || "null");
+    if (o && o.sig === sig && Array.isArray(o.a)) { vqA = o.a; vqSaved = !!o.saved; vqDone = !!o.done; vqI = Math.min(vqA.length, qs.length - 1); } } catch (e) {}
+  vqDraw(); if (vqDone && !vqSaved) vqSave();
+}
+function vqKeep() { try { localStorage.setItem(vqKey(), JSON.stringify({ sig: vqSig, a: vqA, done: vqDone, saved: vqSaved })); } catch (e) {} }
+const vqScore = () => VQ.filter((q, i) => vqA[i] === q.a).length;
+function vqDraw() {
+  const n = VQ.length, dots = '<div class="vq-d">' + VQ.map((q, i) => '<i class="' + (vqA[i] == null ? (i === vqI && !vqDone ? "cur" : "") : vqA[i] === q.a ? "ok" : "no") + '"></i>').join("") + "</div>";
+  cm("vqT").textContent = n === 1 ? "इस क्लास का सवाल" : "इस क्लास के " + n + " सवाल";
+  if (vqDone) {
+    cm("vqN").textContent = "";
+    cm("vqB").innerHTML = dots + '<div class="vq-s">' + vqScore() + "/" + n + "</div>" + VQ.map((q, i) => '<div class="vq-r"><b>' + (i + 1) + ". " + vqEsc(q.q) + "</b><p>" + (vqA[i] === q.a ? "✔ सही: " : "✘ आपका जवाब: " + vqEsc(q.o[vqA[i]]) + "\nसही जवाब: ") + vqEsc(q.o[q.a]) + (q.x ? "\n" + vqEsc(q.x) : "") + "</p></div>").join("");
+    cm("vqX").textContent = ""; cm("vqF").innerHTML = '<button type="button" class="vq-go" data-v="again">दोबारा अभ्यास करें</button>'; return;
+  }
+  const q = VQ[vqI], a = vqA[vqI], done = a != null;
+  cm("vqN").textContent = "Q " + (vqI + 1) + " / " + n;
+  cm("vqB").innerHTML = dots + '<div class="vq-q">' + vqEsc(q.q) + "</div>" + q.o.map((o, k) => '<button type="button" class="vq-o' + (done ? (k === q.a ? " ok" : k === a ? " no" : "") : "") + '" data-o="' + k + '"' + (done ? " disabled" : "") + "><b>" + "ABCDEF"[k] + "</b><span>" + vqEsc(o) + "</span></button>").join("");
+  cm("vqX").textContent = done ? (a === q.a ? "✔ सही जवाब" : "✘ सही जवाब: " + "ABCDEF"[q.a]) + (q.x ? "\n" + q.x : "") : "";
+  cm("vqF").innerHTML = done ? '<button type="button" class="vq-go" data-v="next">' + (vqI < n - 1 ? "अगला सवाल →" : "रिजल्ट देखें") + "</button>" : "";
+}
+cm("vq").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.o != null) { if (vqA[vqI] != null) return; vqA[vqI] = +b.dataset.o; vqKeep(); vqDraw(); }
+  else if (b.dataset.v === "next") { if (vqI < VQ.length - 1) vqI++; else { vqDone = true; } vqKeep(); vqDraw(); if (vqDone) { cm("vq").scrollIntoView({ block: "nearest" }); if (!vqSaved) vqSave(); } }
+  else if (b.dataset.v === "again") { if (vqBusy) return; vqA = []; vqI = 0; vqDone = false; vqDraw(); if (vqSaved) vqKeep(); }
+});
+async function vqSave() {
+  if (vqBusy) return; vqBusy = true;
+  const n = VQ.length, c = vqScore(), sig = vqSig, r2 = (v) => Math.round(v * 100) / 100;
+  let p = {}; try { p = JSON.parse(localStorage.getItem("RVS_PROFILE") || "{}") || {}; } catch (e) {}
+  const s = (v, m) => String(v == null ? "" : v).trim().slice(0, m);
+  try {
+    await addDoc(collection(db, "results"), {
+      uid: ME.uid, name: s(p.name || ME.displayName || (ME.email || "").split("@")[0], 80) || "Student", phone: s(p.phone, 40).replace(/[^\d+]/g, "").slice(0, 15), email: s(ME.email, 120).toLowerCase(),
+      testTitle: s("Class Quiz – " + (itemD.title || "Class video"), 120), testKey: s("VQ_" + ITEM, 60), source: "class", attemptNo: 1,
+      score: c, total: n, correct: c, wrong: n - c, unattempted: 0, attempted: n, accuracy: r2(c / n * 100), percentage: r2(c / n * 100),
+      answers: JSON.stringify(vqA), submittedAt: new Date().toISOString(), createdAt: serverTimestamp() });
+    if (sig === vqSig) { vqSaved = true; vqKeep(); }
+  } catch (e) { console.warn("[RVS class quiz] save", e && e.code); }   // agli baar page khulne par phir koshish hogi
+  vqBusy = false;
+}
 
 /* ===== 2. YouTube IFrame API ===== */
 const s = document.createElement("script");
