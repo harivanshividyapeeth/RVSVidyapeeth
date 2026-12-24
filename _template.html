@@ -605,7 +605,7 @@ body.exam-active #test .testgrid{top:108px!important}
    else if(b.dataset.send!==undefined){var n=+b.dataset.send,bx2=an.querySelector('.rvs-rp[data-q="'+n+'"]'),msg=bx2.querySelector('.msg');
     if(parent===window){msg.textContent='Reporting is available only inside the RVS Vidyapeeth portal.';return}
     msg.textContent='Sending\u2026';b.disabled=true;
-    try{parent.postMessage({rvsReport:{q:n,qt:String(questions[n].e||questions[n].h||'').replace(/<[^>]*>/g,'').slice(0,200),reason:bx2.querySelector('select').value}},'*')}catch(er){msg.textContent='The report could not be sent.'}
+    try{parent.postMessage({rvsReport:{q:n,qt:String(questions[n].e||questions[n].h||'').replace(/<[^>]*>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').slice(0,200),reason:bx2.querySelector('select').value}},'*')}catch(er){msg.textContent='The report could not be sent.'}
     setTimeout(function(){b.disabled=false;if(msg.textContent==='Sending\u2026')msg.textContent='Could not confirm the report. Please try again later.'},6000)}
   });
   var wrong=[];state.forEach(function(s,i){if(s.answer!==questions[i].a)wrong.push(i)});

@@ -65,15 +65,20 @@
       var near = function (a, b) { return Math.abs(a - b) < 0.002; };
       var negF = neg === 0 ? '0' : near(neg, 0.25) ? '1/4' : near(neg, 1 / 3) ? '1/3' : near(neg, 0.5) ? '1/2' : neg === 1 ? '1' : String(+neg.toFixed(3));
       var okImg = function (v) { v = String(v || ''); return /^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(v) ? v : ''; };
+      /* FIX: "x<y" jaise maths ke chinh se text gayab na ho (cms-loader.js jaisa hi) */
+      var fmt=v=>{const s=String(v),ok=/^<\/?(br|b|i|u|em|strong|sup|sub|p|table|thead|tbody|tr|td|th|ul|ol|li|span|div)\s*\/?>$/i;
+    return s.replace(/<[^<>]*>?/g,t=>{const m=ok.exec(t);if(m&&(/^(br|p|li|td|tr|th)$/i.test(m[1])||s.toLowerCase().includes(t[1]==='/'?'<'+m[1].toLowerCase()+'>':'</'+m[1].toLowerCase()+'>')))return t;
+      if(/^<img\s+src="data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+\/=]+"[^<>]*>$/i.test(t)&&!/\son\w+\s*=/i.test(t))return t;
+      return t.replace(/</g,'&lt;').replace(/>/g,'&gt;')}).replace(/\r?\n/g,'<br>')};
       var PH = /^\s*see[\s_]*(the[\s_]*)?(question[\s_]*)?(image|img|figure|diagram)\s*\.?\s*$/i;
       var Q = qs.map(function (q) {
-        var o = (q.o || []).slice(0, 4).map(String); while (o.length < 4) o.push('-');
+        var o = (q.o || []).slice(0, 4).map(fmt); while (o.length < 4) o.push('-');
         var im = okImg(q.img), oi = [0, 1, 2, 3].map(function (k) { return okImg((q.oi || [])[k]); }), hh = String(q.h || q.e || ''), ee = String(q.e || q.h || '');
-        var r = { h: im && PH.test(hh) ? '' : hh, e: im && PH.test(ee) ? '' : ee, o: o, a: Math.max(0, Math.min(3, +q.a || 0)), i: im };
+        var r = { h: im && PH.test(hh) ? '' : fmt(hh), e: im && PH.test(ee) ? '' : fmt(ee), o: o, a: Math.max(0, Math.min(3, +q.a || 0)), i: im };
         if (oi.some(Boolean)) r.oi = oi; return r;
       });
       var Tn = qs.map(function (q) { return String(q.topic || 'General'); });
-      var Xp = qs.map(function (q) { return [String(q.sol || ''), String(q.trick || ''), okImg(q.si)]; });
+      var Xp = qs.map(function (q) { return [fmt(q.sol || ''), fmt(q.trick || ''), okImg(q.si)]; });
       var up = title.toUpperCase().replace(/[\\"<>\r\n]/g, ' '), sl = slug(title).replace(/^_+|_+$/g, '') || 'Mock';
       var map = { TITLE: esc(title), EXAM: esc(exam), TITLE_UP: up, SLUG: sl, NQ: String(Q.length), MIN: String(mins), MMSS: mins + ':00', SECONDS: String(mins * 60),
                   NEG: String(neg), NEGF: negF, NEGEN: neg > 0 ? '\u2212' + negF + ' mark' : '0 mark (no negative marking)',

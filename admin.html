@@ -70,7 +70,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2800)};
 const okUrl=u=>/^https?:\/\//i.test(u)||/^[\w\-./]+\.(html|pdf|json)$/i.test(u);
 const KIND={video:['🎬','YouTube Video'],test:['📝','Mock Test (.json / page)'],pdf:['📎','Class PDF'],notes:['📒','Notes'],link:['🔗','Other Link']};
-const TABS={appr:'✅ Approvals',dash:'📊 Dashboard',free:'🎓 Free Classes',mock:'📝 Mock Tests',notice:'📢 Notice',results:'🏆 Results',top:'🥇 Top 10',testi:'💬 Reviews',prog:'📋 Student Progress',users:'👥 Users',pause:'⏸ Pause Log',rank:'⚙️ Settings',loc:'📍 Locations',qan:'📈 Question Analysis',rep:'🚩 Reports',stu:'🔎 Students',bak:'💾 Backup',log:'🕘 Activity',myreq:'⏳ My Requests'};
+const TABS={appr:'✅ Approvals',dash:'📊 Dashboard',free:'🎓 Free Classes',mock:'📝 Mock Tests',ban:'🖼 Banners',notice:'📢 Notice',results:'🏆 Results',top:'🥇 Top 10',testi:'💬 Reviews',prog:'📋 Student Progress',users:'👥 Users',pause:'⏸ Pause Log',rank:'⚙️ Settings',loc:'📍 Locations',qan:'📈 Question Analysis',rep:'🚩 Reports',stu:'🔎 Students',bak:'💾 Backup',log:'🕘 Activity',myreq:'⏳ My Requests'};
 const CLASS_SECTIONS=['free'];   /* jin tabs ke har class folder me "Classwise Mock Test" folder rahega (paid class ka tab banao to yahan uska naam jod do) */
 const CW_TITLE='Classwise Mock Test';
 const cwDoc=(section,parentId)=>({section,parentId,title:CW_TITLE,desc:'Mock tests for this class',icon:'📝',kind:'cwmock',order:-1,published:true});
@@ -197,7 +197,7 @@ function form(title,fields,v,onSave){
 /* ---------- views ---------- */
 function go(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
-  ({appr:approvals,dash:dash,stu:stuTab,bak:backupTab,log:logTab,myreq:myReqs,free:content,mock:content,notice:notice,results:results,top:top10,testi:reviews,prog:progress,users:usersTab,pause:pauseLog,rank:rankSettings,loc:locTab,qan:qanTab,rep:repTab})[S.tab]();
+  ({appr:approvals,dash:dash,stu:stuTab,bak:backupTab,log:logTab,myreq:myReqs,free:content,mock:content,ban:banners,notice:notice,results:results,top:top10,testi:reviews,prog:progress,users:usersTab,pause:pauseLog,rank:rankSettings,loc:locTab,qan:qanTab,rep:repTab})[S.tab]();
 }
 /* ---------- approvals (admin) / my requests (editor) ---------- */
 function opLines(ops){
@@ -555,33 +555,205 @@ async function packImg(bytes,mime){
       if(b){bytes=new Uint8Array(await b.arrayBuffer());mime=b.type}}catch(e){}}
   let s='';for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
   return 'data:'+mime+';base64,'+btoa(s)}
-/* return: { <sheet row index, header = 0>: {img, si, oi:[4]} } */
+/* ===== DIAGRAM CODE: Excel ke "Diagram" column ka text -> saaf picture =====
+   Format:  type: values      Example:  bar: Sales; 2019=40, 2020=60 */
+const DG_HELP=[
+ ['bar','bar: Students; 2021=40, 2022=65, 2023=50','Bar graph, one series'],
+ ['bar','bar: Production; Year, Rice, Wheat; 2021, 40, 30; 2022, 55, 45','Bar graph, several series (first row = names)'],
+ ['line','line: Profit; Jan=10, Feb=25, Mar=18, Apr=30','Line graph'],
+ ['pie','pie: Expenses; Food=30%, Rent=25%, Travel=15%, Other=30%','Pie chart'],
+ ['table','table: Marks; Name, Maths, English; Ravi, 45, 38; Priya, 50, 42','Data table'],
+ ['triangle','triangle: AB=5 cm, BC=12 cm, AC=13 cm, right=B','Triangle; right=B marks the right angle'],
+ ['triangle','triangle: P, Q, R; angle P=50°, angle Q=60°, angle R=x','Triangle with other names and angles'],
+ ['square / rectangle','rectangle: l=12 cm, b=5 cm','Rectangle (square: a=7 cm)'],
+ ['parallelogram / rhombus / trapezium','trapezium: a=8 cm, b=14 cm, h=6 cm','a = top, b = base, h = height. Rhombus uses d1, d2'],
+ ['circle','circle: r=7 cm','Circle (or d=14 cm)'],
+ ['sector','sector: r=21 cm, angle=60°','Sector of a circle'],
+ ['cuboid / cube','cuboid: l=10 cm, b=6 cm, h=4 cm','Cuboid (cube: a=5 cm)'],
+ ['cylinder / cone','cone: r=7 cm, h=24 cm, l=25 cm','Cylinder uses r and h'],
+ ['sphere / hemisphere','sphere: r=7 cm','Sphere or hemisphere'],
+ ['angle','angle: 65°','A single angle'],
+ ['parallel','parallel: 1=110°, 6=x','Parallel lines cut by a line; places 1-4 top line, 5-8 bottom line'],
+ ['venn','venn: Cricket=20, Football=15, both=10','Venn diagram, 2 groups'],
+ ['venn','venn: A=10, B=12, C=8, A&B=4, B&C=3, A&C=5, all=2','Venn diagram, 3 groups; each number is printed in its own part'],
+ ['grid','grid: 3, 5, 8; 4, 6, 10; 7, 2, ?','Missing number box (reasoning)'],
+ ['dice','dice: 1, 2, 3; 1, 5, 4','Dice: top, front, right face; use ; for the next dice'],
+ ['round','round: A, B, C, D, E, F','Circular seating']];
+function drawDiagram(code){
+  const mm=/^\s*([a-z]+)\s*[:|]\s*([\s\S]+)$/i.exec(String(code||''));if(!mm)throw new Error('Diagram code must look like "bar: 2021=40, 2022=65"');
+  const type=mm[1].toLowerCase(),body=mm[2].trim(),INK='#14213d',FILL='#e8f0fc',COL=['#1f4fa3','#e8a317','#2f8f5b','#c4483f','#7a4fb5','#3aa0b8','#8a6d3b','#d86fa0'],FONT='Arial,"Noto Sans Devanagari",sans-serif';
+  const c=document.createElement('canvas');let g;
+  const size=(w,h)=>{c.width=w;c.height=h;g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.strokeStyle=INK;g.lineWidth=2.5;g.lineJoin='round';g.lineCap='round'};
+  const T=(s,x,y,o={})=>{let z=o.z||22;s=String(s);g.fillStyle=o.c||INK;g.textAlign=o.a||'center';g.textBaseline='middle';do{g.font=(o.b?'bold ':'')+z+'px '+FONT}while(o.w&&g.measureText(s).width>o.w&&--z>10);
+    if(o.bg){const w=g.measureText(s).width+8;g.fillStyle='#fff';g.fillRect(x-w/2,y-z/2-2,w,z+4);g.fillStyle=o.c||INK}g.fillText(s,x,y)};
+  const poly=(p,fill=FILL,open)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));if(!open)g.closePath();if(fill){g.fillStyle=fill;g.fill()}g.stroke()};
+  const dash=(p)=>{g.save();g.setLineDash([8,7]);poly(p,null,true);g.restore()};
+  const ell=(x,y,rx,ry,a=0,b=Math.PI*2,fill,d)=>{g.save();if(d)g.setLineDash([8,7]);g.beginPath();g.ellipse(x,y,rx,ry,0,a,b);if(fill){g.fillStyle=fill;g.fill()}g.stroke();g.restore()};
+  const rows=body.split(/[;\n]/).map(r=>r.split(',').map(x=>x.trim())).filter(r=>r.some(Boolean));
+  const parts=body.split(/[;,\n]/).map(x=>x.trim()).filter(Boolean),kv={},bare=[];
+  parts.forEach(p=>{const i=p.indexOf('=');if(i<1)bare.push(p);else kv[p.slice(0,i).trim().toLowerCase().replace(/\s+/g,'')]=p.slice(i+1).trim()});
+  const need=(...k)=>{for(const x of k)if(kv[x]!=null&&kv[x]!=='')return kv[x];return ''};
+  const must=(l,...k)=>{const v=need(...k);if(!v)throw new Error(type+' needs '+l);return v};
+  const num=s=>{const m=/-?\d+(?:\.\d+)?/.exec(String(s));return m?+m[0]:NaN};
+  const strict=s=>{if(!/^(?:₹|\$|rs\.?)?\s*-?\d+(?:\.\d+)?\s*\D{0,10}$/i.test(s))throw new Error('"'+s+'" is not a number');return num(s)};
+  /* chart data */
+  const data=()=>{let R=rows.slice(),title='';if(R.length>1&&R[0].length===1&&!R[0][0].includes('='))title=R.shift()[0];
+    if(R.every(r=>r.every(x=>!x||x.includes('=')))){const L=[].concat(...R).filter(Boolean).map(x=>{const i=x.indexOf('=');return[x.slice(0,i).trim(),x.slice(i+1).trim()]});return{title,names:[''],cats:L.map(x=>x[0]),raw:[L.map(x=>x[1])]}}
+    if(R.length<2)throw new Error('use name=value pairs, or a first row with names');
+    const n=R[0].length;R.forEach((r,i)=>{if(r.length!==n)throw new Error('row '+(i+1)+' has '+r.length+' values, the first row has '+n)});
+    return{title,names:R[0].slice(1),cats:R.slice(1).map(r=>r[0]),raw:R[0].slice(1).map((_,k)=>R.slice(1).map(r=>r[k+1]))}};
+  if(type==='bar'||type==='line'){
+    const d=data(),V=d.raw.map(s=>s.map(strict)),all=[].concat(...V);if(d.cats.length>14)throw new Error('use at most 14 bars or points');if(V.length>6)throw new Error('use at most 6 series');
+    if(Math.min(...all)<0)throw new Error('negative values cannot be drawn');
+    const top=Math.max(...all)||1,p=Math.pow(10,Math.floor(Math.log10(top/5))),st=[1,2,2.5,5,10].map(x=>x*p).find(s=>s*5>=top*1.02)||p*10,mx=st*Math.ceil(top*1.02/st);
+    const lg=V.length>1;size(700,430+(lg?36:0));const x0=74,x1=684,y1=d.title?56:28,y0=378;if(d.title)T(d.title,350,26,{z:24,b:1,w:660});
+    for(let v=0;v<=mx+st/9;v+=st){const y=y0-(y0-y1)*v/mx;g.save();g.strokeStyle='#cfd6e4';g.lineWidth=1.2;g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke();g.restore();T(+v.toFixed(4),x0-10,y,{a:'right',z:18})}
+    const W=(x1-x0)/d.cats.length;d.cats.forEach((n,i)=>T(n,x0+W*(i+.5),y0+22,{z:20,w:W-6}));
+    if(type==='bar'){const bw=Math.min(70,W*.76/V.length);V.forEach((s,k)=>s.forEach((v,i)=>{const h=(y0-y1)*v/mx,x=x0+W*(i+.5)+(k-V.length/2)*bw;g.fillStyle=COL[k];g.fillRect(x+1,y0-h,bw-2,h);T(d.raw[k][i],x+bw/2,y0-h-12,{z:18,w:bw+6,b:1})}))}
+    else V.forEach((s,k)=>{g.save();g.strokeStyle=COL[k];g.lineWidth=4;const P=s.map((v,i)=>[x0+W*(i+.5),y0-(y0-y1)*v/mx]);poly(P,null,true);g.restore();P.forEach((q,i)=>{g.fillStyle=COL[k];g.beginPath();g.arc(q[0],q[1],6,0,7);g.fill();T(d.raw[k][i],q[0],q[1]-(k%2?-20:18),{z:18,b:1,c:COL[k]})})});
+    g.beginPath();g.moveTo(x0,y1-8);g.lineTo(x0,y0);g.lineTo(x1,y0);g.stroke();
+    if(lg){let x=x0;const w=(x1-x0)/V.length;d.names.forEach((n,k)=>{g.fillStyle=COL[k];g.fillRect(x,430,20,20);T(n,x+28,441,{a:'left',z:20,w:w-36});x+=w})}
+  }else if(type==='pie'){
+    const d=data(),R=d.raw[0],V=R.map(strict),S=V.reduce((a,b)=>a+b,0);if(!(S>0)||Math.min(...V)<0)throw new Error('pie values must be more than 0');if(V.length>8)throw new Error('use at most 8 parts');
+    size(700,420);if(d.title)T(d.title,350,26,{z:24,b:1,w:660});let a=-Math.PI/2;const cx=215,cy=230,r=165;
+    V.forEach((v,i)=>{const b=a+v/S*Math.PI*2;g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,r,a,b);g.closePath();g.fillStyle=COL[i];g.fill();g.strokeStyle='#fff';g.lineWidth=3;g.stroke();const m=(a+b)/2;if(v/S>.045)T(R[i],cx+Math.cos(m)*r*.66,cy+Math.sin(m)*r*.66,{c:i===1?INK:'#fff',b:1,z:21});a=b});
+    d.cats.forEach((n,i)=>{const y=230+(i-(V.length-1)/2)*40;g.fillStyle=COL[i];g.fillRect(420,y-11,22,22);T(n+' ('+R[i]+')',454,y,{a:'left',z:22,w:236})});
+  }else if(type==='table'||type==='grid'){
+    let R=rows.slice(),title='';if(type==='table'&&R.length>1&&R[0].length===1&&R[1].length>1)title=R.shift()[0];
+    const n=Math.max(...R.map(r=>r.length));if(n>9||R.length>16)throw new Error('use at most 9 columns and 16 rows');
+    size(10,10);const gr=type==='grid',rh=gr?70:46;g.font='bold 22px '+FONT;let w=[...Array(n)].map((_,k)=>gr?84:Math.max(64,...R.map(r=>g.measureText(r[k]||'').width+30))),W=w.reduce((a,b)=>a+b,0);
+    if(!gr){const s=W>690?690/W:Math.min(1.6,Math.max(1,420/W));w=w.map(x=>x*s);W=W*s}
+    const ty=title?50:6;size(Math.round(Math.max(W+10,title?360:0)),ty+R.length*rh+6);if(title)T(title,c.width/2,25,{b:1,z:24,w:c.width-16});const ox=(c.width-W)/2;
+    R.forEach((r,i)=>{let x=ox;for(let k=0;k<n;k++){g.fillStyle=!gr&&i===0?'#dfe8f7':'#fff';g.fillRect(x,ty+i*rh,w[k],rh);g.lineWidth=2;g.strokeRect(x,ty+i*rh,w[k],rh);T(r[k]||'',x+w[k]/2,ty+(i+.5)*rh,{z:gr?30:22,b:gr||i===0,w:w[k]-10});x+=w[k]}});
+  }else if(type==='triangle'){
+    const N=bare.length?bare.map(x=>x.toUpperCase()):['A','B','C'];if(N.length!==3||new Set(N).size<3)throw new Error('triangle needs three corner names, for example P, Q, R');
+    const L=N.map(x=>x.toLowerCase()),side=(i,j)=>need(L[i]+L[j],L[j]+L[i]),ang=i=>need('angle'+L[i],'∠'+L[i],L[i]),rt=need('right').toLowerCase(),ri=L.indexOf(rt);if(rt&&ri<0)throw new Error('right= must be one of the corners');
+    const s=[side(1,2),side(0,2),side(0,1)],q=s.map(num),A=[0,1,2].map(i=>i===ri?90:num(ang(i)));let a,b,k;const ok=x=>x>0,rad=x=>x*Math.PI/180;
+    if(q.every(ok)){[a,b,k]=q;if(a+b<=k||b+k<=a||a+k<=b)throw new Error('these three sides cannot form a triangle')}
+    else{if(ri>=0){const o=[0,1,2].filter(i=>i!==ri),h=q[ri],v=o.map(i=>q[i]);if(ok(h)&&ok(v[0])&&h>v[0])v[1]=Math.sqrt(h*h-v[0]*v[0]);else if(ok(h)&&ok(v[1])&&h>v[1])v[0]=Math.sqrt(h*h-v[1]*v[1]);
+        const oa=o.map(i=>num(ang(i)));if(!ok(v[0])||!ok(v[1])){if(ok(oa[0])&&oa[0]<90){v[0]=Math.sin(rad(oa[0]));v[1]=Math.cos(rad(oa[0]))}else if(ok(oa[1])&&oa[1]<90){v[1]=Math.sin(rad(oa[1]));v[0]=Math.cos(rad(oa[1]))}else{v[0]=3;v[1]=4}}
+        const z=[];z[o[0]]=v[0];z[o[1]]=v[1];z[ri]=Math.hypot(v[0],v[1]);[a,b,k]=z}
+      else{const kn=[0,1,2].filter(i=>ok(A[i]));if(kn.length>=2){const m=[0,1,2].find(i=>!kn.slice(0,2).includes(i));A[m]=180-A[kn[0]]-A[kn[1]];if(A[m]<=0)throw new Error('these angles cannot form a triangle');[a,b,k]=A.map(x=>Math.sin(rad(x)))}else{a=6;b=5.4;k=5}}}
+    const x=(k*k+a*a-b*b)/(2*a),y=Math.sqrt(Math.max(1e-6,k*k-x*x)),lo=Math.min(0,x),wi=Math.max(a,x)-lo,sc=Math.min(380/wi,270/y);
+    const H=Math.max(70,y*sc);size(Math.max(420,Math.round(wi*sc)+170),Math.round(H)+120);const ox=(c.width-wi*sc)/2-lo*sc,by=H+58,P=[[ox+x*sc,by-y*sc],[ox,by],[ox+a*sc,by]],C=[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3];
+    poly(P);const h=need('height','h','ad');if(h){dash([P[0],[P[0][0],by]]);T(h,P[0][0]+6,by-y*sc*.42,{a:'left',z:20,bg:0})}
+    if(ri>=0){const V=P[ri],o=[0,1,2].filter(i=>i!==ri).map(i=>{const d=Math.hypot(P[i][0]-V[0],P[i][1]-V[1]);return[(P[i][0]-V[0])/d*20,(P[i][1]-V[1])/d*20]});poly([[V[0]+o[0][0],V[1]+o[0][1]],[V[0]+o[0][0]+o[1][0],V[1]+o[0][1]+o[1][1]],[V[0]+o[1][0],V[1]+o[1][1]]],null,true)}
+    const away=(p,d)=>{const e=Math.hypot(p[0]-C[0],p[1]-C[1])||1;return[p[0]+(p[0]-C[0])/e*d,p[1]+(p[1]-C[1])/e*d]};
+    P.forEach((p,i)=>{const o=away(p,26);T(N[i],o[0],o[1],{b:1,z:26});const v=ang(i);if(v&&i!==ri){const w=away(p,-52);T(v,w[0],w[1]+(i?4:8),{z:19})}});
+    [[1,2],[0,2],[0,1]].forEach(([i,j],n)=>{if(!s[n])return;const M=[(P[i][0]+P[j][0])/2,(P[i][1]+P[j][1])/2];let nx=P[j][1]-P[i][1],ny=P[i][0]-P[j][0];const e=Math.hypot(nx,ny);nx/=e;ny/=e;if((M[0]-C[0])*nx+(M[1]-C[1])*ny<0){nx=-nx;ny=-ny}T(s[n],M[0]+nx*(n?14:24),M[1]+ny*24,{z:21,a:n?(nx>.25?'left':nx<-.25?'right':'center'):'center'})});
+  }else if(type==='rectangle'||type==='square'||type==='parallelogram'||type==='rhombus'||type==='trapezium'){
+    size(520,330);const lab=(s,x,y,a)=>s&&T(s,x,y,{a:a||'center'});
+    if(type==='square'){poly([[160,40],[380,40],[380,260],[160,260]]);lab(must('a side, for example a=7 cm','a','s','side')||'',270,284)}
+    else if(type==='rectangle'){const l=must('l and b','l','length'),b=must('l and b','b','breadth','w','width'),r=Math.min(1,Math.max(.3,(num(b)/num(l))||.55)),h=Math.min(230,340*r);poly([[80,40],[420,40],[420,40+h],[80,40+h]]);lab(l,250,64+h);lab(b,432,40+h/2,'left');const d=need('d','diagonal');if(d){dash([[80,40+h],[420,40]]);T(d,250,40+h/2,{bg:1})}}
+    else if(type==='parallelogram'){poly([[150,50],[450,50],[370,240],[70,240]]);lab(must('b and h','b','base'),220,266);const h=must('b and h','h','height');dash([[150,50],[150,240]]);T(h,160,150,{a:'left'});lab(need('s','side','a'),424,150,'left')}
+    else if(type==='rhombus'){poly([[260,20],[440,160],[260,300],[80,160]]);dash([[80,160],[440,160]]);dash([[260,20],[260,300]]);lab(must('d1 and d2','d1'),350,142);T(must('d1 and d2','d2'),268,230,{a:'left'});lab(need('s','side','a'),374,70,'left')}
+    else{poly([[170,60],[350,60],[450,240],[70,240]]);lab(must('a, b and h','a'),260,38);lab(must('a, b and h','b'),260,266);dash([[170,60],[170,240]]);T(must('a, b and h','h'),180,150,{a:'left'})}
+  }else if(type==='circle'||type==='sector'||type==='sphere'||type==='hemisphere'){
+    const r=need('r','radius'),d=need('d','diameter');if(!r&&(!d||type==='sector'||type==='hemisphere'))throw new Error(type+' needs r, for example r=7 cm');size(380,type==='hemisphere'?240:type==='sector'?330:360);
+    if(type==='sector'){const an=must('r and angle','angle'),v=num(an),q=(v>0&&v<360?v:60)*Math.PI/180,R=q>Math.PI?120:220,cx=q>Math.PI?190:(q>Math.PI/2?190:90),cy=q>Math.PI?165:280;g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,R,-q,0);g.closePath();g.fillStyle=FILL;g.fill();g.stroke();T(r,cx+R/2,cy+22);T(an,cx+Math.cos(-q/2)*62,cy+Math.sin(-q/2)*62);g.beginPath();g.arc(cx,cy,30,-q,0);g.stroke()}
+    else if(type==='hemisphere'){g.beginPath();g.arc(190,60,140,0,Math.PI);g.closePath();g.fillStyle=FILL;g.fill();g.stroke();ell(190,60,140,28,0,Math.PI*2,'#fff');poly([[190,60],[330,60]],null,true);T(r,250,76,{z:20});g.fillStyle=INK;g.beginPath();g.arc(190,60,4,0,7);g.fill()}
+    else{ell(190,180,150,150,0,Math.PI*2,FILL);if(type==='sphere'){ell(190,180,150,40,0,Math.PI);ell(190,180,150,40,Math.PI,Math.PI*2,null,1)}g.fillStyle=INK;g.beginPath();g.arc(190,180,4.5,0,7);g.fill();if(r){poly([[190,180],[340,180]],null,true);T(r,type==='sphere'?250:262,type==='sphere'?200:160,{z:21})}else{poly([[40,180],[340,180]],null,true);T(d,type==='sphere'?250:190,type==='sphere'?200:158,{z:21})}T(bare[0]||'O',178,type==='sphere'?162:202,{z:20})}
+  }else if(type==='cuboid'||type==='cube'){
+    const cu=type==='cube',l=cu?must('a side, for example a=5 cm','a','s','side'):must('l, b and h','l'),b=cu?'':must('l, b and h','b'),h=cu?'':must('l, b and h','h');size(500,340);const x=70,w=cu?190:270,H=cu?190:150,y=cu?110:120,dx=cu?80:95,dy=cu?70:75;
+    poly([[x,y],[x+dx,y-dy],[x+w+dx,y-dy],[x+w,y]],'#f4f8ff');poly([[x+w,y],[x+w+dx,y-dy],[x+w+dx,y+H-dy],[x+w,y+H]],'#cfdff7');poly([[x,y],[x+w,y],[x+w,y+H],[x,y+H]]);dash([[x,y+H],[x+dx,y+H-dy],[x+w+dx,y+H-dy]]);dash([[x+dx,y+H-dy],[x+dx,y-dy]]);
+    T(l,x+w/2,y+H+24);if(!cu){T(b,x+w+dx/2+14,y+H-dy/2+16,{a:'left'});T(h,x-12,y+H/2,{a:'right'})}
+  }else if(type==='cylinder'||type==='cone'){
+    const r=must('r and h','r','radius'),h=must('r and h','h','height'),sl=need('l','slant');size(380,370);
+    if(type==='cylinder'){g.fillStyle=FILL;g.fillRect(80,70,220,220);ell(190,290,110,30,0,Math.PI,FILL);ell(190,290,110,30,Math.PI,Math.PI*2,null,1);ell(190,70,110,30,0,Math.PI*2,'#f4f8ff');poly([[80,70],[80,290]],null,true);poly([[300,70],[300,290]],null,true);poly([[190,70],[300,70]],null,true);T(r,236,86,{z:19});T(h,312,180,{a:'left'})}
+    else{g.beginPath();g.moveTo(190,40);g.lineTo(320,290);g.ellipse(190,290,130,34,0,0,Math.PI);g.closePath();g.fillStyle=FILL;g.fill();g.stroke();ell(190,290,130,34,Math.PI,Math.PI*2,null,1);dash([[190,40],[190,290]]);dash([[190,290],[320,290]]);T(h,180,200,{a:'right'});T(r,246,307,{z:19});if(sl)T(sl,268,150,{a:'left'})}
+  }else if(type==='angle'){
+    const v=num(body);size(420,300);const q=(v>0&&v<360?v:60)*Math.PI/180,cx=q>1.7?200:90,cy=q>Math.PI?140:250;poly([[cx+200,cy],[cx,cy],[cx+Math.cos(q)*190,cy-Math.sin(q)*190]],null,true);g.beginPath();g.arc(cx,cy,42,-q,0);g.stroke();T(bare[0]||need('angle')||body,cx+Math.cos(q/2)*82,cy-Math.sin(q/2)*82,{b:1})
+  }else if(type==='parallel'){
+    size(520,360);poly([[40,110],[480,110]],null,true);poly([[40,250],[480,250]],null,true);poly([[330,20],[190,340]],null,true);
+    const at=(y,o)=>{const x=330-(y-20)*140/320;[[-34,-20,'right'],[24,-20,'left'],[-46,24,'right'],[10,24,'left']].forEach((p,i)=>{const v=kv[String(o+i)];if(v)T(v,x+p[0]+(i%2?0:20),y+p[1],{a:p[2],b:1})})};at(110,1);at(250,5);if(!Object.keys(kv).some(k=>/^[1-8]$/.test(k)))throw new Error('parallel needs places 1-8, for example 1=70°, 6=x');
+  }else if(type==='venn'){
+    const O={};parts.forEach(p=>{const i=p.indexOf('=');if(i>0)O[p.slice(0,i).trim()]=p.slice(i+1).trim()});
+    const sp=k=>/&/.test(k)||/^(both|all|outside|none)$/i.test(k),S=Object.keys(O).filter(k=>!sp(k)),f=(...n)=>{const k=Object.keys(O).find(k=>n.includes(k.toLowerCase().replace(/\s+/g,'')));return k?O[k]:''},pr=(a,b)=>f((a+'&'+b).toLowerCase().replace(/\s+/g,''),(b+'&'+a).toLowerCase().replace(/\s+/g,''));
+    if(S.length!==2&&S.length!==3)throw new Error('venn needs 2 or 3 groups');const cf=['rgba(31,79,163,.16)','rgba(232,163,23,.22)','rgba(47,143,91,.2)'];
+    if(S.length===2){size(560,330);ell(205,180,135,120,0,7,cf[0]);ell(355,180,135,120,0,7,cf[1]);T(S[0],160,34,{b:1,w:240});T(S[1],400,34,{b:1,w:240});T(O[S[0]],140,180,{z:28});T(O[S[1]],420,180,{z:28});T(f('both')||pr(S[0],S[1]),280,180,{z:28})}
+    else{size(560,500);ell(210,190,140,140,0,7,cf[0]);ell(350,190,140,140,0,7,cf[1]);ell(280,310,140,140,0,7,cf[2]);T(S[0],130,28,{b:1,w:230});T(S[1],430,28,{b:1,w:230});T(S[2],280,476,{b:1,w:300});T(O[S[0]],140,160,{z:28});T(O[S[1]],420,160,{z:28});T(O[S[2]],280,390,{z:28});T(pr(S[0],S[1]),280,125,{z:26});T(pr(S[1],S[2]),366,276,{z:26});T(pr(S[0],S[2]),194,276,{z:26});T(f('all'),280,222,{z:28})}
+    const o=f('outside','none');if(o)T(o,c.width-34,c.height-26,{z:26});
+  }else if(type==='dice'){
+    if(rows.length>4||rows.some(r=>r.filter(Boolean).length!==3))throw new Error('each dice needs 3 faces: top, front, right (up to 4 dice)');size(30+rows.length*220,240);
+    rows.forEach((r,i)=>{const x=30+i*220,y=80,w=125,d=52;poly([[x,y],[x+d,y-d],[x+w+d,y-d],[x+w,y]],'#f4f8ff');poly([[x+w,y],[x+w+d,y-d],[x+w+d,y+w-d],[x+w,y+w]],'#cfdff7');poly([[x,y],[x+w,y],[x+w,y+w],[x,y+w]]);T(r[0],x+(w+d)/2,y-d/2,{z:30,b:1,w:90});T(r[1],x+w/2,y+w/2,{z:38,b:1,w:w-10});T(r[2],x+w+d/2,y+w/2-d/2,{z:30,b:1,w:d-6})});
+  }else if(type==='round'){
+    if(bare.length<3||bare.length>12)throw new Error('round needs 3 to 12 names');size(440,420);ell(220,210,120,120,0,7,FILL);bare.forEach((n,i)=>{const q=-Math.PI/2+i*2*Math.PI/bare.length,x=220+Math.cos(q)*120,y=210+Math.sin(q)*120;g.fillStyle=INK;g.beginPath();g.arc(x,y,7,0,7);g.fill();T(n,220+Math.cos(q)*165,210+Math.sin(q)*158,{b:1,z:24,w:100})});
+  }else throw new Error('unknown diagram type "'+type+'". See the Diagram_Guide sheet in the Excel template');
+  const a=c.toDataURL('image/png'),b=c.toDataURL('image/webp',.9);return b.startsWith('data:image/webp')&&b.length<a.length?b:a;
+}
+/* Kai image ek hi khane me hon to ek ke neeche ek jod do */
+async function stackImg(list){
+  if(list.length===1)return packImg(list[0].bytes,list[0].mime);
+  const bm=[];for(const x of list)bm.push(await createImageBitmap(new Blob([x.bytes],{type:x.mime})));
+  const c=document.createElement('canvas');c.width=Math.max(...bm.map(b=>b.width));c.height=bm.reduce((a,b)=>a+b.height+12,-12);
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);let y=0;bm.forEach(b=>{g.drawImage(b,0,y);y+=b.height+12});
+  const b=await new Promise(r=>c.toBlob(r,'image/png'));return packImg(new Uint8Array(await b.arrayBuffer()),'image/png')}
+/* Mock 1 MB (approval: 600 KB) se bada ho to sirf images ko thoda-thoda chhota karo */
+async function fitMock(obj,limit){
+  const size=()=>new Blob([JSON.stringify(obj)]).size;let n=size();if(n<=limit)return n;
+  for(const [w,q] of [[600,.72],[500,.62],[420,.52],[360,.45]]){
+    const f=async v=>{if(!v||v.length<6000)return v;try{const b=await createImageBitmap(await (await fetch(v)).blob()),k=Math.min(1,w/b.width),c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*k));c.height=Math.max(1,Math.round(b.height*k));
+      const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);let u=c.toDataURL('image/webp',q);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/jpeg',q);return u.length<v.length?u:v}catch(e){return v}};
+    for(const x of obj.questions){if(x.img)x.img=await f(x.img);if(x.si)x.si=await f(x.si);if(x.oi)x.oi=await Promise.all(x.oi.map(f))}
+    n=size();if(n<=limit)return n}
+  return n}
+/* return: { <data row index, first row under the header = 0>: {img, si, oi:[4]} }
+   Teeno tarah ki image chalti hai: cell ke upar rakhi hui, Excel ki "Place in Cell", aur WPS Office ki cell image (DISPIMG). */
 async function xlsxImages(buf,heads){
   const z=await zipFiles(buf),td=new TextDecoder(),txt=async n=>{const b=await z.get(n);return b?td.decode(b):''};
-  const out={},rels=(xml)=>{const m={},re=/<Relationship\b[^>]*>/g;let x;while((x=re.exec(xml))){const id=/\bId="([^"]+)"/.exec(x[0]),t=/\bTarget="([^"]+)"/.exec(x[0]),ty=/\bType="([^"]+)"/.exec(x[0]);if(id&&t)m[id[1]]={t:t[1],ty:ty?ty[1]:''}}return m};
+  const got={},rels=(xml)=>{const m={},re=/<Relationship\b[^>]*>/g;let x;while((x=re.exec(xml))){const id=/\bId="([^"]+)"/.exec(x[0]),t=/\bTarget="([^"]+)"/.exec(x[0]),ty=/\bType="([^"]+)"/.exec(x[0]);if(id&&t)m[id[1]]={t:t[1],ty:ty?ty[1]:''}}return m};
   const abs=(base,t)=>{if(t[0]==='/')return t.slice(1);const parts=base.split('/').slice(0,-1);t.split('/').forEach(s=>{if(s==='..')parts.pop();else if(s&&s!=='.')parts.push(s)});return parts.join('/')};
-  const wbx=await txt('xl/workbook.xml'),sh=/<sheet\b[^>]*>/.exec(wbx);if(!sh)return out;
-  const rid=/\br:id="([^"]+)"/.exec(sh[0]);if(!rid)return out;
-  const wr=rels(await txt('xl/_rels/workbook.xml.rels'));if(!wr[rid[1]])return out;
-  const sheet=abs('xl/workbook.xml',wr[rid[1]].t),sr=rels(await txt(sheet.replace(/([^/]+)$/,'_rels/$1.rels')));
-  const dr=Object.values(sr).find(x=>/\/drawing$/.test(x.ty));if(!dr)return out;
-  const dpath=abs(sheet,dr.t),dx=await txt(dpath);if(!dx)return out;
-  const drr=rels(await txt(dpath.replace(/([^/]+)$/,'_rels/$1.rels')));
+  const relOf=async p=>rels(await txt(p.replace(/([^/]+)$/,'_rels/$1.rels')));
+  const wbx=await txt('xl/workbook.xml'),sh=/<sheet\b[^>]*>/.exec(wbx);if(!sh)return{};
+  const rid=/\br:id="([^"]+)"/.exec(sh[0]);if(!rid)return{};
+  const wr=rels(await txt('xl/_rels/workbook.xml.rels'));if(!wr[rid[1]])return{};
+  const sheet=abs('xl/workbook.xml',wr[rid[1]].t),sx=await txt(sheet),sr=await relOf(sheet);
   const role=h=>{const k=String(h||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-    if(/^(solution|sol|explanation)(image|img|diagram|figure)$/.test(k))return'si';
-    const m=/^(?:option|opt)?([a-d])(?:image|img)$/.exec(k);if(m)return'o'+(m[1].charCodeAt(0)-97);
+    if(/^(solution|sol|explanation|trick|shorttrick)/.test(k))return'si';
+    const m=/^(?:option|opt)?([a-d])(?:image|img|diagram|figure)?$/.exec(k);if(m)return'o'+(m[1].charCodeAt(0)-97);
     return'img'};
   const MIME={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp'};
-  const re=/<(?:\w+:)?(oneCellAnchor|twoCellAnchor|absoluteAnchor)\b[\s\S]*?<\/(?:\w+:)?\1>/g;let a;
-  while((a=re.exec(dx))){
-    const fr=/<(?:\w+:)?from>[\s\S]*?<(?:\w+:)?col>(\d+)<\/(?:\w+:)?col>[\s\S]*?<(?:\w+:)?row>(\d+)<\/(?:\w+:)?row>/.exec(a[0]),em=/\br:embed="([^"]+)"/.exec(a[0]);
-    if(!fr||!em||!drr[em[1]])continue;
-    const col=+fr[1],row=+fr[2];if(row<1)continue;
-    const mp=abs(dpath,drr[em[1]].t),ext=(mp.split('.').pop()||'').toLowerCase();
-    if(!MIME[ext])throw new Error('Image format ".'+ext+'" is not supported. Please use PNG or JPG images.');
-    const bytes=await z.get(mp);if(!bytes)continue;
-    const r=role(heads[col]),o=out[row-1]||(out[row-1]={img:'',si:'',oi:['','','','']}),data=await packImg(bytes,MIME[ext]);
-    if(r==='img')o.img=data;else if(r==='si')o.si=data;else o.oi[+r[1]]=data}
+  const add=async(row,col,path)=>{if(row<1)return;   /* row, col: 0 se, header = row 0 */
+    const ext=(path.split('.').pop()||'').toLowerCase();
+    if(!MIME[ext])throw new Error('Row '+(row+1)+': image format ".'+ext+'" is not supported. Paste it as a PNG or JPG picture.');
+    const bytes=await z.get(path);if(!bytes)return;
+    const o=got[row-1]||(got[row-1]={}),r=role(heads[col]);(o[r]=o[r]||[]).push({bytes,mime:MIME[ext]})};
+  /* 1) cell ke upar rakhi images */
+  const dr=Object.values(sr).find(x=>/\/drawing$/.test(x.ty));
+  if(dr){
+    const dpath=abs(sheet,dr.t),dx=await txt(dpath),drr=await relOf(dpath);
+    const dh=+(/<sheetFormatPr\b[^>]*\bdefaultRowHeight="([\d.]+)"/.exec(sx)||[])[1]||15,HT={},CW=[];
+    for(const m of sx.matchAll(/<row\b[^>]*>/g)){const a=/\br="(\d+)"/.exec(m[0]),h=/\bht="([\d.]+)"/.exec(m[0]);if(a&&h)HT[+a[1]-1]=+h[1]}
+    for(const m of sx.matchAll(/<col\b[^>]*>/g)){const a=/\bmin="(\d+)"/.exec(m[0]),b=/\bmax="(\d+)"/.exec(m[0]),w=/\bwidth="([\d.]+)"/.exec(m[0]);if(a&&b&&w)CW.push([+a[1]-1,+b[1]-1,+w[1]])}
+    const cw=k=>((CW.find(c=>k>=c[0]&&k<=c[1])||[0,0,8.43])[2]*7+5)*9525;
+    const re=/<(?:\w+:)?(oneCellAnchor|twoCellAnchor|absoluteAnchor)\b[\s\S]*?<\/(?:\w+:)?\1>/g;let a;
+    while((a=re.exec(dx))){
+      const fb=/<(?:\w+:)?from>([\s\S]*?)<\/(?:\w+:)?from>/.exec(a[0]);if(!fb)continue;
+      const v=k=>+((new RegExp('<(?:\\w+:)?'+k+'>(-?\\d+)<')).exec(fb[1])||[])[1]||0;
+      let row=v('row'),col=v('col');
+      /* image pichhle khane ke bilkul kinare se shuru ho to wo agle khane ki hai */
+      if(v('rowOff')>(HT[row]||dh)*12700*.65)row++;if(v('colOff')>cw(col)*.65)col++;
+      for(const m of a[0].matchAll(/\br:embed="([^"]+)"/g))if(drr[m[1]]&&/image/.test(drr[m[1]].ty+drr[m[1]].t))await add(row,col,abs(dpath,drr[m[1]].t))}
+  }
+  /* 2) cell ke andar ki images */
+  const colNo=s=>[...s].reduce((n,c)=>n*26+c.charCodeAt(0)-64,0)-1;
+  const cells=[...sx.matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)].map(m=>{const r=/\br="([A-Z]+)(\d+)"/.exec(m[1]);return r&&{col:colNo(r[1]),row:+r[2]-1,vm:+(/\bvm="(\d+)"/.exec(m[1])||[])[1]||0,x:m[2]||''}}).filter(Boolean);
+  if(cells.some(c=>c.vm)){
+    const md=await txt('xl/metadata.xml'),rv=await txt('xl/richData/rdrichvalue.xml'),rp='xl/richData/richValueRel.xml',rl=await txt(rp),rr=await relOf(rp);
+    const fut=[...((/<futureMetadata\b[^>]*name="XLRICHVALUE"[\s\S]*?<\/futureMetadata>/.exec(md)||[''])[0]).matchAll(/<(?:\w+:)?rvb\b[^>]*\bi="(\d+)"/g)].map(m=>+m[1]);
+    const vms=[...((/<valueMetadata\b[\s\S]*?<\/valueMetadata>/.exec(md)||[''])[0]).matchAll(/<rc\b[^>]*\bv="(\d+)"/g)].map(m=>+m[1]);
+    const rvs=[...rv.matchAll(/<rv\b[^>]*>([\s\S]*?)<\/rv>/g)].map(m=>+((/<v>(\d+)<\/v>/.exec(m[1])||[])[1]));
+    const ids=[...rl.matchAll(/<rel\b[^>]*\br:id="([^"]+)"/g)].map(m=>m[1]);
+    for(const c of cells)if(c.vm){const t=rr[ids[rvs[fut[vms[c.vm-1]]]]];if(t)await add(c.row,c.col,abs(rp,t.t))}
+  }
+  if(cells.some(c=>/DISPIMG/.test(c.x))){
+    const cp='xl/cellimages.xml',cx=await txt(cp),cr=await relOf(cp),by={};
+    for(const m of cx.matchAll(/<(?:\w+:)?cellImage\b[\s\S]*?<\/(?:\w+:)?cellImage>/g)){const n=/\bname="(ID_[^"]+)"/.exec(m[0]),e=/\br:embed="([^"]+)"/.exec(m[0]);if(n&&e&&cr[e[1]])by[n[1]]=abs(cp,cr[e[1]].t)}
+    for(const c of cells){const m=/DISPIMG\((?:&quot;|")(ID_[^"&]+)/.exec(c.x);if(m&&by[m[1]])await add(c.row,c.col,by[m[1]])}
+  }
+  const out={};
+  for(const k of Object.keys(got)){const o=out[k]={img:'',si:'',oi:['','','','']};
+    for(const r of Object.keys(got[k])){const u=await stackImg(got[k][r]);if(r==='img')o.img=u;else if(r==='si')o.si=u;else o.oi[+r[1]]=u}}
   return out}
 /* Excel/CSV -> mock JSON. Columns: Question_Hindi, Question_English, Option_A..D, Answer (A-D / 1-4), Topic, Solution, Trick */
 async function excelToMock(file,meta){
@@ -591,7 +763,7 @@ async function excelToMock(file,meta){
   /* Images (xlsx only): row-wise Question_Image / Solution_Image / Option_A_Image... */
   let IM={};if(/\.xlsx$/i.test(file.name)){const hd=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:false})[0]||[];IM=await xlsxImages(buf,hd)}
   const nk=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
-  const g=(r,names)=>{for(const k of Object.keys(r)){if(names.includes(nk(k)))return String(r[k]).trim()}return''};
+  const g=(r,names)=>{for(const k of Object.keys(r)){if(names.includes(nk(k))){const v=String(r[k]).trim();return/^#(VALUE|NAME|REF|N\/A)[!?]?$|DISPIMG\(/i.test(v)?'':v}}return''};
   const qs=[];
   /* Duration/exam name: from the 'Settings' sheet (Time_Minutes, Exam_Name) or a Time_Minutes column on the main sheet */
   let xMin=0,xExam='',xNegS='';
@@ -600,18 +772,23 @@ async function excelToMock(file,meta){
   if(!xMin)for(const r of rows){const v=g(r,['timeminutes','minutes','time','mins','duration']);if(v){xMin=parseFloat(v)||0;break}}
   if(!xExam)for(const r of rows){const v=g(r,['examname','exam']);if(v){xExam=v;break}}
   if(xNegS==='')for(const r of rows){const v=g(r,['negativemarking','negative','neg']);if(v!==''){xNegS=v;break}}
+  const bad=[];
   rows.forEach((r,n)=>{
+    const row='Row '+(n+2)+': ',im=IM[n]||{};
     let h=g(r,['questionhindi','hindi','questionh','qh','h']),e=g(r,['questionenglish','english','questione','qe','question','e']);
-    const im=IM[n]||{};if(!h&&!e&&im.img)h=e='See figure';
-    if(!h&&!e)return;
+    const raw=g(r,['answer','ans','correct','correctanswer']).toUpperCase(),dc=g(r,['diagram','diagramcode','figure']),sc=g(r,['solutiondiagram','soldiagram']);
     const o=['a','b','c','d'].map((c,k)=>g(r,['option'+c,'opt'+c,c])||(im.oi&&im.oi[k]?'ABCD'[k]:''));
+    if(!h&&!e&&!raw&&!dc&&!im.img&&!o.some(Boolean))return;   /* poori khali line */
+    try{if(dc&&!im.img)im.img=drawDiagram(dc);if(sc&&!im.si)im.si=drawDiagram(sc)}catch(x){bad.push(row+'Diagram: '+x.message);return}
+    if(!h&&!e){if(!im.img){bad.push(row+'the question is empty. If the question is a picture, paste it in the Question_Image column of this row');return}h=e='See figure'}
+    if((SEE_IMG.test(h)||SEE_IMG.test(e))&&!im.img){bad.push(row+'it says "See image" but no picture was found in this row');return}
     while(o.length>2&&!o[o.length-1])o.pop();
-    const raw=g(r,['answer','ans','correct','correctanswer']).toUpperCase();
-    const a=/^[A-D]$/.test(raw)?raw.charCodeAt(0)-65:/^[1-4]$/.test(raw)?+raw-1:-1;
-    if(a<0||a>=o.length||!o[a])throw new Error('Row '+(n+2)+': Answer must be A, B, C or D (and that option must be filled)');
-    if(o.filter(Boolean).length<2)throw new Error('Row '+(n+2)+': at least 2 options needed');
+    if(o.filter(Boolean).length<2){bad.push(row+'at least 2 options are needed');return}
+    const m=/^\(?(?:OPTION\s*)?([A-D1-4])\)?\.?$/.exec(raw),a=m?(/[A-D]/.test(m[1])?m[1].charCodeAt(0)-65:+m[1]-1):-1;
+    if(a<0||a>=o.length||!o[a]){bad.push(row+'Answer must be A, B, C or D (and that option must be filled)');return}
     qs.push({h,e,o:o.map(x=>x||'-'),a,topic:g(r,['topic','subject','chapter'])||'General',sol:g(r,['solution','sol','explanation']),trick:g(r,['trick','shorttrick']),...(im.img?{img:im.img}:{}),...(im.si?{si:im.si}:{}),...(im.oi&&im.oi.some(Boolean)?{oi:im.oi}:{})});
   });
+  if(bad.length)throw new Error(bad.length+' row(s) need fixing. | '+bad.slice(0,25).join(' | ')+(bad.length>25?' | and '+(bad.length-25)+' more':''));
   if(!qs.length)throw new Error('No questions found in the file (check column names - download the template)');
   /* Duration priority: value entered in the panel > value in the Excel file. If both are empty, raise an error (no silent default) */
   const pm=parseFloat(meta.mins)||0;
@@ -623,22 +800,27 @@ async function excelToMock(file,meta){
 }
 function downloadTemplate(){
   if(!window.XLSX)return toast('Excel library failed to load');
-  const H=['Question_Hindi','Question_English','Option_A','Option_B','Option_C','Option_D','Answer','Topic','Solution','Trick','Question_Image'];
-  const ws=XLSX.utils.aoa_to_sheet([H,['भारत की राजधानी क्या है?','What is the capital of India?','Mumbai','New Delhi','Kolkata','Chennai','B','Polity','New Delhi is the capital of India.','']]);
-  ws['!cols']=H.map(()=>({wch:24}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Mock');
-  const st=XLSX.utils.aoa_to_sheet([['Setting','Value','Note'],['Time_Minutes',30,'Mock duration in minutes (1-600)'],['Exam_Name','SSC CGL','Exam name (optional)'],['Negative_Marking',0.25,'Marks deducted per wrong answer as a decimal: 0, 0.25, 0.33, 0.5 or 1. Type 0.25 rather than 1/4 (Excel may turn fractions into dates). Optional: 0.25 is used if blank.']]);st['!cols']=[{wch:16},{wch:14},{wch:40}];XLSX.utils.book_append_sheet(wb,st,'Settings');XLSX.writeFile(wb,'RVS_Mock_Template.xlsx');
+  const H=['Question_Hindi','Question_English','Option_A','Option_B','Option_C','Option_D','Answer','Topic','Solution','Trick','Diagram','Question_Image','Solution_Image','Option_A_Image','Option_B_Image','Option_C_Image','Option_D_Image'];
+  const ws=XLSX.utils.aoa_to_sheet([H,
+    ['भारत की राजधानी क्या है?','What is the capital of India?','Mumbai','New Delhi','Kolkata','Chennai','B','Polity','New Delhi is the capital of India.',''],
+    ['ग्राफ के अनुसार किस वर्ष सबसे अधिक छात्र थे?','According to the graph, which year had the most students?','2021','2022','2023','2024','B','Data Interpretation','2022 has the tallest bar (65).','','bar: Students; 2021=40, 2022=65, 2023=50, 2024=30'],
+    ['त्रिभुज ABC में AC की लंबाई ज्ञात कीजिए।','Find the length of AC in triangle ABC.','12 cm','13 cm','15 cm','17 cm','B','Geometry','AC² = 5² + 12² = 169, so AC = 13 cm.','5, 12, 13','triangle: AB=5 cm, BC=12 cm, AC=?, right=B']]);
+  ws['!cols']=H.map((x,k)=>({wch:k===10?48:k>10?18:24}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Mock');
+  const gd=XLSX.utils.aoa_to_sheet([['PICTURES: two ways'],['1. Paste a picture in the Question_Image column, in the same row as the question. Use PNG or JPG. Solution_Image and Option_A_Image work the same way.'],['2. Or type a code in the Diagram column and the picture is drawn for you. Copy a code from the list below and change the values.'],['If a row has both, the pasted picture is used. Do not use commas inside numbers: write 1200, not 1,200.'],[],['Type','Code to copy','What it draws'],...DG_HELP]);
+  gd['!cols']=[{wch:34},{wch:80},{wch:60}];
+  const st=XLSX.utils.aoa_to_sheet([['Setting','Value','Note'],['Time_Minutes',30,'Mock duration in minutes (1-600)'],['Exam_Name','SSC CGL','Exam name (optional)'],['Negative_Marking',0.25,'Marks deducted per wrong answer as a decimal: 0, 0.25, 0.33, 0.5 or 1. Type 0.25 rather than 1/4 (Excel may turn fractions into dates). Optional: 0.25 is used if blank.']]);st['!cols']=[{wch:16},{wch:14},{wch:40}];XLSX.utils.book_append_sheet(wb,st,'Settings');XLSX.utils.book_append_sheet(wb,gd,'Diagram_Guide');XLSX.writeFile(wb,'RVS_Mock_Template.xlsx');
 }
 /* Preview: sawal, options, sahi answer, solution - publish se pehle check karne ke liye */
 function previewMock(js){
   let j;try{j=typeof js==='string'?JSON.parse(js):js}catch(e){return toast('Cannot read the mock file')}
   const qs=j.questions||[],warn=[];
-  qs.forEach((q,n)=>{const o=(q.o||[]).map(String);if(new Set(o).size<o.length)warn.push('Q'+(n+1)+': duplicate options');if(!(+q.a>=0&&+q.a<o.length))warn.push('Q'+(n+1)+': answer not valid');if(!q.sol)warn.push('Q'+(n+1)+': no solution')});
+  qs.forEach((q,n)=>{const o=(q.o||[]).map(String);if(new Set(o).size<o.length)warn.push('Q'+(n+1)+': duplicate options');if(!(+q.a>=0&&+q.a<o.length))warn.push('Q'+(n+1)+': answer not valid');if((SEE_IMG.test(q.h||'')||SEE_IMG.test(q.e||''))&&!q.img)warn.push('Q'+(n+1)+': the picture is missing. Open "Questions" and add it');if(!q.sol&&!q.si)warn.push('Q'+(n+1)+': no solution')});
   const m=document.createElement('div');m.className='modal';
   m.innerHTML=`<form style="max-width:640px"><h3>${esc(j.title||'Mock')}</h3><p class="hint">${esc(j.exam||'')} • ${qs.length} questions • ${esc(j.minutes||20)} min${j.neg!=null?' • negative '+esc(j.neg):''}${warn.length?' • ⚠ '+warn.length+' notes':''}</p>
    ${warn.length?`<div class="hint" style="color:#b42318;margin-bottom:8px">${warn.slice(0,12).map(esc).join('<br>')}${warn.length>12?'<br>…':''}</div>`:''}
    ${qs.map((q,n)=>`<div class="card" style="padding:12px"><b>${n+1}. ${esc(q.h||q.e||'')}</b>${q.h&&q.e&&q.h!==q.e?`<div class="hint">${esc(q.e)}</div>`:''}${/^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(q.img||'')?`<img src="${q.img}" style="max-width:100%;height:auto;display:block;margin:6px 0;border:1px solid #d7deea;border-radius:6px" alt="Question image">`:''}
-     ${(q.o||[]).map((x,i)=>`<div style="padding:5px 8px;margin-top:4px;border-radius:8px;${i===+q.a?'background:#e8f6ee;font-weight:700':'background:#f6f7fa'}">${'ABCD'[i]||i+1}. ${esc(x)}${i===+q.a?' ✔':''}</div>`).join('')}
-     ${q.topic?`<div class="hint">Topic: ${esc(q.topic)}</div>`:''}${q.sol?`<div class="hint">💡 ${esc(q.sol)}</div>`:''}${q.trick?`<div class="hint">⚡ ${esc(q.trick)}</div>`:''}</div>`).join('')}
+     ${(q.o||[]).map((x,i)=>`<div style="padding:5px 8px;margin-top:4px;border-radius:8px;${i===+q.a?'background:#e8f6ee;font-weight:700':'background:#f6f7fa'}">${'ABCD'[i]||i+1}. ${esc(x)}${i===+q.a?' ✔':''}${q.oi&&IMG_OK(q.oi[i])?`<img src="${q.oi[i]}" style="max-height:110px;max-width:100%;display:block;margin-top:4px" alt="Option picture">`:''}</div>`).join('')}
+     ${q.topic?`<div class="hint">Topic: ${esc(q.topic)}</div>`:''}${q.sol?`<div class="hint">💡 ${esc(q.sol)}</div>`:''}${IMG_OK(q.si)?`<img src="${q.si}" style="max-width:100%;max-height:240px;display:block;margin-top:6px" alt="Solution picture">`:''}${q.trick?`<div class="hint">⚡ ${esc(q.trick)}</div>`:''}</div>`).join('')}
    <div class="mb"><button type="button" class="btn ghost" id="x">Close</button></div></form>`;
   document.body.appendChild(m);m.querySelector('#x').onclick=()=>m.remove();
 }
@@ -653,17 +835,20 @@ async function uploadMock(file,oldUrl,meta){
   qs.forEach((q,n)=>{if(!(q.h||q.e)||!Array.isArray(q.o)||q.o.length<2||!(+q.a>=0&&+q.a<q.o.length))throw new Error('Check question '+(n+1))});
   const okI=v=>/^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(v||'');
   qs.forEach(q=>{if(q.img&&!okI(q.img))delete q.img;if(q.si&&!okI(q.si))delete q.si;if(q.oi&&!(Array.isArray(q.oi)&&q.oi.every(x=>!x||okI(x))))delete q.oi});
-  const j=JSON.stringify(obj);
-  if(new Blob([j]).size>1000000)throw new Error('File is larger than 1 MB');
-  if(editor&&new Blob([j]).size>600000)throw new Error('File is larger than 600 KB (limit for approval requests)');
+  const lim=editor?600000:1000000,sz=await fitMock(obj,lim),j=JSON.stringify(obj);
+  if(sz>lim)throw new Error('The mock is still larger than '+(editor?'600 KB (limit for approval requests)':'1 MB')+' after shrinking the pictures. Split it into two files');
   const id=/^fb-[\w-]+\.json$/.test(oldUrl||'')?oldUrl.slice(0,-5):'fb-'+Date.now();
   return {id,url:id+'.json',j};
 }
+/* Upload ki galtiyan: list tab tak khuli rahe jab tak band na karein */
+function uploadErr(t){const L=String(t).split(' | '),m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<form><h3>The mock was not uploaded</h3><p class="hint">Fix these in the file, then upload it again.</p><ul style="padding-left:18px;line-height:1.6;font-size:14px;overflow-wrap:anywhere">${L.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><div class="mb"><button type="button" class="btn gold" id="x">Close</button></div></form>`;
+  document.body.appendChild(m);m.querySelector('#x').onclick=()=>m.remove()}
 function itemForm(folderId,x){
   form(x?'Edit content':'New content',[
     {k:'kind',l:'Type',t:'sel',o:Object.entries(KIND).map(([a,b])=>[a,b[1]]),d:'video'},
     {k:'title',l:'Title',r:1},{k:'desc',l:'Description'},
-    {k:'file',l:'Upload mock test (.json / .xlsx / .csv)',t:'file',accept:'.json,.xlsx,.xls,.csv',h:'For a mock test, choose the file here and leave URL empty. Excel: use the "Excel template" button.'},
+    {k:'file',l:'Upload mock test (.json / .xlsx / .csv)',t:'file',accept:'.json,.xlsx,.xls,.csv',h:'For a mock test, choose the file here and leave URL empty. Excel: use the "Excel template" button. Pictures and diagram codes in the Excel file are added automatically.'},
     {k:'mins',l:'⏱ Mock duration (minutes)',d:'',h:'A value entered here takes priority. If left blank, the Time_Minutes value from the Excel Settings sheet is used. If neither is provided, the upload is rejected (there is no default duration).'},{k:'exam',l:'Exam name (optional)',d:'',h:'If left blank, the Exam_Name from the Excel Settings sheet is used.'},{k:'neg',l:'Negative marking (marks deducted per wrong answer)',d:'',h:'Examples: 0 (none), 0.25, 0.33, 0.5, 1. If left blank, Negative_Marking from the Excel Settings sheet is used; if that is also missing, 0.25 (1/4) applies.'},
     {k:'url',l:'URL',h:'YouTube/PDF link, or a mock file name on your site (e.g. maths-mock-1.json).'},
     {k:'published',l:'Show on website',t:'chk',d:true},
@@ -677,7 +862,7 @@ function itemForm(folderId,x){
           /* keep the previous version of the mock (for "Restore previous version") */
           if(x&&FBMOCK.test(x.url||'')){try{const od=await readMock(r.id);if(od&&od.j){const pv={t:'set',col:'mockfiles',id:r.id+'__prev',data:{j:od.j,ts:t}};if(!editor||opsSize(ops.concat([pv]))<=OPS_LIMIT)ops.push(pv)}}catch(e){}}
           if(await submit(ops,'Mock test: '+d.title)){toast('Saved ✔');clearMockCache()}go()})
-        .catch(e=>toast('Upload fail: '+(e.code||e.message)));
+        .catch(e=>uploadErr(e.code||e.message));
       return;
     }
     if(!o.title||!o.url)return'Title and URL (or a file) are required';if(!okUrl(o.url))return'URL must start with https://';
@@ -846,17 +1031,84 @@ async function endLive(i){
 
 async function notice(){
   const s=(await getDoc(doc(db,'cms_settings','site'))).data()||{};
-  $('view').innerHTML=`<div class="card"><h3 style="margin:0 0 4px;color:var(--navy)">Home page notice</h3><p class="hint">An announcement bar will appear at the top of Home (new test, result, offer…).</p>
+  $('view').innerHTML=`<div class="card"><h3 style="margin:0 0 4px;color:var(--navy)">Home page notice</h3><p class="hint">Students see this message when they tap the bell in the header (new test, result, offer…). A red dot shows until they open it.</p>
    <label>Message</label><textarea id="nt" rows="3">${esc(s.notice||'')}</textarea>
    <label>Link (optional)</label><input type="url" id="nl" value="${esc(s.link||'')}" placeholder="https://">
    <label class="chk"><input type="checkbox" id="no" ${s.noticeOn?'checked':''}> Notice ON</label>
    <hr style="border:0;border-top:1px solid #e3e3e3;margin:14px 0">
    <h3 style="margin:0 0 4px;color:var(--navy)">Daily wish (automatic)</h3>
-   <p class="hint">Every day the Home page automatically shows a Hindi wish for a special day (Chhattisgarh / national / festival), or "Aaj ka vichar" on normal days. It appears above the notice. Turn it OFF on any day you want only your notice to show.</p>
+   <p class="hint">Every day the Home page automatically shows a Hindi wish for a special day (Chhattisgarh / national / festival), or "Aaj ka vichar" on normal days.</p>
    <label class="chk"><input type="checkbox" id="aw" ${s.autoWish!==false?'checked':''}> Auto wish ON</label>
    <div class="mb"><button class="btn gold" id="ns">Save</button></div></div>`;
   $('ns').onclick=async()=>{const l=$('nl').value.trim();if(l&&!okUrl(l))return toast('Link must start with https://');
-    try{await setDoc(doc(db,'cms_settings','site'),{notice:$('nt').value.trim(),link:l,noticeOn:$('no').checked,autoWish:$('aw').checked});publishBundle();logAct('Notice / Auto wish updated');toast('Saved ✔')}catch(e){toast('Save fail')}};
+    try{await setDoc(doc(db,'cms_settings','site'),{notice:$('nt').value.trim(),link:l,noticeOn:$('no').checked,autoWish:$('aw').checked},{merge:true});publishBundle();logAct('Notice / Auto wish updated');toast('Saved ✔')}catch(e){toast('Save fail')}};
+}
+
+/* ===== BANNERS: home par header ke neeche slide hone wale cover (cms_settings/banners).
+   Photo yahin chhoti karke Firestore me hi rakhi jati hai. site.bv badalne par hi student ka phone dobara download karta hai. ===== */
+const BN_MAX=6,BN_LEN=140000;
+const BN_PAGES=[['mock','Mock Tests page'],['freeclasses','Free Classes page'],['daily-quiz','Daily Quiz'],['vocabulary-quiz','Vocabulary Quiz'],['tuition','Class 9 & 10']];
+async function bnShrink(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('This file is not a readable image'));i.src=url});
+    let W=1200;const w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)throw new Error('This file is not a readable image');
+    for(;;){
+      const H=W/2,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+      g.fillStyle='#101b32';g.fillRect(0,0,W,H);
+      const cover=Math.max(W/w,H/h),fit=Math.min(W/w,H/h),put=k=>g.drawImage(im,(W-w*k)/2,(H-h*k)/2,w*k,h*k);
+      if(cover/fit>1.04){g.filter='blur(24px) brightness(.7)';put(cover*1.1);g.filter='none';put(fit)}else put(cover);   /* size alag ho to photo kategi nahi */
+      for(let q=.86;q>=.5;q-=.08){const d=c.toDataURL('image/jpeg',q);if(d.length<=BN_LEN)return d}
+      if(W<=700)throw new Error('Image is too detailed. Please use a simpler image');W-=200}
+  }finally{URL.revokeObjectURL(url)}}
+/* 1200x600 ka khali namoona: isi par (Canva waghera me) cover banayein */
+function bannerTemplate(){
+  const W=1200,H=600,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),F='Arial,sans-serif';
+  g.fillStyle='#fff4d9';g.fillRect(0,0,W,H);
+  g.strokeStyle='#101b32';g.lineWidth=6;g.strokeRect(3,3,W-6,H-6);
+  g.fillStyle='#ffffff';g.fillRect(60,50,W-120,H-100);
+  g.setLineDash([18,12]);g.lineWidth=4;g.strokeStyle='#c4201f';g.strokeRect(60,50,W-120,H-100);g.setLineDash([]);
+  g.textAlign='center';const t=(x,y,z,k,w)=>{g.fillStyle=k;g.font=(w||'bold')+' '+z+'px '+F;g.fillText(x,W/2,y)};
+  t('1200 × 600 px',205,96,'#101b32');
+  t('Landscape, JPG or PNG',268,40,'#101b32','normal');
+  t('Keep all text and logos inside the red dashed line',350,36,'#c4201f');
+  t('Main heading: 90 px or bigger',418,34,'#475467','normal');
+  t('Small text: 40 px or bigger, or it is hard to read on phones',466,34,'#475467','normal');
+  const a=document.createElement('a');a.download='RVS_Banner_Sample_1200x600.png';
+  c.toBlob(b=>{if(!b)return toast('Could not create the sample image');a.href=URL.createObjectURL(b);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Sample image downloaded ✔')},'image/png')}
+async function banners(){
+  const v=$('view');v.onclick=null;v.innerHTML='<div class="card empty">Loading…</div>';
+  let L;try{const d=await getDoc(doc(db,'cms_settings','banners'));L=(d.exists()&&d.data().list)||[]}catch(e){v.innerHTML='<div class="card empty">Could not load: '+esc(e.code||e.message)+'</div>';return}
+  const where=b=>b.to?('Opens: '+((BN_PAGES.find(p=>'page:'+p[0]===b.to)||[])[1]||pathOf(b.to.replace('folder:','')).map(p=>p.title).join(' › ')||'folder not found')):b.link?'Opens: '+b.link:'No link';
+  const state=b=>b.on===false?'Hidden':b.until&&Date.now()>=b.until?'Expired':'Live';
+  const store=async(N,msg)=>{const t=Date.now();
+    const b=writeBatch(db);b.set(doc(db,'cms_settings','banners'),{v:t,list:N});b.set(doc(db,'cms_settings','site'),{bv:N.length?t:0},{merge:true});await b.commit();
+    publishBundle();logAct(msg);toast('Saved ✔');banners()};
+  v.innerHTML=`<div class="bar"><div><h3 style="margin:0;color:var(--navy)">Home banners</h3><p class="hint">Sliding covers below the header. Image size: 1200 × 600 pixels, JPG or PNG. Up to ${BN_MAX} banners. Download the sample image to design at the right size.</p></div><div class="acts"><button class="btn ghost" id="bnTpl">⬇ Sample image</button>${L.length<BN_MAX?'<button class="btn gold" id="bnAdd">+ Banner</button>':''}</div></div>`+
+   (L.length?L.map((b,n)=>`<div class="card" style="padding:12px"><img src="${esc(b.img)}" alt="" style="width:100%;max-width:420px;aspect-ratio:2/1;object-fit:cover;border-radius:12px;display:block"><div style="margin:10px 0 8px"><strong>${esc(b.title)}</strong> <span class="badge ${state(b)!=='Live'?'d':''}">${state(b)}</span><div class="hint" style="overflow-wrap:anywhere">${esc(where(b))}${b.until?' • until '+esc(new Date(b.until).toLocaleString('en-IN')):''}</div></div>
+     <div class="acts" style="justify-content:flex-start"><button class="btn sm ghost" data-b="up|${n}">▲</button><button class="btn sm ghost" data-b="dn|${n}">▼</button><button class="btn sm ghost" data-b="ed|${n}">Edit</button><button class="btn sm red" data-b="rm|${n}">Delete</button></div></div>`).join(''):'<div class="card empty">No banners yet. Add one when you launch a batch or test series.</div>');
+  const edit=n=>{const b=n==null?null:L[n];
+    const opts=[['','No link'],['url','YouTube / website link'],...BN_PAGES.map(p=>['page:'+p[0],p[1]]),...S.F.filter(f=>f.kind!=='cwmock').map(f=>['folder:'+f.id,'Folder: '+pathOf(f.id).map(p=>p.title).join(' › ')]).sort((x,y)=>x[1].localeCompare(y[1]))];
+    form(b?'Edit banner':'New banner',[
+      {k:'file',l:b?'Change image (optional)':'Image',t:'file',accept:'image/*',h:'Best size 1200 × 600 (2:1). Other sizes are fitted, not cropped.'},
+      {k:'title',l:'Banner name',r:1,h:'For example: CGPSC Prelims 2026 batch. Read aloud for students who cannot see the image.'},
+      {k:'to',l:'When a student taps the banner, open',t:'sel',o:opts},
+      {k:'link',l:'Link (only for "YouTube / website link")',h:'Paste the full link, starting with https://'},
+      {k:'on',l:'Show on website',t:'chk',d:true},
+      {k:'until',l:'Hide after (optional)',t:'datetime-local'}],
+      b?{...b,on:b.on!==false,to:b.to||(b.link?'url':''),until:toLocal(b.until)}:{on:true},o=>{
+      if(!b&&!o.file)return'Choose an image';if(!o.title)return'Banner name is required';
+      if(o.to==='url'&&!/^https:\/\/\S+$/i.test(o.link))return'Paste a link that starts with https://';
+      const u=o.until?new Date(o.until).getTime():null;
+      (async()=>{try{const img=o.file?await bnShrink(o.file):b.img;
+        const x={id:b?b.id:'b'+Date.now(),img,title:o.title.slice(0,120),to:o.to==='url'?'':o.to,link:o.to==='url'?o.link:'',on:o.on,until:u},N=L.slice();b?N[n]=x:N.push(x);
+        await store(N,'Banner saved: '+x.title)}catch(e){toast('Save fail: '+(e.code||e.message))}})()})};
+  $('bnTpl').onclick=bannerTemplate;
+  if($('bnAdd'))$('bnAdd').onclick=()=>edit(null);
+  v.querySelectorAll('[data-b]').forEach(t=>t.onclick=async()=>{const[a,i]=t.dataset.b.split('|'),n=+i,N=L.slice();
+    try{if(a==='ed')return edit(n);
+      if(a==='rm'){if(!confirm('Delete this banner?'))return;N.splice(n,1);return await store(N,'Banner deleted: '+L[n].title)}
+      const j=n+(a==='up'?-1:1);if(j<0||j>=N.length)return;[N[n],N[j]]=[N[j],N[n]];await store(N,'Banners reordered')}catch(e){toast('Save fail: '+(e.code||e.message))}});
 }
 
 async function rankSettings(){
@@ -1252,6 +1504,8 @@ async function editQuestions(it){
   const oldJ=cur.j;
   const EX=(j.questions||[]).map(q=>({img:q.img,si:q.si,oi:q.oi}));   /* images text-editor me nahi dikhti, par save par waise hi bani rehti hain */
   const Q=(j.questions||[]).map((q,n)=>({_i:n,h:q.h||'',e:q.e||'',o:[0,1,2,3].map(k=>(q.o||[])[k]??''),a:Math.max(0,Math.min(3,+q.a||0)),topic:q.topic||'',sol:q.sol||'',trick:q.trick||''}));
+  const imBox=(k,l)=>`<div data-im="${k}"><label>${l}</label><div class="im-v"></div><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="${l} file"><div style="display:flex;gap:6px;margin-top:6px"><input class="im-c" aria-label="${l} diagram code" placeholder="or a diagram code, e.g. circle: r=7 cm" style="flex:1;min-width:0"><button type="button" class="btn sm ghost" data-dg>Draw</button></div></div>`;
+  const paintIm=b=>{b._im=b._im||{...(EX[+b.dataset.i]&&b.dataset.i?EX[+b.dataset.i]:{})};b.querySelectorAll('[data-im]').forEach(x=>{const u=b._im[x.dataset.im];x.querySelector('.im-v').innerHTML=IMG_OK(u)?`<img src="${u}" alt="" style="max-width:100%;max-height:200px;display:block;border:1px solid #d7deea;border-radius:8px;margin-bottom:6px"><button type="button" class="btn sm red" data-imx style="margin-bottom:6px">Remove picture</button>`:'<div class="hint">No picture</div>'})};
   const blk=(q,n)=>`<details class="card" data-q data-i="${q._i==null?'':q._i}" style="padding:10px;margin:8px 0"><summary><b>Q<span class="qn">${n}</span></b> <span class="hint">${esc(String(q.h||q.e||'').slice(0,70))}</span></summary>
     <label>Question (Hindi)</label><textarea class="f-h" rows="2">${esc(q.h)}</textarea>
     <label>Question (English)</label><textarea class="f-e" rows="2">${esc(q.e)}</textarea>
@@ -1259,6 +1513,7 @@ async function editQuestions(it){
     <label>Correct answer</label><select class="f-a">${[0,1,2,3].map(k=>`<option value="${k}" ${+q.a===k?'selected':''}>${'ABCD'[k]}</option>`).join('')}</select>
     <label>Topic</label><input class="f-t" value="${esc(q.topic)}"><label>Solution</label><textarea class="f-s" rows="2">${esc(q.sol)}</textarea>
     <label>Short trick</label><input class="f-k" value="${esc(q.trick)}">
+    ${imBox('img','Question picture')}${imBox('si','Solution picture')}
     <div class="mb"><button type="button" class="btn sm red" data-rm>Remove this question</button></div></details>`;
   const m=document.createElement('div');m.className='modal';
   m.innerHTML=`<form style="max-width:680px"><h3>Edit questions</h3><p class="hint">${editor?'Your changes are sent to the admin for approval.':'Changes go live immediately for students (they get the new version on their next visit).'} The previous version is kept so it can be restored.</p>
@@ -1271,7 +1526,12 @@ async function editQuestions(it){
   document.body.appendChild(m);
   const list=m.querySelector('#e-list'),renum=()=>list.querySelectorAll('.qn').forEach((s,i)=>s.textContent=i+1);
   m.querySelector('#x').onclick=()=>m.remove();
-  m.onclick=e=>{const b=e.target.closest('[data-rm]');if(b&&confirm('Remove this question?')){b.closest('details').remove();renum()}};
+  list.addEventListener('toggle',e=>{if(e.target.matches('details[data-q]')&&e.target.open&&!e.target._im)paintIm(e.target)},true);
+  list.addEventListener('change',async e=>{const x=e.target.closest('[data-im]');if(!x||e.target.type!=='file'||!e.target.files[0])return;const b=x.closest('details'),f=e.target.files[0];
+    try{b._im[x.dataset.im]=await packImg(new Uint8Array(await f.arrayBuffer()),f.type);if(!IMG_OK(b._im[x.dataset.im]))throw 0;paintIm(b);e.target.value=''}catch(er){toast('This picture could not be read. Use PNG or JPG')}});
+  m.onclick=e=>{const dg=e.target.closest('[data-dg]'),ix=e.target.closest('[data-imx]');
+    if(dg||ix){const x=e.target.closest('[data-im]'),b=x.closest('details');if(ix)delete b._im[x.dataset.im];else try{b._im[x.dataset.im]=drawDiagram(x.querySelector('.im-c').value)}catch(er){return toast(er.message)}paintIm(b);return}
+    const b=e.target.closest('[data-rm]');if(b&&confirm('Remove this question?')){b.closest('details').remove();renum()}};
   m.querySelector('#e-add').onclick=()=>{list.insertAdjacentHTML('beforeend',blk({h:'',e:'',o:['','','',''],a:0,topic:'',sol:'',trick:''},list.children.length+1));list.lastElementChild.open=true;list.lastElementChild.scrollIntoView({behavior:'smooth'})};
   m.querySelector('#e-prev').onclick=async()=>{
     try{const pv=await readMock(id+'__prev');if(!pv||!pv.j)return toast('No previous version is available');
@@ -1288,16 +1548,16 @@ async function editQuestions(it){
       let neg=parseNeg(m.querySelector('#e-neg').value);if(neg===null&&j.neg!=null)neg=j.neg;
       const questions=[],blocks=[...list.querySelectorAll('details[data-q]')];
       for(let n=0;n<blocks.length;n++){const b=blocks[n],g=c=>b.querySelector(c).value.trim();
-        const h=g('.f-h'),e=g('.f-e'),o=[...b.querySelectorAll('.f-o')].map(x=>x.value.trim()),a=+g('.f-a');
+        let h=g('.f-h'),e=g('.f-e');const ex=b._im||(b.dataset.i?EX[+b.dataset.i]:null);if(!h&&!e&&ex&&ex.img)h=e='See figure';
+        const o=[...b.querySelectorAll('.f-o')].map(x=>x.value.trim()),a=+g('.f-a');
         if(!h&&!e)return toast('Question '+(n+1)+': the question text is empty');
         while(o.length>2&&!o[o.length-1])o.pop();
         if(o.filter(Boolean).length<2)return toast('Question '+(n+1)+': at least 2 options are required');
         if(!o[a])return toast('Question '+(n+1)+': the correct answer points to an empty option');
-        const ex=b.dataset.i?EX[+b.dataset.i]:null;
         questions.push({h,e,o:o.map(x=>x||'-'),a,topic:g('.f-t')||'General',sol:g('.f-s'),trick:g('.f-k'),...(ex&&ex.img?{img:ex.img}:{}),...(ex&&ex.si?{si:ex.si}:{}),...(ex&&ex.oi?{oi:ex.oi}:{})})}
       if(!questions.length)return toast('A mock needs at least one question');
       const obj={title,exam:m.querySelector('#e-exam').value.trim()||'Mock Test',minutes:mins,questions};if(neg!==null)obj.neg=neg;
-      const nj=JSON.stringify(obj),sz=new Blob([nj]).size;
+      const sz=await fitMock(obj,editor?600000:1000000),nj=JSON.stringify(obj);
       if(sz>1000000)return toast('The mock is larger than 1 MB');
       if(editor&&sz>600000)return toast('The mock is larger than 600 KB (limit for approval requests)');
       const t=Date.now(),ops=[{t:'set',col:'mockfiles',id,data:{j:nj,ts:t}},{t:'set',col:'cms_items',id:it.id,data:{mv:t},m:1}];

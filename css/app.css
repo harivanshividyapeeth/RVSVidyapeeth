@@ -296,7 +296,7 @@ body.dark .hp-resume{background:linear-gradient(120deg,#1d2a40,#2a2a22)}
 }
 /* bottom navigation (phones) */
 .hp-nav{display:none}
-@media(max-width:760px){
+@media(max-width:1100px){
  body{padding-bottom:68px}
  .hp-nav{position:fixed;left:0;right:0;bottom:0;z-index:90;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 22px #10203b1c;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
  .hp-nav button{border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:800;padding:5px 0;border-radius:11px}
@@ -797,3 +797,40 @@ body.dark .dq-ex.ok{background:#12301f}body.dark .dq-ex.no{background:#3a301d}
 .dq-rev{margin-top:12px}.dq-ri{background:var(--card);border:1px solid var(--line);border-left:4px solid #16834a;border-radius:12px;padding:12px;margin-bottom:8px;font-size:14px}
 .dq-ri.no{border-left-color:#c83c3c}.dq-ri p{margin:6px 0 0;font-size:13px}.dq-ri small{display:block;margin-top:6px;color:var(--muted);line-height:1.5}
 #rvsPlanner.rpl-c .rpl-open{padding:11px 14px}#rvsPlanner.rpl-c .rpl-oi{font-size:22px}#rvsPlanner.rpl-c .rpl-ot b{font-size:14.5px}#rvsPlanner.rpl-c{margin:4px 0 14px}
+
+/* ===== HOME app look (Dec 2026): seedha kaam ki cheezein ===== */
+#rvsDrawer:not(.open){box-shadow:none}
+#home #rvsTop{display:none!important}
+#home>.hp-h:first-of-type{margin-top:6px}
+#home .hp-h{margin:18px 2px 10px}
+/* suvichar: ek patli line */
+#home .rvs-wish{display:flex;align-items:center;gap:10px;margin:-6px 0 14px;padding:0 12px;height:34px;border-radius:10px;box-shadow:none}
+#home .rvs-wish-t{flex:none;margin:0;font-size:11.5px;letter-spacing:0}
+#home .rvs-wish-t::before,#home .rvs-wish-t::after{display:none}
+#home .rvs-wish-v{flex:1;min-width:0;font-size:12.5px;font-weight:600;line-height:34px}
+/* ghanti */
+.rvs-bell{position:relative}
+.rvs-bell i{position:absolute;top:-3px;right:-3px;width:13px;height:13px;border-radius:50%;background:#d92d20;border:2px solid #fff}
+#rvsNotes{position:fixed;right:12px;z-index:24000;width:min(340px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px #10203b40;padding:14px}
+#rvsNotes h3{margin:0 0 10px;font-size:16px;color:var(--navy)}body.dark #rvsNotes h3{color:#f5d27a}
+#rvsNotes .nt-i{display:block;padding:12px;border-radius:12px;background:#fff4d9;color:#14213d;text-decoration:none;font-size:14.5px;line-height:1.55}
+body.dark #rvsNotes .nt-i{background:#26334b;color:#edf2fa}
+#rvsNotes p{margin:0;overflow-wrap:anywhere;white-space:pre-line}#rvsNotes b{display:inline-block;margin-top:8px;color:#1f4fa3;text-decoration:underline}body.dark #rvsNotes b{color:#f5d27a}
+#rvsNotes .nt-e{padding:14px 4px;color:var(--muted);font-size:14px}
+@media(max-width:1100px){body:has(#home:not([hidden]))>footer{display:none}}
+@media(min-width:601px) and (max-width:1100px){.hp-nav{padding-left:max(12px,calc(50vw - 340px));padding-right:max(12px,calc(50vw - 340px))}}
+@media(max-width:375px){body>header{padding-left:8px!important;padding-right:8px!important;gap:6px!important}body>header>.brand{gap:7px!important}body>header>.brand .logo{width:34px!important;height:34px!important;flex-basis:34px!important}body>header>.brand h1{font-size:12.5px!important;letter-spacing:0!important}body>header>.brand small.rvs-shloka{font-size:11px!important}body>header>div:last-child{gap:5px!important}}
+/* banners */
+#rvsSlides{margin:-4px 0 16px}
+.sl-t{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:16px;position:relative}
+.sl-t::-webkit-scrollbar{display:none}
+.sl-i{flex:0 0 100%;scroll-snap-align:start;padding:0;border:0;background:var(--line);border-radius:16px;overflow:hidden;aspect-ratio:2/1;display:block}
+button.sl-i{cursor:pointer}
+.sl-i img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.sl-i:focus-visible{outline:3px solid #1f4fa3;outline-offset:-3px}
+.sl-d{display:flex;justify-content:center;gap:2px;margin-top:4px}
+.sl-d button{border:0;background:none;padding:7px 4px;cursor:pointer;line-height:0}
+.sl-d button::before{content:"";display:block;width:7px;height:7px;border-radius:9px;background:#b9a26a;transition:width .2s}
+.sl-d .on::before{width:20px;background:#101b32}body.dark .sl-d .on::before{background:#f5d27a}
+#rvsSlides+.rvs-wish{margin-top:0!important}
+@media(min-width:601px){.sl-i{flex-basis:calc(50% - 5px)}.sl-t:has(>:only-child) .sl-i{flex-basis:min(100%,640px)}}

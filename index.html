@@ -14,7 +14,7 @@
 <style>#freeclasses:has(.panel:not(.fc-empty):not([style*="display: none"])) .fc-empty{display:none}</style>
 <title>RVS Vidyapeeth | Mock Tests, PYQs &amp; Free Classes for CG and Central Govt Exams</title>
 <meta name="theme-color" content="#f2ac1d">
-<link rel="stylesheet" href="css/app.css?v=20261223a"><script id="rvs-nozoom-js">['gesturestart','gesturechange'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});</script>
+<link rel="stylesheet" href="css/app.css?v=20261224e"><script id="rvs-nozoom-js">['gesturestart','gesturechange'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&display=swap&text=RVS%20VIDYAPEETH">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&display=swap&text=%E0%A4%A4%E0%A4%AE%E0%A4%B8%E0%A5%8B%20%E0%A4%AE%E0%A4%BE%20%E0%A4%9C%E0%A5%8D%E0%A4%AF%E0%A5%8B%E0%A4%A4%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%AE%E0%A4%AF">
 <link rel="manifest" href="manifest.json">
@@ -31,7 +31,7 @@
 <button class="lg-btn" id="lgBtn">Login</button><div class="lg-or"><span>or</span></div><button type="button" class="lg-google" id="lgGoogle"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>Continue with Google</span></button><div class="lg-switch"><span id="lgSwTxt">New student?</span> <button type="button" id="lgSwBtn">Create Account</button></div><div class="lg-err" id="lgErr"></div><p style="margin:12px 0 0;font-size:12px;text-align:center;opacity:.8">By continuing you agree to our <a href="terms.html" target="_blank" rel="noopener" style="color:#244b87;font-weight:700">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener" style="color:#244b87;font-weight:700">Privacy Policy</a>.</p></div></div>
 
 <header><button id="rvsMenuBtn" class="rvs-menu-btn" type="button" aria-label="Open menu"><span></span><span></span><span></span></button><div class="brand"><img class="logo" alt="RVS Logo" src="assets/logo.webp"><div><h1>RVS VIDYAPEETH</h1><small class="rvs-shloka" lang="sa">तमसो मा ज्योतिर्गमय</small></div></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="rvs-avatar" id="rvsAvatar" type="button" aria-label="My profile">?</button><button class="mode" id="mode" aria-label="Dark mode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></div></header><div id="rvsWho" hidden></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="rvs-avatar" id="rvsAvatar" type="button" aria-label="My profile">?</button><button class="mode rvs-bell" id="rvsBell" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="rvsNotes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15.5 6 9.5z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><i id="rvsBellDot" hidden></i></button><button class="mode" id="mode" aria-label="Dark mode"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></div></header><div id="rvsWho" hidden></div>
 <script>(function(){var sp=document.getElementById('rvsSplash');if(!sp)return;var lg=document.querySelector('header .logo'),im=document.getElementById('rvsSplashLogo');if(lg&&im)im.src=lg.src;var t0=Date.now(),done=false;function hide(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},700)}function ready(){setTimeout(hide,Math.max(0,1200-(Date.now()-t0)))}if(document.readyState==='complete')ready();else window.addEventListener('load',ready);setTimeout(hide,8000)})();</script>
 
 <main>
@@ -39,12 +39,6 @@
 <div class="hp-top">
  <div><small id="hpGreet">Welcome</small><h2 id="hpName">Welcome</h2><p class="hp-sub">Ready to practice today?</p></div>
 </div>
-<div class="hp-hero" id="hpHero">
- <div class="hh-top"><div class="hh-who"><small id="hhGreet">Welcome</small><h2 id="hhName">Student</h2><p id="hhDate"></p></div><span class="hh-av" id="hhAv" aria-hidden="true">S</span></div>
- <div class="hh-stats"><div><b id="hsTests">–</b><span>Mock Tests</span></div><div><b id="hsQs">–</b><span>Questions</span></div><div><b id="hsWords">–</b><span>Vocab Words</span></div></div>
- <button type="button" class="hh-cta" id="hhCta">▶ Start today's mock test</button>
-</div>
-<div class="hp-search"><span class="hp-s-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg></span><input id="hpSearch" type="search" placeholder="Search mock tests, PYQs, topics…" autocomplete="off" enterkeyhint="search" aria-label="Search the website"><div class="hp-results" id="hpResults" hidden></div></div>
 <div id="hpResume"></div>
 <div id="hpProgress"></div>
 
@@ -95,9 +89,9 @@
 <section id="test" hidden><button class="back" id="testBack" onclick="show('cspdcl-deo-maths-pyq')">← CSPDCL DEO Maths PYQ</button><div class="testwrap"><iframe id="testFrame" title="CSPDCL DEO Mock Test"></iframe></div></section>
 
 <section id="typing-lab" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › Typing Practice</div><button class="back" onclick="show('home')">← Home</button><div class="welcome"><h2>Typing Lab</h2><p>Learn Typing. Practice Daily. Crack Government Exams.</p></div><div id="tlRoot"></div><button type="button" class="back" style="display:block;width:100%;margin-top:12px" onclick="show('hindi-chart')">⌨ Hindi Keyboard Chart</button></section>
-<script src="js/01-keymap.js?v=20261223a"></script>
+<script src="js/01-keymap.js?v=20261224e"></script>
 <section id="hindi-chart" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › <button onclick="show('typing-lab')">Typing Practice</button> › Hindi Keyboard Chart</div><button class="back" onclick="show('typing-lab')">← Typing Practice</button><div class="welcome"><h2>Hindi Keyboard Chart</h2><p>Top: Shift output • Bottom: normal output</p></div><div id="kbcRoot"></div></section>
-<script src="js/02-kbchart.js?v=20261223a"></script>
+<script src="js/02-kbchart.js?v=20261224e"></script>
 <section id="tuition" hidden><button class="back" onclick="show('home')">← Home</button>
 <div class="tu-head"><h2>Class 9 &amp; 10</h2><p>Select your class and subject.</p></div>
 <div class="tu-tabs tu-boards" role="tablist"><button type="button" role="tab" data-b="cg">CG Board</button><button type="button" role="tab" data-b="cbse">CBSE</button><button type="button" role="tab" data-b="other">Other State Exams</button></div>
@@ -106,11 +100,11 @@
 <div class="tu-grid" id="tuGrid"></div></section>
 <section id="tuition-sub" hidden><button class="back" onclick="show('tuition')">← Subjects</button>
 <div class="tu-head"><h2 id="tuTitle"></h2><p id="tuSub"></p></div><div id="tuList"></div></section>
-<script src="js/03-tuition.js?v=20261223a"></script>
+<script src="js/03-tuition.js?v=20261224e"></script>
 </main><footer>© <span class="rvs-year">2026</span> RVS VIDYAPEETH. All Rights Reserved.<br><a href="about.html" style="color:inherit;font-size:12px;font-weight:600;margin:0 6px">About Us</a>·<a href="terms.html" style="color:inherit;font-size:12px;font-weight:600;margin:0 6px">Terms</a>·<a href="privacy.html" style="color:inherit;font-size:12px;font-weight:600;margin:0 6px">Privacy Policy</a></footer>
-<script src="js/04-guard.js?v=20261223a"></script>
-<script src="data/vocab-quiz.js?v=20261223a"></script>
-<script src="js/05-core.js?v=20261223a"></script>
+<script src="js/04-guard.js?v=20261224e"></script>
+<script src="data/vocab-quiz.js?v=20261224e"></script>
+<script src="js/05-core.js?v=20261224e"></script>
 
 
 
@@ -129,24 +123,24 @@
 })();
 </script>
 
-<script src="js/06-home.js?v=20261223a"></script>
+<script src="js/06-home.js?v=20261224e"></script>
 
-<script src="js/07-login.js?v=20261223a"></script>
+<script src="js/07-login.js?v=20261224e"></script>
 
-<script src="js/08-motion.js?v=20261223a"></script><script src="js/09-profile.js?v=20261223a"></script>
+<script src="js/08-motion.js?v=20261224e"></script><script src="js/09-profile.js?v=20261224e"></script>
 
 <script id="rvs-premium-js">
 (function(){var _rn=renderScreen;renderScreen=function(id){_rn(id);var TOP={home:1,mock:1,'vocabulary-quiz':1,freeclasses:1};document.body.classList.toggle('rvs-nonav',!TOP[id]);document.body.classList.toggle('rvs-hdroff',id==='test'||id==='vocab-live-test');if(window.__tl&&id!=='typing-lab')window.__tl.stop()};})();
 </script>
 
-<script src="js/10-typing.js?v=20261223a"></script>
-<script src="js/13-daily.js?v=20261223a"></script>
+<script src="js/10-typing.js?v=20261224e"></script>
+<script src="js/13-daily.js?v=20261224e"></script>
 <script src="pwa-init.js"></script>
 <script src="mock-loader.js"></script>
 <script type="module" src="cms-loader.js"></script>
-<script type="module" src="js/11-firebase-init.js?v=20261223a"></script>
+<script type="module" src="js/11-firebase-init.js?v=20261224e"></script>
 
-<script type="module" src="js/12-firebase-auth.js?v=20261223a"></script>
+<script type="module" src="js/12-firebase-auth.js?v=20261224e"></script>
 <script>function rzOpen(){var f=document.createElement('iframe');f.id='rzf';f.title='Photo and Sign Resizer';f.src='resizer.html';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483000;background:#f3f5f9';document.body.appendChild(f);document.documentElement.classList.add('rz-open');history.pushState({rz:1},'')}
 addEventListener('popstate',function(){var f=document.getElementById('rzf');if(f){f.remove();document.documentElement.classList.remove('rz-open')}});
 addEventListener('message',function(e){if(e.origin===location.origin&&e.data==='rz-close')history.back()});</script>

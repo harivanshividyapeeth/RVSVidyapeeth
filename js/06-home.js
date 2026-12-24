@@ -70,7 +70,6 @@
 
  /* NEW: home hero (greeting, date, real stats, one-tap start) + exam chips */
  (function(){
-  var nf=function(n){return n>=100?(Math.floor(n/10)*10).toLocaleString('en-IN')+'+':String(n)};
   window.rvsHeroRefresh=function(){
    try{
     var hr=new Date().getHours(),g=$('hhGreet');if(g)g.textContent=hr<5?'Good night 🌙':hr<12?'Good morning ☀️':hr<17?'Good afternoon 🌤️':'Good evening 🌆';
@@ -78,17 +77,7 @@
     var nm=(($('hpName')||{}).textContent||'').trim();if(!nm||nm==='Welcome')nm='Student';if(nm.indexOf('@')>-1)nm=nm.split('@')[0];
     var first=nm.split(/\s+/)[0];first=first.charAt(0).toUpperCase()+first.slice(1);
     var n=$('hhName');if(n)n.textContent=first;var av=$('hhAv');if(av)av.textContent=first.charAt(0).toUpperCase();
-    var T=window.RVS_TESTS||{},ks=Object.keys(T),q=0;ks.forEach(function(k){q+=+T[k].total||0});
-    var cms=document.querySelectorAll('main > section .panel[data-tab="3"],main > section [data-cms] .panel[data-tab="3"]').length;
-    $('hsTests').textContent=nf(ks.length+cms);$('hsQs').textContent=nf(q);
-    var w=0;try{Object.keys(RVS_VOCAB_QUIZ.entries).forEach(function(k){w+=(RVS_VOCAB_QUIZ.entries[k]||[]).length})}catch(e){}
-    $('hsWords').textContent=nf(w);
-    var cta=$('hhCta');if(cta){cta.textContent=window.rvsDailyDone&&rvsDailyDone()?'▶ Take a mock test':'▶ Start today\'s Daily Quiz'}
    }catch(e){}
-  };
-  var cta=$('hhCta');if(cta)cta.onclick=function(){
-   if(!(window.rvsDailyDone&&rvsDailyDone())){show('daily-quiz');return}
-   var t=document.querySelector('#hpLatest .hp-test:not(.hp-skel)');if(t)t.click();else show('mock');
   };
   var ex=$('hpExams');if(ex)ex.addEventListener('click',function(e){
    var b=e.target.closest('button[data-c]');if(!b)return;show('mock');

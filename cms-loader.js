@@ -149,12 +149,17 @@ async function jsonTest(url,mv){
   const near=(a,b)=>Math.abs(a-b)<0.002,negF=neg===0?'0':near(neg,0.25)?'1/4':near(neg,1/3)?'1/3':near(neg,0.5)?'1/2':neg===1?'1':String(+neg.toFixed(3));
   /* Images: sirf data:image (png/jpg/gif/webp) maane jate hain; baaki sab hata diya jata hai */
   const okImg=v=>{v=String(v||'');return /^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(v)?v:''};
+  /* FIX: "x<y" jaise maths ke chinh ko browser tag samajh kar text gayab kar deta tha. Sirf <br>, <b>, <sup> jaise saade tag chalte hain. */
+  const fmt=v=>{const s=String(v),ok=/^<\/?(br|b|i|u|em|strong|sup|sub|p|table|thead|tbody|tr|td|th|ul|ol|li|span|div)\s*\/?>$/i;
+    return s.replace(/<[^<>]*>?/g,t=>{const m=ok.exec(t);if(m&&(/^(br|p|li|td|tr|th)$/i.test(m[1])||s.toLowerCase().includes(t[1]==='/'?'<'+m[1].toLowerCase()+'>':'</'+m[1].toLowerCase()+'>')))return t;
+      if(/^<img\s+src="data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+\/=]+"[^<>]*>$/i.test(t)&&!/\son\w+\s*=/i.test(t))return t;
+      return t.replace(/</g,'&lt;').replace(/>/g,'&gt;')}).replace(/\r?\n/g,'<br>')};
   const PH=/^\s*see[\s_]*(the[\s_]*)?(question[\s_]*)?(image|img|figure|diagram)\s*\.?\s*$/i;   /* 'See Question_Image' jaisa placeholder text image ke saath na dikhe */
-  const Q=qs.map(q=>{const o=(q.o||[]).slice(0,4).map(String);while(o.length<4)o.push('-');const i=okImg(q.img),oi=[0,1,2,3].map(k=>okImg((q.oi||[])[k])),hh=String(q.h||q.e||''),ee=String(q.e||q.h||'');
-    return{h:i&&PH.test(hh)?'':hh,e:i&&PH.test(ee)?'':ee,o,a:Math.max(0,Math.min(3,+q.a||0)),i,...(oi.some(Boolean)?{oi}:{})}});
+  const Q=qs.map(q=>{const o=(q.o||[]).slice(0,4).map(fmt);while(o.length<4)o.push('-');const i=okImg(q.img),oi=[0,1,2,3].map(k=>okImg((q.oi||[])[k])),hh=String(q.h||q.e||''),ee=String(q.e||q.h||'');
+    return{h:i&&PH.test(hh)?'':fmt(hh),e:i&&PH.test(ee)?'':fmt(ee),o,a:Math.max(0,Math.min(3,+q.a||0)),i,...(oi.some(Boolean)?{oi}:{})}});
   const map={TITLE:esc(title),EXAM:esc(exam),TITLE_UP:title.toUpperCase().replace(/[\\"<>\r\n]/g,' '),
     SLUG:title.replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'')||'Mock',NQ:String(Q.length),NEG:String(neg),NEGF:negF,NEGEN:neg>0?'\u2212'+negF+' mark':'0 mark (no negative marking)',NEGHI:neg>0?'\u2212'+negF+' \u0905\u0902\u0915':'0 \u0905\u0902\u0915 (\u0928\u0947\u0917\u0947\u091f\u093f\u0935 \u092e\u093e\u0930\u094d\u0915\u093f\u0902\u0917 \u0928\u0939\u0940\u0902)',NEGSHORT:neg>0?'\u2212'+negF+' for each wrong answer':'No negative marking',MIN:String(mins),MMSS:mins+':00',SECONDS:String(mins*60),
-    QUESTIONS:js(Q),TOPICS:js(qs.map(q=>String(q.topic||'General'))),EXPLS:js(qs.map(q=>[String(q.sol||''),String(q.trick||''),okImg(q.si)]))};
+    QUESTIONS:js(Q),TOPICS:js(qs.map(q=>String(q.topic||'General'))),EXPLS:js(qs.map(q=>[fmt(q.sol||''),fmt(q.trick||''),okImg(q.si)]))};
   Object.keys(map).forEach(k=>{html=html.split('{{'+k+'}}').join(map[k])});
   return html;
 }
@@ -187,6 +192,68 @@ function makeTabs(sec){
   pickTab(sec,tabSel[sec.id]||0);
 }
 
+/* ===== NOTIFICATIONS: header ki ghanti. Naya notice aane par laal nishan, kholte hi hat jata hai ===== */
+let NOTE=null;const SEEN='RVS_NOTE_SEEN';
+function seenNote(){try{return localStorage.getItem(SEEN)}catch(e){return null}}
+function setNote(n){NOTE=n;const d=$('rvsBellDot');if(d)d.hidden=!n||seenNote()===n.t;const p=$('rvsNotes');if(p&&!p.hidden)drawNote(p)}
+function drawNote(p){
+  p.replaceChildren();const h=document.createElement('h3');h.textContent='Notifications';p.appendChild(h);
+  const c=document.createElement(NOTE&&NOTE.l?'a':'div');c.className='nt-i';
+  if(NOTE){const x=document.createElement('p');x.textContent=NOTE.t;c.appendChild(x);
+    if(NOTE.l){c.href=NOTE.l;c.target='_blank';c.rel='noopener';const o=document.createElement('b');o.textContent='Open';c.appendChild(o)}}
+  else{c.className='nt-e';c.textContent='No new notifications.'}
+  p.appendChild(c)}
+(function(){
+  const b=$('rvsBell');if(!b)return;
+  const p=document.createElement('div');p.id='rvsNotes';p.hidden=true;p.setAttribute('role','region');p.setAttribute('aria-label','Notifications');document.body.appendChild(p);
+  const close=()=>{p.hidden=true;b.setAttribute('aria-expanded','false')};
+  b.addEventListener('click',e=>{e.stopPropagation();if(!p.hidden)return close();
+    drawNote(p);p.style.top=(b.closest('header').getBoundingClientRect().bottom+6)+'px';p.hidden=false;b.setAttribute('aria-expanded','true');
+    if(NOTE){try{localStorage.setItem(SEEN,NOTE.t)}catch(x){}}$('rvsBellDot').hidden=true});
+  document.addEventListener('click',e=>{if(!p.hidden&&!p.contains(e.target))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){close();b.focus()}});
+  window.addEventListener('popstate',close);
+})();
+
+/* ===== BANNERS: header ke neeche slide hone wale cover (admin > Banners) ===== */
+const BKEY='RVS_BANNERS';let BN={bv:null,list:[]},bnT=null;
+try{const x=JSON.parse(localStorage.getItem(BKEY)||'null');if(x&&Array.isArray(x.list))BN=x}catch(e){}
+async function syncBanners(db,S){
+  const bv=(S&&S.bv)||0;if(BN.bv===bv)return;
+  try{if(!bv)BN={bv:0,list:[]};else{const d=await getDoc(doc(db,'cms_settings','banners'));BN={bv,list:(d.exists()&&d.data().list)||[]}}
+    try{localStorage.setItem(BKEY,JSON.stringify(BN))}catch(e){}drawBanners()}catch(e){console.warn('[RVS banners]',e&&e.code)}
+}
+function openBanner(b){
+  const m=/^(page|folder):([\w-]+)$/.exec(b.to||'');
+  if(m){let id=m[2];if(m[1]==='folder'){const f=BMAP[id];if(!f)return;id=BSEC(f)}
+    if($(id))show(id);return}
+  if(/^https:\/\//i.test(b.link||''))window.open(b.link,'_blank','noopener');
+}
+let BMAP={},BSEC=f=>'cms-'+f.id;
+function drawBanners(){
+  const home=$('home');if(!home)return;
+  const L=BN.list.filter(b=>b&&b.on!==false&&(!b.until||Date.now()<b.until)&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(b.img||''));
+  let box=$('rvsSlides');const sig=BN.bv+'|'+L.map(b=>b.id).join();
+  if(!L.length){clearInterval(bnT);if(box)box.remove();return}
+  if(box&&box.dataset.sig===sig){if(home.firstElementChild!==box)home.prepend(box);return}
+  if(box)box.remove();clearInterval(bnT);
+  box=document.createElement('div');box.id='rvsSlides';box.dataset.sig=sig;box.setAttribute('role','region');box.setAttribute('aria-label','Latest batches and test series');
+  const tr=document.createElement('div');tr.className='sl-t';
+  L.forEach(b=>{const act=b.to||b.link,s=document.createElement(act?'button':'div');s.className='sl-i';if(act)s.type='button';
+    const im=document.createElement('img');im.src=b.img;im.alt=b.title||'';im.width=1200;im.height=600;im.draggable=false;s.appendChild(im);if(act)s.onclick=()=>openBanner(b);tr.appendChild(s)});
+  box.appendChild(tr);home.prepend(box);
+  if(L.length<2)return;
+  const dt=document.createElement('div');dt.className='sl-d';
+  const cur=()=>{const c=tr.children,x=tr.scrollLeft;let k=0,m=1e9;for(let i=0;i<c.length;i++){const d=Math.abs(c[i].offsetLeft-c[0].offsetLeft-x);if(d<m){m=d;k=i}}return tr.scrollLeft>0&&tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-2?Math.max(k,c.length-1):k};
+  const go=i=>tr.scrollTo({left:tr.children[i].offsetLeft-tr.children[0].offsetLeft,behavior:calm?'auto':'smooth'});
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  L.forEach((b,i)=>{const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Banner '+(i+1)+' of '+L.length);d.onclick=()=>{hold=Date.now();go(i)};dt.appendChild(d)});
+  let hold=0;const mark=()=>{const k=cur();[...dt.children].forEach((d,i)=>{d.classList.toggle('on',i===k);d.setAttribute('aria-current',i===k)})};
+  box.appendChild(dt);tr.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});mark();if(window.ResizeObserver)new ResizeObserver(mark).observe(tr);
+  ['pointerdown','touchstart','wheel','focusin'].forEach(t=>box.addEventListener(t,()=>{hold=Date.now()},{passive:true}));
+  if(!calm)bnT=setInterval(()=>{if(document.hidden||home.hidden||Date.now()-hold<8000||!tr.clientWidth)return;go((cur()+1)%L.length)},4500);
+}
+
 function render({F,I,S}){
   const ALL=F;   /* FIX: filter se pehle ki poori list (kaun se section Firestore se chalte hain, ye jaanne ke liye) */
   /* FIX: jis folder me student abhi khula hai, data refresh hone par wo gayab (blank screen) na ho */
@@ -195,23 +262,14 @@ function render({F,I,S}){
   const main=document.querySelector('main'),home=$('home');
   if(!main)return;
 
-  if(S&&S.noticeOn&&S.notice&&home){
-    const n=document.createElement(S.link&&okUrl(S.link)?'a':'div');n.dataset.cms=1;
-    const nb=document.createElement('span'),nv=document.createElement('span'),nt=document.createElement('span');
-    nb.className='rvs-nbadge';nb.textContent='🔔 Notice';nv.className='rvs-nview';nt.className='rvs-ntext';nt.textContent=S.notice;
-    nv.appendChild(nt);n.append(nb,nv);
-    rvsScroll(n,nv,nt);
-    if(n.tagName==='A'){n.href=S.link;n.target='_blank';n.rel='noopener'}
-    n.className='rvs-notice';
-    home.insertBefore(n,home.firstChild);
-  }
+  setNote(S&&S.noticeOn&&S.notice?{t:String(S.notice),l:S.link&&okUrl(S.link)?S.link:''}:null);   /* notice ab header ki ghanti me */
   /* Roz ki shubhkamna / aaj ka vichar (admin se Auto wish OFF ho to nahi dikhta). Notice ke upar dikhta hai. */
   if(home&&(!S||S.autoWish!==false)){try{
     const c=dailyCard(),w=document.createElement('div');w.dataset.cms=1;w.className='rvs-wish';   /* premium style: css/app.css (.rvs-wish) */
     const a=document.createElement('div');a.className='rvs-wish-t';a.textContent=c.t;
     const b=document.createElement('div');b.className='rvs-wish-v';
     const bt=document.createElement('span');bt.textContent=c.w;bt.style.cssText='display:inline-block;will-change:transform';b.appendChild(bt);
-    w.append(a,b);home.insertBefore(w,home.firstChild);rvsScroll(w,b,bt);
+    w.append(a,b);{const h=$('hpHero');h?h.after(w):home.insertBefore(w,home.firstChild)}rvsScroll(w,b,bt);
   }catch(e){console.warn('[daily wish]',e&&e.message||e)}}
 
   /* Schedule: publishAt / unpublishAt (admin se 'Go live at' / 'Hide at') */
@@ -221,6 +279,7 @@ function render({F,I,S}){
   const live=f=>!f.parentId||(map[f.parentId]&&live(map[f.parentId]));
   F=F.filter(live);
   const secId=f=>(f.slug&&$(f.slug)&&!$(f.slug).dataset.cms)?f.slug:'cms-'+f.id;
+  BMAP=map;BSEC=secId;drawBanners();
   const root=f=>f.section==='free'?'freeclasses':'mock';
   const parentSec=f=>f.parentId?secId(map[f.parentId]):root(f);
   const parentTitle=f=>f.parentId?map[f.parentId].title:(f.section==='free'?'Free Classes':'Mock Test');
@@ -341,7 +400,7 @@ async function boot(){
       const [f,i,s]=await Promise.all([getDocs(collection(db,'cms_folders')),getDocs(collection(db,'cms_items')),getDoc(doc(db,'cms_settings','site'))]);
       data={F:f.docs.map(d=>({id:d.id,...d.data()})),I:i.docs.map(d=>({id:d.id,...d.data()})),S:s.exists()?s.data():null};
     }
-    render(data);tryRestore();dropRet();
+    render(data);tryRestore();dropRet();syncBanners(db,data.S);
     try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
   }catch(e){console.warn('[RVS CMS] load failed:',e&&e.code||e)}
 }
