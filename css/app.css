@@ -834,3 +834,27 @@ button.sl-i{cursor:pointer}
 .sl-d .on::before{width:20px;background:#101b32}body.dark .sl-d .on::before{background:#f5d27a}
 #rvsSlides+.rvs-wish{margin-top:0!important}
 @media(min-width:601px){.sl-i{flex-basis:calc(50% - 5px)}.sl-t:has(>:only-child) .sl-i{flex-basis:min(100%,640px)}}
+
+/* ===== Organized cards: folder, test, video, PDF/notes: har type ka ek fixed design ===== */
+main>section .panel:is(.rv-folder,[onclick^="show("],.rv-test,[onclick^="openExtraTest"],[onclick^="openTest"],.rv-video,.rv-doc){min-height:84px;padding:14px;margin:10px 0;gap:14px;border-radius:16px}
+main>section .panel>div{flex:1;min-width:0;overflow-wrap:anywhere}
+/* folder: navy box + gold folder */
+main>section .panel:is(.rv-folder,[onclick^="show("]){border-left:5px solid #e8a317}
+main>section .panel:is(.rv-folder,[onclick^="show("]) .ico{flex:none;width:52px;height:52px;background:#14213d}
+main>section .panel:is(.rv-folder,[onclick^="show("]) .ico .ic{color:#ffd45c;width:26px;height:26px}
+/* test: paper icon + Start button */
+main>section .panel:is(.rv-test,[onclick^="openExtraTest"],[onclick^="openTest"]) .ico{flex:none;width:52px;height:52px;background:#fff4d9;border:1px solid #e8c56a}
+main>section .panel:is(.rv-test,[onclick^="openExtraTest"],[onclick^="openTest"],.rv-doc) .arrow{font-size:0;flex:none;padding:8px 14px;border-radius:999px;background:#14213d;color:#ffd45c}
+main>section .panel:is(.rv-test,[onclick^="openExtraTest"],[onclick^="openTest"]) .arrow::after{content:"Start";font-size:13px;font-weight:800}
+/* video: thumbnail jaisa box */
+main>section .panel.rv-video .ico{flex:none;width:92px;height:56px;border-radius:10px;background:radial-gradient(circle,#243a6b,#0d1b3a);border-bottom:3px solid #e8a317}
+main>section .panel.rv-video .ico .ic{display:none}
+main>section .panel.rv-video .ico::after{content:"";border-left:15px solid #ffd45c;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+main>section .panel.rv-video .arrow{display:none}
+/* PDF / notes / link */
+main>section .panel.rv-doc .ico{flex:none;width:52px;height:52px;background:#fdecec}
+main>section .panel.rv-doc .ico .ic{color:#b3261e}
+main>section .panel.rv-doc .arrow::after{content:"Open";font-size:13px;font-weight:800}
+body.dark main>section .panel:is(.rv-test,[onclick^="openExtraTest"],[onclick^="openTest"]) .ico{background:#3a301d}
+body.dark main>section .panel.rv-doc .ico{background:#3b2023}
+body.dark main>section .panel.rv-doc .ico .ic{color:#ffb4a8}

@@ -325,7 +325,8 @@ function render({F,I,S}){
     if(id.startsWith('cms-')){
       const host=$(parentSec(f));
       if(host&&!merged(f)){const n=itemCount(f);
-        const pn=panel(f.icon||ICON.folder,f.title,(f.desc||'')+(f.desc?' • ':'')+n+' items',()=>{const s=$(id);if(s&&s.querySelector(':scope > .rvs-tabs'))pickTab(s,0);show(id)});
+        const pn=panel(ICON.folder,f.title,(f.desc||'')+(f.desc?' • ':'')+n+' items',()=>{const s=$(id);if(s&&s.querySelector(':scope > .rvs-tabs'))pickTab(s,0);show(id)});
+        pn.classList.add('rv-folder');
         if(f.kind==='cwmock')pn.dataset.tab=3;
         host.appendChild(pn);}
     }
@@ -372,6 +373,7 @@ function render({F,I,S}){
         location.href='watch.html?i='+encodeURIComponent(i.id);}   /* YouTube video: apne custom player me */
       else window.open(i.url,'_blank','noopener');
     });
+    ip.classList.add(i.kind==='test'?'rv-test':i.kind==='video'?'rv-video':'rv-doc');
     ip.dataset.tab=tabOf(i.kind);sec.appendChild(ip);
   });
   /* 3) Free Classes ke har class folder me tabs */

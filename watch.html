@@ -29,6 +29,14 @@
   /* Reason: shuru me YouTube ka thumbnail/title na dikhe, video chalne tak black cover */
   .startcover { position:absolute; inset:0; z-index:2; background:radial-gradient(circle at 50% 45%, #1a1a24, #000 70%); transition:opacity .35s ease; }
   .player.started .startcover { opacity:0; pointer-events:none; }
+  .startcover { pointer-events:none; container-type:inline-size; background:radial-gradient(circle at 50% 42%, #243a6b, #0d1b3a 75%); border-bottom:4px solid var(--accent); }
+  .pk-b { position:absolute; top:12px; left:14px; font-size:11px; font-weight:800; letter-spacing:1px; color:#f8e08e; }
+  .pk-t { position:absolute; left:14px; right:14px; bottom:12px; margin:0; text-align:center; font-weight:800; font-size:clamp(15px,4.2cqw,28px); line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
+  .player:not(.started) .bar { display:none; }
+  .spin { position:absolute; left:50%; top:50%; width:52px; height:52px; margin:-26px 0 0 -26px; z-index:3; border-radius:50%; border:4px solid rgba(255,255,255,.2); border-top-color:var(--accent); animation:spin .8s linear infinite; pointer-events:none; display:none; }
+  .player.wait .spin { display:block; }
+  .player.wait .bigplay { opacity:0; }
+  @keyframes spin { to { transform:rotate(360deg); } }
   /* Shorts: portrait player (9:16). Reason: height screen se zyada na ho, isliye width 80dvh ke hisaab se limit ki */
   .player.short { width:min(100%, calc(80dvh * 9 / 16)); aspect-ratio:9/16; margin:0 auto; }
   .player.short:fullscreen { width:100%; aspect-ratio:auto; }
@@ -125,11 +133,12 @@
 <div class="wrap">
   <div class="top"><button id="back">← Back</button><b id="vt">Loading…</b><span class="vw" id="vw" hidden></span></div>
   <div class="msg" id="msg" hidden></div>
-  <div class="player" id="box">
+  <div class="player wait" id="box">
     <div id="yt"></div>
     <div class="shield" id="shield"></div>
     <div class="endcover"></div>
-    <div class="startcover"></div>
+    <div class="startcover"><span class="pk-b">RVS VIDYAPEETH</span><p class="pk-t" id="pkT"></p></div>
+    <div class="spin" role="status" aria-label="Loading video"></div>
     <div class="fstoast" id="fstoast">वीडियो कंट्रोल्स देखने के लिए <b>स्क्रीन पर टैप करें</b></div>
     <div class="wm" id="wm"></div>
 
@@ -188,6 +197,8 @@ catch (e) { auth = getAuth(app); }
 const db = getFirestore(app);
 const ITEM = (new URLSearchParams(location.search).get("i") || "").replace(/[^A-Za-z0-9_-]/g, "");
 let WM = "", PK = "", ME = null;
+function setTitle(t) { document.getElementById("vt").textContent = t; document.getElementById("pkT").textContent = t; document.title = t + " | RVS Vidyapeeth"; }
+try { const it = JSON.parse(localStorage.getItem("RVS_CMS_CACHE") || "null").I.find((x) => x.id === ITEM); if (it && it.title) setTitle(it.title); } catch (e) {}
 function say(html) { document.getElementById("msg").innerHTML = html; document.getElementById("msg").hidden = false; document.getElementById("box").hidden = true; }
 document.getElementById("back").onclick = () => { if (history.length > 1) history.back(); else location.href = "/"; };
 function ytId(u) {
@@ -211,7 +222,7 @@ async function getVideoId() {
     if (!sn.exists() || sn.data().published === false) throw { msg: "This video is not available." };
     d = { title: sn.data().title || "", url: sn.data().url || "" };
     try { sessionStorage.setItem(CK, JSON.stringify(d)); } catch (e) {}
-  } document.getElementById("vt").textContent = d.title || "Class video"; document.title = (d.title || "Class video") + " | RVS Vidyapeeth";
+  } setTitle(d.title || "Class video");
   const id = ytId(d.url || "");
   try { if (/^\/shorts\//.test(new URL(d.url).pathname)) document.getElementById("box").classList.add("short"); } catch (e) {}   // Reason: Shorts link = portrait player
   if (!id) { if (d.url && /^https?:\/\//i.test(d.url)) { location.replace(d.url); }   /* FIX: sirf http/https link khulega */ throw { msg: "Opening link…" }; }
@@ -357,6 +368,7 @@ s.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(s);
 
 let player, ticker, seeking = false, idleTimer, isLive = false;
+let ready = false, wantPlay = false, waitTimer;
 const $ = (id) => document.getElementById(id);
 const box = $("box");
 
@@ -375,6 +387,7 @@ const vidP = getVideoId(); vidP.catch(() => {});
 window.onYouTubeIframeAPIReady = async function () {
   let id;
   try { id = await vidP; } catch (e) { say((e && e.msg) || "Could not load this video. Please check your internet and try again."); return; }
+  
   startWM(); startChat();
   let start = 0; try { start = parseInt(localStorage.getItem(PK) || "0", 10) || 0; } catch (e) {}   // pichli baar jahan chhoda wahin se
   player = new YT.Player("yt", {
@@ -382,8 +395,8 @@ window.onYouTubeIframeAPIReady = async function () {
     host: "https://www.youtube-nocookie.com", // Reason: kam tracking
     playerVars: { controls:0, modestbranding:1, rel:0, disablekb:1, fs:0, playsinline:1, iv_load_policy:3, cc_load_policy:0, start: start },
     events: {
-      onReady: () => { noCC(); ticker = setInterval(update, 400); setInterval(() => { try { if (isPlaying() && !isLive) localStorage.setItem(PK, String(Math.floor(player.getCurrentTime()))); } catch (e) {} }, 5000); },
-      onApiChange: noCC,
+      onReady: () => { ready = true; noCC(); if (wantPlay) startPlay(); else setWait(false); ticker = setInterval(update, 400); setInterval(() => { try { if (isPlaying() && !isLive) localStorage.setItem(PK, String(Math.floor(player.getCurrentTime()))); } catch (e) {} }, 5000); },
+      onApiChange: () => { if (ccTries++ < 3) noCC(); },   // had: captions hatane se yahi event dobara aata hai
       onStateChange: (e) => { if (e.data === 1) noCC(); onStateChange(e); if (e.data === 0) { try { localStorage.removeItem(PK); } catch (x) {} } },
       onError: () => say("This video cannot be played right now. Please try again later or contact RVS Vidyapeeth.")
     }
@@ -393,6 +406,16 @@ window.onYouTubeIframeAPIReady = async function () {
 /* ===== 3. Controls ===== */
 const isPlaying = () => player && player.getPlayerState() === YT.PlayerState.PLAYING;
 
+const setWait = (on) => { clearTimeout(waitTimer); document.getElementById("box").classList.toggle("wait", on); };
+function startPlay() {
+  setWait(true);
+  if (!ready) { wantPlay = true; return; }
+  wantPlay = false; player.playVideo();
+  // phone ne play roka ho to spinner hata kar play button wapas dikhao
+  waitTimer = setTimeout(() => { const st = player.getPlayerState(); if (st !== 1 && st !== 3) setWait(false); }, 4000);
+}
+
+let ccTries = 0;
 /* Captions/subtitles hamesha band: YouTube ki apni setting ho tab bhi */
 function noCC() {
   try { player.unloadModule("captions"); } catch (e) {}
@@ -402,13 +425,14 @@ function noCC() {
 function onStateChange(e) {
   box.classList.toggle("ended", e.data === 0);   // Reason: end hone par black cover
   const p = e.data === YT.PlayerState.PLAYING;
+  if (e.data !== -1) setWait(e.data === 3);   // buffering me spinner
   if (p && !box.classList.contains("started")) setTimeout(() => box.classList.add("started"), 450);   // asli video frame aane ke baad cover hatao
   $("playBtn").innerHTML = p ? ICON.pause : ICON.play;
   $("bigplay").classList.toggle("hide", p);   // Reason: pause me bada play icon dikhao
   p ? armIdle() : showBar();                  // Reason: pause me controls hamesha dikhen
 }
 
-function togglePlay() { isPlaying() ? player.pauseVideo() : player.playVideo(); }
+function togglePlay() { if (!ready) return startPlay(); isPlaying() ? player.pauseVideo() : startPlay(); }
 function skip(sec) { player.seekTo(player.getCurrentTime() + sec, true); if (isLive && sec < 0) box.classList.add("behind"); }
 
 const fmt = (t) => Math.floor(t/60) + ":" + String(Math.floor(t%60)).padStart(2,"0");
@@ -470,6 +494,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") setFS(fals
    Reason: mobile par double-tap se aage-peeche karna sabko aata hai */
 let lastTap = 0, tapTimer;
 $("shield").addEventListener("click", (e) => {
+  if (!box.classList.contains("started")) return startPlay();   // pehla tap: turant play
   showBar();
   const now = Date.now();
   const rect = box.getBoundingClientRect();
