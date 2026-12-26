@@ -70,7 +70,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2800)};
 const okUrl=u=>/^https?:\/\//i.test(u)||/^[\w\-./]+\.(html|pdf|json)$/i.test(u);
 const KIND={video:['🎬','YouTube Video'],test:['📝','Mock Test (.json / page)'],pdf:['📎','Class PDF'],notes:['📒','Notes'],link:['🔗','Other Link']};
-const TABS={appr:'✅ Approvals',dash:'📊 Dashboard',free:'🎓 Free Classes',mock:'📝 Mock Tests',ban:'🖼 Banners',notice:'📢 Notice',results:'🏆 Results',top:'🥇 Top 10',testi:'💬 Reviews',prog:'📋 Student Progress',users:'👥 Users',pause:'⏸ Pause Log',rank:'⚙️ Settings',loc:'📍 Locations',qan:'📈 Question Analysis',rep:'🚩 Reports',stu:'🔎 Students',bak:'💾 Backup',log:'🕘 Activity',myreq:'⏳ My Requests'};
+const TABS={appr:'✅ Approvals',dash:'📊 Dashboard',free:'🎓 Free Classes',yt:'▶ YT Classes',mock:'📝 Mock Tests',ban:'🖼 Banners',notice:'📢 Notice',results:'🏆 Results',top:'🥇 Top 10',testi:'💬 Reviews',prog:'📋 Student Progress',users:'👥 Users',pause:'⏸ Pause Log',rank:'⚙️ Settings',loc:'📍 Locations',qan:'📈 Question Analysis',rep:'🚩 Reports',stu:'🔎 Students',bak:'💾 Backup',log:'🕘 Activity',myreq:'⏳ My Requests'};
 const CLASS_SECTIONS=['free'];   /* jin tabs ke har class folder me "Classwise Mock Test" folder rahega (paid class ka tab banao to yahan uska naam jod do) */
 const CW_TITLE='Classwise Mock Test';
 const cwDoc=(section,parentId)=>({section,parentId,title:CW_TITLE,desc:'Mock tests for this class',icon:'📝',kind:'cwmock',order:-1,published:true});
@@ -126,7 +126,7 @@ onAuthStateChanged(auth,async u=>{
   editor=uploader;if(!uploader){try{const pc=(await getCountFromServer(query(collection(db,'pending'),where('status','==','pending')))).data().count;TABS.appr='✅ Approvals'+(pc?' ('+pc+')':'')}catch(e){}}
   $('who').textContent=u.email;$('login').hidden=true;$('app').hidden=false;
   clearInterval(AUTO_T);if(!uploader&&AUTO_APPROVE_MIN){setTimeout(autoApproveRun,8000);AUTO_T=setInterval(autoApproveRun,30000)}
-  $('tabs').innerHTML=Object.entries(TABS).filter(([k])=>uploader?(k==='mock'||k==='free'||k==='myreq'):k!=='myreq').map(([k,v])=>`<button data-t="${k}">${v}</button>`).join('');
+  $('tabs').innerHTML=Object.entries(TABS).filter(([k])=>uploader?(k==='mock'||k==='free'||k==='yt'||k==='myreq'):k!=='myreq').map(([k,v])=>`<button data-t="${k}">${v}</button>`).join('');
   $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.t;S.cur='';go()}};
   S.tab=uploader?'mock':'free';S.cur='';
   await load();if(!uploader)ensureBundle();go();
@@ -197,7 +197,7 @@ function form(title,fields,v,onSave){
 /* ---------- views ---------- */
 function go(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
-  ({appr:approvals,dash:dash,stu:stuTab,bak:backupTab,log:logTab,myreq:myReqs,free:content,mock:content,ban:banners,notice:notice,results:results,top:top10,testi:reviews,prog:progress,users:usersTab,pause:pauseLog,rank:rankSettings,loc:locTab,qan:qanTab,rep:repTab})[S.tab]();
+  ({appr:approvals,dash:dash,stu:stuTab,bak:backupTab,log:logTab,myreq:myReqs,free:content,yt:content,mock:content,ban:banners,notice:notice,results:results,top:top10,testi:reviews,prog:progress,users:usersTab,pause:pauseLog,rank:rankSettings,loc:locTab,qan:qanTab,rep:repTab})[S.tab]();
 }
 /* ---------- approvals (admin) / my requests (editor) ---------- */
 function opLines(ops){
@@ -479,7 +479,7 @@ function content(){
     <div class="t"><strong>${esc(i.title)}</strong><small>${esc(i.url)}</small></div>
     <div class="acts"><span class="badge ${stat(i)!=='Live'?'d':''}">${stat(i)}</span>
     <button class="btn sm ghost" data-m="cms_items|${i.id}|-1">▲</button><button class="btn sm ghost" data-m="cms_items|${i.id}|1">▼</button>
-    ${i.kind==='test'&&FBMOCK.test(i.url||'')?`<button class="btn sm ghost" data-qe="${i.id}">✏ Questions</button><button class="btn sm ghost" data-cl="${i.id}">⧉ Clone</button>`:''}${i.kind==='test'&&/\.json/i.test(i.url||'')?`<button class="btn sm ghost" data-pv="${i.id}">Preview</button>`:''}${isYt(i)?`<button class="btn sm ${vqN(i)?'ghost':'gold'}" data-vq="${i.id}">❓ Class questions${vqN(i)?' ('+vqN(i)+')':''}</button>`:''}${i.live&&!editor?`<button class="btn sm ghost" data-cm="${i.id}">💬 Comments${i.chat==='hidden'?' (hidden)':''}</button><button class="btn sm gold" data-lv="${i.id}">⏹ End live</button>`:''}<button class="btn sm ghost" data-e="cms_items|${i.id}">Edit</button><button class="btn sm red" data-d="cms_items|${i.id}">Delete</button></div></div>`).join('');
+    ${i.kind==='test'&&FBMOCK.test(i.url||'')?`<button class="btn sm ghost" data-qe="${i.id}">✏ Questions</button><button class="btn sm ghost" data-cl="${i.id}">⧉ Clone</button>`:''}${i.kind==='test'&&/\.json/i.test(i.url||'')?`<button class="btn sm ghost" data-pv="${i.id}">Preview</button>`:''}${sec!=='yt'&&isYt(i)?`<button class="btn sm ${vqN(i)?'ghost':'gold'}" data-vq="${i.id}">❓ Class questions${vqN(i)?' ('+vqN(i)+')':''}</button>`:''}${i.live&&!editor?`<button class="btn sm ghost" data-cm="${i.id}">💬 Comments${i.chat==='hidden'?' (hidden)':''}</button><button class="btn sm gold" data-lv="${i.id}">⏹ End live</button>`:''}<button class="btn sm ghost" data-e="cms_items|${i.id}">Edit</button><button class="btn sm red" data-d="cms_items|${i.id}">Delete</button></div></div>`).join('');
   if(!folders.length&&!items.length)h+=`<div class="card empty">Nothing here yet.<br>${!cur&&QUICK[sec]?`<button class="btn gold" id="qs" style="margin-top:12px">Connect existing website folders</button>`:'Add a folder or content using the buttons above.'}</div>`;
   if(editor)h='<div class="card" style="background:#fff4d9;border-color:#d5a642;font-size:13px">⏳ Every change you make is auto-checked and sent to the admin. If no mistake is found it goes live about 5 minutes later, unless the admin rejects it. Deletes always wait for the admin.</div>'+h;
   v.innerHTML=h;
@@ -1047,7 +1047,7 @@ async function notice(){
 /* ===== BANNERS: home par header ke neeche slide hone wale cover (cms_settings/banners).
    Photo yahin chhoti karke Firestore me hi rakhi jati hai. site.bv badalne par hi student ka phone dobara download karta hai. ===== */
 const BN_MAX=6,BN_LEN=140000;
-const BN_PAGES=[['mock','Mock Tests page'],['freeclasses','Free Classes page'],['daily-quiz','Daily Quiz'],['vocabulary-quiz','Vocabulary Quiz'],['tuition','Class 9 & 10']];
+const BN_PAGES=[['mock','Mock Tests page'],['freeclasses','Free Classes page'],['ytclasses','YT Classes page'],['daily-quiz','Daily Quiz'],['vocabulary-quiz','Vocabulary Quiz'],['tuition','Class 9 & 10']];
 async function bnShrink(file){
   const url=URL.createObjectURL(file);
   try{

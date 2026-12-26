@@ -27,7 +27,8 @@
     {i:'📄',t:'Chhattisgarh Tribe - 2',s:'Chhattisgarh tribes mock test',f:function(){openExtraTest('TRIBE2')}},
     {i:'🔤',t:'Vocabulary Quiz',s:'All vocabulary topics',f:function(){show('vocabulary-quiz')}},
     {i:'🗓',t:'Daily Quiz',s:'5 Maths • 5 English • 5 GS every day',f:function(){show('daily-quiz')}},
-    {i:'🎓',t:'Free Classes',s:'YouTube class folders',f:function(){show('freeclasses')}}
+    {i:'🎓',t:'Free Classes',s:'YouTube class folders',f:function(){show('freeclasses')}},
+    {i:'▶',t:'YT Classes',s:'Opens on YouTube',f:function(){show('ytclasses')}}
    ];
    try{vocabTopics.forEach(function(t){a.push({i:t.icon,t:t.name,s:'Vocabulary Quiz • '+t.desc,f:function(){show('vocab-topic-'+t.id)}})})}catch(e){}
    /* NEW: admin panel (CMS) aur mock-list.json se aaye saare folders/tests bhi search me (jo HTML me likhe nahi hain) */

@@ -11,10 +11,10 @@
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/logo.webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"RVS Vidyapeeth","url":"https://rvsvidyapeeth.in/","logo":"https://rvsvidyapeeth.in/icon-512.png","founder":{"@type":"Person","name":"Sagar Bose"},"sameAs":["https://youtube.com/@rvsvidyapeeth","https://t.me/RvsVidyapeeth"]}</script>
-<style>#freeclasses:has(.panel:not(.fc-empty):not([style*="display: none"])) .fc-empty{display:none}</style>
+<style>#freeclasses:has(.panel:not(.fc-empty):not([style*="display: none"])) .fc-empty{display:none}</style><style>#ytclasses:has(.panel:not(.fc-empty):not([style*="display: none"])) .fc-empty{display:none}</style>
 <title>RVS Vidyapeeth | Mock Tests, PYQs &amp; Free Classes for CG and Central Govt Exams</title>
 <meta name="theme-color" content="#f2ac1d">
-<link rel="stylesheet" href="css/app.css?v=20261224e"><script id="rvs-nozoom-js">['gesturestart','gesturechange'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});</script>
+<link rel="stylesheet" href="css/app.css?v=20261226a"><script id="rvs-nozoom-js">['gesturestart','gesturechange'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@800&display=swap&text=RVS%20VIDYAPEETH">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&display=swap&text=%E0%A4%A4%E0%A4%AE%E0%A4%B8%E0%A5%8B%20%E0%A4%AE%E0%A4%BE%20%E0%A4%9C%E0%A5%8D%E0%A4%AF%E0%A5%8B%E0%A4%A4%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%AE%E0%A4%AF">
 <link rel="manifest" href="manifest.json">
@@ -39,6 +39,8 @@
 <div class="hp-top">
  <div><small id="hpGreet">Welcome</small><h2 id="hpName">Welcome</h2><p class="hp-sub">Ready to practice today?</p></div>
 </div>
+<div id="hpResume"></div>
+<div id="hpProgress"></div>
 
 <div class="hp-h"><h3>Prepare for your exam</h3></div>
 <div class="hp-exams" id="hpExams">
@@ -51,6 +53,7 @@
   <button class="tile" onclick="show('mock')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span><strong>Mock Test</strong><p>Sectional and exam-based tests</p></button>
  <button class="tile vocab-quiz-tile" onclick="show('vocabulary-quiz')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5c3-1 6.5-1 10 1 3.5-2 7-2 10-1v13c-3-1-6.5-1-10 1-3.5-2-7-2-10-1z"/><path d="M12 6.5v13"/></svg></span><strong>Vocabulary Quiz</strong><p>OWS, Idioms, Synonyms, Antonyms</p></button>
  <button class="tile" onclick="show('freeclasses')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><strong>Free Classes</strong><p>Topic-wise YouTube video folders</p></button>
+ <button class="tile" onclick="show('ytclasses')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9v6l5-3z"/></svg></span><strong>YT Classes</strong><p>Watch directly on YouTube</p></button>
  <button class="tile" onclick="show('typing-lab')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7.5 14h9"/></svg></span><strong>Typing Practice</strong><p>Hindi &amp; English typing tests</p></button>
  <button class="tile" onclick="rzOpen()"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-4 3 3 4-5 4 5"/></svg></span><strong>Photo &amp; Sign Resizer</strong><p>Resize for exam forms</p></button>
  <button class="tile" onclick="show('tuition')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0 0 4h13M9 8h6"/></svg></span><strong>Class 9 &amp; 10</strong><p>Subject-wise tuition</p></button>
@@ -72,6 +75,8 @@
 <section id="vocabulary-quiz" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › Vocabulary Quiz</div><button class="back" onclick="show('home')">← Home</button><div class="welcome"><h2>Vocabulary Quiz</h2><p>Take timed MCQ mock tests for each topic. Smaller letter groups are combined into balanced sets.</p></div><div class="category-grid" id="vocabCategoryGrid"></div></section>
 <section id="freeclasses" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › Free Classes</div><button class="back" onclick="show('home')">← Home</button><div class="welcome"><h2>Free Classes</h2><p>Topic-wise video classes, PDFs and notes.</p></div>
 <div class="panel fc-empty" style="cursor:default"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><div><strong>New classes are coming soon</strong><small>Till then, watch free classes on our <a href="https://youtube.com/@rvsvidyapeeth" target="_blank" rel="noopener" style="color:inherit;font-weight:700">YouTube channel</a>.</small></div></div></section>
+<section id="ytclasses" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › YT Classes</div><button class="back" onclick="show('home')">← Home</button><div class="welcome"><h2>YT Classes</h2><p>Videos open directly on YouTube.</p></div>
+<div class="panel fc-empty" style="cursor:default"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><div><strong>New classes are coming soon</strong><small>Till then, watch free classes on our <a href="https://youtube.com/@rvsvidyapeeth" target="_blank" rel="noopener" style="color:inherit;font-weight:700">YouTube channel</a>.</small></div></div></section>
 <section id="mock" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › Mock Test</div><button class="back" onclick="show('home')">← Home</button><div class="welcome"><h2>Mock Test</h2><p>Choose a subject based on your preparation.</p></div>
 <div class="panel" onclick="show('maths')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div><strong>Maths</strong><small>Maths sectional mock tests</small></div><span class="arrow">›</span></div>
 <div class="panel" onclick="show('mock-cg-tribes')"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div><strong>Chhattisgarh Tribes</strong><small>Chhattisgarh GK • 2 Mock Tests</small></div><span class="arrow">›</span></div></section>
@@ -87,9 +92,9 @@
 <section id="test" hidden><button class="back" id="testBack" onclick="show('cspdcl-deo-maths-pyq')">← CSPDCL DEO Maths PYQ</button><div class="testwrap"><iframe id="testFrame" title="CSPDCL DEO Mock Test"></iframe></div></section>
 
 <section id="typing-lab" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › Typing Practice</div><button class="back" onclick="show('home')">← Home</button><div class="welcome"><h2>Typing Lab</h2><p>Learn Typing. Practice Daily. Crack Government Exams.</p></div><div id="tlRoot"></div><button type="button" class="back" style="display:block;width:100%;margin-top:12px" onclick="show('hindi-chart')">⌨ Hindi Keyboard Chart</button></section>
-<script src="js/01-keymap.js?v=20261224e"></script>
+<script src="js/01-keymap.js?v=20261226a"></script>
 <section id="hindi-chart" hidden><div class="breadcrumb"><button onclick="show('home')">Home</button> › <button onclick="show('typing-lab')">Typing Practice</button> › Hindi Keyboard Chart</div><button class="back" onclick="show('typing-lab')">← Typing Practice</button><div class="welcome"><h2>Hindi Keyboard Chart</h2><p>Top: Shift output • Bottom: normal output</p></div><div id="kbcRoot"></div></section>
-<script src="js/02-kbchart.js?v=20261224e"></script>
+<script src="js/02-kbchart.js?v=20261226a"></script>
 <section id="tuition" hidden><button class="back" onclick="show('home')">← Home</button>
 <div class="tu-head"><h2>Class 9 &amp; 10</h2><p>Select your class and subject.</p></div>
 <div class="tu-tabs tu-boards" role="tablist"><button type="button" role="tab" data-b="cg">CG Board</button><button type="button" role="tab" data-b="cbse">CBSE</button><button type="button" role="tab" data-b="other">Other State Exams</button></div>
@@ -98,11 +103,11 @@
 <div class="tu-grid" id="tuGrid"></div></section>
 <section id="tuition-sub" hidden><button class="back" onclick="show('tuition')">← Subjects</button>
 <div class="tu-head"><h2 id="tuTitle"></h2><p id="tuSub"></p></div><div id="tuList"></div></section>
-<script src="js/03-tuition.js?v=20261224e"></script>
+<script src="js/03-tuition.js?v=20261226a"></script>
 </main><footer>© <span class="rvs-year">2026</span> RVS VIDYAPEETH. All Rights Reserved.<br><a href="about.html" style="color:inherit;font-size:12px;font-weight:600;margin:0 6px">About Us</a>·<a href="terms.html" style="color:inherit;font-size:12px;font-weight:600;margin:0 6px">Terms</a>·<a href="privacy.html" style="color:inherit;font-size:12px;font-weight:600;margin:0 6px">Privacy Policy</a></footer>
-<script src="js/04-guard.js?v=20261224e"></script>
-<script src="data/vocab-quiz.js?v=20261224e"></script>
-<script src="js/05-core.js?v=20261224e"></script>
+<script src="js/04-guard.js?v=20261226a"></script>
+<script src="data/vocab-quiz.js?v=20261226a"></script>
+<script src="js/05-core.js?v=20261226a"></script>
 
 
 
@@ -121,24 +126,24 @@
 })();
 </script>
 
-<script src="js/06-home.js?v=20261224e"></script>
+<script src="js/06-home.js?v=20261226a"></script>
 
-<script src="js/07-login.js?v=20261224e"></script>
+<script src="js/07-login.js?v=20261226a"></script>
 
-<script src="js/08-motion.js?v=20261224e"></script><script src="js/09-profile.js?v=20261224e"></script>
+<script src="js/08-motion.js?v=20261226a"></script><script src="js/09-profile.js?v=20261226a"></script>
 
 <script id="rvs-premium-js">
 (function(){var _rn=renderScreen;renderScreen=function(id){_rn(id);var TOP={home:1,mock:1,'vocabulary-quiz':1,freeclasses:1};document.body.classList.toggle('rvs-nonav',!TOP[id]);document.body.classList.toggle('rvs-hdroff',id==='test'||id==='vocab-live-test');if(window.__tl&&id!=='typing-lab')window.__tl.stop()};})();
 </script>
 
-<script src="js/10-typing.js?v=20261224e"></script>
-<script src="js/13-daily.js?v=20261224e"></script>
+<script src="js/10-typing.js?v=20261226a"></script>
+<script src="js/13-daily.js?v=20261226a"></script>
 <script src="pwa-init.js"></script>
 <script src="mock-loader.js"></script>
 <script type="module" src="cms-loader.js"></script>
-<script type="module" src="js/11-firebase-init.js?v=20261224e"></script>
+<script type="module" src="js/11-firebase-init.js?v=20261226a"></script>
 
-<script type="module" src="js/12-firebase-auth.js?v=20261224e"></script>
+<script type="module" src="js/12-firebase-auth.js?v=20261226a"></script>
 <script>function rzOpen(){var f=document.createElement('iframe');f.id='rzf';f.title='Photo and Sign Resizer';f.src='resizer.html';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483000;background:#f3f5f9';document.body.appendChild(f);document.documentElement.classList.add('rz-open');history.pushState({rz:1},'')}
 addEventListener('popstate',function(){var f=document.getElementById('rzf');if(f){f.remove();document.documentElement.classList.remove('rz-open')}});
 addEventListener('message',function(e){if(e.origin===location.origin&&e.data==='rz-close')history.back()});</script>

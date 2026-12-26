@@ -280,15 +280,17 @@ function render({F,I,S}){
   F=F.filter(live);
   const secId=f=>(f.slug&&$(f.slug)&&!$(f.slug).dataset.cms)?f.slug:'cms-'+f.id;
   BMAP=map;BSEC=secId;drawBanners();
-  const root=f=>f.section==='free'?'freeclasses':'mock';
+  const SEC={free:['freeclasses','Free Classes'],yt:['ytclasses','YT Classes'],mock:['mock','Mock Test']};
+  const sc=f=>SEC[f.section]||SEC.mock;
+  const root=f=>sc(f)[0];
   const parentSec=f=>f.parentId?secId(map[f.parentId]):root(f);
-  const parentTitle=f=>f.parentId?map[f.parentId].title:(f.section==='free'?'Free Classes':'Mock Test');
+  const parentTitle=f=>f.parentId?map[f.parentId].title:sc(f)[1];
 
   /* FIX: index.html ke purane (hard-coded) folder panels bhi ab Firestore ke hisaab se chalenge:
      - admin se delete/hide kiya hua folder website se bhi hat jayega
      - admin ke order (up/down) ke hisaab se panels lagenge
      Jis section ka koi folder Firestore me nahi hai, uske purane panels jaise the waise rahenge (safe). */
-  const managed=new Set(ALL.filter(f=>!f.parentId).map(f=>f.section==='free'?'freeclasses':'mock'));
+  const managed=new Set(ALL.filter(f=>!f.parentId).map(root));
   const staticPanels={};
   ['freeclasses','mock'].forEach(r=>{const s=$(r);if(!s)return;[...s.children].forEach(p=>{
     if(!p.classList||!p.classList.contains('panel')||p.dataset.cms)return;
@@ -361,7 +363,8 @@ function render({F,I,S}){
           fr.removeAttribute('src');fr.srcdoc=window.rvsFrameFx?window.rvsFrameFx(h):h;
         }).catch(e=>{window.__rvsCfg=null;if(isJson(i.url)){console.warn('[RVS CMS] mock failed:',e&&e.message);alert('Unable to load this mock test. Please check your internet connection and try again.');show(id);return}fr.removeAttribute('srcdoc');fr.src=i.url});   /* fetch fail: purana tareeka */
         show('test');
-      }else if(i.kind==='video'&&/(youtu\.be|youtube(-nocookie)?\.com)\//i.test(i.url||'')){
+      }else if(f.section==='yt')window.open(i.url,'_blank','noopener');   /* YT Classes: seedha YouTube par */
+      else if(i.kind==='video'&&/(youtu\.be|youtube(-nocookie)?\.com)\//i.test(i.url||'')){
         /* Speed: video ki jaankari pehle hi de do, taaki player Firestore ka wait na kare */
         try{const u=window.rvsFirebase&&window.rvsFirebase.auth&&window.rvsFirebase.auth.currentUser;if(u)sessionStorage.setItem('RVS_VID::'+u.uid+'::'+i.id,JSON.stringify({title:i.title||'',url:i.url}))}catch(e){}
         /* FIX: video se back aane par isi folder me wapas laane ke liye raasta (home -> folder -> subfolder) yaad rakho */

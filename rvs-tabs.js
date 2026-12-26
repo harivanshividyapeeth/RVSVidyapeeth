@@ -5,14 +5,13 @@
     ['ssc', 'SSC', /\bssc\b|\bcgl\b|\bchsl\b|\bmts\b/i],
     ['rail', 'Railway', /railway|\brrb\b|ntpc|group\s*-?d\b|\balp\b/i],
     ['bank', 'Banking', /bank|\bibps\b|\bsbi\b|\brbi\b/i],
-    ['def', 'Defence & Police', /defence|defense|police|army|navy|air\s*force|\bnda\b|\bcds\b|agniveer|constable/i],
-    ['other', 'Other', null]
+    ['def', 'Defence & Police', /defence|defense|police|army|navy|air\s*force|\bnda\b|\bcds\b|agniveer|constable/i]
   ];
   var cur = 'cgstate', picked = false;
   function cat(p) {
     var t = [].map.call(p.querySelectorAll('strong,small'), function (x) { return x.textContent; }).join(' ');
-    for (var i = 0; i < CATS.length - 1; i++) if (CATS[i][2].test(t)) return CATS[i][0];
-    return 'other';
+    for (var i = 0; i < CATS.length; i++) if (CATS[i][2].test(t)) return CATS[i][0];
+    return 'cgstate';   /* jo kisi exam se match na ho, wo CG State Exams me */
   }
   function start() {
     var sec = document.getElementById('mock');

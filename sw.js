@@ -2,8 +2,8 @@
    Network first: students always get the latest version when online.
    If the internet is slow or off, the last saved copy opens instead (app shell, CSS, JS, tests already opened once).
    Only this website's own files are saved; Firebase, YouTube and Google requests are never touched. */
-const CACHE = 'rvs-v20261224e';
-const SHELL = ["./", "index.html", "css/app.css?v=20261224e", "data/vocab-quiz.js?v=20261224e", "js/01-keymap.js?v=20261224e", "js/02-kbchart.js?v=20261224e", "js/03-tuition.js?v=20261224e", "js/04-guard.js?v=20261224e", "js/05-core.js?v=20261224e", "js/06-home.js?v=20261224e", "js/07-login.js?v=20261224e", "js/08-motion.js?v=20261224e", "js/09-profile.js?v=20261224e", "js/10-typing.js?v=20261224e", "js/11-firebase-init.js?v=20261224e", "js/12-firebase-auth.js?v=20261224e", "js/13-daily.js?v=20261224e", "pwa-init.js", "mock-loader.js", "cms-loader.js", "rvs-tabs.js", "rvs-nav.js", "rvs-sync.js", "rvs-testi.js", "rvs-planner.js", "rvs-pause.js", "rvs-rank.js", "assets/logo.webp", "manifest.json", "favicon.png", "icon-192.png"];
+const CACHE = 'rvs-v20261226a';
+const SHELL = ["./", "index.html", "css/app.css?v=20261226a", "data/vocab-quiz.js?v=20261226a", "js/01-keymap.js?v=20261226a", "js/02-kbchart.js?v=20261226a", "js/03-tuition.js?v=20261226a", "js/04-guard.js?v=20261226a", "js/05-core.js?v=20261226a", "js/06-home.js?v=20261226a", "js/07-login.js?v=20261226a", "js/08-motion.js?v=20261226a", "js/09-profile.js?v=20261226a", "js/10-typing.js?v=20261226a", "js/11-firebase-init.js?v=20261226a", "js/12-firebase-auth.js?v=20261226a", "js/13-daily.js?v=20261226a", "pwa-init.js", "mock-loader.js", "cms-loader.js", "rvs-tabs.js", "rvs-nav.js", "rvs-sync.js", "rvs-testi.js", "rvs-planner.js", "rvs-pause.js", "rvs-rank.js", "assets/logo.webp", "manifest.json", "favicon.png", "icon-192.png"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
