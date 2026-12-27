@@ -183,7 +183,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebas
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app-check.js";
 import { getAuth, initializeAuth, onAuthStateChanged, browserLocalPersistence, indexedDBLocalPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, onSnapshot, collection, query, orderBy, limit, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-const app = initializeApp({ apiKey: "AIzaSyBHLhAhSG3anWGDSwuO9HneZNbCvvP3ddg", authDomain: "rvsvidyapeeth.firebaseapp.com", projectId: "rvsvidyapeeth",
+const app = initializeApp({ apiKey: "AIzaSyBHLhAhSG3anWGDSwuO9HneZNbCvvP3ddg", authDomain: "auth.rvsvidyapeeth.in", projectId: "rvsvidyapeeth",
   storageBucket: "rvsvidyapeeth.firebasestorage.app", messagingSenderId: "1047753716503", appId: "1:1047753716503:web:db57298127b64d1ba8fd52" });
 /* App Check: sirf asli website ki requests maani jayengi */
 try { initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider("6LdKc0QuAAAAABAiW-ypHXUq09yalaTw30KJ5Y_f"), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn("App Check:", e); }

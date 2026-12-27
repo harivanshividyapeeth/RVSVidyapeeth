@@ -7,7 +7,7 @@
   if (!window.rvsFirebase) {
     const firebaseConfig = {
       apiKey: "AIzaSyBHLhAhSG3anWGDSwuO9HneZNbCvvP3ddg",
-      authDomain: "rvsvidyapeeth.firebaseapp.com",
+      authDomain: "auth.rvsvidyapeeth.in",
       projectId: "rvsvidyapeeth",
       storageBucket: "rvsvidyapeeth.firebasestorage.app",
       messagingSenderId: "1047753716503",
