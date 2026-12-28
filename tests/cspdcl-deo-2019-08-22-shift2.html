@@ -155,7 +155,7 @@ const questions = [
 {h:"एक शहर में प्रत्येक 200 लोगों पर प्रति वर्ष 5 मृत्यु होती है। प्रति 1000 व्यक्तियों पर वार्षिक मृत्यु दर क्या है?",e:"In a city, 5 deaths occur per year for every 200 people. Find the annual death rate per 1,000 people.",o:["10","50","25","150"],a:2},
 {h:"7½ − 11¾ + 2¾ का मान क्या है?",e:"Find the value of 7½ − 11¾ + 2¾.",o:["−3/2","−9/4","7/4","5/2"],a:0},
 {h:"एक वस्तु को 20 प्रतिशत के लाभ पर बेचा गया। यदि उसे 10 प्रतिशत की हानि पर बेचा जाए, तो विक्रय मूल्य रुपये 900 कम होगा। यदि लाभ 15 प्रतिशत हो, तो विक्रय मूल्य क्या होगा?",e:"An article is sold at a 20% profit. If it were sold at a 10% loss, the selling price would be ₹900 less. Find the selling price at a 15% profit.",o:["₹3450","₹3000","₹3150","₹3900"],a:0},
-{h:"एक कार की गति 45 कि.मी./घंटा है। वह 1500 मीटर की दूरी कितनी देर में तय कर लेगी?",e:"A car travels at 45 km/h. How much time will it take to cover 1,500 metres?",o:["180 seconds","90 seconds","120 seconds","150 seconds"],a:2},
+{h:"एक कार की गति 45 कि.मी./घंटा है। वह 1500 मीटर की दूरी कितनी देर में तय कर लेगी?",e:"A car travels at 45 km/h. How much time will it take to cover 1,500 metres?",o:["180 सेकंड / 180 seconds","90 सेकंड / 90 seconds","120 सेकंड / 120 seconds","150 सेकंड / 150 seconds"],a:2},
 {h:"(32.56³ − 23.24³) / (32.56² + 32.56 × 23.24 + 23.24²) का मान क्या है?",e:"Find the value of (32.56³ − 23.24³) / (32.56² + 32.56 × 23.24 + 23.24²).",o:["9.32","12.28","10.14","11.12"],a:0},
 {h:"एक रेलगाड़ी P से 10 पूर्वाहन पर चलती है तथा उसी दिन 4 अपराहन पर Q पर पहुँचती है। एक दूसरी रेलगाड़ी Q से 8 पूर्वाहन पर चलती है तथा उसी दिन 5 अपराहन पर P पर पहुँचती है। रेलगाड़ियाँ किस समय पर एक दूसरे को पार करेंगी?",e:"A train leaves P at 10 AM and reaches Q at 4 PM. Another train leaves Q at 8 AM and reaches P at 5 PM the same day. At what time will they cross each other?",o:["1:44 PM","11:18 AM","12:08 PM","12:48 PM"],a:3},
 {h:"दो संख्याओं का महत्तम समापवर्तक तथा लघुत्तम समापवर्त्य 4 तथा 24 है। यदि एक संख्या 12 है, तो दूसरी संख्या क्या है?",e:"The HCF and LCM of two numbers are 4 and 24. If one number is 12, find the other number.",o:["8","6","7","10"],a:0},
@@ -242,13 +242,39 @@ function start(){
 $("startBtn").addEventListener("click",start);
 document.querySelectorAll('.tab-btn').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.result-panel').forEach(panel=>panel.classList.toggle('hidden',panel.id!==btn.dataset.tab));}));
 function updateTimer(){let m=Math.floor(remaining/60),s=remaining%60;$("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");$("timer").classList.toggle("warning",remaining<=300)}
+/* RVS option language: "Hindi / English" or "English | Hindi" option text -> only the chosen language. If the text cannot be separated safely, it is returned unchanged. */
+function rvsOptLang(s,en){
+ s=String(s==null?'':s);if(s.length>4000)return s;
+ var H=/[\u0900-\u097f]/,m,best=null,seps=[' | ',' / '],z,k,p,l,r;
+ if(!H.test(s))return s;
+ if(m=/^(.*\S)\s+(\u0914\u0930|\u090f\u0935\u0902)\s*\/\s*and\s+(\S.*)$/.exec(s))if(!H.test(m[1])&&!H.test(m[3]))return m[1]+(en?' and ':' '+m[2]+' ')+m[3];
+ var dg=function(t){return(t.replace(/<[^>]*>/g,'').match(/\d+/g)||[]).sort().join()};
+ for(z=0;z<2&&!best;z++){
+  p=s.split(seps[z]);
+  for(k=1;k<p.length;k++){
+   l=p.slice(0,k).join(seps[z]).trim();r=p.slice(k).join(seps[z]).trim();if(!l||!r)continue;
+   var hi=l,e=r,w=Math.abs(2*k-p.length);
+   if(H.test(l)&&!H.test(r)&&/[A-Za-z0-9]/.test(r)){
+    if(z===1){
+     var pre=l.slice(0,l.search(H)),pt=pre.trim();
+     if(/[0-9A-Za-z]/.test(pt)&&(/\d/.test(pt)?dg(r)!==dg(hi)&&dg(pre+r)===dg(hi):/^[a-z]/.test(r)&&r.indexOf(pt)<0))e=pre+r;
+     if(dg(hi)!==dg(e))continue;
+    }
+   }else if(z===0&&H.test(r)&&!H.test(l)){hi=r;e=l}
+   else continue;
+   if(!best||w<best[0])best=[w,hi,e];
+  }
+ }
+ return best?(en?best[2]:best[1]):s;
+}
+function OL(q,s,en){if(en===undefined)en=english;if(q.h&&q.h===q.e)en=!/[\u0900-\u097f]/.test(q.h);return rvsOptLang(s,en)}
 function render(){
  const q=questions[current],st=state[current];
  $("qNumber").textContent=`Question ${current+1} of ${questions.length}`;
  $("qState").textContent=st.answer===null?"Not answered":st.review?"Answered · Review marked":"Answered";
  $("qText").innerHTML=(english?q.e:q.h)+(q.diagram?diagram(q.diagram):"");
  $("options").innerHTML="";
- q.o.forEach((opt,i)=>{let lab=document.createElement("label");lab.className="option"+(st.answer===i?" selected":"");lab.innerHTML=`<input type="radio" name="option" ${st.answer===i?"checked":""}><span><b>${letters[i]}.</b> ${opt}</span>`;lab.addEventListener("click",()=>{st.answer=i;st.saved=false;render()});$("options").appendChild(lab)});
+ q.o.forEach((opt,i)=>{let lab=document.createElement("label");lab.className="option"+(st.answer===i?" selected":"");lab.innerHTML=`<input type="radio" name="option" ${st.answer===i?"checked":""}><span><b>${letters[i]}.</b> ${OL(q,opt)}</span>`;lab.addEventListener("click",()=>{st.answer=i;st.saved=false;render()});$("options").appendChild(lab)});
  $("translateBtn").textContent=english?"Show Hindi":"Translate to English";
  $("reviewBtn").textContent=st.review?"Remove Review Mark":"Mark for Review";
  $("prevBtn").disabled=current===0;$("nextBtn").disabled=current===questions.length-1;
@@ -270,7 +296,7 @@ let right=valid.filter(x=>x.s.answer===x.q.a).length,wrong=valid.filter(x=>x.s.a
 $("resultSummary").textContent=(auto?"Time is over. Your test was submitted automatically. ":"Test submitted. ")+`You attempted ${attempted} of ${valid.length} scored questions.`;
 const topics=[...new Set(topicNames)];
 $("topicAnalysis").innerHTML=topics.map(topic=>{let ids=questions.map((q,i)=>({q,i})).filter(x=>topicNames[x.i]===topic);let att=ids.filter(x=>state[x.i].answer!==null),cr=att.filter(x=>state[x.i].answer===x.q.a).length;let pct=att.length?cr/att.length*100:null;let cls=pct===null?"notattempted":pct>=70?"strong":pct>=50?"developing":"weak";let label=pct===null?"Not Attempted":pct>=70?"Strong":pct>=50?"Developing":"Needs Improvement";return `<div class="topic-card"><div><strong>${topic}</strong><span class="small">${cr} correct / ${att.length} attempted · ${ids.length} scored questions in this paper</span></div><div style="text-align:right"><span class="topic-status ${cls}">${label}</span><div><b>${pct===null?"—":pct.toFixed(0)+"%"}</b></div></div></div>`}).join("");
-$("analysis").innerHTML=questions.map((q,i)=>{let st=state[i],cls=st.answer===q.a?"correct":st.answer===null?"unanswered":"wrong";let status=st.answer===null?"Not attempted":st.answer===q.a?"Correct":"Incorrect";return `<div class="analysis-item ${cls}"><h4>Q${i+1}. ${q.h}</h4><div class="small">Topic: <b>${topicNames[i]}</b></div><div><b>Status:</b> ${status}${st.review?" · Marked for review":""}</div><div>Your answer: <b>${st.answer===null?"Not answered":letters[st.answer]+". "+q.o[st.answer]}</b></div><div>Correct answer: <b class="good">${letters[q.a]}. ${q.o[q.a]}</b></div><div class="optrev">${q.o.map((o,j)=>`<div class="or ${j===q.a?"or-c":""} ${j===st.answer?(j===q.a?"or-y":"or-n"):""}"><b>${letters[j]}.</b> ${o}${j===st.answer?" <span class='or-tag'>✔ Your answer</span>":""}${j===q.a?" <span class='or-tag g'>✓ Correct</span>":""}</div>`).join("")}</div><div class="solution"><b>Basic Solution</b><br>${explanations[i][0]}<br><br><b>Best Short Trick</b><br>${explanations[i][1]}</div></div>`}).join("");
+$("analysis").innerHTML=questions.map((q,i)=>{let st=state[i],cls=st.answer===q.a?"correct":st.answer===null?"unanswered":"wrong";let status=st.answer===null?"Not attempted":st.answer===q.a?"Correct":"Incorrect";return `<div class="analysis-item ${cls}"><h4>Q${i+1}. ${english?q.e:q.h}</h4><div class="small">Topic: <b>${topicNames[i]}</b></div><div><b>Status:</b> ${status}${st.review?" · Marked for review":""}</div><div>Your answer: <b>${st.answer===null?"Not answered":letters[st.answer]+". "+OL(q,q.o[st.answer])}</b></div><div>Correct answer: <b class="good">${letters[q.a]}. ${OL(q,q.o[q.a])}</b></div><div class="optrev">${q.o.map((o,j)=>`<div class="or ${j===q.a?"or-c":""} ${j===st.answer?(j===q.a?"or-y":"or-n"):""}"><b>${letters[j]}.</b> ${OL(q,o)}${j===st.answer?" <span class='or-tag'>✔ Your answer</span>":""}${j===q.a?" <span class='or-tag g'>✓ Correct</span>":""}</div>`).join("")}</div><div class="solution"><b>Basic Solution</b><br>${explanations[i][0]}<br><br><b>Best Short Trick</b><br>${explanations[i][1]}</div></div>`}).join("");
 $("scoreNote").innerHTML=`<b>Marking scheme:</b> +1 for correct, −1/4 for wrong, 0 for unattempted.<br><b>Final calculation:</b> ${right} − (${wrong}/4) = <b>${score.toFixed(2)} marks</b> out of ${valid.length}.<br><b>Accuracy:</b> Correct ÷ Attempted × 100 = ${accuracy.toFixed(2)}%.<br><b>Review:</b> ${state.filter(x=>x.review).length} question(s) marked for review. `;
 $("stats").innerHTML=[["Final Score",score.toFixed(2)+"/"+valid.length],["Correct",right],["Wrong",wrong],["Unattempted",un],["Accuracy",accuracy.toFixed(2)+"%"]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");
 finalResult={score:score.toFixed(2),total:valid.length,right,wrong,unattempted:un,accuracy:accuracy.toFixed(2),attempted,review:state.filter(x=>x.review).length,auto};

@@ -4,7 +4,7 @@
 (function(){
  var $=function(i){return document.getElementById(i)};
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
- var V='20261224e',KEY='RVS_ATT::DAILY',META=null;
+ var V='20261228a',KEY='RVS_ATT::DAILY',META=null;
  var SUBJ=[
   {k:'maths',n:'Maths',hi:'गणित',d:'Mixed topics • Exam level',ic:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h2M14 18h2"/></svg>'},
   {k:'english',n:'English',hi:'अंग्रेज़ी',d:'Grammar rules + vocabulary',ic:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l5-14h2l5 14M6.5 13h7"/><path d="M17 8h4M19 6v4"/></svg>'},
@@ -83,14 +83,41 @@
    .catch(function(e){console.warn('[RVS daily]',e);sec.innerHTML='<div class="dq-load">Could not load the quiz. Please check your internet and try again.<br><button class="primary" onclick="show(\'daily-quiz\')">Try again</button></div>'});
  }
  function subj(){return SUBJ.filter(function(x){return x.k===P.k})[0]}
+ /* RVS option language: "Hindi / English" or "English | Hindi" option text -> only the chosen language. If the text cannot be separated safely, it is returned unchanged. */
+ function rvsOptLang(s,en){
+  s=String(s==null?'':s);if(s.length>4000)return s;
+  var H=/[\u0900-\u097f]/,m,best=null,seps=[' | ',' / '],z,k,p,l,r;
+  if(!H.test(s))return s;
+  if(m=/^(.*\S)\s+(\u0914\u0930|\u090f\u0935\u0902)\s*\/\s*and\s+(\S.*)$/.exec(s))if(!H.test(m[1])&&!H.test(m[3]))return m[1]+(en?' and ':' '+m[2]+' ')+m[3];
+  var dg=function(t){return(t.replace(/<[^>]*>/g,'').match(/\d+/g)||[]).sort().join()};
+  for(z=0;z<2&&!best;z++){
+   p=s.split(seps[z]);
+   for(k=1;k<p.length;k++){
+    l=p.slice(0,k).join(seps[z]).trim();r=p.slice(k).join(seps[z]).trim();if(!l||!r)continue;
+    var hi=l,e=r,w=Math.abs(2*k-p.length);
+    if(H.test(l)&&!H.test(r)&&/[A-Za-z0-9]/.test(r)){
+     if(z===1){
+      var pre=l.slice(0,l.search(H)),pt=pre.trim();
+      if(/[0-9A-Za-z]/.test(pt)&&(/\d/.test(pt)?dg(r)!==dg(hi)&&dg(pre+r)===dg(hi):/^[a-z]/.test(r)&&r.indexOf(pt)<0))e=pre+r;
+      if(dg(hi)!==dg(e))continue;
+     }
+    }else if(z===0&&H.test(r)&&!H.test(l)){hi=r;e=l}
+    else continue;
+    if(!best||w<best[0])best=[w,hi,e];
+   }
+  }
+  return best?(en?best[2]:best[1]):s;
+ }
+ function rich(s){return esc(s).replace(/&lt;(\/?(?:br|b|i|u|sup|sub))\s*\/?&gt;/gi,'<$1>')}
+ function opt(q,s){var en=q.h&&q.e&&q.h!==q.e?lang==='en':!/[\u0900-\u097f]/.test(q.h||q.e);return rich(rvsOptLang(s,en))}
  function txt(q){var bi=q.h&&q.e&&q.h!==q.e;return {t:bi?(lang==='en'?q.e:q.h):(q.e||q.h),bi:bi}}
  function q(){
   var x=P.qs[P.i],T=txt(x),a=P.ans[P.i],shown=a!=null,S=subj();
   var dots=P.qs.map(function(_,i){var c=P.ans[i]==null?'':(P.ans[i]===P.qs[i].a?' ok':' no');return '<i class="'+(i===P.i?'cur':'')+c+'"></i>'}).join('');
   sec.innerHTML='<div class="dq-top"><button class="back" type="button" data-a="hub">← Daily Quiz</button><b>'+S.n+'</b>'+(T.bi?'<button type="button" class="dq-lang" data-a="lang">'+(lang==='en'?'हिंदी':'English')+'</button>':'')+'</div>'
    +'<div class="dq-dots">'+dots+'</div>'
-   +'<div class="dq-q"><div class="dq-meta"><span>Q '+(P.i+1)+' / '+P.qs.length+'</span><span class="dq-src">'+esc(x.c)+'</span></div><div class="dq-qt">'+esc(T.t)+'</div>'
-   +'<div class="dq-opts">'+x.o.map(function(op,i){var c='';if(shown){if(i===x.a)c=' ok';else if(i===a)c=' no'}return '<button type="button" class="dq-op'+c+'" data-o="'+i+'"'+(shown?' disabled':'')+'><b>'+'ABCD'[i]+'</b><span>'+esc(op)+'</span></button>'}).join('')+'</div>'
+   +'<div class="dq-q"><div class="dq-meta"><span>Q '+(P.i+1)+' / '+P.qs.length+'</span><span class="dq-src">'+esc(x.c)+'</span></div><div class="dq-qt">'+rich(T.t)+'</div>'
+   +'<div class="dq-opts">'+x.o.map(function(op,i){var c='';if(shown){if(i===x.a)c=' ok';else if(i===a)c=' no'}return '<button type="button" class="dq-op'+c+'" data-o="'+i+'"'+(shown?' disabled':'')+'><b>'+'ABCD'[i]+'</b><span>'+opt(x,op)+'</span></button>'}).join('')+'</div>'
    +(shown?'<div class="dq-ex '+(a===x.a?'ok':'no')+'"><b>'+(a===x.a?'✔ Correct!':'✘ Correct answer: '+'ABCD'[x.a])+'</b>'+(x.x?'<p>'+esc(x.x)+'</p>':'')+(x.t?'<p class="dq-trick">💡 '+esc(x.t)+'</p>':'')+'</div>'
      +'<button type="button" class="primary dq-next" data-a="next">'+(P.i<P.qs.length-1?'Next question →':'See result')+'</button>':'')
    +'</div>';
@@ -107,7 +134,7 @@
   sec.innerHTML='<div class="dq-top"><button class="back" type="button" data-a="hub">← Daily Quiz</button><b>'+S.n+' • Result</b></div>'
    +'<div class="dq-res"><div class="dq-ring" style="--p:'+(c/P.qs.length*100)+'"><b>'+c+'/'+P.qs.length+'</b></div><h3>'+(c===5?'Perfect score! 🏆':c>=3?'Well done! 👏':'Keep practising 💪')+'</h3><p>'+(c===5?'All answers correct.':'Read the explanations below and try again tomorrow.')+'</p>'
    +(next?'<button type="button" class="primary" data-n="'+next.k+'">Next: '+next.n+' →</button>':'<button type="button" class="primary" data-a="hub">Back to Daily Quiz</button>')+'</div>'
-   +'<div class="dq-rev">'+P.qs.map(function(x,i){var T=txt(x),ok=P.ans[i]===x.a;return '<div class="dq-ri '+(ok?'ok':'no')+'"><b>Q'+(i+1)+'. '+esc(T.t)+'</b><p>'+(ok?'✔ ':'✘ Your answer: '+(P.ans[i]==null?'-':esc(x.o[P.ans[i]]))+' • ')+'Correct: '+esc(x.o[x.a])+'</p>'+(x.x?'<small>'+esc(x.x)+'</small>':'')+'</div>'}).join('')+'</div>';
+   +'<div class="dq-rev">'+P.qs.map(function(x,i){var T=txt(x),ok=P.ans[i]===x.a;return '<div class="dq-ri '+(ok?'ok':'no')+'"><b>Q'+(i+1)+'. '+rich(T.t)+'</b><p>'+(ok?'✔ ':'✘ Your answer: '+(P.ans[i]==null?'-':opt(x,x.o[P.ans[i]]))+' • ')+'Correct: '+opt(x,x.o[x.a])+'</p>'+(x.x?'<small>'+esc(x.x)+'</small>':'')+'</div>'}).join('')+'</div>';
  }
  sec.addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b||!P&&!b.dataset.k)return;

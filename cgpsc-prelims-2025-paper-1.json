@@ -959,10 +959,10 @@
    "h": "निम्नलिखित में से कौन-सा विकल्प जनपद पंचायत की संरचना में शामिल नहीं है ?",
    "e": "Which of the following option is not included in the composition of a Janpad Panchayat ?",
    "o": [
-    "राज्य विधान सभा के समस्त ऐसे सदस्य जिनके निर्वाचन क्षेत्र का भाग पूर्णतः जनपद पंचायत क्षेत्र में आता है, निर्वाचित हुए हैं।",
-    "राज्य विधान सभा के समस्त ऐसे सदस्य जिनके निर्वाचन क्षेत्र का भाग अंशतः जनपद पंचायत क्षेत्र में आता है, निर्वाचित हुए हैं।",
-    "जनपद पंचायत के प्रादेशिक क्षेत्र के सरपंचों का एक पंचमांश (1/5) चक्रानुक्रम से एक (01) वर्ष की कालावधि के लिए जैसा विहित प्राधिकारी द्वारा लाट निकालकर अवधारित किया जाए ।",
-    "लोकसभा के निर्वाचित सदस्य जिनका निर्वाचन क्षेत्र का भाग जनपद पंचायत क्षेत्र में पूर्णतः या अंशतः आता है ।"
+    "राज्य विधान सभा के समस्त ऐसे सदस्य जिनके निर्वाचन क्षेत्र का भाग पूर्णतः जनपद पंचायत क्षेत्र में आता है, निर्वाचित हुए हैं। / All members of the State Legislative Assembly who are elected from constituencies that fall wholly within the Janpad Panchayat area.",
+    "राज्य विधान सभा के समस्त ऐसे सदस्य जिनके निर्वाचन क्षेत्र का भाग अंशतः जनपद पंचायत क्षेत्र में आता है, निर्वाचित हुए हैं। / All members of the State Legislative Assembly who are elected from constituencies that fall partly within the Janpad Panchayat area.",
+    "जनपद पंचायत के प्रादेशिक क्षेत्र के सरपंचों का एक पंचमांश (1/5) चक्रानुक्रम से एक (01) वर्ष की कालावधि के लिए जैसा विहित प्राधिकारी द्वारा लाट निकालकर अवधारित किया जाए । / One-fifth (1/5) of the Sarpanches in the territorial area of the Janpad Panchayat, by rotation for a period of one (01) year, as determined by the prescribed authority by drawing lots.",
+    "लोकसभा के निर्वाचित सदस्य जिनका निर्वाचन क्षेत्र का भाग जनपद पंचायत क्षेत्र में पूर्णतः या अंशतः आता है । / Elected members of the Lok Sabha whose constituency falls wholly or partly within the Janpad Panchayat area."
    ],
    "a": 3,
    "topic": "Chhattisgarh GK",
@@ -1113,10 +1113,10 @@
    "h": "अभिकथन (A): छत्तीसगढ़ में स्कूली शिक्षा में सुधार हेतु छत्तीसगढ़ एक्सीलेरेटेड लर्निंग फॉर नॉलेज इकानामी (चाक) संचालित की जा रही है। कारण (R): प्राथमिक स्तर पर छात्रों को उनकी मातृभाषा के आधार पर शिक्षण देने की व्यवस्था स्कूल शिक्षा विभाग द्वारा की जा रही है।",
    "e": "Assertion (A): CHAK (Chhattisgarh Accelerated Learning for Knowledge Economy) is being run to improve school education in Chhattisgarh. Reason (R): The School Education Department is arranging mother-tongue based teaching at primary level.",
    "o": [
-    "(A) और (R) दोनों सही हैं और (R), (A) की सही व्याख्या करता है",
-    "(A) और (R) दोनों सही हैं, लेकिन (R), (A) की सही व्याख्या नहीं करता है",
-    "(A) सही है, लेकिन (R) गलत है",
-    "(A) गलत है, लेकिन (R) सही है"
+    "(A) और (R) दोनों सही हैं और (R), (A) की सही व्याख्या करता है / Both (A) and (R) are correct, and (R) is the correct explanation of (A)",
+    "(A) और (R) दोनों सही हैं, लेकिन (R), (A) की सही व्याख्या नहीं करता है / Both (A) and (R) are correct, but (R) is not the correct explanation of (A)",
+    "(A) सही है, लेकिन (R) गलत है / (A) is correct, but (R) is incorrect",
+    "(A) गलत है, लेकिन (R) सही है / (A) is incorrect, but (R) is correct"
    ],
    "a": 0,
    "topic": "Chhattisgarh GK",
@@ -1169,10 +1169,10 @@
    "h": "अभिकथन (A): इंद्रावती अभयारण्य को 1981 में राष्ट्रीय उद्यान का दर्जा प्राप्त हुआ । कारण (R): इंद्रावती राष्ट्रीय उद्यान को बाद में 1983 में प्रोजेक्ट टाइगर के अन्तर्गत टाइगर रिजर्व घोषित किया गया ।",
    "e": "Assertion (A): Indravati sanctuary got national park status in 1981. Reason (R): Indravati National Park was later declared a Tiger Reserve under Project Tiger in 1983.",
    "o": [
-    "(A) और (R) दोनों सत्य हैं तथा (R), (A) की सही व्याख्या करता है",
-    "(A) और (R) दोनों सत्य हैं, लेकिन (R), (A) की सही व्याख्या नहीं करता है",
-    "(A) सत्य है, लेकिन (R) असत्य है",
-    "(A) असत्य है, लेकिन (R) सत्य है"
+    "(A) और (R) दोनों सत्य हैं तथा (R), (A) की सही व्याख्या करता है / Both (A) and (R) are true, and (R) is the correct explanation of (A)",
+    "(A) और (R) दोनों सत्य हैं, लेकिन (R), (A) की सही व्याख्या नहीं करता है / Both (A) and (R) are true, but (R) is not the correct explanation of (A)",
+    "(A) सत्य है, लेकिन (R) असत्य है / (A) is true, but (R) is false",
+    "(A) असत्य है, लेकिन (R) सत्य है / (A) is false, but (R) is true"
    ],
    "a": 1,
    "topic": "Chhattisgarh GK",

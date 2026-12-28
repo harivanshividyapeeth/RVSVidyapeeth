@@ -7,10 +7,10 @@
       "h": "भारत के प्रागैतिहासिक कालखंडों को उनके प्रमुख पुरातात्विक स्थलों से सही रूप में जोड़ने पर कौन-सा युग्म मेल खाता है?",
       "e": "When matching Indian prehistoric periods with their key archaeological sites, which pairing aligns accurately?",
       "o": [
-        "पुरापाषाण – सोहन/सोन घाटी, मध्यपाषाण – भीमबेटका, नवपाषाण – बुर्जहोम, ताम्रपाषाण – बनास घाटी",
-        "पुरापाषाण – बुर्जहोम, मध्यपाषाण – बनास घाटी, नवपाषाण – भीमबेटका, ताम्रपाषाण – सोहन घाटी",
-        "पुरापाषाण – भीमबेटका, मध्यपाषाण – बुर्जहोम, नवपाषाण – बनास घाटी, ताम्रपाषाण – सोहन घाटी",
-        "पुरापाषाण – बनास घाटी, मध्यपाषाण – सोहन घाटी, नवपाषाण – भीमबेटका, ताम्रपाषाण – बुर्जहोम"
+        "पुरापाषाण – सोहन/सोन घाटी, मध्यपाषाण – भीमबेटका, नवपाषाण – बुर्जहोम, ताम्रपाषाण – बनास घाटी / Palaeolithic – Sohan/Son Valley, Mesolithic – Bhimbetka, Neolithic – Burzahom, Chalcolithic – Banas Valley",
+        "पुरापाषाण – बुर्जहोम, मध्यपाषाण – बनास घाटी, नवपाषाण – भीमबेटका, ताम्रपाषाण – सोहन घाटी / Palaeolithic – Burzahom, Mesolithic – Banas Valley, Neolithic – Bhimbetka, Chalcolithic – Sohan Valley",
+        "पुरापाषाण – भीमबेटका, मध्यपाषाण – बुर्जहोम, नवपाषाण – बनास घाटी, ताम्रपाषाण – सोहन घाटी / Palaeolithic – Bhimbetka, Mesolithic – Burzahom, Neolithic – Banas Valley, Chalcolithic – Sohan Valley",
+        "पुरापाषाण – बनास घाटी, मध्यपाषाण – सोहन घाटी, नवपाषाण – भीमबेटका, ताम्रपाषाण – बुर्जहोम / Palaeolithic – Banas Valley, Mesolithic – Sohan Valley, Neolithic – Bhimbetka, Chalcolithic – Burzahom"
       ],
       "a": 0,
       "topic": "Indian History & Culture",
@@ -21,10 +21,10 @@
       "h": "हड़प्पा सभ्यता की नगर योजना और निर्माण व्यवस्था के संबंध में कौन-सा कथन असत्य है?",
       "e": "Which statement is incorrect regarding town planning and construction practices of the Harappan Civilization?",
       "o": [
-        "सभ्यता में जल निकासी और शहरी नियोजन उन्नत स्तर पर था",
-        "सभी संरचनाओं में केवल एक ही समान आकार की ईंटों का प्रयोग होता था और सभी आवास एकमंजिला थे",
-        "अधिकांश नगरों में पक्की ईंटों का उपयोग किया गया था",
-        "प्रमुख सड़कें नगर को आयताकार खंडों में विभाजित करती थीं"
+        "सभ्यता में जल निकासी और शहरी नियोजन उन्नत स्तर पर था / Drainage and urban planning in the civilisation were at an advanced level",
+        "सभी संरचनाओं में केवल एक ही समान आकार की ईंटों का प्रयोग होता था और सभी आवास एकमंजिला थे / Only bricks of one uniform size were used in all structures, and all houses were single-storeyed",
+        "अधिकांश नगरों में पक्की ईंटों का उपयोग किया गया था / Baked bricks were used in most cities",
+        "प्रमुख सड़कें नगर को आयताकार खंडों में विभाजित करती थीं / The main roads divided the city into rectangular blocks"
       ],
       "a": 1,
       "topic": "Indian History & Culture",
@@ -35,10 +35,10 @@
       "h": "बौद्ध संगीतियों और उनकी अध्यक्षता करने वाले आचार्यों का सही क्रम कौन-सा है?",
       "e": "Which option shows the correct pairing of Buddhist Councils with their presiding monks?",
       "o": [
-        "प्रथम – वसुमित्र, द्वितीय – महाकश्यप, तृतीय – सबकामी, चतुर्थ – मोग्गलिपुत्त तिस्स",
-        "प्रथम – सबकामी, द्वितीय – मोग्गलिपुत्त तिस्स, तृतीय – वसुमित्र, चतुर्थ – महाकश्यप",
-        "प्रथम – महाकश्यप, द्वितीय – सबकामी, तृतीय – मोग्गलिपुत्त तिस्स, चतुर्थ – वसुमित्र",
-        "प्रथम – मोग्गलिपुत्त तिस्स, द्वितीय – वसुमित्र, तृतीय – महाकश्यप, चतुर्थ – सबकामी"
+        "प्रथम – वसुमित्र, द्वितीय – महाकश्यप, तृतीय – सबकामी, चतुर्थ – मोग्गलिपुत्त तिस्स / First – Vasumitra, Second – Mahakassapa, Third – Sabakami, Fourth – Moggaliputta Tissa",
+        "प्रथम – सबकामी, द्वितीय – मोग्गलिपुत्त तिस्स, तृतीय – वसुमित्र, चतुर्थ – महाकश्यप / First – Sabakami, Second – Moggaliputta Tissa, Third – Vasumitra, Fourth – Mahakassapa",
+        "प्रथम – महाकश्यप, द्वितीय – सबकामी, तृतीय – मोग्गलिपुत्त तिस्स, चतुर्थ – वसुमित्र / First – Mahakassapa, Second – Sabakami, Third – Moggaliputta Tissa, Fourth – Vasumitra",
+        "प्रथम – मोग्गलिपुत्त तिस्स, द्वितीय – वसुमित्र, तृतीय – महाकश्यप, चतुर्थ – सबकामी / First – Moggaliputta Tissa, Second – Vasumitra, Third – Mahakassapa, Fourth – Sabakami"
       ],
       "a": 2,
       "topic": "Indian History & Culture",
@@ -49,10 +49,10 @@
       "h": "जैन धर्म के 24वें तीर्थंकर वर्धमान महावीर के जीवन से जुड़ा कौन-सा विवरण सही नहीं है?",
       "e": "Which statement about 24th Tirthankara Vardhamana Mahavira is not accurate?",
       "o": [
-        "उन्हें जैन परंपरा में अंतिम तीर्थंकर माना जाता है",
-        "उनकी माता त्रिशला लिच्छवि शासक चेटक की बहन थीं",
-        "उन्होंने अपने जीवनकाल में कभी विवाह नहीं किया था",
-        "उनका निर्वाण पावापुरी में हुआ था"
+        "उन्हें जैन परंपरा में अंतिम तीर्थंकर माना जाता है / He is regarded as the last Tirthankara in the Jain tradition",
+        "उनकी माता त्रिशला लिच्छवि शासक चेटक की बहन थीं / His mother Trishala was the sister of the Lichchhavi ruler Chetaka",
+        "उन्होंने अपने जीवनकाल में कभी विवाह नहीं किया था / He never married in his lifetime",
+        "उनका निर्वाण पावापुरी में हुआ था / He attained Nirvana at Pawapuri"
       ],
       "a": 2,
       "topic": "Indian History & Culture",
@@ -63,10 +63,10 @@
       "h": "निम्नलिखित में से कौन-सा संस्कृत ग्रंथ खगोलविद वराहमिहिर द्वारा रचित नहीं है?",
       "e": "Which of the following Sanskrit works was not composed by astronomer Varahamihira?",
       "o": [
-        "पंचसिद्धान्तिका",
-        "बृहत् संहिता",
-        "बृहत् जातक",
-        "अमरकोश"
+        "पंचसिद्धान्तिका / Panchasiddhantika",
+        "बृहत् संहिता / Brihat Samhita",
+        "बृहत् जातक / Brihat Jataka",
+        "अमरकोश / Amarakosha"
       ],
       "a": 3,
       "topic": "Indian History & Culture",
@@ -77,10 +77,10 @@
       "h": "गुर्जर-प्रतिहार शासक मिहिर भोज के संदर्भ में कौन-सा कथन सही है?",
       "e": "Which statement is accurate regarding Gurjara-Pratihara ruler Mihir Bhoja?",
       "o": [
-        "उनके साम्राज्य की राजधानी कन्नौज थी और अरब यात्री अल-मसूदी ने उनका उल्लेख किया है",
-        "वे पाल वंश के संस्थापक गोपाल के पुत्र थे",
-        "उनकी राजधानी तंजौर में स्थित थी",
-        "उन्होंने दक्षिण भारत में चोल साम्राज्य की स्थापना की थी"
+        "उनके साम्राज्य की राजधानी कन्नौज थी और अरब यात्री अल-मसूदी ने उनका उल्लेख किया है / The capital of his empire was Kannauj, and the Arab traveller Al-Masudi has mentioned him",
+        "वे पाल वंश के संस्थापक गोपाल के पुत्र थे / He was the son of Gopala, the founder of the Pala dynasty",
+        "उनकी राजधानी तंजौर में स्थित थी / His capital was located at Tanjore",
+        "उन्होंने दक्षिण भारत में चोल साम्राज्य की स्थापना की थी / He established the Chola empire in South India"
       ],
       "a": 0,
       "topic": "Indian History & Culture",
@@ -91,10 +91,10 @@
       "h": "1498 में समुद्री मार्ग से भारत पहुँचे वास्को डी गामा के संदर्भ में सही कथन चुनिए।",
       "e": "Select the correct statement regarding Vasco da Gama who reached India by sea in 1498.",
       "o": [
-        "कालिकट के शासक ज़मोरिन ने उनका स्वागत किया और वे 1501-02 में दोबारा भारत आए",
-        "वे केवल एक ही बार भारत आए और तीन वर्ष तक यहाँ रहे",
-        "उनके आगमन के समय कालिकट पर डच शासक का शासन था",
-        "वे 1498 में सूरत बंदरगाह पर उतरे थे"
+        "कालिकट के शासक ज़मोरिन ने उनका स्वागत किया और वे 1501-02 में दोबारा भारत आए / The Zamorin, ruler of Calicut, welcomed him, and he came to India again in 1501-02",
+        "वे केवल एक ही बार भारत आए और तीन वर्ष तक यहाँ रहे / He came to India only once and stayed here for three years",
+        "उनके आगमन के समय कालिकट पर डच शासक का शासन था / Calicut was ruled by a Dutch ruler at the time of his arrival",
+        "वे 1498 में सूरत बंदरगाह पर उतरे थे / He landed at Surat port in 1498"
       ],
       "a": 0,
       "topic": "Indian History & Culture",
@@ -105,10 +105,10 @@
       "h": "पुर्तगाली गवर्नरों और उनकी प्रमुख नीतियों/घटनाओं का सही सुमेल कौन-सा है?",
       "e": "Which pairing of Portuguese governors and their associated events or policies is correct?",
       "o": [
-        "अल्मेडा – 1510 में गोवा विजय; अल्बुकर्क – ब्लू वाटर पॉलिसी",
-        "अल्बुकर्क – 1510 में गोवा विजय; नुनो डा कुन्हा – कोचीन से गोवा मुख्यालय परिवर्तन",
-        "काब्राल – कोचीन से गोवा मुख्यालय परिवर्तन; अल्मेडा – 1500 में आगमन",
-        "नुनो डा कुन्हा – ब्लू वाटर पॉलिसी; काब्राल – 1510 में गोवा विजय"
+        "अल्मेडा – 1510 में गोवा विजय; अल्बुकर्क – ब्लू वाटर पॉलिसी / Almeida – Conquest of Goa in 1510; Albuquerque – Blue Water Policy",
+        "अल्बुकर्क – 1510 में गोवा विजय; नुनो डा कुन्हा – कोचीन से गोवा मुख्यालय परिवर्तन / Albuquerque – Conquest of Goa in 1510; Nuno da Cunha – Shift of headquarters from Cochin to Goa",
+        "काब्राल – कोचीन से गोवा मुख्यालय परिवर्तन; अल्मेडा – 1500 में आगमन / Cabral – Shift of headquarters from Cochin to Goa; Almeida – Arrival in 1500",
+        "नुनो डा कुन्हा – ब्लू वाटर पॉलिसी; काब्राल – 1510 में गोवा विजय / Nuno da Cunha – Blue Water Policy; Cabral – Conquest of Goa in 1510"
       ],
       "a": 1,
       "topic": "Indian History & Culture",
@@ -119,10 +119,10 @@
       "h": "1595 में गोवा चर्च प्राधिकारियों द्वारा अकबर के दरबार में भेजे गए तीसरे जेसुइट मिशन के संबंध में क्या सत्य है?",
       "e": "What is true regarding the third Jesuit mission sent by Goa Church authorities to Akbar's court in 1595?",
       "o": [
-        "यह तीसरा मिशन था और इसने अकबर से लाहौर में भेंट की",
-        "यह अकबर के दरबार में भेजा गया पहला मिशन था",
-        "इस मिशन ने अकबर से केवल बीजापुर में भेंट की",
-        "इसमें एन्टोनियो मोनसेरेट मुख्य नेता थे"
+        "यह तीसरा मिशन था और इसने अकबर से लाहौर में भेंट की / It was the third mission and it met Akbar at Lahore",
+        "यह अकबर के दरबार में भेजा गया पहला मिशन था / It was the first mission sent to the court of Akbar",
+        "इस मिशन ने अकबर से केवल बीजापुर में भेंट की / This mission met Akbar only at Bijapur",
+        "इसमें एन्टोनियो मोनसेरेट मुख्य नेता थे / Antonio Monserrate was its chief leader"
       ],
       "a": 0,
       "topic": "Indian History & Culture",
@@ -133,10 +133,10 @@
       "h": "डच व्यापारिक कारखानों और उनकी स्थापना के वर्षों का सही मिलान कौन-सा है?",
       "e": "Which option correctly matches the Dutch trading factories with their years of establishment?",
       "o": [
-        "बिमलीपटम – 1641, कराइकल – 1645, कोचीन – 1663, चिनसुरा – 1653",
-        "बिमलीपटम – 1653, कराइकल – 1645, कोचीन – 1663, चिनसुरा – 1641",
-        "बिमलीपटम – 1641, कराइकल – 1663, कोचीन – 1645, चिनसुरा – 1653",
-        "बिमलीपटम – 1653, कराइकल – 1641, कोचीन – 1645, चिनसुरा – 1663"
+        "बिमलीपटम – 1641, कराइकल – 1645, कोचीन – 1663, चिनसुरा – 1653 / Bimlipatam – 1641, Karaikal – 1645, Cochin – 1663, Chinsura – 1653",
+        "बिमलीपटम – 1653, कराइकल – 1645, कोचीन – 1663, चिनसुरा – 1641 / Bimlipatam – 1653, Karaikal – 1645, Cochin – 1663, Chinsura – 1641",
+        "बिमलीपटम – 1641, कराइकल – 1663, कोचीन – 1645, चिनसुरा – 1653 / Bimlipatam – 1641, Karaikal – 1663, Cochin – 1645, Chinsura – 1653",
+        "बिमलीपटम – 1653, कराइकल – 1641, कोचीन – 1645, चिनसुरा – 1663 / Bimlipatam – 1653, Karaikal – 1641, Cochin – 1645, Chinsura – 1663"
       ],
       "a": 0,
       "topic": "Indian History & Culture",
@@ -161,10 +161,10 @@
       "h": "हैदराबाद राज्य के संस्थापक निजाम-उल-मुल्क के संदर्भ में कौन-सा कथन सही है?",
       "e": "Which statement is correct regarding Nizam-ul-Mulk, the founder of Hyderabad State?",
       "o": [
-        "उन्होंने 1724 में शक्रखेड़ा के युद्ध में मुबारिज खान को पराजित किया",
-        "जुल्फिकार खान ने उन्हें 'आसफ जाह' की उपाधि दी थी",
-        "उनका मूल नाम मुबारिज खान था",
-        "वे बंगाल के स्वतंत्र नवाब बने थे"
+        "उन्होंने 1724 में शक्रखेड़ा के युद्ध में मुबारिज खान को पराजित किया / He defeated Mubariz Khan in the Battle of Shakarkheda in 1724",
+        "जुल्फिकार खान ने उन्हें 'आसफ जाह' की उपाधि दी थी / Zulfiqar Khan gave him the title 'Asaf Jah'",
+        "उनका मूल नाम मुबारिज खान था / His original name was Mubariz Khan",
+        "वे बंगाल के स्वतंत्र नवाब बने थे / He became the independent Nawab of Bengal"
       ],
       "a": 0,
       "topic": "Indian History & Culture",
@@ -175,10 +175,10 @@
       "h": "भारतीय राष्ट्रीय कांग्रेस के 1927 के मद्रास अधिवेशन के संबंध में क्या सत्य है?",
       "e": "What is true regarding the 1927 Madras Session of the Indian National Congress?",
       "o": [
-        "इस अधिवेशन में 'पूर्ण स्वराज' का प्रस्ताव अंतिम रूप से अपनाया गया था",
-        "इसकी अध्यक्षता डॉ. एम. ए. अंसारी ने की थी और साइमन कमीशन के बहिष्कार का निर्णय लिया गया था",
-        "इसकी अध्यक्षता जवाहरलाल नेहरू ने लाहौर में की थी",
-        "यह अधिवेशन असहयोग आंदोलन वापस लेने के लिए बुलाया गया था"
+        "इस अधिवेशन में 'पूर्ण स्वराज' का प्रस्ताव अंतिम रूप से अपनाया गया था / The resolution of 'Purna Swaraj' was finally adopted in this session",
+        "इसकी अध्यक्षता डॉ. एम. ए. अंसारी ने की थी और साइमन कमीशन के बहिष्कार का निर्णय लिया गया था / It was presided over by Dr. M. A. Ansari, and the decision to boycott the Simon Commission was taken",
+        "इसकी अध्यक्षता जवाहरलाल नेहरू ने लाहौर में की थी / It was presided over by Jawaharlal Nehru at Lahore",
+        "यह अधिवेशन असहयोग आंदोलन वापस लेने के लिए बुलाया गया था / This session was called to withdraw the Non-Cooperation Movement"
       ],
       "a": 1,
       "topic": "Indian History & Culture",
@@ -189,10 +189,10 @@
       "h": "पदार्थ की चौथी अवस्था 'प्लाज्मा' के विषय में कौन-सा कथन सही है?",
       "e": "Which statement is correct regarding 'Plasma' as the fourth state of matter?",
       "o": [
-        "इसमें कण उदासीन और अत्यंत धीमी गति में होते हैं",
-        "सामान्य LED बल्ब का प्रकाश प्लाज्मा अवस्था से उत्पन्न होता है",
-        "प्लाज्मा में गैस आयनीकृत अवस्था में होती है और सूर्य व तारों की चमक इसका उदाहरण है",
-        "प्लाज्मा केवल ठोस क्रिस्टलों में पाई जाती है"
+        "इसमें कण उदासीन और अत्यंत धीमी गति में होते हैं / The particles in it are neutral and move extremely slowly",
+        "सामान्य LED बल्ब का प्रकाश प्लाज्मा अवस्था से उत्पन्न होता है / The light of an ordinary LED bulb is produced from the plasma state",
+        "प्लाज्मा में गैस आयनीकृत अवस्था में होती है और सूर्य व तारों की चमक इसका उदाहरण है / In plasma, gas is in an ionised state, and the glow of the Sun and stars is an example of it",
+        "प्लाज्मा केवल ठोस क्रिस्टलों में पाई जाती है / Plasma is found only in solid crystals"
       ],
       "a": 2,
       "topic": "General Science & Environment",
@@ -203,10 +203,10 @@
       "h": "तत्त्वों और उनकी सामान्य संयोजकता (Valency) का सही सुमेल कौन-सा है?",
       "e": "Which option correctly matches the elements with their standard valency?",
       "o": [
-        "सिलिकॉन – 4, फ्लोरीन – 1, एल्यूमीनियम – 3, सल्फर – 2",
-        "सिलिकॉन – 3, फ्लोरीन – 4, एल्यूमीनियम – 1, सल्फर – 2",
-        "सिलिकॉन – 4, फ्लोरीन – 3, एल्यूमीनियम – 2, सल्फर – 1",
-        "सिलिकॉन – 2, फ्लोरीन – 1, एल्यूमीनियम – 4, सल्फर – 3"
+        "सिलिकॉन – 4, फ्लोरीन – 1, एल्यूमीनियम – 3, सल्फर – 2 / Silicon – 4, Fluorine – 1, Aluminium – 3, Sulphur – 2",
+        "सिलिकॉन – 3, फ्लोरीन – 4, एल्यूमीनियम – 1, सल्फर – 2 / Silicon – 3, Fluorine – 4, Aluminium – 1, Sulphur – 2",
+        "सिलिकॉन – 4, फ्लोरीन – 3, एल्यूमीनियम – 2, सल्फर – 1 / Silicon – 4, Fluorine – 3, Aluminium – 2, Sulphur – 1",
+        "सिलिकॉन – 2, फ्लोरीन – 1, एल्यूमीनियम – 4, सल्फर – 3 / Silicon – 2, Fluorine – 1, Aluminium – 4, Sulphur – 3"
       ],
       "a": 0,
       "topic": "General Science & Environment",
@@ -217,10 +217,10 @@
       "h": "पत्तियों की बाह्यत्वचा (Epidermis) में पाए जाने वाले रंध्रों (Stomata) के संबंध में कौन-सा कथन सही है?",
       "e": "Which statement is correct regarding stomata found in the epidermis of leaves?",
       "o": [
-        "स्टोमेटा केवल जड़ों में पाए जाते हैं",
-        "रक्षी कोशिकाएँ (Guard cells) गैसों के आदान-प्रदान और वाष्पोत्सर्जन को नियंत्रित करती हैं",
-        "वाष्पोत्सर्जन की क्रिया स्टोमेटा से नहीं होती",
-        "स्टोमेटा प्रकाश संश्लेषण में गैसों के प्रवेश को पूरी तरह रोकते हैं"
+        "स्टोमेटा केवल जड़ों में पाए जाते हैं / Stomata are found only in roots",
+        "रक्षी कोशिकाएँ (Guard cells) गैसों के आदान-प्रदान और वाष्पोत्सर्जन को नियंत्रित करती हैं / Guard cells control gaseous exchange and transpiration",
+        "वाष्पोत्सर्जन की क्रिया स्टोमेटा से नहीं होती / Transpiration does not take place through stomata",
+        "स्टोमेटा प्रकाश संश्लेषण में गैसों के प्रवेश को पूरी तरह रोकते हैं / Stomata completely block the entry of gases in photosynthesis"
       ],
       "a": 1,
       "topic": "General Science & Environment",
@@ -231,10 +231,10 @@
       "h": "निम्नलिखित कार्बनिक यौगिकों को उनके गलनांक (Melting Point) के घटते क्रम में व्यवस्थित कीजिए।",
       "e": "Arrange the following organic compounds in decreasing order of their melting points.",
       "o": [
-        "इथेनॉल > क्लोरोफॉर्म > एसिटिक एसिड > मीथेन",
-        "क्लोरोफॉर्म > एसिटिक एसिड > इथेनॉल > मीथेन",
-        "एसिटिक एसिड > क्लोरोफॉर्म > मीथेन > इथेनॉल",
-        "एसिटिक एसिड > क्लोरोफॉर्म > इथेनॉल > मीथेन"
+        "इथेनॉल > क्लोरोफॉर्म > एसिटिक एसिड > मीथेन / Ethanol > Chloroform > Acetic acid > Methane",
+        "क्लोरोफॉर्म > एसिटिक एसिड > इथेनॉल > मीथेन / Chloroform > Acetic acid > Ethanol > Methane",
+        "एसिटिक एसिड > क्लोरोफॉर्म > मीथेन > इथेनॉल / Acetic acid > Chloroform > Methane > Ethanol",
+        "एसिटिक एसिड > क्लोरोफॉर्म > इथेनॉल > मीथेन / Acetic acid > Chloroform > Ethanol > Methane"
       ],
       "a": 3,
       "topic": "General Science & Environment",
@@ -245,10 +245,10 @@
       "h": "मानव कान के लिए सामान्य श्रव्य आवृत्ति परास (Audible range) कितनी मानी जाती है?",
       "e": "What is the standard audible frequency range for the human ear?",
       "o": [
-        "20 Hz से 20,000 Hz (20 kHz) तक",
-        "20 Hz से 10 kHz तक",
-        "50 kHz से 100 kHz तक",
-        "100 Hz से 500 Hz तक"
+        "20 Hz से 20,000 Hz (20 kHz) तक / 20 Hz to 20,000 Hz (20 kHz)",
+        "20 Hz से 10 kHz तक / 20 Hz to 10 kHz",
+        "50 kHz से 100 kHz तक / 50 kHz to 100 kHz",
+        "100 Hz से 500 Hz तक / 100 Hz to 500 Hz"
       ],
       "a": 0,
       "topic": "General Science & Environment",
@@ -259,10 +259,10 @@
       "h": "अगस्त 1932 के सांप्रदायिक पंचाट (Communal Award) के विरोध में महात्मा गांधी ने किस जेल में आमरण अनशन शुरू किया था?",
       "e": "In which jail did Mahatma Gandhi start his fast unto death in opposition to the Communal Award of August 1932?",
       "o": [
-        "अहमदनगर किला जेल",
-        "बॉम्बे सेंट्रल जेल",
-        "यरवदा जेल, पुणे",
-        "नैनी सेंट्रल जेल"
+        "अहमदनगर किला जेल / Ahmednagar Fort Jail",
+        "बॉम्बे सेंट्रल जेल / Bombay Central Jail",
+        "यरवदा जेल, पुणे / Yerwada Jail, Pune",
+        "नैनी सेंट्रल जेल / Naini Central Jail"
       ],
       "a": 2,
       "topic": "Indian History & Culture",
@@ -273,10 +273,10 @@
       "h": "अधिक ऊँचाई पर उड़ते हुए यात्रियों को आकाश काला क्यों दिखाई देता है?",
       "e": "Why does the sky appear dark to passengers flying at very high altitudes?",
       "o": [
-        "वहाँ सूर्य का प्रकाश नहीं पहुँचता",
-        "अत्यधिक ऊँचाई पर वायुमंडल विरल होने से प्रकाश का प्रकीर्णन सुस्पष्ट नहीं होता",
-        "अधिक ऊँचाई पर केवल लाल रंग अवशोषित होता है",
-        "वहाँ ओजोन परत नीले रंग को रोक लेती है"
+        "वहाँ सूर्य का प्रकाश नहीं पहुँचता / Sunlight does not reach there",
+        "अत्यधिक ऊँचाई पर वायुमंडल विरल होने से प्रकाश का प्रकीर्णन सुस्पष्ट नहीं होता / The atmosphere is thin at very high altitude, so scattering of light is not prominent",
+        "अधिक ऊँचाई पर केवल लाल रंग अवशोषित होता है / Only red colour is absorbed at high altitude",
+        "वहाँ ओजोन परत नीले रंग को रोक लेती है / The ozone layer there blocks the blue colour"
       ],
       "a": 1,
       "topic": "General Science & Environment",
@@ -287,10 +287,10 @@
       "h": "1813 के चार्टर अधिनियम के संदर्भ में कौन-सा कथन सही नहीं है?",
       "e": "Which statement is not correct with reference to the Charter Act of 1813?",
       "o": [
-        "इसने भारत में ईसाई मिशनरियों को धर्म प्रचार/शिक्षा की अनुमति दी",
-        "इसने भारत में कंपनी के शासित प्रदेशों पर ब्रिटिश क्राउन की प्रभुता स्पष्ट की",
-        "इसने कंपनी के चाय व्यापार और चीन के साथ व्यापार के एकाधिकार को पूरी तरह समाप्त कर दिया",
-        "इसने भारतीय शिक्षा पर वार्षिक व्यय का प्रावधान किया"
+        "इसने भारत में ईसाई मिशनरियों को धर्म प्रचार/शिक्षा की अनुमति दी / It allowed Christian missionaries to propagate religion/education in India",
+        "इसने भारत में कंपनी के शासित प्रदेशों पर ब्रिटिश क्राउन की प्रभुता स्पष्ट की / It made clear the sovereignty of the British Crown over the Company's territories in India",
+        "इसने कंपनी के चाय व्यापार और चीन के साथ व्यापार के एकाधिकार को पूरी तरह समाप्त कर दिया / It completely ended the Company's monopoly over the tea trade and trade with China",
+        "इसने भारतीय शिक्षा पर वार्षिक व्यय का प्रावधान किया / It provided for annual expenditure on Indian education"
       ],
       "a": 2,
       "topic": "Indian Polity",
@@ -301,10 +301,10 @@
       "h": "भारत की संविधान सभा के गठन और प्रथम बैठक के संबंध में कौन-सा कथन सही है?",
       "e": "Which statement is correct regarding the formation and first meeting of the Constituent Assembly of India?",
       "o": [
-        "इसकी पहली बैठक 9 दिसंबर 1946 को हुई और मुस्लिम लीग ने इसका बहिष्कार किया",
-        "डॉ. सच्चिदानंद सिन्हा इसके प्रथम स्थायी अध्यक्ष थे",
-        "मुस्लिम लीग ने पहली बैठक में सक्रिय रूप से भाग लिया था",
-        "संविधान सभा की पहली बैठक 26 जनवरी 1947 को हुई थी"
+        "इसकी पहली बैठक 9 दिसंबर 1946 को हुई और मुस्लिम लीग ने इसका बहिष्कार किया / Its first meeting was held on 9 December 1946 and the Muslim League boycotted it",
+        "डॉ. सच्चिदानंद सिन्हा इसके प्रथम स्थायी अध्यक्ष थे / Dr. Sachchidananda Sinha was its first permanent chairman",
+        "मुस्लिम लीग ने पहली बैठक में सक्रिय रूप से भाग लिया था / The Muslim League took an active part in the first meeting",
+        "संविधान सभा की पहली बैठक 26 जनवरी 1947 को हुई थी / The first meeting of the Constituent Assembly was held on 26 January 1947"
       ],
       "a": 0,
       "topic": "Indian Polity",
@@ -315,10 +315,10 @@
       "h": "भारत में मतदान की न्यूनतम आयु 21 वर्ष से घटाकर 18 वर्ष किस संविधान संशोधन द्वारा की गई?",
       "e": "By which Constitutional Amendment was the minimum voting age in India lowered from 21 to 18 years?",
       "o": [
-        "61वाँ संविधान संशोधन अधिनियम",
-        "42वाँ संविधान संशोधन अधिनियम",
-        "52वाँ संविधान संशोधन अधिनियम",
-        "73वाँ संविधान संशोधन अधिनियम"
+        "61वाँ संविधान संशोधन अधिनियम / 61st Constitutional Amendment Act",
+        "42वाँ संविधान संशोधन अधिनियम / 42nd Constitutional Amendment Act",
+        "52वाँ संविधान संशोधन अधिनियम / 52nd Constitutional Amendment Act",
+        "73वाँ संविधान संशोधन अधिनियम / 73rd Constitutional Amendment Act"
       ],
       "a": 0,
       "topic": "Indian Polity",
@@ -329,10 +329,10 @@
       "h": "भारतीय संविधान के मौलिक अधिकारों और उनसे संबंधित अनुच्छेदों का सही मिलान चुनिए।",
       "e": "Select the correct matching of Fundamental Rights and their corresponding Articles in the Indian Constitution.",
       "o": [
-        "समानता का अधिकार – अनुच्छेद 14-18, शोषण के विरुद्ध – अनुच्छेद 23-24, सांस्कृतिक व शिक्षा – अनुच्छेद 29-30, संवैधानिक उपचार – अनुच्छेद 32",
-        "समानता का अधिकार – अनुच्छेद 19-22, शोषण के विरुद्ध – अनुच्छेद 25-28, सांस्कृतिक व शिक्षा – अनुच्छेद 14-18, संवैधानिक उपचार – अनुच्छेद 32",
-        "समानता का अधिकार – अनुच्छेद 14-18, शोषण के विरुद्ध – अनुच्छेद 29-30, सांस्कृतिक व शिक्षा – अनुच्छेद 23-24, संवैधानिक उपचार – अनुच्छेद 31",
-        "समानता का अधिकार – अनुच्छेद 12-13, शोषण के विरुद्ध – अनुच्छेद 23-24, सांस्कृतिक व शिक्षा – अनुच्छेद 29-30, संवैधानिक उपचार – अनुच्छेद 35"
+        "समानता का अधिकार – अनुच्छेद 14-18, शोषण के विरुद्ध – अनुच्छेद 23-24, सांस्कृतिक व शिक्षा – अनुच्छेद 29-30, संवैधानिक उपचार – अनुच्छेद 32 / Right to Equality – Articles 14-18, Right against Exploitation – Articles 23-24, Cultural and Educational Rights – Articles 29-30, Constitutional Remedies – Article 32",
+        "समानता का अधिकार – अनुच्छेद 19-22, शोषण के विरुद्ध – अनुच्छेद 25-28, सांस्कृतिक व शिक्षा – अनुच्छेद 14-18, संवैधानिक उपचार – अनुच्छेद 32 / Right to Equality – Articles 19-22, Right against Exploitation – Articles 25-28, Cultural and Educational Rights – Articles 14-18, Constitutional Remedies – Article 32",
+        "समानता का अधिकार – अनुच्छेद 14-18, शोषण के विरुद्ध – अनुच्छेद 29-30, सांस्कृतिक व शिक्षा – अनुच्छेद 23-24, संवैधानिक उपचार – अनुच्छेद 31 / Right to Equality – Articles 14-18, Right against Exploitation – Articles 29-30, Cultural and Educational Rights – Articles 23-24, Constitutional Remedies – Article 31",
+        "समानता का अधिकार – अनुच्छेद 12-13, शोषण के विरुद्ध – अनुच्छेद 23-24, सांस्कृतिक व शिक्षा – अनुच्छेद 29-30, संवैधानिक उपचार – अनुच्छेद 35 / Right to Equality – Articles 12-13, Right against Exploitation – Articles 23-24, Cultural and Educational Rights – Articles 29-30, Constitutional Remedies – Article 35"
       ],
       "a": 0,
       "topic": "Indian Polity",
@@ -343,10 +343,10 @@
       "h": "73वें और 74वें संविधान संशोधन अधिनियमों के संदर्भ में कौन-सा कथन सही है?",
       "e": "Which statement is true regarding the 73rd and 74th Constitutional Amendment Acts?",
       "o": [
-        "इन संशोधनों के माध्यम से संविधान में त्रिस्तरीय स्थानीय स्वशासन व्यवस्था को संवैधानिक दर्जा मिला",
-        "74वाँ संविधान संशोधन ग्राम पंचायतों के गठन से संबंधित है",
-        "यह त्रिस्तरीय पंचायत मॉडल ऑस्ट्रेलिया के संविधान से लिया गया है",
-        "इन संशोधनों को 1976 में लागू किया गया था"
+        "इन संशोधनों के माध्यम से संविधान में त्रिस्तरीय स्थानीय स्वशासन व्यवस्था को संवैधानिक दर्जा मिला / Through these amendments, the three-tier system of local self-government got constitutional status",
+        "74वाँ संविधान संशोधन ग्राम पंचायतों के गठन से संबंधित है / The 74th Constitutional Amendment is related to the formation of Gram Panchayats",
+        "यह त्रिस्तरीय पंचायत मॉडल ऑस्ट्रेलिया के संविधान से लिया गया है / This three-tier Panchayat model has been taken from the Constitution of Australia",
+        "इन संशोधनों को 1976 में लागू किया गया था / These amendments came into force in 1976"
       ],
       "a": 0,
       "topic": "Indian Polity",
@@ -357,10 +357,10 @@
       "h": "भारत और बांग्लादेश के बीच भूमि सीमा समझौते से जुड़े 100वें संविधान संशोधन अधिनियम, 2015 के संदर्भ में कौन-सा कथन असत्य है?",
       "e": "Which statement is false regarding the 100th Constitutional Amendment Act, 2015 on the India-Bangladesh Land Boundary Agreement?",
       "o": [
-        "भारत ने 51 अंतःक्षेत्र बांग्लादेश को दिए और बांग्लादेश ने 111 अंतःक्षेत्र भारत को हस्तांतरित किए",
-        "इसके अंतर्गत 6.1 किमी असीमांकित सीमा क्षेत्र का सीमांकन किया गया",
-        "इससे असम, पश्चिम बंगाल, मेघालय और त्रिपुरा चार राज्यों के भू-भाग में समायोजन हुआ",
-        "इसे 2015 में संसद द्वारा पारित किया गया था"
+        "भारत ने 51 अंतःक्षेत्र बांग्लादेश को दिए और बांग्लादेश ने 111 अंतःक्षेत्र भारत को हस्तांतरित किए / India gave 51 enclaves to Bangladesh and Bangladesh transferred 111 enclaves to India",
+        "इसके अंतर्गत 6.1 किमी असीमांकित सीमा क्षेत्र का सीमांकन किया गया / Under it, a 6.1 km undemarcated border area was demarcated",
+        "इससे असम, पश्चिम बंगाल, मेघालय और त्रिपुरा चार राज्यों के भू-भाग में समायोजन हुआ / It adjusted the territory of four States: Assam, West Bengal, Meghalaya and Tripura",
+        "इसे 2015 में संसद द्वारा पारित किया गया था / It was passed by Parliament in 2015"
       ],
       "a": 0,
       "topic": "Indian Polity",
@@ -371,10 +371,10 @@
       "h": "1953 में गठित राज्य पुनर्गठन आयोग (फजल अली आयोग) के सदस्यों में कौन शामिल नहीं थे?",
       "e": "Who among the following was not a member of the States Reorganisation Commission (Fazl Ali Commission) constituted in 1953?",
       "o": [
-        "पट्टाभि सीतारमैया",
-        "न्यायमूर्ति फजल अली",
-        "के. एम. पणिक्कर",
-        "हृदयनाथ कुंजरु"
+        "पट्टाभि सीतारमैया / Pattabhi Sitaramayya",
+        "न्यायमूर्ति फजल अली / Justice Fazl Ali",
+        "के. एम. पणिक्कर / K. M. Panikkar",
+        "हृदयनाथ कुंजरु / Hridaynath Kunzru"
       ],
       "a": 0,
       "topic": "Indian Polity",
@@ -385,10 +385,10 @@
       "h": "संविधान के किस अनुच्छेद के अंतर्गत केंद्र या राज्य सरकार किसी भी लोक प्रयोजन के लिए विवेकाधीन अनुदान (Discretionary Grant) दे सकती है?",
       "e": "Under which Article of the Constitution may the Union or a State make grants for any public purpose (discretionary grants)?",
       "o": [
-        "अनुच्छेद 275",
-        "अनुच्छेद 281",
-        "अनुच्छेद 282",
-        "अनुच्छेद 228"
+        "अनुच्छेद 275 / Article 275",
+        "अनुच्छेद 281 / Article 281",
+        "अनुच्छेद 282 / Article 282",
+        "अनुच्छेद 228 / Article 228"
       ],
       "a": 2,
       "topic": "Indian Polity",
@@ -399,10 +399,10 @@
       "h": "भारत के राष्ट्रपति के निर्वाचन की प्रक्रिया के संबंध में निम्नलिखित में से कौन-सा कथन सही है?",
       "e": "Which of the following statements is correct regarding the election process of the President of India?",
       "o": [
-        "निर्वाचन की रीति अनुच्छेद 55 में वर्णित है, नामांकन हेतु 50 प्रस्तावक व 50 अनुमोदक आवश्यक हैं तथा विधायक मत मूल्य 1971 की जनगणना पर आधारित है",
-        "नामांकन हेतु केवल 10 प्रस्तावकों की आवश्यकता होती है",
-        "विधायकों के मत मूल्य की गणना 2011 की जनगणना पर आधारित है",
-        "राष्ट्रपति का चुनाव प्रत्यक्ष रूप से आम जनता द्वारा होता है"
+        "निर्वाचन की रीति अनुच्छेद 55 में वर्णित है, नामांकन हेतु 50 प्रस्तावक व 50 अनुमोदक आवश्यक हैं तथा विधायक मत मूल्य 1971 की जनगणना पर आधारित है / The manner of election is described in Article 55, 50 proposers and 50 seconders are required for nomination, and the vote value of an MLA is based on the 1971 census",
+        "नामांकन हेतु केवल 10 प्रस्तावकों की आवश्यकता होती है / Only 10 proposers are required for nomination",
+        "विधायकों के मत मूल्य की गणना 2011 की जनगणना पर आधारित है / The calculation of the vote value of MLAs is based on the 2011 census",
+        "राष्ट्रपति का चुनाव प्रत्यक्ष रूप से आम जनता द्वारा होता है / The President is elected directly by the general public"
       ],
       "a": 0,
       "topic": "Indian Polity",
@@ -413,10 +413,10 @@
       "h": "यदि संसद का कोई सदस्य राज्य विधानमंडल के लिए निर्वाचित हो जाता है, तो राज्य विधानमंडल से त्यागपत्र न देने पर कितने समय में उसकी संसद सदस्यता समाप्त हो जाती है?",
       "e": "If a Member of Parliament is elected to a State Legislature and does not resign from the State Legislature, within how many days does the seat in Parliament become vacant?",
       "o": [
-        "10 दिन",
-        "14 दिन",
-        "21 दिन",
-        "30 दिन"
+        "10 दिन / 10 days",
+        "14 दिन / 14 days",
+        "21 दिन / 21 days",
+        "30 दिन / 30 days"
       ],
       "a": 1,
       "topic": "Indian Polity",
@@ -427,10 +427,10 @@
       "h": "निम्नलिखित राज्यों को राज्यसभा में आवंटित सीटों की संख्या के घटते क्रम में व्यवस्थित कीजिए।",
       "e": "Arrange the following States in decreasing order of the number of seats allotted to them in the Rajya Sabha.",
       "o": [
-        "गुजरात > कर्नाटक > केरल > ओडिशा",
-        "कर्नाटक > गुजरात > केरल > ओडिशा",
-        "कर्नाटक > गुजरात > ओडिशा > केरल",
-        "गुजरात > कर्नाटक > ओडिशा > केरल"
+        "गुजरात > कर्नाटक > केरल > ओडिशा / Gujarat > Karnataka > Kerala > Odisha",
+        "कर्नाटक > गुजरात > केरल > ओडिशा / Karnataka > Gujarat > Kerala > Odisha",
+        "कर्नाटक > गुजरात > ओडिशा > केरल / Karnataka > Gujarat > Odisha > Kerala",
+        "गुजरात > कर्नाटक > ओडिशा > केरल / Gujarat > Karnataka > Odisha > Kerala"
       ],
       "a": 2,
       "topic": "Indian Polity",
@@ -441,10 +441,10 @@
       "h": "हिमालय के प्रादेशिक विभागों और उनसे जुड़ी प्रमुख भौगोलिक विशेषताओं का सही मिलान चुनिए।",
       "e": "Select the correct match between regional divisions of the Himalayas and their associated geographical features.",
       "o": [
-        "उत्तर-पश्चिमी हिमालय – जास्कर, हिमाचल व उत्तराखंड – शिवालिक, दार्जिलिंग व सिक्किम – लेपचा जनजाति, अरुणाचल हिमालय – नमचा बरवा",
-        "उत्तर-पश्चिमी हिमालय – नमचा बरवा, हिमाचल व उत्तराखंड – लेपचा, दार्जिलिंग व सिक्किम – जास्कर, अरुणाचल हिमालय – शिवालिक",
-        "उत्तर-पश्चिमी हिमालय – शिवालिक, हिमाचल व उत्तराखंड – जास्कर, दार्जिलिंग व सिक्किम – नमचा बरवा, अरुणाचल हिमालय – लेपचा",
-        "उत्तर-पश्चिमी हिमालय – लेपचा, हिमाचल व उत्तराखंड – नमचा बरवा, दार्जिलिंग व सिक्किम – शिवालिक, अरुणाचल हिमालय – जास्कर"
+        "उत्तर-पश्चिमी हिमालय – जास्कर, हिमाचल व उत्तराखंड – शिवालिक, दार्जिलिंग व सिक्किम – लेपचा जनजाति, अरुणाचल हिमालय – नमचा बरवा / North-Western Himalaya – Zaskar, Himachal and Uttarakhand – Shivalik, Darjeeling and Sikkim – Lepcha tribe, Arunachal Himalaya – Namcha Barwa",
+        "उत्तर-पश्चिमी हिमालय – नमचा बरवा, हिमाचल व उत्तराखंड – लेपचा, दार्जिलिंग व सिक्किम – जास्कर, अरुणाचल हिमालय – शिवालिक / North-Western Himalaya – Namcha Barwa, Himachal and Uttarakhand – Lepcha, Darjeeling and Sikkim – Zaskar, Arunachal Himalaya – Shivalik",
+        "उत्तर-पश्चिमी हिमालय – शिवालिक, हिमाचल व उत्तराखंड – जास्कर, दार्जिलिंग व सिक्किम – नमचा बरवा, अरुणाचल हिमालय – लेपचा / North-Western Himalaya – Shivalik, Himachal and Uttarakhand – Zaskar, Darjeeling and Sikkim – Namcha Barwa, Arunachal Himalaya – Lepcha",
+        "उत्तर-पश्चिमी हिमालय – लेपचा, हिमाचल व उत्तराखंड – नमचा बरवा, दार्जिलिंग व सिक्किम – शिवालिक, अरुणाचल हिमालय – जास्कर / North-Western Himalaya – Lepcha, Himachal and Uttarakhand – Namcha Barwa, Darjeeling and Sikkim – Shivalik, Arunachal Himalaya – Zaskar"
       ],
       "a": 0,
       "topic": "Indian Geography",
@@ -455,10 +455,10 @@
       "h": "प्रायद्वीपीय पठार की भौगोलिक सीमाओं और ऊँचाई के संदर्भ में कौन-सा कथन असत्य है?",
       "e": "Which statement is false regarding the geographical boundaries and elevation of the Peninsular Plateau?",
       "o": [
-        "सामान्यतः इसका ढाल/ऊँचाई पश्चिम से पूर्व की ओर घटती जाती है",
-        "इसकी सीमाओं में उत्तर-पश्चिम में दिल्ली कटक और दक्षिण में कार्डामम पहाड़ियाँ आती हैं",
-        "इसकी औसत ऊँचाई लगभग 1000–1500 मीटर है और इसके पूर्व में गिर पहाड़ियाँ स्थित हैं",
-        "यह प्राचीन गोंडवाना भूखंड का हिस्सा है"
+        "सामान्यतः इसका ढाल/ऊँचाई पश्चिम से पूर्व की ओर घटती जाती है / In general, its slope/elevation decreases from west to east",
+        "इसकी सीमाओं में उत्तर-पश्चिम में दिल्ली कटक और दक्षिण में कार्डामम पहाड़ियाँ आती हैं / Its boundaries include the Delhi Ridge in the north-west and the Cardamom Hills in the south",
+        "इसकी औसत ऊँचाई लगभग 1000–1500 मीटर है और इसके पूर्व में गिर पहाड़ियाँ स्थित हैं / Its average elevation is about 1000–1500 metres and the Gir Hills are located in its east",
+        "यह प्राचीन गोंडवाना भूखंड का हिस्सा है / It is a part of the ancient Gondwana landmass"
       ],
       "a": 2,
       "topic": "Indian Geography",
@@ -469,10 +469,10 @@
       "h": "उपोष्णकटिबंधीय पश्चिमी जेट प्रवाह (Jet Stream) और भारतीय शीतकालीन मौसम के संदर्भ में क्या सही है?",
       "e": "What is true regarding the Subtropical Westerly Jet Stream and India's winter weather?",
       "o": [
-        "तिब्बत उच्चभूमि के कारण जेट प्रवाह उत्तरी व दक्षिणी शाखाओं में बंटता है और भारतीय शीतकालीन मौसम को प्रभावित करता है",
-        "जेट प्रवाह केवल भूमध्य रेखा के दक्षिण में ही चलता है",
-        "तिब्बत के पठार का जेट प्रवाह की दिशा पर कोई प्रभाव नहीं पड़ता",
-        "जेट प्रवाह भारतीय मानसून या शीतकालीन चक्रवातों से पूरी तरह अप्रभावित रहता है"
+        "तिब्बत उच्चभूमि के कारण जेट प्रवाह उत्तरी व दक्षिणी शाखाओं में बंटता है और भारतीय शीतकालीन मौसम को प्रभावित करता है / Due to the Tibetan highlands, the jet stream splits into northern and southern branches and influences the winter weather of India",
+        "जेट प्रवाह केवल भूमध्य रेखा के दक्षिण में ही चलता है / The jet stream blows only south of the Equator",
+        "तिब्बत के पठार का जेट प्रवाह की दिशा पर कोई प्रभाव नहीं पड़ता / The Tibetan Plateau has no effect on the direction of the jet stream",
+        "जेट प्रवाह भारतीय मानसून या शीतकालीन चक्रवातों से पूरी तरह अप्रभावित रहता है / The jet stream has no effect at all on the Indian monsoon or winter cyclones"
       ],
       "a": 0,
       "topic": "Indian Geography",
@@ -483,10 +483,10 @@
       "h": "भारत के प्रमुख जैवमंडल आरक्षित क्षेत्रों (Biosphere Reserves) को उनके भौगोलिक क्षेत्रफल के घटते क्रम में सजाइए।",
       "e": "Arrange the following Biosphere Reserves of India in decreasing order of their geographical area.",
       "o": [
-        "पचमढ़ी > कंचनजंगा > पन्ना > नंदा देवी > अगस्त्यमलाई",
-        "नंदा देवी > पचमढ़ी > पन्ना > अगस्त्यमलाई > कंचनजंगा",
-        "पचमढ़ी > नंदा देवी > अगस्त्यमलाई > पन्ना > कंचनजंगा",
-        "नंदा देवी > पचमढ़ी > अगस्त्यमलाई > पन्ना > कंचनजंगा"
+        "पचमढ़ी > कंचनजंगा > पन्ना > नंदा देवी > अगस्त्यमलाई / Pachmarhi > Khangchendzonga > Panna > Nanda Devi > Agasthyamalai",
+        "नंदा देवी > पचमढ़ी > पन्ना > अगस्त्यमलाई > कंचनजंगा / Nanda Devi > Pachmarhi > Panna > Agasthyamalai > Khangchendzonga",
+        "पचमढ़ी > नंदा देवी > अगस्त्यमलाई > पन्ना > कंचनजंगा / Pachmarhi > Nanda Devi > Agasthyamalai > Panna > Khangchendzonga",
+        "नंदा देवी > पचमढ़ी > अगस्त्यमलाई > पन्ना > कंचनजंगा / Nanda Devi > Pachmarhi > Agasthyamalai > Panna > Khangchendzonga"
       ],
       "a": 2,
       "topic": "Indian Geography",
@@ -497,10 +497,10 @@
       "h": "ICAR द्वारा अपनाए गए USDA मृदा वर्गीकरण के अनुसार भारत में मृदा वर्गों के क्षेत्रफल का घटता क्रम कौन-सा है?",
       "e": "According to the USDA soil classification adopted by ICAR, which is the decreasing order of area coverage of soils in India?",
       "o": [
-        "अल्टीसोल्स > एंटीसोल्स > एल्फीसोल्स > एरीडीसोल्स",
-        "एंटीसोल्स > एल्फीसोल्स > अल्टीसोल्स > एरीडीसोल्स",
-        "एंटीसोल्स > एल्फीसोल्स > एरीडीसोल्स > अल्टीसोल्स",
-        "एल्फीसोल्स > एरीडीसोल्स > अल्टीसोल्स > एंटीसोल्स"
+        "अल्टीसोल्स > एंटीसोल्स > एल्फीसोल्स > एरीडीसोल्स / Ultisols > Entisols > Alfisols > Aridisols",
+        "एंटीसोल्स > एल्फीसोल्स > अल्टीसोल्स > एरीडीसोल्स / Entisols > Alfisols > Ultisols > Aridisols",
+        "एंटीसोल्स > एल्फीसोल्स > एरीडीसोल्स > अल्टीसोल्स / Entisols > Alfisols > Aridisols > Ultisols",
+        "एल्फीसोल्स > एरीडीसोल्स > अल्टीसोल्स > एंटीसोल्स / Alfisols > Aridisols > Ultisols > Entisols"
       ],
       "a": 2,
       "topic": "Indian Geography",
@@ -511,10 +511,10 @@
       "h": "उष्णकटिबंधीय चक्रवात (Tropical Cyclone) समुद्र तट से स्थल की ओर बढ़ने पर कमजोर क्यों पड़ जाता है?",
       "e": "Why does a tropical cyclone weaken as it moves inland away from the sea?",
       "o": [
-        "समुद्र सतह से दूर जाने पर नमी की आपूर्ति रुकने से संघनन की गुप्त ऊष्मा कम हो जाती है",
-        "स्थलीय भाग पर तापमान हमेशा शून्य से नीचे रहता है",
-        "समुद्र से दूर जाने पर कोरिओलिस बल अनंत हो जाता है",
-        "स्थल पर वायुदाब अचानक शून्य हो जाता है"
+        "समुद्र सतह से दूर जाने पर नमी की आपूर्ति रुकने से संघनन की गुप्त ऊष्मा कम हो जाती है / On moving away from the sea surface, the moisture supply stops and the latent heat of condensation decreases",
+        "स्थलीय भाग पर तापमान हमेशा शून्य से नीचे रहता है / The temperature over land always remains below zero",
+        "समुद्र से दूर जाने पर कोरिओलिस बल अनंत हो जाता है / The Coriolis force becomes infinite on moving away from the sea",
+        "स्थल पर वायुदाब अचानक शून्य हो जाता है / The air pressure over land suddenly becomes zero"
       ],
       "a": 0,
       "topic": "Indian Geography",
@@ -525,10 +525,10 @@
       "h": "प्रमुख फसलों और उनके अग्रणी उत्पादक राज्यों का सही मिलान चुनिए।",
       "e": "Select the correct match between crops and their leading producing States in India.",
       "o": [
-        "रागी – कर्नाटक, बाजरा – महाराष्ट्र, ज्वार – राजस्थान, उड़द – मध्य प्रदेश",
-        "रागी – कर्नाटक, बाजरा – राजस्थान, ज्वार – महाराष्ट्र, उड़द – मध्य प्रदेश",
-        "रागी – राजस्थान, बाजरा – मध्य प्रदेश, ज्वार – महाराष्ट्र, उड़द – कर्नाटक",
-        "रागी – कर्नाटक, बाजरा – मध्य प्रदेश, ज्वार – राजस्थान, उड़द – महाराष्ट्र"
+        "रागी – कर्नाटक, बाजरा – महाराष्ट्र, ज्वार – राजस्थान, उड़द – मध्य प्रदेश / Ragi – Karnataka, Bajra – Maharashtra, Jowar – Rajasthan, Urad – Madhya Pradesh",
+        "रागी – कर्नाटक, बाजरा – राजस्थान, ज्वार – महाराष्ट्र, उड़द – मध्य प्रदेश / Ragi – Karnataka, Bajra – Rajasthan, Jowar – Maharashtra, Urad – Madhya Pradesh",
+        "रागी – राजस्थान, बाजरा – मध्य प्रदेश, ज्वार – महाराष्ट्र, उड़द – कर्नाटक / Ragi – Rajasthan, Bajra – Madhya Pradesh, Jowar – Maharashtra, Urad – Karnataka",
+        "रागी – कर्नाटक, बाजरा – मध्य प्रदेश, ज्वार – राजस्थान, उड़द – महाराष्ट्र / Ragi – Karnataka, Bajra – Madhya Pradesh, Jowar – Rajasthan, Urad – Maharashtra"
       ],
       "a": 1,
       "topic": "Indian Geography",
@@ -539,10 +539,10 @@
       "h": "भारत में पवन ऊर्जा (Wind Energy) क्षेत्र के संदर्भ में कौन-सा कथन असत्य है?",
       "e": "Which statement is false regarding the wind energy sector in India?",
       "o": [
-        "पवन ऊर्जा स्थापित क्षमता के मामले में भारत विश्व के शीर्ष चार देशों में शामिल है",
-        "भारत की कुल पवन ऊर्जा स्थापित क्षमता लगभग 400 GW है",
-        "जमीन से 100 मीटर की ऊँचाई पर सर्वाधिक पवन ऊर्जा संभाव्यता वाले राज्यों में गुजरात अग्रणी है",
-        "भारत अपने नवीकरणीय ऊर्जा लक्ष्यों के तहत पवन ऊर्जा का विस्तार कर रहा है"
+        "पवन ऊर्जा स्थापित क्षमता के मामले में भारत विश्व के शीर्ष चार देशों में शामिल है / India is among the top four countries of the world in installed wind energy capacity",
+        "भारत की कुल पवन ऊर्जा स्थापित क्षमता लगभग 400 GW है / India's total installed wind energy capacity is about 400 GW",
+        "जमीन से 100 मीटर की ऊँचाई पर सर्वाधिक पवन ऊर्जा संभाव्यता वाले राज्यों में गुजरात अग्रणी है / Gujarat leads among the States with the highest wind energy potential at a height of 100 metres above the ground",
+        "भारत अपने नवीकरणीय ऊर्जा लक्ष्यों के तहत पवन ऊर्जा का विस्तार कर रहा है / India is expanding wind energy under its renewable energy targets"
       ],
       "a": 1,
       "topic": "Indian Geography",
@@ -553,10 +553,10 @@
       "h": "क्वाड (QUAD) समूह के संदर्भ में निम्नलिखित में से कौन-सा कथन सही है?",
       "e": "Which of the following statements is true in reference to the QUAD group?",
       "o": [
-        "क्वाड 2022 शिखर सम्मेलन में हिंद-प्रशांत समुद्री कार्यक्षेत्र जागरूकता (IPMDA) पहल की घोषणा की गई",
-        "क्वाड नेताओं का पहला औपचारिक शिखर सम्मेलन 2017 में आयोजित हुआ था",
-        "क्वाड 2022 शिखर सम्मेलन पेरिस में आयोजित हुआ था",
-        "क्वाड में भारत, रूस, चीन और ब्राजील शामिल हैं"
+        "क्वाड 2022 शिखर सम्मेलन में हिंद-प्रशांत समुद्री कार्यक्षेत्र जागरूकता (IPMDA) पहल की घोषणा की गई / The Indo-Pacific Partnership for Maritime Domain Awareness (IPMDA) initiative was announced at the Quad 2022 summit",
+        "क्वाड नेताओं का पहला औपचारिक शिखर सम्मेलन 2017 में आयोजित हुआ था / The first formal summit of Quad leaders was held in 2017",
+        "क्वाड 2022 शिखर सम्मेलन पेरिस में आयोजित हुआ था / The Quad 2022 summit was held in Paris",
+        "क्वाड में भारत, रूस, चीन और ब्राजील शामिल हैं / The Quad includes India, Russia, China and Brazil"
       ],
       "a": 0,
       "topic": "Current Affairs & Schemes",
@@ -567,10 +567,10 @@
       "h": "चेन्नई में आयोजित 44वें शतरंज ओलंपियाड 2022 के संबंध में कौन-सा कथन सही है?",
       "e": "Which statement is true regarding the 44th Chess Olympiad 2022 held in Chennai?",
       "o": [
-        "ओपन वर्ग में 188 व महिला वर्ग में 162 टीमों के साथ भारत की कुल 6 टीमों ने भाग लिया और भारत ने दोनों वर्गों में कांस्य पदक जीता",
-        "भारत ने केवल पुरुष वर्ग में भाग लिया था",
-        "यह ओलंपियाड नई दिल्ली में आयोजित हुआ था",
-        "भारत को इस प्रतियोगिता में कोई पदक नहीं मिला था"
+        "ओपन वर्ग में 188 व महिला वर्ग में 162 टीमों के साथ भारत की कुल 6 टीमों ने भाग लिया और भारत ने दोनों वर्गों में कांस्य पदक जीता / India fielded a total of 6 teams, with 188 teams in the Open section and 162 in the Women's section, and won bronze medals in both sections",
+        "भारत ने केवल पुरुष वर्ग में भाग लिया था / India took part only in the men's section",
+        "यह ओलंपियाड नई दिल्ली में आयोजित हुआ था / This Olympiad was held in New Delhi",
+        "भारत को इस प्रतियोगिता में कोई पदक नहीं मिला था / India did not win any medal in this competition"
       ],
       "a": 0,
       "topic": "Current Affairs & Schemes",
@@ -581,10 +581,10 @@
       "h": "फीफा अंडर-17 महिला विश्व कप 2022 का फाइनल मुकाबला भारत के किस स्टेडियम में खेला गया था?",
       "e": "In which stadium of India was the final match of the FIFA U-17 Women's World Cup 2022 played?",
       "o": [
-        "कलिंगा स्टेडियम, भुवनेश्वर",
-        "पं. जवाहरलाल नेहरू स्टेडियम, मडगाँव",
-        "डी. वाई. पाटिल स्टेडियम, नवी मुंबई",
-        "सॉल्ट लेक स्टेडियम, कोलकाता"
+        "कलिंगा स्टेडियम, भुवनेश्वर / Kalinga Stadium, Bhubaneswar",
+        "पं. जवाहरलाल नेहरू स्टेडियम, मडगाँव / Pt. Jawaharlal Nehru Stadium, Margao",
+        "डी. वाई. पाटिल स्टेडियम, नवी मुंबई / D. Y. Patil Stadium, Navi Mumbai",
+        "सॉल्ट लेक स्टेडियम, कोलकाता / Salt Lake Stadium, Kolkata"
       ],
       "a": 2,
       "topic": "Current Affairs & Schemes",
@@ -595,10 +595,10 @@
       "h": "वर्ष 2022 के पद्म विभूषण पुरस्कारों के संबंध में कौन-सा कथन सही है?",
       "e": "Which statement is correct regarding the Padma Vibhushan Awards of 2022?",
       "o": [
-        "कुल चार विभूतियों को यह सम्मान दिया गया, जिनमें शास्त्रीय गायिका प्रभा अत्रे भी शामिल थीं",
-        "कुल दो लोगों को मरणोपरांत पद्म विभूषण दिया गया था",
-        "वर्ष 2022 में कुल दस लोगों को पद्म विभूषण मिला था",
-        "इस सूची में कोई भी महिला शामिल नहीं थी"
+        "कुल चार विभूतियों को यह सम्मान दिया गया, जिनमें शास्त्रीय गायिका प्रभा अत्रे भी शामिल थीं / A total of four personalities received this honour, including classical singer Prabha Atre",
+        "कुल दो लोगों को मरणोपरांत पद्म विभूषण दिया गया था / A total of two people were awarded the Padma Vibhushan posthumously",
+        "वर्ष 2022 में कुल दस लोगों को पद्म विभूषण मिला था / A total of ten people received the Padma Vibhushan in 2022",
+        "इस सूची में कोई भी महिला शामिल नहीं थी / No woman was included in this list"
       ],
       "a": 0,
       "topic": "Current Affairs & Schemes",
@@ -609,10 +609,10 @@
       "h": "वर्ष 2022 में उत्कृष्ट सेवा के लिए राष्ट्रपति पुलिस पदक (President's Police Medal for Distinguished Service) से किसे सम्मानित किया गया?",
       "e": "Who was awarded the President's Police Medal for Distinguished Service in 2022?",
       "o": [
-        "गुरमिंदर सिंह",
-        "मिलाप चंद",
-        "मोहसेन शहीदी",
-        "अतुल करवाल"
+        "गुरमिंदर सिंह / Gurminder Singh",
+        "मिलाप चंद / Milap Chand",
+        "मोहसेन शहीदी / Mohsen Shahedi",
+        "अतुल करवाल / Atul Karwal"
       ],
       "a": 2,
       "topic": "Current Affairs & Schemes",
@@ -637,10 +637,10 @@
       "h": "भारत ने G20 के किस वार्षिक शिखर सम्मेलन की मेजबानी की थी?",
       "e": "Which Annual Summit of the G20 was hosted by India?",
       "o": [
-        "17वाँ",
-        "18वाँ",
-        "19वाँ",
-        "16वाँ"
+        "17वाँ / 17th",
+        "18वाँ / 18th",
+        "19वाँ / 19th",
+        "16वाँ / 16th"
       ],
       "a": 1,
       "topic": "Current Affairs & Schemes",
@@ -651,10 +651,10 @@
       "h": "अंतरराष्ट्रीय बुकर पुरस्कार 2022 से किस भारतीय लेखिका को सम्मानित किया गया?",
       "e": "Which Indian author was awarded the International Booker Prize 2022?",
       "o": [
-        "फराह बशीर",
-        "नमिता गोखले",
-        "चित्रा दिवाकरुणी",
-        "गीतांजलि श्री"
+        "फराह बशीर / Farah Bashir",
+        "नमिता गोखले / Namita Gokhale",
+        "चित्रा दिवाकरुणी / Chitra Divakaruni",
+        "गीतांजलि श्री / Geetanjali Shree"
       ],
       "a": 3,
       "topic": "Current Affairs & Schemes",
@@ -665,10 +665,10 @@
       "h": "दिवंगत महारानी एलिजाबेथ द्वितीय के भारत प्रवास के संदर्भ में कौन-सा कथन सही नहीं है?",
       "e": "Which statement is not true regarding Late Queen Elizabeth II's visits to India?",
       "o": [
-        "उन्होंने अपने शासनकाल में केवल दो बार आधिकारिक रूप से भारत की यात्रा की",
-        "वे 1961 में भारत के गणतंत्र दिवस समारोह में मुख्य अतिथि रहीं",
-        "वे 1997 में भारत की स्वतंत्रता की 50वीं वर्षगाँठ के समारोह के दौरान भारत आई थीं",
-        "उन्होंने 1983 में भी भारत का आधिकारिक दौरा किया था"
+        "उन्होंने अपने शासनकाल में केवल दो बार आधिकारिक रूप से भारत की यात्रा की / She officially visited India only twice during her reign",
+        "वे 1961 में भारत के गणतंत्र दिवस समारोह में मुख्य अतिथि रहीं / She was the chief guest at India's Republic Day celebrations in 1961",
+        "वे 1997 में भारत की स्वतंत्रता की 50वीं वर्षगाँठ के समारोह के दौरान भारत आई थीं / She came to India in 1997 during the celebrations of the 50th anniversary of India's independence",
+        "उन्होंने 1983 में भी भारत का आधिकारिक दौरा किया था / She also paid an official visit to India in 1983"
       ],
       "a": 0,
       "topic": "Current Affairs & Schemes",
@@ -679,10 +679,10 @@
       "h": "प्रमुख केंद्रीय योजनाओं और उनके पूर्ण रूपों (Full Forms) का कौन-सा युग्म सही सुमेलित है?",
       "e": "Which pairing of major Central Government schemes and their full forms is correctly matched?",
       "o": [
-        "HRIDAY – हेरिटेज सिटी डेवलपमेंट एंड ऑगमेंटेशन योजना; SEHAT – सोशल एंडेवर फॉर हेल्थकेयर एंड टेलीमेडिसिन; AMRUT – अटल मिशन फॉर रिजुवेनेशन एंड अर्बन ट्रांसफॉर्मेशन",
-        "HRIDAY – ह्यूमन रिसोर्स डेवलपमेंट एंड यूथ योजना",
-        "AMRUT – एग्रीकल्चर मिशन फॉर रूरल एंड अर्बन ट्रांसपोर्ट",
-        "SEHAT – स्कीम फॉर एजुकेशन, हेल्थ एंड टेक्नोलॉजी"
+        "HRIDAY – हेरिटेज सिटी डेवलपमेंट एंड ऑगमेंटेशन योजना; SEHAT – सोशल एंडेवर फॉर हेल्थकेयर एंड टेलीमेडिसिन; AMRUT – अटल मिशन फॉर रिजुवेनेशन एंड अर्बन ट्रांसफॉर्मेशन / HRIDAY – Heritage City Development and Augmentation Yojana; SEHAT – Social Endeavour for Healthcare and Telemedicine; AMRUT – Atal Mission for Rejuvenation and Urban Transformation",
+        "HRIDAY – ह्यूमन रिसोर्स डेवलपमेंट एंड यूथ योजना / HRIDAY – Human Resource Development and Youth Yojana",
+        "AMRUT – एग्रीकल्चर मिशन फॉर रूरल एंड अर्बन ट्रांसपोर्ट / AMRUT – Agriculture Mission for Rural and Urban Transport",
+        "SEHAT – स्कीम फॉर एजुकेशन, हेल्थ एंड टेक्नोलॉजी / SEHAT – Scheme for Education, Health and Technology"
       ],
       "a": 0,
       "topic": "Current Affairs & Schemes",
@@ -693,10 +693,10 @@
       "h": "G20 समूह की संरचना और कार्यप्रणाली के संदर्भ में कौन-सा कथन सही है?",
       "e": "Which statement is correct regarding the structure and functioning of the G20 group?",
       "o": [
-        "G20 का स्थायी सचिवालय लंदन में स्थित है",
-        "अध्यक्षता के रोटेशन हेतु बने समूह-2 में भारत के साथ रूस, दक्षिण अफ्रीका और तुर्की शामिल हैं",
-        "G20 एक संधि-आधारित औपचारिक अंतरराष्ट्रीय न्यायालय है",
-        "भारत G20 का सदस्य नहीं है"
+        "G20 का स्थायी सचिवालय लंदन में स्थित है / The permanent secretariat of the G20 is located in London",
+        "अध्यक्षता के रोटेशन हेतु बने समूह-2 में भारत के साथ रूस, दक्षिण अफ्रीका और तुर्की शामिल हैं / In Group 2, formed for rotation of the presidency, Russia, South Africa and Turkey are included along with India",
+        "G20 एक संधि-आधारित औपचारिक अंतरराष्ट्रीय न्यायालय है / The G20 is a treaty-based formal international court",
+        "भारत G20 का सदस्य नहीं है / India is not a member of the G20"
       ],
       "a": 1,
       "topic": "Current Affairs & Schemes",
@@ -707,10 +707,10 @@
       "h": "छत्तीसगढ़िया ओलम्पिक 2022 के आयोजन के विभिन्न स्तरों और उनकी तिथियों का सही क्रम कौन-सा है?",
       "e": "Which option shows the correct schedule of different levels of Chhattisgarhiya Olympics 2022?",
       "o": [
-        "राजीव युवा मितान क्लब (6–11 अक्टूबर) -> जोन स्तर (15–20 अक्टूबर) -> विकासखंड स्तर (27 अक्टूबर–10 नवंबर) -> जिला स्तर (17–26 नवंबर 2022)",
-        "जिला स्तर (6–11 अक्टूबर) -> जोन स्तर (15–20 अक्टूबर) -> क्लब स्तर (27 अक्टूबर–10 नवंबर) -> विकासखंड स्तर (17–26 नवंबर)",
-        "क्लब स्तर (17–26 नवंबर) -> जिला स्तर (6–11 अक्टूबर) -> जोन स्तर (15–20 अक्टूबर) -> विकासखंड स्तर (27 अक्टूबर–10 नवंबर)",
-        "विकासखंड स्तर (6–11 अक्टूबर) -> क्लब स्तर (15–20 अक्टूबर) -> जिला स्तर (27 अक्टूबर–10 नवंबर) -> जोन स्तर (17–26 नवंबर)"
+        "राजीव युवा मितान क्लब (6–11 अक्टूबर) -> जोन स्तर (15–20 अक्टूबर) -> विकासखंड स्तर (27 अक्टूबर–10 नवंबर) -> जिला स्तर (17–26 नवंबर 2022) / Rajiv Yuva Mitan Club (6–11 October) -> Zone level (15–20 October) -> Block level (27 October–10 November) -> District level (17–26 November 2022)",
+        "जिला स्तर (6–11 अक्टूबर) -> जोन स्तर (15–20 अक्टूबर) -> क्लब स्तर (27 अक्टूबर–10 नवंबर) -> विकासखंड स्तर (17–26 नवंबर) / District level (6–11 October) -> Zone level (15–20 October) -> Club level (27 October–10 November) -> Block level (17–26 November)",
+        "क्लब स्तर (17–26 नवंबर) -> जिला स्तर (6–11 अक्टूबर) -> जोन स्तर (15–20 अक्टूबर) -> विकासखंड स्तर (27 अक्टूबर–10 नवंबर) / Club level (17–26 November) -> District level (6–11 October) -> Zone level (15–20 October) -> Block level (27 October–10 November)",
+        "विकासखंड स्तर (6–11 अक्टूबर) -> क्लब स्तर (15–20 अक्टूबर) -> जिला स्तर (27 अक्टूबर–10 नवंबर) -> जोन स्तर (17–26 नवंबर) / Block level (6–11 October) -> Club level (15–20 October) -> District level (27 October–10 November) -> Zone level (17–26 November)"
       ],
       "a": 0,
       "topic": "Chhattisgarh Economy & Schemes",
@@ -721,10 +721,10 @@
       "h": "छत्तीसगढ़िया ओलम्पिक 2022 के खेल नियमों के संबंध में कौन-सा कथन सही है?",
       "e": "Which statement is true regarding the sports rules of Chhattisgarhiya Olympics 2022?",
       "o": [
-        "इसमें कुल 14 पारंपरिक खेल शामिल थे, गिल्ली की लंबाई 10.5 सेमी थी, दो निर्णायक 'सुसीरिया' कहलाते थे और बिल्लस भी शामिल था",
-        "इसमें कुल 25 आधुनिक ओलम्पिक खेल शामिल थे",
-        "गिल्ली-डंडा खेल में कोई निर्णायक नहीं होता था",
-        "बिल्लस खेल को इस आयोजन से बाहर रखा गया था"
+        "इसमें कुल 14 पारंपरिक खेल शामिल थे, गिल्ली की लंबाई 10.5 सेमी थी, दो निर्णायक 'सुसीरिया' कहलाते थे और बिल्लस भी शामिल था / It included a total of 14 traditional games, the length of the gilli was 10.5 cm, the two umpires were called 'Susiriya', and Billas was also included",
+        "इसमें कुल 25 आधुनिक ओलम्पिक खेल शामिल थे / It included a total of 25 modern Olympic sports",
+        "गिल्ली-डंडा खेल में कोई निर्णायक नहीं होता था / There was no umpire in the game of gilli-danda",
+        "बिल्लस खेल को इस आयोजन से बाहर रखा गया था / The game of Billas was kept out of this event"
       ],
       "a": 0,
       "topic": "Chhattisgarh History & Culture",
@@ -735,10 +735,10 @@
       "h": "रायपुर में आयोजित राष्ट्रीय आदिवासी नृत्य महोत्सव 2022 में विदेशी प्रतिभागी देशों के संदर्भ में क्या सही है?",
       "e": "What is true regarding the participating foreign countries in the National Tribal Dance Festival 2022 held in Raipur?",
       "o": [
-        "इसमें 10 देशों (टोगो, मोजाम्बिक, मंगोलिया, रवांडा, सर्बिया, इंडोनेशिया, मालदीव, न्यूजीलैंड, रूस, मिस्र) के कलाकारों ने भाग लिया",
-        "इसमें केवल सार्क देशों ने भाग लिया था",
-        "इसमें 25 देशों के कलाकार आए थे",
-        "इसमें किसी भी अफ्रीकी देश ने भाग नहीं लिया था"
+        "इसमें 10 देशों (टोगो, मोजाम्बिक, मंगोलिया, रवांडा, सर्बिया, इंडोनेशिया, मालदीव, न्यूजीलैंड, रूस, मिस्र) के कलाकारों ने भाग लिया / Artists from 10 countries (Togo, Mozambique, Mongolia, Rwanda, Serbia, Indonesia, Maldives, New Zealand, Russia, Egypt) took part in it",
+        "इसमें केवल सार्क देशों ने भाग लिया था / Only SAARC countries took part in it",
+        "इसमें 25 देशों के कलाकार आए थे / Artists from 25 countries came for it",
+        "इसमें किसी भी अफ्रीकी देश ने भाग नहीं लिया था / No African country took part in it"
       ],
       "a": 0,
       "topic": "Chhattisgarh History & Culture",
@@ -749,10 +749,10 @@
       "h": "जनजातीय लोकनृत्यों और उनके संबंधित राज्यों का सही मिलान चुनिए।",
       "e": "Select the correct match between tribal folk dances and their respective States/UTs.",
       "o": [
-        "चेराव (चिराग) – मिजोरम, हारुल (हारुन) – उत्तराखंड, डोलू कुनिथा – कर्नाटक, लावा – लक्षद्वीप",
-        "चेराव – लक्षद्वीप, हारुल – कर्नाटक, डोलू कुनिथा – उत्तराखंड, लावा – मिजोरम",
-        "चेराव – उत्तराखंड, हारुल – मिजोरम, डोलू कुनिथा – लक्षद्वीप, लावा – कर्नाटक",
-        "चेराव – कर्नाटक, हारुल – लक्षद्वीप, डोलू कुनिथा – मिजोरम, लावा – उत्तराखंड"
+        "चेराव (चिराग) – मिजोरम, हारुल (हारुन) – उत्तराखंड, डोलू कुनिथा – कर्नाटक, लावा – लक्षद्वीप / Cheraw (Chirag) – Mizoram, Harul (Harun) – Uttarakhand, Dollu Kunitha – Karnataka, Lava – Lakshadweep",
+        "चेराव – लक्षद्वीप, हारुल – कर्नाटक, डोलू कुनिथा – उत्तराखंड, लावा – मिजोरम / Cheraw – Lakshadweep, Harul – Karnataka, Dollu Kunitha – Uttarakhand, Lava – Mizoram",
+        "चेराव – उत्तराखंड, हारुल – मिजोरम, डोलू कुनिथा – लक्षद्वीप, लावा – कर्नाटक / Cheraw – Uttarakhand, Harul – Mizoram, Dollu Kunitha – Lakshadweep, Lava – Karnataka",
+        "चेराव – कर्नाटक, हारुल – लक्षद्वीप, डोलू कुनिथा – मिजोरम, लावा – उत्तराखंड / Cheraw – Karnataka, Harul – Lakshadweep, Dollu Kunitha – Mizoram, Lava – Uttarakhand"
       ],
       "a": 0,
       "topic": "Indian History & Culture",
@@ -763,10 +763,10 @@
       "h": "मुख्यमंत्री भेंट-मुलाकात कार्यक्रम के दौरान डोंगरगढ़ प्रवास में किस समुदाय को अनुसूचित जनजाति (ST) में शामिल करने संबंधी घोषणा की गई थी?",
       "e": "During the Mukhyamantri Bhent-Mulaqat visit to Dongargarh, inclusion of which community in the Scheduled Tribes list was announced?",
       "o": [
-        "मरार",
-        "पारधी",
-        "गोंड",
-        "संथाल"
+        "मरार / Marar",
+        "पारधी / Pardhi",
+        "गोंड / Gond",
+        "संथाल / Santhal"
       ],
       "a": 1,
       "topic": "Chhattisgarh Polity & Administration",
@@ -791,10 +791,10 @@
       "h": "राजनांदगांव विधानसभा क्षेत्र में मुख्यमंत्री भेंट-मुलाकात कार्यक्रम किस तिथि को आयोजित किया गया था?",
       "e": "On which date was the Chief Minister's Bhent-Mulaqat programme organized in Rajnandgaon Assembly Constituency?",
       "o": [
-        "20 नवंबर 2022",
-        "21 नवंबर 2022",
-        "22 नवंबर 2022",
-        "24 नवंबर 2022"
+        "20 नवंबर 2022 / 20 November 2022",
+        "21 नवंबर 2022 / 21 November 2022",
+        "22 नवंबर 2022 / 22 November 2022",
+        "24 नवंबर 2022 / 24 November 2022"
       ],
       "a": 2,
       "topic": "Chhattisgarh Polity & Administration",
@@ -805,10 +805,10 @@
       "h": "पूर्व RBI गवर्नर रघुराम राजन ने वर्ष 2022 में छत्तीसगढ़ के किस गौठान का भ्रमण किया था?",
       "e": "Which Gauthan in Chhattisgarh was visited by former RBI Governor Raghuram Rajan in 2022?",
       "o": [
-        "लोहरसी",
-        "थनौद",
-        "नवागाँव (ल)",
-        "चिरमी"
+        "लोहरसी / Loharsi",
+        "थनौद / Thanaud",
+        "नवागाँव (ल) / Nawagaon (L)",
+        "चिरमी / Chirmi"
       ],
       "a": 2,
       "topic": "Chhattisgarh Economy & Schemes",
@@ -819,10 +819,10 @@
       "h": "छत्तीसगढ़ राज्योत्सव 2022 में प्रदान किए गए राज्य अलंकरण पुरस्कारों का सही सुमेल चुनिए।",
       "e": "Select the correct match of State Honours (Rajya Alankaran) conferred during Chhattisgarh Rajyotsava 2022.",
       "o": [
-        "पं. लखनलाल मिश्र सम्मान – लक्ष्मी प्रसाद जायसवाल, गुण्डाधुर सम्मान – अमितेश मिश्र, गुरु घासीदास सम्मान – खेमचंद भारती, ठाकुर प्यारेलाल सम्मान – अशोक अग्रवाल",
-        "पं. लखनलाल मिश्र सम्मान – अमितेश मिश्र, गुण्डाधुर सम्मान – खेमचंद भारती, गुरु घासीदास सम्मान – अशोक अग्रवाल, ठाकुर प्यारेलाल सम्मान – लक्ष्मी प्रसाद जायसवाल",
-        "पं. लखनलाल मिश्र सम्मान – अशोक अग्रवाल, गुण्डाधुर सम्मान – लक्ष्मी प्रसाद जायसवाल, गुरु घासीदास सम्मान – खेमचंद भारती, ठाकुर प्यारेलाल सम्मान – अमितेश मिश्र",
-        "पं. लखनलाल मिश्र सम्मान – खेमचंद भारती, गुण्डाधुर सम्मान – अमितेश मिश्र, गुरु घासीदास सम्मान – लक्ष्मी प्रसाद जायसवाल, ठाकुर प्यारेलाल सम्मान – अशोक अग्रवाल"
+        "पं. लखनलाल मिश्र सम्मान – लक्ष्मी प्रसाद जायसवाल, गुण्डाधुर सम्मान – अमितेश मिश्र, गुरु घासीदास सम्मान – खेमचंद भारती, ठाकुर प्यारेलाल सम्मान – अशोक अग्रवाल / Pt. Lakhanlal Mishra Samman – Laxmi Prasad Jaiswal, Gundadhur Samman – Amitesh Mishra, Guru Ghasidas Samman – Khemchand Bharti, Thakur Pyarelal Samman – Ashok Agrawal",
+        "पं. लखनलाल मिश्र सम्मान – अमितेश मिश्र, गुण्डाधुर सम्मान – खेमचंद भारती, गुरु घासीदास सम्मान – अशोक अग्रवाल, ठाकुर प्यारेलाल सम्मान – लक्ष्मी प्रसाद जायसवाल / Pt. Lakhanlal Mishra Samman – Amitesh Mishra, Gundadhur Samman – Khemchand Bharti, Guru Ghasidas Samman – Ashok Agrawal, Thakur Pyarelal Samman – Laxmi Prasad Jaiswal",
+        "पं. लखनलाल मिश्र सम्मान – अशोक अग्रवाल, गुण्डाधुर सम्मान – लक्ष्मी प्रसाद जायसवाल, गुरु घासीदास सम्मान – खेमचंद भारती, ठाकुर प्यारेलाल सम्मान – अमितेश मिश्र / Pt. Lakhanlal Mishra Samman – Ashok Agrawal, Gundadhur Samman – Laxmi Prasad Jaiswal, Guru Ghasidas Samman – Khemchand Bharti, Thakur Pyarelal Samman – Amitesh Mishra",
+        "पं. लखनलाल मिश्र सम्मान – खेमचंद भारती, गुण्डाधुर सम्मान – अमितेश मिश्र, गुरु घासीदास सम्मान – लक्ष्मी प्रसाद जायसवाल, ठाकुर प्यारेलाल सम्मान – अशोक अग्रवाल / Pt. Lakhanlal Mishra Samman – Khemchand Bharti, Gundadhur Samman – Amitesh Mishra, Guru Ghasidas Samman – Laxmi Prasad Jaiswal, Thakur Pyarelal Samman – Ashok Agrawal"
       ],
       "a": 0,
       "topic": "Current Affairs & Schemes",
@@ -833,10 +833,10 @@
       "h": "छत्तीसगढ़ बजट 2022 के अनुसार वर्ष 2021-22 में प्रचलित भावों पर GSDP के क्षेत्रवार घटकों का सही मिलान क्या है?",
       "e": "As per Chhattisgarh Budget 2022, what is the correct match for sector-wise components of GSDP at current prices for 2021-22?",
       "o": [
-        "कृषि – 20%, उत्पादन कर एवं सब्सिडी अंतर – 7%, सेवा – 33%, उद्योग – 40%",
-        "कृषि – 40%, उत्पादन कर एवं सब्सिडी अंतर – 7%, सेवा – 20%, उद्योग – 33%",
-        "कृषि – 33%, उत्पादन कर एवं सब्सिडी अंतर – 20%, सेवा – 40%, उद्योग – 7%",
-        "कृषि – 20%, उत्पादन कर एवं सब्सिडी अंतर – 33%, सेवा – 7%, उद्योग – 40%"
+        "कृषि – 20%, उत्पादन कर एवं सब्सिडी अंतर – 7%, सेवा – 33%, उद्योग – 40% / Agriculture – 20%, Difference of product tax and subsidy – 7%, Services – 33%, Industry – 40%",
+        "कृषि – 40%, उत्पादन कर एवं सब्सिडी अंतर – 7%, सेवा – 20%, उद्योग – 33% / Agriculture – 40%, Difference of product tax and subsidy – 7%, Services – 20%, Industry – 33%",
+        "कृषि – 33%, उत्पादन कर एवं सब्सिडी अंतर – 20%, सेवा – 40%, उद्योग – 7% / Agriculture – 33%, Difference of product tax and subsidy – 20%, Services – 40%, Industry – 7%",
+        "कृषि – 20%, उत्पादन कर एवं सब्सिडी अंतर – 33%, सेवा – 7%, उद्योग – 40% / Agriculture – 20%, Difference of product tax and subsidy – 33%, Services – 7%, Industry – 40%"
       ],
       "a": 0,
       "topic": "Chhattisgarh Economy & Schemes",
@@ -847,10 +847,10 @@
       "h": "सूचना प्रौद्योगिकी अधिनियम, 2000 (IT Act, 2000) की ई-गवर्नेंस संबंधी धाराओं का सही मिलान चुनिए।",
       "e": "Select the correct match of provisions of the Information Technology Act, 2000 related to e-Governance.",
       "o": [
-        "इलेक्ट्रॉनिक रिकॉर्ड की कानूनी मान्यता – धारा 4, इलेक्ट्रॉनिक हस्ताक्षर की कानूनी मान्यता – धारा 5, सरकारी एजेंसियों में उपयोग – धारा 6, इलेक्ट्रॉनिक राजपत्र प्रकाशन – धारा 8",
-        "इलेक्ट्रॉनिक रिकॉर्ड – धारा 5, इलेक्ट्रॉनिक हस्ताक्षर – धारा 4, सरकारी एजेंसियों में उपयोग – धारा 8, इलेक्ट्रॉनिक राजपत्र – धारा 6",
-        "इलेक्ट्रॉनिक रिकॉर्ड – धारा 8, इलेक्ट्रॉनिक हस्ताक्षर – धारा 6, सरकारी एजेंसियों में उपयोग – धारा 5, इलेक्ट्रॉनिक राजपत्र – धारा 4",
-        "इलेक्ट्रॉनिक रिकॉर्ड – धारा 6, इलेक्ट्रॉनिक हस्ताक्षर – धारा 8, सरकारी एजेंसियों में उपयोग – धारा 4, इलेक्ट्रॉनिक राजपत्र – धारा 5"
+        "इलेक्ट्रॉनिक रिकॉर्ड की कानूनी मान्यता – धारा 4, इलेक्ट्रॉनिक हस्ताक्षर की कानूनी मान्यता – धारा 5, सरकारी एजेंसियों में उपयोग – धारा 6, इलेक्ट्रॉनिक राजपत्र प्रकाशन – धारा 8 / Legal recognition of electronic records – Section 4, Legal recognition of electronic signatures – Section 5, Use in government agencies – Section 6, Publication in Electronic Gazette – Section 8",
+        "इलेक्ट्रॉनिक रिकॉर्ड – धारा 5, इलेक्ट्रॉनिक हस्ताक्षर – धारा 4, सरकारी एजेंसियों में उपयोग – धारा 8, इलेक्ट्रॉनिक राजपत्र – धारा 6 / Electronic records – Section 5, Electronic signatures – Section 4, Use in government agencies – Section 8, Electronic Gazette – Section 6",
+        "इलेक्ट्रॉनिक रिकॉर्ड – धारा 8, इलेक्ट्रॉनिक हस्ताक्षर – धारा 6, सरकारी एजेंसियों में उपयोग – धारा 5, इलेक्ट्रॉनिक राजपत्र – धारा 4 / Electronic records – Section 8, Electronic signatures – Section 6, Use in government agencies – Section 5, Electronic Gazette – Section 4",
+        "इलेक्ट्रॉनिक रिकॉर्ड – धारा 6, इलेक्ट्रॉनिक हस्ताक्षर – धारा 8, सरकारी एजेंसियों में उपयोग – धारा 4, इलेक्ट्रॉनिक राजपत्र – धारा 5 / Electronic records – Section 6, Electronic signatures – Section 8, Use in government agencies – Section 4, Electronic Gazette – Section 5"
       ],
       "a": 0,
       "topic": "Indian Polity",
@@ -861,10 +861,10 @@
       "h": "ई-गवर्नेंस मॉडल में 'G2C' का पूर्ण रूप क्या होता है?",
       "e": "What does 'G2C' stand for in e-Governance?",
       "o": [
-        "Government to Consumer",
-        "Government to Citizen",
-        "Government to Customer",
-        "Government to Corporate"
+        "गवर्नमेंट टू कंज्यूमर / Government to Consumer",
+        "गवर्नमेंट टू सिटिजन / Government to Citizen",
+        "गवर्नमेंट टू कस्टमर / Government to Customer",
+        "गवर्नमेंट टू कॉर्पोरेट / Government to Corporate"
       ],
       "a": 1,
       "topic": "Indian Polity",
@@ -875,10 +875,10 @@
       "h": "छत्तीसगढ़ में राष्ट्रीय ई-गवर्नेंस योजना (NeGP) के अंतर्गत निम्नलिखित में से कौन-सी परियोजनाएँ संचालित हैं?",
       "e": "Which of the following projects operate under the National e-Governance Plan (NeGP) in Chhattisgarh?",
       "o": [
-        "स्टेट वाइड एरिया नेटवर्क (SWAN), सिटिजन कॉन्टैक्ट सेंटर, कैपेसिटी बिल्डिंग और एग्रीसनेट एवं PDS सभी",
-        "केवल स्टेट वाइड एरिया नेटवर्क (SWAN)",
-        "केवल एग्रीसनेट और PDS",
-        "इनमें से कोई नहीं"
+        "स्टेट वाइड एरिया नेटवर्क (SWAN), सिटिजन कॉन्टैक्ट सेंटर, कैपेसिटी बिल्डिंग और एग्रीसनेट एवं PDS सभी / All of these: State Wide Area Network (SWAN), Citizen Contact Centre, Capacity Building, and AGRISNET and PDS",
+        "केवल स्टेट वाइड एरिया नेटवर्क (SWAN) / Only State Wide Area Network (SWAN)",
+        "केवल एग्रीसनेट और PDS / Only AGRISNET and PDS",
+        "इनमें से कोई नहीं / None of these"
       ],
       "a": 0,
       "topic": "Chhattisgarh Polity & Administration",
@@ -889,10 +889,10 @@
       "h": "छत्तीसगढ़ में घोषित पांचवीं अनुसूची के अनुसूचित क्षेत्रों के संदर्भ में कौन-सा जिला सम्पूर्ण रूप से अनुसूचित जिला नहीं है?",
       "e": "With reference to declared Scheduled Areas in Chhattisgarh, which of the following districts is not covered in its entirety as a Scheduled District?",
       "o": [
-        "सरगुजा",
-        "कोरबा",
-        "रायगढ़",
-        "जशपुर"
+        "सरगुजा / Surguja",
+        "कोरबा / Korba",
+        "रायगढ़ / Raigarh",
+        "जशपुर / Jashpur"
       ],
       "a": 2,
       "topic": "Chhattisgarh Polity & Administration",
@@ -903,10 +903,10 @@
       "h": "छत्तीसगढ़ के प्रमुख संस्थानों/आयोगों और उनकी स्थापना/उद्घाटन वर्षों का सही मिलान चुनिए।",
       "e": "Select the correct match of institutions/commissions of Chhattisgarh with their establishment/inauguration years.",
       "o": [
-        "ठाकुर प्यारेलाल ग्रामीण विकास संस्थान उद्घाटन – 2005, राज्य अल्पसंख्यक आयोग गठन – 2001, आदिम जाति अनुसंधान एवं प्रशिक्षण संस्थान – 2004, राज्य उर्दू अकादमी अधिसूचना – 2003",
-        "ठाकुर प्यारेलाल संस्थान – 2001, अल्पसंख्यक आयोग – 2005, आदिम जाति संस्थान – 2003, उर्दू अकादमी – 2004",
-        "ठाकुर प्यारेलाल संस्थान – 2003, अल्पसंख्यक आयोग – 2004, आदिम जाति संस्थान – 2001, उर्दू अकादमी – 2005",
-        "ठाकुर प्यारेलाल संस्थान – 2004, अल्पसंख्यक आयोग – 2003, आदिम जाति संस्थान – 2005, उर्दू अकादमी – 2001"
+        "ठाकुर प्यारेलाल ग्रामीण विकास संस्थान उद्घाटन – 2005, राज्य अल्पसंख्यक आयोग गठन – 2001, आदिम जाति अनुसंधान एवं प्रशिक्षण संस्थान – 2004, राज्य उर्दू अकादमी अधिसूचना – 2003 / Inauguration of Thakur Pyarelal Institute of Rural Development – 2005, Formation of State Minorities Commission – 2001, Tribal Research and Training Institute – 2004, Notification of State Urdu Academy – 2003",
+        "ठाकुर प्यारेलाल संस्थान – 2001, अल्पसंख्यक आयोग – 2005, आदिम जाति संस्थान – 2003, उर्दू अकादमी – 2004 / Thakur Pyarelal Institute – 2001, Minorities Commission – 2005, Tribal Institute – 2003, Urdu Academy – 2004",
+        "ठाकुर प्यारेलाल संस्थान – 2003, अल्पसंख्यक आयोग – 2004, आदिम जाति संस्थान – 2001, उर्दू अकादमी – 2005 / Thakur Pyarelal Institute – 2003, Minorities Commission – 2004, Tribal Institute – 2001, Urdu Academy – 2005",
+        "ठाकुर प्यारेलाल संस्थान – 2004, अल्पसंख्यक आयोग – 2003, आदिम जाति संस्थान – 2005, उर्दू अकादमी – 2001 / Thakur Pyarelal Institute – 2004, Minorities Commission – 2003, Tribal Institute – 2005, Urdu Academy – 2001"
       ],
       "a": 0,
       "topic": "Chhattisgarh Polity & Administration",
@@ -917,10 +917,10 @@
       "h": "ब्रिटिश नियंत्रण काल के दौरान ब्रिटिश अधीक्षक कैप्टन सैंडिस ने निम्नलिखित में से किस ताहुतदारी का निर्माण किया था?",
       "e": "During the period of British control, which of the following Tahutdaris was formed by British Superintendent Captain Sandis?",
       "o": [
-        "संजारी",
-        "सिरपुर",
-        "सिमगा",
-        "लवन"
+        "संजारी / Sanjari",
+        "सिरपुर / Sirpur",
+        "सिमगा / Simga",
+        "लवन / Lawan"
       ],
       "a": 0,
       "topic": "Chhattisgarh History & Culture",
@@ -931,10 +931,10 @@
       "h": "छत्तीसगढ़ पंचायत राज अधिनियम के अनुसार जिला पंचायत के गठन में कौन शामिल नहीं होता है?",
       "e": "According to the Chhattisgarh Panchayat Raj Act, who is not included in the composition of a Zila Panchayat?",
       "o": [
-        "निर्वाचन क्षेत्रों से प्रत्यक्ष निर्वाचित सदस्य",
-        "लोकसभा के ऐसे सदस्य जिनका निर्वाचन क्षेत्र पूर्णतः या अंशतः जिले में आता है (पूर्णतः नगरीय क्षेत्र को छोड़कर)",
-        "छत्तीसगढ़ से निर्वाचित राज्यसभा के सदस्य जिनका नाम जिले की ग्राम पंचायत मतदाता सूची में दर्ज है",
-        "ऐसे सांसद और विधायक जिनका निर्वाचन क्षेत्र पूर्णतः नगरीय क्षेत्र में पड़ता है"
+        "निर्वाचन क्षेत्रों से प्रत्यक्ष निर्वाचित सदस्य / Members directly elected from the constituencies",
+        "लोकसभा के ऐसे सदस्य जिनका निर्वाचन क्षेत्र पूर्णतः या अंशतः जिले में आता है (पूर्णतः नगरीय क्षेत्र को छोड़कर) / Members of the Lok Sabha whose constituency falls wholly or partly in the district (excluding wholly urban areas)",
+        "छत्तीसगढ़ से निर्वाचित राज्यसभा के सदस्य जिनका नाम जिले की ग्राम पंचायत मतदाता सूची में दर्ज है / Rajya Sabha members elected from Chhattisgarh whose name is in the Gram Panchayat voter list of the district",
+        "ऐसे सांसद और विधायक जिनका निर्वाचन क्षेत्र पूर्णतः नगरीय क्षेत्र में पड़ता है / MPs and MLAs whose constituency falls wholly in an urban area"
       ],
       "a": 3,
       "topic": "Chhattisgarh Polity & Administration",
@@ -945,10 +945,10 @@
       "h": "जनजातीय विकास प्रशासन में परिवर्तित क्षेत्र विकास दृष्टिकोण (MADA) के अंतर्गत छत्तीसगढ़ के कौन-से क्षेत्र शामिल हैं?",
       "e": "Under Tribal Development Administration, which areas of Chhattisgarh are included in MADA (Modified Area Development Approach) pockets?",
       "o": [
-        "नचनिया, कवर्धा और गौरेला",
-        "केवल बलौदाबाजार",
-        "केवल रायपुर और दुर्ग",
-        "केवल भिलाई और धमतरी"
+        "नचनिया, कवर्धा और गौरेला / Nachaniya, Kawardha and Gaurela",
+        "केवल बलौदाबाजार / Only Balodabazar",
+        "केवल रायपुर और दुर्ग / Only Raipur and Durg",
+        "केवल भिलाई और धमतरी / Only Bhilai and Dhamtari"
       ],
       "a": 0,
       "topic": "Chhattisgarh Geography",
@@ -959,10 +959,10 @@
       "h": "जनगणना 2011 के अनुसार छत्तीसगढ़ राज्य का लगभग कितना क्षेत्रफल आदिवासी उपयोजना (Tribal Sub-Plan) क्षेत्र के अंतर्गत आता है?",
       "e": "According to Census 2011, approximately how much geographical area of Chhattisgarh falls under the Tribal Sub-Plan (TSP) area?",
       "o": [
-        "78,000 वर्ग किमी",
-        "88,000 वर्ग किमी",
-        "98,000 वर्ग किमी",
-        "1,08,000 वर्ग किमी"
+        "78,000 वर्ग किमी / 78,000 sq km",
+        "88,000 वर्ग किमी / 88,000 sq km",
+        "98,000 वर्ग किमी / 98,000 sq km",
+        "1,08,000 वर्ग किमी / 1,08,000 sq km"
       ],
       "a": 1,
       "topic": "Chhattisgarh Geography",
@@ -973,10 +973,10 @@
       "h": "मनेन्द्रगढ़-चिरमिरी-भरतपुर (MCB) जिला छत्तीसगढ़ राज्य की किस दिशा में स्थित है?",
       "e": "In which direction of Chhattisgarh State is the Manendragarh-Chirmiri-Bharatpur (MCB) district located?",
       "o": [
-        "दक्षिण-पूर्व",
-        "पश्चिम",
-        "उत्तर-पश्चिम",
-        "दक्षिण"
+        "दक्षिण-पूर्व / South-East",
+        "पश्चिम / West",
+        "उत्तर-पश्चिम / North-West",
+        "दक्षिण / South"
       ],
       "a": 2,
       "topic": "Chhattisgarh Geography",
@@ -987,10 +987,10 @@
       "h": "छत्तीसगढ़ की रिहन्द और मांड नदियों के उद्गम क्षेत्र से जुड़ा सही विकल्प कौन-सा है?",
       "e": "Which option correctly identifies the origin region of the Rihand and Mand rivers of Chhattisgarh?",
       "o": [
-        "चिल्फी घाटी",
-        "मैकल श्रेणी",
-        "मैनपाट पठार क्षेत्र",
-        "बैलाडीला पहाड़ियाँ"
+        "चिल्फी घाटी / Chilfi Valley",
+        "मैकल श्रेणी / Maikal Range",
+        "मैनपाट पठार क्षेत्र / Mainpat plateau region",
+        "बैलाडीला पहाड़ियाँ / Bailadila hills"
       ],
       "a": 2,
       "topic": "Chhattisgarh Geography",
@@ -1001,10 +1001,10 @@
       "h": "शिवलिंग की आकृति के लिए प्रसिद्ध 'मधेश्वर पहाड़' छत्तीसगढ़ के किस जिले में स्थित है?",
       "e": "In which district of Chhattisgarh is 'Madheshwar Pahad', known for its Shivalinga-like formation, located?",
       "o": [
-        "सूरजपुर",
-        "जशपुर",
-        "सरगुजा",
-        "कांकेर"
+        "सूरजपुर / Surajpur",
+        "जशपुर / Jashpur",
+        "सरगुजा / Surguja",
+        "कांकेर / Kanker"
       ],
       "a": 1,
       "topic": "Chhattisgarh Geography",
@@ -1015,10 +1015,10 @@
       "h": "छत्तीसगढ़ में टिन अयस्क (कैसिटराइट) के प्रमुख संचित भंडार किस भौगोलिक क्षेत्र में पाए जाते हैं?",
       "e": "In which geographical region of Chhattisgarh are the major tin ore (cassiterite) reserves found?",
       "o": [
-        "मैनपाट",
-        "मैकल श्रेणी",
-        "दण्डकारण्य क्षेत्र",
-        "महानदी बेसिन"
+        "मैनपाट / Mainpat",
+        "मैकल श्रेणी / Maikal Range",
+        "दण्डकारण्य क्षेत्र / Dandakaranya region",
+        "महानदी बेसिन / Mahanadi basin"
       ],
       "a": 2,
       "topic": "Chhattisgarh Geography",
@@ -1029,10 +1029,10 @@
       "h": "छत्तीसगढ़ के अति निम्न सिंचित जिलों के समूह में कौन-से जिले शामिल हैं?",
       "e": "Which group of districts falls under the very low irrigated districts category in Chhattisgarh?",
       "o": [
-        "दुर्ग, बालोद, बलौदाबाजार",
-        "सरगुजा, कोरबा, सुकमा",
-        "बीजापुर, मुंगेली, महासमुंद",
-        "नारायणपुर, बिलासपुर, गरियाबंद"
+        "दुर्ग, बालोद, बलौदाबाजार / Durg, Balod, Balodabazar",
+        "सरगुजा, कोरबा, सुकमा / Surguja, Korba, Sukma",
+        "बीजापुर, मुंगेली, महासमुंद / Bijapur, Mungeli, Mahasamund",
+        "नारायणपुर, बिलासपुर, गरियाबंद / Narayanpur, Bilaspur, Gariaband"
       ],
       "a": 1,
       "topic": "Chhattisgarh Geography",
@@ -1043,10 +1043,10 @@
       "h": "मड़वा ताप विद्युत संयंत्र (अटल बिहारी वाजपेयी ताप विद्युत गृह) छत्तीसगढ़ के किस जिले में स्थापित किया गया है?",
       "e": "In which district of Chhattisgarh was the Marwa Thermal Power Plant established?",
       "o": [
-        "कवर्धा",
-        "जांजगीर-चांपा",
-        "कोरबा",
-        "सरगुजा"
+        "कवर्धा / Kawardha",
+        "जांजगीर-चांपा / Janjgir-Champa",
+        "कोरबा / Korba",
+        "सरगुजा / Surguja"
       ],
       "a": 1,
       "topic": "Chhattisgarh Economy & Schemes",
@@ -1057,10 +1057,10 @@
       "h": "दण्डकारण्य के दंतेवाड़ा एवं कोण्डागाँव जिलों में सर्वाधिक लिंगानुपात होने के प्रमुख जनसांख्यिकीय कारण क्या हैं?",
       "e": "What are the primary demographic reasons for the highest sex ratio in Dantewada and Kondagaon districts of Dandakaranya?",
       "o": [
-        "पुरुष मृत्युदर अपेक्षाकृत अधिक होना तथा जनजातीय समाज में कन्या भ्रूणहत्या का अभाव",
-        "शहरीकरण का अत्यधिक उच्च स्तर",
-        "बाहरी राज्यों से महिलाओं का बड़े पैमाने पर प्रवासन",
-        "केवल औद्योगिक विकास"
+        "पुरुष मृत्युदर अपेक्षाकृत अधिक होना तथा जनजातीय समाज में कन्या भ्रूणहत्या का अभाव / Relatively higher male mortality and absence of female foeticide in tribal society",
+        "शहरीकरण का अत्यधिक उच्च स्तर / Very high level of urbanisation",
+        "बाहरी राज्यों से महिलाओं का बड़े पैमाने पर प्रवासन / Large-scale migration of women from other States",
+        "केवल औद्योगिक विकास / Only industrial development"
       ],
       "a": 0,
       "topic": "Chhattisgarh Geography",
@@ -1071,10 +1071,10 @@
       "h": "सीतानदी अभयारण्य क्षेत्र में किस वृक्ष प्रजाति की सर्वाधिक बहुलता पाई जाती है?",
       "e": "Which tree species is found in abundance in the Sitanadi sanctuary region?",
       "o": [
-        "बाँस",
-        "सागौन",
-        "महुआ",
-        "साल (सरई)"
+        "बाँस / Bamboo",
+        "सागौन / Teak",
+        "महुआ / Mahua",
+        "साल (सरई) / Sal (Sarai)"
       ],
       "a": 3,
       "topic": "Chhattisgarh Geography",
@@ -1085,10 +1085,10 @@
       "h": "छत्तीसगढ़ आर्थिक सर्वेक्षण 2021-22 के अनुसार वर्ष 2021-22 में स्थिर मूल्यों पर अर्थव्यवस्था के किस क्षेत्र में सर्वाधिक वृद्धि दर दर्ज की गई?",
       "e": "According to Chhattisgarh Economic Survey 2021-22, which sector recorded the highest growth rate in 2021-22 at constant prices?",
       "o": [
-        "खनन एवं उत्खनन",
-        "निर्माण (Construction)",
-        "विनिर्माण",
-        "भण्डारण"
+        "खनन एवं उत्खनन / Mining and quarrying",
+        "निर्माण (Construction) / Construction",
+        "विनिर्माण / Manufacturing",
+        "भण्डारण / Storage"
       ],
       "a": 1,
       "topic": "Chhattisgarh Economy & Schemes",
@@ -1099,10 +1099,10 @@
       "h": "छत्तीसगढ़ आर्थिक सर्वेक्षण 2021-22 के अनुसार वर्ष 2021-22 में स्थिर मूल्यों पर किस उप-क्षेत्र में न्यूनतम वृद्धि दर रही?",
       "e": "According to Chhattisgarh Economic Survey 2021-22, which sub-sector recorded the lowest growth rate in 2021-22 at constant prices?",
       "o": [
-        "पशुपालन",
-        "वनोपज एवं लट्ठे बनाना",
-        "भण्डारण (Storage)",
-        "मछली उद्योग"
+        "पशुपालन / Animal husbandry",
+        "वनोपज एवं लट्ठे बनाना / Forestry and logging",
+        "भण्डारण (Storage) / Storage",
+        "मछली उद्योग / Fisheries"
       ],
       "a": 2,
       "topic": "Chhattisgarh Economy & Schemes",
@@ -1113,10 +1113,10 @@
       "h": "छत्तीसगढ़ आर्थिक सर्वेक्षण 2021-22 के अनुसार वर्ष 2012-13 से 2021-22 के मध्य स्थिर मूल्यों पर कृषि क्षेत्र की औसत वार्षिक वृद्धि दर कितनी रही?",
       "e": "According to Chhattisgarh Economic Survey 2021-22, what was the average annual growth rate of the agriculture sector at constant prices between 2012-13 and 2021-22?",
       "o": [
-        "5.19 प्रतिशत",
-        "5.09 प्रतिशत",
-        "5.21 प्रतिशत",
-        "5.17 प्रतिशत"
+        "5.19 प्रतिशत / 5.19 percent",
+        "5.09 प्रतिशत / 5.09 percent",
+        "5.21 प्रतिशत / 5.21 percent",
+        "5.17 प्रतिशत / 5.17 percent"
       ],
       "a": 1,
       "topic": "Chhattisgarh Economy & Schemes",
@@ -1127,10 +1127,10 @@
       "h": "तत्कालीन समय में छत्तीसगढ़ राज्य अनुसूचित जाति आयोग के अध्यक्ष पद पर कौन कार्यरत थे?",
       "e": "Who served as the Chairman of the Chhattisgarh State Scheduled Caste Commission during the 2022–23 period?",
       "o": [
-        "डॉ. विनोद खाण्डेकर",
-        "श्री रामजी भारती",
-        "श्रीमती पद्मा मनहर",
-        "श्री के. पी. खाण्डे"
+        "डॉ. विनोद खाण्डेकर / Dr. Vinod Khandekar",
+        "श्री रामजी भारती / Shri Ramji Bharti",
+        "श्रीमती पद्मा मनहर / Smt. Padma Manhar",
+        "श्री के. पी. खाण्डे / Shri K. P. Khande"
       ],
       "a": 3,
       "topic": "Chhattisgarh Polity & Administration",
@@ -1141,10 +1141,10 @@
       "h": "छत्तीसगढ़ आर्थिक सर्वेक्षण 2021-22 के अनुसार दिसंबर 2020 की स्थिति में मध्याह्न भोजन योजना से लाभान्वित छात्रों की संख्या कितनी थी?",
       "e": "According to Chhattisgarh Economic Survey 2021-22, what was the number of student beneficiaries under the Mid-Day Meal scheme as of December 2020?",
       "o": [
-        "28.66 लाख छात्र",
-        "28.26 लाख छात्र",
-        "27.97 लाख छात्र",
-        "27.74 लाख छात्र"
+        "28.66 लाख छात्र / 28.66 lakh students",
+        "28.26 लाख छात्र / 28.26 lakh students",
+        "27.97 लाख छात्र / 27.97 lakh students",
+        "27.74 लाख छात्र / 27.74 lakh students"
       ],
       "a": 0,
       "topic": "Chhattisgarh Economy & Schemes",
@@ -1155,10 +1155,10 @@
       "h": "छत्तीसगढ़ बजट अनुमान 2021-22 के अनुसार कुल राजस्व प्राप्तियों में कर राजस्व का योगदान कितने प्रतिशत था?",
       "e": "According to Chhattisgarh Budget Estimates 2021-22, what was the percentage contribution of tax revenue to total revenue receipts?",
       "o": [
-        "61.05 प्रतिशत",
-        "62.05 प्रतिशत",
-        "62.15 प्रतिशत",
-        "62.37 प्रतिशत"
+        "61.05 प्रतिशत / 61.05 percent",
+        "62.05 प्रतिशत / 62.05 percent",
+        "62.15 प्रतिशत / 62.15 percent",
+        "62.37 प्रतिशत / 62.37 percent"
       ],
       "a": 0,
       "topic": "Chhattisgarh Economy & Schemes",
@@ -1169,10 +1169,10 @@
       "h": "छत्तीसगढ़ आर्थिक सर्वेक्षण 2021-22 के अनुसार वर्ष 2020-21 में किस तिलहन फसल का सर्वाधिक उत्पादन हुआ था?",
       "e": "According to Chhattisgarh Economic Survey 2021-22, which oilseed recorded the highest production in Chhattisgarh in 2020-21?",
       "o": [
-        "मूँगफली",
-        "तिल",
-        "सोयाबीन",
-        "राई-सरसों"
+        "मूँगफली / Groundnut",
+        "तिल / Sesame",
+        "सोयाबीन / Soybean",
+        "राई-सरसों / Rapeseed-Mustard"
       ],
       "a": 2,
       "topic": "Chhattisgarh Economy & Schemes",
@@ -1197,10 +1197,10 @@
       "h": "रतनपुर के कलचुरि शासकों और उनके शिलालेख/ताम्रलेख प्राप्ति स्थलों का सही मिलान चुनिए।",
       "e": "Select the correct match of Kalachuri rulers of Ratanpur with the findspots of their inscriptions/copper plates.",
       "o": [
-        "पृथ्वीदेव प्रथम – अमोदा, गोपाल देव – पुजारीपाली, प्रतापमल्ल – बलौदा/बलौगढ़, बाहरसाय – कोसगई",
-        "पृथ्वीदेव प्रथम – कोसगई, गोपाल देव – बलौगढ़, प्रतापमल्ल – पुजारीपाली, बाहरसाय – अमोदा",
-        "पृथ्वीदेव प्रथम – पुजारीपाली, गोपाल देव – अमोदा, प्रतापमल्ल – कोसगई, बाहरसाय – बलौगढ़",
-        "पृथ्वीदेव प्रथम – बलौगढ़, गोपाल देव – कोसगई, प्रतापमल्ल – अमोदा, बाहरसाय – पुजारीपाली"
+        "पृथ्वीदेव प्रथम – अमोदा, गोपाल देव – पुजारीपाली, प्रतापमल्ल – बलौदा/बलौगढ़, बाहरसाय – कोसगई / Prithvideva I – Amoda, Gopal Dev – Pujaripali, Pratapmalla – Balauda/Balaugarh, Baharsay – Kosgai",
+        "पृथ्वीदेव प्रथम – कोसगई, गोपाल देव – बलौगढ़, प्रतापमल्ल – पुजारीपाली, बाहरसाय – अमोदा / Prithvideva I – Kosgai, Gopal Dev – Balaugarh, Pratapmalla – Pujaripali, Baharsay – Amoda",
+        "पृथ्वीदेव प्रथम – पुजारीपाली, गोपाल देव – अमोदा, प्रतापमल्ल – कोसगई, बाहरसाय – बलौगढ़ / Prithvideva I – Pujaripali, Gopal Dev – Amoda, Pratapmalla – Kosgai, Baharsay – Balaugarh",
+        "पृथ्वीदेव प्रथम – बलौगढ़, गोपाल देव – कोसगई, प्रतापमल्ल – अमोदा, बाहरसाय – पुजारीपाली / Prithvideva I – Balaugarh, Gopal Dev – Kosgai, Pratapmalla – Amoda, Baharsay – Pujaripali"
       ],
       "a": 0,
       "topic": "Chhattisgarh History & Culture",
@@ -1211,10 +1211,10 @@
       "h": "रतनपुर के कलचुरि शासक रत्नदेव के सिक्कों में निम्नलिखित में से कौन-सा अंकन नहीं पाया जाता है?",
       "e": "Which of the following motifs is not found on the coins of Kalachuri ruler Ratnadeva of Ratanpur?",
       "o": [
-        "गज शार्दूल",
-        "सिंह",
-        "गज लक्ष्मी",
-        "मानवाकृति"
+        "गज शार्दूल / Gaj Shardul",
+        "सिंह / Lion",
+        "गज लक्ष्मी / Gaj Lakshmi",
+        "मानवाकृति / Human figure"
       ],
       "a": 2,
       "topic": "Chhattisgarh History & Culture",
@@ -1225,10 +1225,10 @@
       "h": "रतनपुर के कलचुरि शासक रघुनाथ सिंह को अपदस्थ कर मराठा शासक रघुजी प्रथम ने कब नया प्रशासक नियुक्त किया था?",
       "e": "In which year did Maratha ruler Raghuji I dethrone Kalachuri ruler Raghunath Singh of Ratanpur and appoint a new administrator?",
       "o": [
-        "1741 ई.",
-        "1745 ई.",
-        "1750 ई.",
-        "1758 ई."
+        "1741 ई. / 1741 AD",
+        "1745 ई. / 1745 AD",
+        "1750 ई. / 1750 AD",
+        "1758 ई. / 1758 AD"
       ],
       "a": 1,
       "topic": "Chhattisgarh History & Culture",
@@ -1239,10 +1239,10 @@
       "h": "बस्तर के 1910 के भूमकाल विद्रोह की प्रमुख घटनाओं और तिथियों का सही मिलान चुनिए।",
       "e": "Select the correct match of major events and dates of the 1910 Bhumkal Revolt of Bastar.",
       "o": [
-        "विद्रोह की योजना/घोषणा – अक्टूबर 1909, कुकानार पर आक्रमण – 4 फरवरी 1910, मुरिया राज की घोषणा – 7 फरवरी 1910, रानी सुबरन कुंवर की गिरफ्तारी – 5 मार्च 1910",
-        "विद्रोह की योजना – 4 फरवरी 1910, कुकानार पर आक्रमण – 5 मार्च 1910, मुरिया राज – अक्टूबर 1909, रानी गिरफ्तारी – 7 फरवरी 1910",
-        "विद्रोह की योजना – 7 फरवरी 1910, कुकानार पर आक्रमण – अक्टूबर 1909, मुरिया राज – 5 मार्च 1910, रानी गिरफ्तारी – 4 फरवरी 1910",
-        "विद्रोह की योजना – 5 मार्च 1910, कुकानार पर आक्रमण – 7 फरवरी 1910, मुरिया राज – 4 फरवरी 1910, रानी गिरफ्तारी – अक्टूबर 1909"
+        "विद्रोह की योजना/घोषणा – अक्टूबर 1909, कुकानार पर आक्रमण – 4 फरवरी 1910, मुरिया राज की घोषणा – 7 फरवरी 1910, रानी सुबरन कुंवर की गिरफ्तारी – 5 मार्च 1910 / Planning/declaration of rebellion – October 1909, Attack on Kukanar – 4 February 1910, Declaration of Muria Raj – 7 February 1910, Arrest of Rani Subaran Kunwar – 5 March 1910",
+        "विद्रोह की योजना – 4 फरवरी 1910, कुकानार पर आक्रमण – 5 मार्च 1910, मुरिया राज – अक्टूबर 1909, रानी गिरफ्तारी – 7 फरवरी 1910 / Planning of rebellion – 4 February 1910, Attack on Kukanar – 5 March 1910, Muria Raj – October 1909, Arrest of the Rani – 7 February 1910",
+        "विद्रोह की योजना – 7 फरवरी 1910, कुकानार पर आक्रमण – अक्टूबर 1909, मुरिया राज – 5 मार्च 1910, रानी गिरफ्तारी – 4 फरवरी 1910 / Planning of rebellion – 7 February 1910, Attack on Kukanar – October 1909, Muria Raj – 5 March 1910, Arrest of the Rani – 4 February 1910",
+        "विद्रोह की योजना – 5 मार्च 1910, कुकानार पर आक्रमण – 7 फरवरी 1910, मुरिया राज – 4 फरवरी 1910, रानी गिरफ्तारी – अक्टूबर 1909 / Planning of rebellion – 5 March 1910, Attack on Kukanar – 7 February 1910, Muria Raj – 4 February 1910, Arrest of the Rani – October 1909"
       ],
       "a": 0,
       "topic": "Chhattisgarh History & Culture",
@@ -1267,10 +1267,10 @@
       "h": "सविनय अवज्ञा आंदोलन (1930) के दौरान छत्तीसगढ़ में हुए जंगल सत्याग्रहों और उनकी प्रारंभ तिथियों का सही सुमेल चुनिए।",
       "e": "Select the correct match of Jungle Satyagrahas in Chhattisgarh during the Civil Disobedience Movement (1930) with their starting dates.",
       "o": [
-        "रुद्री नवागांव – 22 अगस्त 1930, पोड़ी – 3 अगस्त 1930, तमोरा – 9 सितंबर 1930, पकरिया – 7 अक्टूबर 1930",
-        "रुद्री नवागांव – 3 अगस्त 1930, पोड़ी – 9 सितंबर 1930, तमोरा – 7 अक्टूबर 1930, पकरिया – 22 अगस्त 1930",
-        "रुद्री नवागांव – 9 सितंबर 1930, पोड़ी – 7 अक्टूबर 1930, तमोरा – 22 अगस्त 1930, पकरिया – 3 अगस्त 1930",
-        "रुद्री नवागांव – 7 अक्टूबर 1930, पोड़ी – 22 अगस्त 1930, तमोरा – 3 अगस्त 1930, पकरिया – 9 सितंबर 1930"
+        "रुद्री नवागांव – 22 अगस्त 1930, पोड़ी – 3 अगस्त 1930, तमोरा – 9 सितंबर 1930, पकरिया – 7 अक्टूबर 1930 / Rudri Nawagaon – 22 August 1930, Podi – 3 August 1930, Tamora – 9 September 1930, Pakaria – 7 October 1930",
+        "रुद्री नवागांव – 3 अगस्त 1930, पोड़ी – 9 सितंबर 1930, तमोरा – 7 अक्टूबर 1930, पकरिया – 22 अगस्त 1930 / Rudri Nawagaon – 3 August 1930, Podi – 9 September 1930, Tamora – 7 October 1930, Pakaria – 22 August 1930",
+        "रुद्री नवागांव – 9 सितंबर 1930, पोड़ी – 7 अक्टूबर 1930, तमोरा – 22 अगस्त 1930, पकरिया – 3 अगस्त 1930 / Rudri Nawagaon – 9 September 1930, Podi – 7 October 1930, Tamora – 22 August 1930, Pakaria – 3 August 1930",
+        "रुद्री नवागांव – 7 अक्टूबर 1930, पोड़ी – 22 अगस्त 1930, तमोरा – 3 अगस्त 1930, पकरिया – 9 सितंबर 1930 / Rudri Nawagaon – 7 October 1930, Podi – 22 August 1930, Tamora – 3 August 1930, Pakaria – 9 September 1930"
       ],
       "a": 0,
       "topic": "Chhattisgarh History & Culture",
@@ -1295,10 +1295,10 @@
       "h": "भक्ति आंदोलन के प्रसिद्ध संत वल्लभाचार्य का जन्म छत्तीसगढ़ के किस स्थान पर हुआ था?",
       "e": "At which place in Chhattisgarh was Saint Vallabhacharya, the famous Bhakti Movement philosopher, born?",
       "o": [
-        "चंपारण्य",
-        "गिरौदपुरी",
-        "रतनपुर",
-        "सिरपुर"
+        "चंपारण्य / Champaranya",
+        "गिरौदपुरी / Giroudpuri",
+        "रतनपुर / Ratanpur",
+        "सिरपुर / Sirpur"
       ],
       "a": 0,
       "topic": "Chhattisgarh History & Culture",
@@ -1309,10 +1309,10 @@
       "h": "वायु पुराण में महानदी के लिए किस पौराणिक नाम का उल्लेख मिलता है?",
       "e": "Which mythological name is mentioned for the Mahanadi river in the Vayu Purana?",
       "o": [
-        "चित्रोत्पला",
-        "नीलोत्पला",
-        "कनक नंदिनी",
-        "महानन्दा"
+        "चित्रोत्पला / Chitrotpala",
+        "नीलोत्पला / Nilotpala",
+        "कनक नंदिनी / Kanak Nandini",
+        "महानन्दा / Mahananda"
       ],
       "a": 1,
       "topic": "Chhattisgarh Geography",
@@ -1323,10 +1323,10 @@
       "h": "निम्नलिखित में से कौन-सा जलप्रपात बस्तर की कांगेर घाटी क्षेत्र में स्थित नहीं है?",
       "e": "Which of the following waterfalls is not situated in the Kanger Valley region of Bastar?",
       "o": [
-        "कुडंग खोदरा",
-        "झूलन दरहा",
-        "खुरसेल",
-        "शिव गंगा"
+        "कुडंग खोदरा / Kudang Khodra",
+        "झूलन दरहा / Jhulan Darha",
+        "खुरसेल / Khursel",
+        "शिव गंगा / Shiv Ganga"
       ],
       "a": 2,
       "topic": "Chhattisgarh Geography",
@@ -1337,10 +1337,10 @@
       "h": "तीन माह तक चलने वाला पारंपरिक 'बाली परब' किस जनजाति में मनाया जाता है?",
       "e": "In which tribe is 'Bali Parab', a traditional festival lasting for three months, celebrated?",
       "o": [
-        "भतरा",
-        "परजा",
-        "गदबा",
-        "हलबा"
+        "भतरा / Bhatra",
+        "परजा / Parja",
+        "गदबा / Gadba",
+        "हलबा / Halba"
       ],
       "a": 3,
       "topic": "Chhattisgarh History & Culture",
@@ -1351,10 +1351,10 @@
       "h": "छत्तीसगढ़ की लोक संस्कृति में 'सोहर गीत' किस अवसर पर गाया जाता है?",
       "e": "On which occasion is the 'Sohar' folk song sung in Chhattisgarh?",
       "o": [
-        "शिशु जन्म के अवसर पर",
-        "छठी संस्कार के अवसर पर",
-        "नामकरण संस्कार के अवसर पर",
-        "विवाह के अवसर पर"
+        "शिशु जन्म के अवसर पर / On the occasion of childbirth",
+        "छठी संस्कार के अवसर पर / On the occasion of Chhathi ceremony",
+        "नामकरण संस्कार के अवसर पर / On the occasion of naming ceremony",
+        "विवाह के अवसर पर / On the occasion of marriage"
       ],
       "a": 0,
       "topic": "Chhattisgarh History & Culture",
@@ -1365,10 +1365,10 @@
       "h": "छत्तीसगढ़ी लोकगायन परंपरा में पंडवानी प्रस्तुति का प्रमुख सह-वाद्ययंत्र कौन-सा है?",
       "e": "Which is the key accompanying musical instrument used in Pandwani folk narration in Chhattisgarh?",
       "o": [
-        "अलगोजा",
-        "खड़ताल",
-        "मांदर",
-        "मोहरी"
+        "अलगोजा / Algoja",
+        "खड़ताल / Khartal",
+        "मांदर / Mandar",
+        "मोहरी / Mohri"
       ],
       "a": 1,
       "topic": "Chhattisgarh History & Culture",
@@ -1379,10 +1379,10 @@
       "h": "छत्तीसगढ़ी लोकगीत शैलियों और उनके भाव/प्रकार का सही मिलान चुनिए।",
       "e": "Select the correct match of Chhattisgarhi folk song genres with their theme/type.",
       "o": [
-        "देवार गीत – भिक्षा माँगते हुए गीत, भरथरी – वैराग्य गीत, ददरिया – प्रणय गीत, फड़ी – व्यंग्य और हास्य गीत",
-        "देवार गीत – प्रणय गीत, भरथरी – व्यंग्य गीत, ददरिया – वैराग्य गीत, फड़ी – भिक्षा गीत",
-        "देवार गीत – वैराग्य गीत, भरथरी – प्रणय गीत, ददरिया – भिक्षा गीत, फड़ी – व्यंग्य गीत",
-        "देवार गीत – व्यंग्य गीत, भरथरी – भिक्षा गीत, ददरिया – प्रणय गीत, फड़ी – वैराग्य गीत"
+        "देवार गीत – भिक्षा माँगते हुए गीत, भरथरी – वैराग्य गीत, ददरिया – प्रणय गीत, फड़ी – व्यंग्य और हास्य गीत / Devar songs – Songs sung while begging for alms, Bharthari – Songs of renunciation, Dadariya – Love songs, Phadi – Satirical and humorous songs",
+        "देवार गीत – प्रणय गीत, भरथरी – व्यंग्य गीत, ददरिया – वैराग्य गीत, फड़ी – भिक्षा गीत / Devar songs – Love songs, Bharthari – Satirical songs, Dadariya – Songs of renunciation, Phadi – Alms-seeking songs",
+        "देवार गीत – वैराग्य गीत, भरथरी – प्रणय गीत, ददरिया – भिक्षा गीत, फड़ी – व्यंग्य गीत / Devar songs – Songs of renunciation, Bharthari – Love songs, Dadariya – Alms-seeking songs, Phadi – Satirical songs",
+        "देवार गीत – व्यंग्य गीत, भरथरी – भिक्षा गीत, ददरिया – प्रणय गीत, फड़ी – वैराग्य गीत / Devar songs – Satirical songs, Bharthari – Alms-seeking songs, Dadariya – Love songs, Phadi – Songs of renunciation"
       ],
       "a": 0,
       "topic": "Chhattisgarh History & Culture",
@@ -1393,10 +1393,10 @@
       "h": "छत्तीसगढ़ी शब्द 'फुसर-फुसर' का सही अर्थ क्या है?",
       "e": "What is the correct meaning of the Chhattisgarhi word 'Fusar-Fusar'?",
       "o": [
-        "करारा जवाब देना",
-        "कानाफूसी करना",
-        "हवाई बात करना",
-        "दिखावा करना"
+        "करारा जवाब देना / To give a fitting reply",
+        "कानाफूसी करना / To whisper",
+        "हवाई बात करना / To make airy talk",
+        "दिखावा करना / To show off"
       ],
       "a": 1,
       "topic": "Chhattisgarh History & Culture",

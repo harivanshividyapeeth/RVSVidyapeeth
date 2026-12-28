@@ -137,7 +137,33 @@ const questions = {{QUESTIONS}};
 const topicNames={{TOPICS}};
 const explanations={{EXPLS}};
 function IM(s){return s?'<div class="qimg"><img src="'+s+'" alt="Figure"></div>':''}
-function OH(q,i){return q.oi&&q.oi[i]?'<img class="qoi" src="'+q.oi[i]+'" alt="Option">':q.o[i]}
+/* RVS option language: "Hindi / English" or "English | Hindi" option text -> only the chosen language. If the text cannot be separated safely, it is returned unchanged. */
+function rvsOptLang(s,en){
+ s=String(s==null?'':s);if(s.length>4000)return s;
+ var H=/[\u0900-\u097f]/,m,best=null,seps=[' | ',' / '],z,k,p,l,r;
+ if(!H.test(s))return s;
+ if(m=/^(.*\S)\s+(\u0914\u0930|\u090f\u0935\u0902)\s*\/\s*and\s+(\S.*)$/.exec(s))if(!H.test(m[1])&&!H.test(m[3]))return m[1]+(en?' and ':' '+m[2]+' ')+m[3];
+ var dg=function(t){return(t.replace(/<[^>]*>/g,'').match(/\d+/g)||[]).sort().join()};
+ for(z=0;z<2&&!best;z++){
+  p=s.split(seps[z]);
+  for(k=1;k<p.length;k++){
+   l=p.slice(0,k).join(seps[z]).trim();r=p.slice(k).join(seps[z]).trim();if(!l||!r)continue;
+   var hi=l,e=r,w=Math.abs(2*k-p.length);
+   if(H.test(l)&&!H.test(r)&&/[A-Za-z0-9]/.test(r)){
+    if(z===1){
+     var pre=l.slice(0,l.search(H)),pt=pre.trim();
+     if(/[0-9A-Za-z]/.test(pt)&&(/\d/.test(pt)?dg(r)!==dg(hi)&&dg(pre+r)===dg(hi):/^[a-z]/.test(r)&&r.indexOf(pt)<0))e=pre+r;
+     if(dg(hi)!==dg(e))continue;
+    }
+   }else if(z===0&&H.test(r)&&!H.test(l)){hi=r;e=l}
+   else continue;
+   if(!best||w<best[0])best=[w,hi,e];
+  }
+ }
+ return best?(en?best[2]:best[1]):s;
+}
+function OL(q,s,en){if(en===undefined)en=english;if(q.h&&q.h===q.e)en=!/[\u0900-\u097f]/.test(q.h);return rvsOptLang(s,en)}
+function OH(q,i,en){return q.oi&&q.oi[i]?'<img class="qoi" src="'+q.oi[i]+'" alt="Option">':OL(q,q.o[i],en)}
 
 const letters=["A","B","C","D"];
 const NEG={{NEG}},NEGF="{{NEGF}}";
@@ -204,7 +230,7 @@ let right=valid.filter(x=>x.s.answer===x.q.a).length,wrong=valid.filter(x=>x.s.a
 $("resultSummary").textContent=(auto?"Time is over. Your test was submitted automatically. ":"Test submitted. ")+`You attempted ${attempted} of ${valid.length} scored questions.`;
 const topics=[...new Set(topicNames)];
 $("topicAnalysis").innerHTML=topics.map(topic=>{let ids=questions.map((q,i)=>({q,i})).filter(x=>topicNames[x.i]===topic);let att=ids.filter(x=>state[x.i].answer!==null),cr=att.filter(x=>state[x.i].answer===x.q.a).length;let pct=att.length?cr/att.length*100:null;let cls=pct===null?"notattempted":pct>=70?"strong":pct>=50?"developing":"weak";let label=pct===null?"Not Attempted":pct>=70?"Strong":pct>=50?"Developing":"Needs Improvement";return `<div class="topic-card"><div><strong>${topic}</strong><span class="small">${cr} correct / ${att.length} attempted · ${ids.length} scored questions in this paper</span></div><div style="text-align:right"><span class="topic-status ${cls}">${label}</span><div><b>${pct===null?"—":pct.toFixed(0)+"%"}</b></div></div></div>`}).join("");
-$("analysis").innerHTML=questions.map((q,i)=>{let st=state[i],cls=st.answer===q.a?"correct":st.answer===null?"unanswered":"wrong";let status=st.answer===null?"Not attempted":st.answer===q.a?"Correct":"Incorrect";return `<div class="analysis-item ${cls}"><h4>Q${i+1}. ${q.h}</h4>${IM(q.i)}<div class="small">Topic: <b>${topicNames[i]}</b></div><div><b>Status:</b> ${status}${st.review?" · Marked for review":""}</div><div>Your answer: <b>${st.answer===null?"Not answered":letters[st.answer]+". "+q.o[st.answer]}</b></div><div>Correct answer: <b class="good">${letters[q.a]}. ${q.o[q.a]}</b></div><div class="optrev">${q.o.map((o,j)=>`<div class="or ${j===q.a?"or-c":""} ${j===st.answer?(j===q.a?"or-y":"or-n"):""}"><b>${letters[j]}.</b> ${OH(q,j)}${j===st.answer?" <span class='or-tag'>✔ Your answer</span>":""}${j===q.a?" <span class='or-tag g'>✓ Correct</span>":""}</div>`).join("")}</div><div class="solution"><b>Explanation / व्याख्या</b><br>${explanations[i][0]}${IM(explanations[i][2])}<br><br><b>Quick Tip</b><br>${explanations[i][1]}</div></div>`}).join("");
+$("analysis").innerHTML=questions.map((q,i)=>{let st=state[i],cls=st.answer===q.a?"correct":st.answer===null?"unanswered":"wrong";let status=st.answer===null?"Not attempted":st.answer===q.a?"Correct":"Incorrect";return `<div class="analysis-item ${cls}"><h4>Q${i+1}. ${english?q.e:q.h}</h4>${IM(q.i)}<div class="small">Topic: <b>${topicNames[i]}</b></div><div><b>Status:</b> ${status}${st.review?" · Marked for review":""}</div><div>Your answer: <b>${st.answer===null?"Not answered":letters[st.answer]+". "+OL(q,q.o[st.answer])}</b></div><div>Correct answer: <b class="good">${letters[q.a]}. ${OL(q,q.o[q.a])}</b></div><div class="optrev">${q.o.map((o,j)=>`<div class="or ${j===q.a?"or-c":""} ${j===st.answer?(j===q.a?"or-y":"or-n"):""}"><b>${letters[j]}.</b> ${OH(q,j)}${j===st.answer?" <span class='or-tag'>✔ Your answer</span>":""}${j===q.a?" <span class='or-tag g'>✓ Correct</span>":""}</div>`).join("")}</div><div class="solution"><b>Explanation / व्याख्या</b><br>${explanations[i][0]}${IM(explanations[i][2])}<br><br><b>Quick Tip</b><br>${explanations[i][1]}</div></div>`}).join("");
 $("scoreNote").innerHTML=`<b>Marking scheme:</b> +1 for correct, ${NEG>0?"−"+NEGF+" for wrong":"no deduction for wrong answers"}, 0 for unattempted.<br><b>Final calculation:</b> ${right} − (${wrong} × ${NEG>0?NEGF:"0"}) = <b>${score.toFixed(2)} marks</b> out of ${valid.length}.<br><b>Accuracy:</b> Correct ÷ Attempted × 100 = ${accuracy.toFixed(2)}%.<br><b>Review:</b> ${state.filter(x=>x.review).length} question(s) marked for review. `;
 $("stats").innerHTML=[["Final Score",score.toFixed(2)+"/"+valid.length],["Correct",right],["Wrong",wrong],["Unattempted",un],["Accuracy",accuracy.toFixed(2)+"%"]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");
 finalResult={score:score.toFixed(2),total:valid.length,right,wrong,unattempted:un,accuracy:accuracy.toFixed(2),attempted,review:state.filter(x=>x.review).length,auto};
@@ -570,7 +596,7 @@ body.exam-active #test .testgrid{top:108px!important}
    var i=list[pos],q=questions[i],p=picks[i],has=p!==undefined;
    box.innerHTML='<div class="pr-card"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+title+' \u00B7 '+(pos+1)+' / '+list.length+'</b><button id="prX">Close</button></div>'
     +'<p style="margin:12px 0"><b>Q'+(i+1)+'.</b> '+(eng?q.e:q.h)+'</p>'+IM(q.i)
-    +q.o.map(function(o,k){var cls=has?(k===q.a?' ok':(k===p?' no':'')):'';return '<div class="pr-opt'+cls+'" data-k="'+k+'"><b>'+letters[k]+'.</b> '+OH(q,k)+'</div>'}).join('')
+    +q.o.map(function(o,k){var cls=has?(k===q.a?' ok':(k===p?' no':'')):'';return '<div class="pr-opt'+cls+'" data-k="'+k+'"><b>'+letters[k]+'.</b> '+OH(q,k,!!eng)+'</div>'}).join('')
     +(has?'<div class="pr-sol"><b>'+(p===q.a?'\u2714 Correct':'\u2716 Incorrect')+'</b><br>'+explanations[i][0]+IM(explanations[i][2])+(explanations[i][1]?'<br><br><b>Quick Tip</b><br>'+explanations[i][1]:'')+'</div>':'<div class="small" style="margin-top:10px">Tap an option to check your answer.</div>')
     +'<div class="pr-nav"><button id="prL">'+(eng?'\u0939\u093F\u0902\u0926\u0940':'English')+'</button><button id="prP"'+(pos===0?' disabled':'')+'>Previous</button><button id="prN">'+(pos===list.length-1?'Finish':'Next')+'</button></div></div>';
    document.getElementById('prX').onclick=function(){box.remove()};
