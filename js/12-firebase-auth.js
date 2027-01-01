@@ -339,7 +339,7 @@ if (!FB) {
   }
   let flushing = false;
   async function flushPending() {           // retry results that failed earlier because of no internet
-    if (flushing) return;
+    if (flushing || navigator.onLine === false || (window.rvsOffline && window.rvsOffline.hold())) return;
     flushing = true;
     try {
       const items = pend().filter((x) => x && x.data);          // old-format queue entries are dropped
@@ -362,7 +362,7 @@ if (!FB) {
     const email = str(r.email || prof.email || (u && u.email) || '', 120).toLowerCase();
     const data = {
       name: name, phone: phone, email: email,
-      uid: u ? u.uid : '',
+      uid: u ? u.uid : str((readSess() || {}).uid, 128),
       loginId: str(window.RVS_USER || '', 80),
       testTitle: str(r.testTitle, 120) || 'Untitled test',
       testKey: str(r.testKey, 60),
@@ -377,7 +377,9 @@ if (!FB) {
       marked: str(r.marked, 4000),
       submittedAt: new Date().toISOString()
     };
-    try { const ref = await send(data); banner('Result saved in Firestore ✔  results/' + (ref && ref.id) + '  (tap to close)', true); console.info('[RVS] Result saved to Firestore:', data); return true; }
+    const O = window.rvsOffline;
+    try { if (navigator.onLine === false || (O && O.hold()) || (O && O.ready() && window.rvsOnline && !(await window.rvsOnline()))) throw { code: 'unavailable', message: 'offline' };   // addDoc offline me atka rehta hai: seedha queue me
+      const ref = await send(data); banner('Result saved in Firestore ✔  results/' + (ref && ref.id) + '  (tap to close)', true); console.info('[RVS] Result saved to Firestore:', data); return true; }
     catch (e) {
       reportError(e);
       if (retryable(e)) setPend(pend().concat([{ clientId: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), data: data }]));

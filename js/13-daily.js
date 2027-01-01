@@ -32,6 +32,7 @@
  function state(){
   var c=lget(),d=istDay();
   if(c&&c.day===d&&c.s)return Promise.resolve(c);
+  if(navigator.onLine===false&&c&&c.s){var N={day:d,s:{},u:{}};['gs','maths','english'].forEach(function(k){N.s[k]=(c.s[k]|0)+(c.u&&c.u[k]?1:0)});lset(N);return Promise.resolve(N)}   /* offline: phone me hi agla set */
   if(stP)return stP;
   stP=fbReady().then(function(F0){
    if(!F0)throw new Error('no login');
@@ -50,7 +51,7 @@
  }
  function markUsed(k){
   var c=lget();if(!c||!c.s||c.day!==istDay()||(c.u&&c.u[k]))return;
-  c.u=c.u||{};c.u[k]=true;lset(c);
+  c.u=c.u||{};c.u[k]=true;lset(c);if(navigator.onLine===false)return;
   fbReady().then(function(F0){if(!F0)return;return import(FS).then(function(F){var up={};up['u.'+k]=true;return F.updateDoc(F.doc(F0.db,'daily_state','current'),up)})}).catch(function(e){console.warn('[RVS daily] mark',e&&e.code)});
  }
  function todays(k){

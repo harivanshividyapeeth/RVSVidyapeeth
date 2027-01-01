@@ -33,6 +33,7 @@ const PULL_GAP = 12 * 60 * 60 * 1000;   // poora server data (har item = 1 read)
 let running = false;
 async function sync() {
   if (running) return false;
+  if (navigator.onLine === false || (window.rvsOffline && window.rvsOffline.hold())) return false;            // offline me khali jawab ko server ka data mat samjho
   running = true;
   try {
     const F0 = await fb(); if (!F0) return false;

@@ -33,7 +33,7 @@ window.rvsOnline = isOnline;
   if (typeof orig !== 'function') return;
   window[n] = function () {
     const a = arguments, self = this;
-    isOnline().then((ok) => (ok ? orig.apply(self, a) : offlineMsg()));
+    isOnline().then((ok) => (ok || (window.rvsOffline && window.rvsOffline.ready()) ? orig.apply(self, a) : offlineMsg()));
   };
 });
 
@@ -65,7 +65,9 @@ const recKey = (uid, key) => 'RVS_RANKREC::' + uid + '::' + key;
 const saveRec = (uid, rec) => { try { localStorage.setItem(recKey(uid, rec.key), JSON.stringify(rec)); } catch (e) {} };
 const loadRec = (uid, key) => { try { return JSON.parse(localStorage.getItem(recKey(uid, key)) || 'null'); } catch (e) { return null; } };
 
+const held = () => navigator.onLine === false || !!(window.rvsOffline && window.rvsOffline.hold());
 async function publish(key, uid, rec) {   // pehla attempt hi ranking me ginta hai
+  if (held()) throw { code: 'unavailable', message: 'offline' };   // queue me jayega
   const F = await import(FS), db = window.rvsFirebase.db;
   const ref = F.doc(db, 'leaderboard', key, 'entries', uid);
   const ex = await F.getDoc(ref);
@@ -302,6 +304,7 @@ function queue(key, uid, rec) {
   try { const a = JSON.parse(localStorage.getItem(PEND) || '[]'); a.push({ key: key, uid: uid, rec: rec }); localStorage.setItem(PEND, JSON.stringify(a.slice(-30))); } catch (e) {}
 }
 async function flush() {
+  if (held()) return;
   try {
     const a = JSON.parse(localStorage.getItem(PEND) || '[]'); if (!a.length) return;
     const F0 = await fb(); if (!F0 || !F0.auth.currentUser) return;

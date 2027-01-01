@@ -132,11 +132,14 @@ async function jsonTest(url,mv){
     const CK='RVS_MOCK_'+name,TTL=24*3600*1000;let raw=null;
     /* mv = version stamp set by the admin panel whenever the mock changes (it comes with the CMS bundle, so no extra read): a changed stamp refreshes the cache immediately */
     try{const c=JSON.parse(localStorage.getItem(CK)||'null');if(c&&c.j&&Date.now()-c.t<TTL&&(c.mv||0)===(+mv||0))raw=c.j}catch(e){}
+    const O=window.rvsOffline;if(!raw&&O)raw=await O.mock(name,mv);
     if(!raw){
-      const d=await getDoc(doc(window.rvsFirebase.db,'mockfiles',name.slice(0,-5)));
+      let d;try{d=await getDoc(doc(window.rvsFirebase.db,'mockfiles',name.slice(0,-5)))}catch(e){raw=O?await O.mock(name,mv,true):null;if(!raw)throw e}
+      if(!raw){
       if(!d.exists())throw new Error('mock not found');
       raw=d.data().j;
       try{localStorage.setItem(CK,JSON.stringify({t:Date.now(),j:raw,mv:+mv||0}))}catch(e){}   /* storage full ho to bhi chalega */
+      }
     }
     j=JSON.parse(raw);
   }else j=await (await get(name)).json();
