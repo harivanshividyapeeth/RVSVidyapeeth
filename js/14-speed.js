@@ -39,8 +39,14 @@
  function saveCfg(c){try{localStorage.setItem(CKEY,JSON.stringify(c))}catch(e){}}
  function cfg(k){
   var d={diff:0,mode:'q',n:10,min:1,wrong:'retry',rng:[0],pw:[2],tb:[2,3,4,5,6,7,8,9,10],upto:10,ops:['add','sub','mul','div'],steps:5,sec:5},s=cfgAll().t[k]||{};
+  if(DG[k])d.dg=[DG[k][0]];
   for(var x in s)d[x]=s[x];return d;
  }
+ /* Digits setting: 'pehli sankhya ke ank - doosri ke ank'. Ek se zyada chun sakte hain */
+ var DG_A=['1-1','2-1','2-2','3-1','3-2','3-3'],DG_B=['4-1','4-2','4-3','4-4'];
+ var DG={add:['2-2',DG_A,DG_B],sub:['2-2',DG_A,DG_B],addsub:['2-2',DG_A,DG_B],mul:['2-1',DG_A,DG_B],muldiv:['2-1',DG_A,DG_B],mixed:['2-1',DG_A,DG_B],custom:['2-1',DG_A,DG_B],div:['3-1',['2-1','3-1','3-2','4-1','4-2','4-3'],['5-2','5-3','6-2','6-3']]};
+ var ARI={add:1,sub:1,mul:1,div:1};
+ function digitsOn(k,c){return !!DG[k]&&(k!=='custom'||c.ops.some(function(x){return ARI[x]}))}
  function setCfg(k,o){var c=cfgAll(),v=c.t[k]||{};for(var x in o)v[x]=o[x];c.t[k]=v;saveCfg(c)}
 
  /* ---------- date (India time) ---------- */
@@ -71,8 +77,19 @@
  }
  var RTOP={sqrt:[10,20,35,60,100],cbrt:[10,15,20,30,50],exp:[12,20,30,40,50]};
  function rangeNum(c,top){var r=pick(c.rng);return ri(r*10+1,Math.min(r*10+10,top))}
- function make(op,d,c){
+ function dig(n,mul){return mul?(n===1?ri(2,9):ri(Math.pow(10,n-1)+1,Math.pow(10,n)-1)):ri(Math.pow(10,n-1),Math.pow(10,n)-1)}
+ function makeDg(op,p,own){
+  var m=+p[0],n=+p[2],a,b,x,q,lo,hi;
+  if(op==='add'){a=dig(m);b=dig(n);return{op:op,h:a+' + '+b,a:a+b}}
+  if(op==='sub'){do{a=dig(m);b=dig(n)}while(a===b);if(a<b){x=a;a=b;b=x}return{op:op,h:a+' − '+b,a:a-b}}
+  if(op==='mul'){a=dig(m,1);b=dig(n,1);return{op:op,h:a+' × '+b,a:a*b}}
+  if(!own){a=dig(m,1);b=dig(n,1);return{op:op,h:(a*b)+' ÷ '+b,a:a}}   /* mix me: usi size ke guna ka ulta */
+  do{b=dig(n,1);lo=Math.max(2,Math.ceil(Math.pow(10,m-1)/b));hi=Math.floor((Math.pow(10,m)-1)/b)}while(hi<lo);
+  q=ri(lo,hi);return{op:op,h:(b*q)+' ÷ '+b,a:q};
+ }
+ function make(op,d,c,dg,own){
   var r,a,b,x,f;
+  if(dg&&ARI[op])return makeDg(op,pick(dg),own);
   if(op==='add'){r=R2.add[d];a=ri(r[0],r[1]);b=ri(r[2],r[3]);if(Math.random()<.5){x=a;a=b;b=x}return{op:op,h:a+' + '+b,a:a+b}}
   if(op==='sub'){r=R2.add[d];do{a=ri(r[0],r[1]);b=ri(r[2],r[3])}while(a===b);if(a<b){x=a;a=b;b=x}return{op:op,h:a+' − '+b,a:a-b}}
   if(op==='mul'){r=R2.mul[d];a=ri(r[0],r[1]);b=ri(r[2],r[3]);if(d<2&&Math.random()<.5){x=a;a=b;b=x}return{op:op,h:a+' × '+b,a:a*b}}
@@ -99,8 +116,8 @@
    var op;
    if(ops){if(!order.length)order=shuffle(ops.slice());op=order.pop()}else op=k;
    var q,tries=0,own=op===k&&(T[k].max);
-   do{q=make(op,c.diff,own?c:null);tries++}while((seen[q.h]||q.h===last)&&tries<80);
-   if(tries>=80){seen={};if(q.h===last)q=make(op,c.diff,own?c:null)}
+   do{q=make(op,c.diff,own?c:null,c.dg,op===k);tries++}while((seen[q.h]||q.h===last)&&tries<80);
+   if(tries>=80){seen={};if(q.h===last)q=make(op,c.diff,own?c:null,c.dg,op===k)}
    seen[q.h]=1;last=q.h;i++;return q;
   };
  }
@@ -142,7 +159,7 @@
   var x=k+'|'+c.mode+(c.mode==='q'?c.n:c.min);
   if(k==='tables')return x+'|'+c.tb.slice().sort(function(a,b){return a-b}).join('.')+'x'+c.upto;
   if(T[k].max)return x+'|'+c.rng.slice().sort(function(a,b){return a-b}).join('.')+(k==='exp'?'^'+c.pw.slice().sort().join(''):'');
-  return x+'|'+c.diff+(k==='custom'?'|'+c.ops.slice().sort().join('.'):'');
+  return x+'|'+(digitsOn(k,c)?c.dg.slice().sort().join('_')+(k==='custom'?'|'+c.diff:''):c.diff)+(k==='custom'?'|'+c.ops.slice().sort().join('.'):'');
  }
  function last(k){var f=jget('RVS_SPEED_LAST',{});return f[famOf(k).n]}
  function few(list,val,n,multi){return list.filter(function(x,i){return i<n||(multi?val.indexOf(x[0])>-1:val===x[0])})}
@@ -168,6 +185,11 @@
    }else if(t.max){
     for(i=0;i<t.max/10;i++)a.push([i,(i*10+1)+'–'+(i*10+10)]);
     sh=few(a,c.rng,3,1);h+='<label>Numbers</label>'+seg('rng',sh,c.rng,1).replace('sm-chips','sm-chips sm-eq');m+='<label>Bigger numbers</label>'+seg('rng',rest(a,sh),c.rng,1);
+   }else if(digitsOn(k,c)){
+    var sg=k==='div'?'÷':k==='sub'?'−':k==='add'||k==='addsub'?'+':'×',dl=function(x){return[x,x[0]+' '+sg+' '+x[2]]},dm=DG[k][1].map(dl),db=DG[k][2].map(dl),vis=db.filter(function(x){return c.dg.indexOf(x[0])>-1});
+    h+='<label>Digits (choose one or more)</label>'+seg('dg',dm.concat(vis),c.dg,1).replace('sm-chips','sm-chips sm-dg')+'<small class="sm-sub">Example: '+(k==='custom'?makeDg('mul',c.dg[0]):makeDg(k==='addsub'?'add':k==='muldiv'||k==='mixed'?'mul':k,c.dg[0],k==='div')).h+'</small>';
+    m+='<label>Bigger numbers</label>'+seg('dg',rest(db,vis),c.dg,1).replace('sm-chips','sm-chips sm-dg');
+    if(k==='custom'&&c.ops.some(function(x){return !ARI[x]}))m+='<label>Level for roots, powers and %</label>'+seg('diff',LV,c.diff);
    }else{sh=few(LV,c.diff,3);h+='<label>Level</label>'+seg('diff',sh,c.diff).replace('sm-chips','sm-chips sm-eq');if(rest(LV,sh).length)m+='<label>Harder levels</label>'+seg('diff',rest(LV,sh),c.diff)}
    if(c.mode==='q'){if(t.max)NQ.push([0,'All '+poolSize(k,c)]);sh=few(NQ,c.n,3);h+='<label>Questions</label>'+seg('n',sh,c.n).replace('sm-chips','sm-chips sm-eq');m+='<label>More questions</label>'+seg('n',rest(NQ,sh),c.n)}
    else h+='<label>Minutes</label>'+seg('min',[1,2,3,4,5,6,7,8,9,10].map(function(x){return[x,x]}),c.min).replace('sm-chips','sm-chips sm-nums');
@@ -451,6 +473,7 @@
  +'.sm-head{display:flex;align-items:center;gap:12px;margin:2px 0 14px}.sm-head h2{flex:1}.sm-learn{border:0;background:#fff0c2;color:#6b4300;border-radius:12px;padding:11px 16px;font-weight:800;font-size:15px}'
  +'.sm-tip{margin:0;line-height:1.55;font-size:15px}.sm-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}.sm-box label{display:block;font-weight:700;font-size:14px;margin:18px 0 9px}.sm-box>label:first-child{margin-top:0}.sm-sub{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:9px}.sm-clr{float:right;border:0;background:none;color:var(--blue);font-weight:700;padding:0 4px;font-size:13px}body.dark .sm-clr{color:#9cc7ff}'
  +'.sm-chips{display:flex;flex-wrap:wrap;gap:8px}.sm-chips button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:46px;font-weight:700;font-size:15px}.sm-chips button.on{background:#f5c542;border-color:#f5c542;color:#14213d}.sm-eq button{flex:1 1 0;padding:8px 4px}'
+ +'.sm-dg{display:grid;grid-template-columns:repeat(3,1fr)}.sm-dg button{font-size:17px;padding:10px 2px}'
  +'.sm-nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}.sm-nums button{padding:8px 0;min-height:42px}'
  +'.sm-more{display:block;margin:0 auto 12px;border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:700;font-size:15px;padding:10px 18px}'
  +'.sm-go{display:block;width:100%;padding:17px;font-size:18px;font-weight:800;border:0;border-radius:16px;background:#14213d;color:#fff;position:sticky;bottom:12px;z-index:3}body.dark .sm-go,body.dark .sm-btns button,body.dark .sm-h1 button{background:#2f5fae}.sm-go:active{transform:scale(.98)}body.dark .sm-h1 button{background:#14213d}'
@@ -476,5 +499,5 @@
  +'.sm-count{--d:.8s;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;position:relative;border:9px solid var(--line)}.sm-count b{font-size:46px}.sm-count:before{content:"";position:absolute;inset:-9px;border-radius:50%;border:9px solid #e8a317;clip-path:inset(0)}.sm-count.run:before{animation:smC var(--d) linear forwards}@keyframes smC{to{clip-path:inset(100% 0 0 0)}}'
  +'@media(max-height:620px){.sm-count{width:110px;height:110px}.sm-count b{font-size:34px}.sm-keys{gap:7px}.sm-a{height:48px;line-height:44px;font-size:32px}}@media(prefers-reduced-motion:reduce){.sm-a.bad,.sm-gr *{animation:none!important}}';
  document.head.appendChild(st);
- window.rvsSpeed={make:make,chain:chain,fracs:fracs,maker:maker,T:T,cfg:cfg};
+ window.rvsSpeed={make:make,makeDg:makeDg,DG:DG,chain:chain,fracs:fracs,maker:maker,T:T,cfg:cfg};
 })();
